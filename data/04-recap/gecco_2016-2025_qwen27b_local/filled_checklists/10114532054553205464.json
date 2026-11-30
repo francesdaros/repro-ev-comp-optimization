@@ -1,0 +1,170 @@
+{
+  "Evolutionary multi-level acyclic graph partitioning": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Mixed",
+        "notes": "Intel Corporation, University of Vienna"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Evolutionary multi-level acyclic graph partitioning' was not found in the GECCO 2018 Best Paper Nominations list."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Evolutionary multi-level acyclic graph partitioning' was not found in the list of Best Paper Award winners for GECCO 2018. The winners listed include papers from tracks such as CS, DETA+THEORY+GECH, ECOM, EML, EMO, ENUM, GA, GP, and RWA, but none match the specified title."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper proposes new algorithms (a multi-level partitioning method and an evolutionary algorithm) and describes their components (initial partitioning, coarsening, local search, recombination, mutation) in detail within the text sections. However, it does not contain any formatted pseudocode blocks, algorithm environments (e.g., 'Algorithm 1'), or step-by-step code listings. The algorithms are described procedurally in prose."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the combinatorial optimization problem, the Directed Graph Partitioning with Acyclic Quotient Graph (DGPAQ), in Section 3 ('PRELIMINARIES'). It provides a formal mathematical definition including the objective (minimize total edge cut) and constraints (balancing and acyclicity) using natural language and mathematical notation."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper contains a formal mathematical formulation of the combinatorial optimization problem (Directed Graph Partitioning with Acyclic Quotient - DGPAQ) in Section 3 under 'Problem Definition'. It explicitly defines the graph $G=(V, E, c, \\omega)$, the partition $\\Pi = \\{V_1, ..., V_k\\}$, the balancing constraint $c(V_i) \\le L_{max}$, the acyclicity constraint on the quotient graph, and the objective function to minimize the edge cut $\\sum w(E_{ij})$."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the hardware specifications in Section 6 (Experimental Evaluation) under the 'System' subsection. It describes two machines used: 'Machine A' with two Octa-Core Intel Xeon E5-2670 processors at 2.6 GHz and 64 GB of local memory, and 'Machine B' with two Intel Xeon X5670 Hexa-Core processors at 2.93 GHz, 128 GB main memory, 12 MB L3-Cache, and 6x256 KB L2-Cache. It also mentions the software environment (C++, g++ 4.8.0)."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "The paper describes a combinatorial optimization problem (graph partitioning) and proposes heuristic algorithms (multi-level and evolutionary) to solve it. The experiments involve running these algorithms on a specific set of test instances (graphs from the Polyhedral Benchmark suite and a real-world imaging application) to evaluate solution quality (edge cut, makespan). There is no machine learning model being trained; therefore, the concept of a separate 'training' dataset versus a 'testing' dataset does not apply. The instances are simply the test cases for the algorithm's performance."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments comparing the proposed algorithms (single-level, multi-level, evolutionary) against each other and against state-of-the-art baselines using a set of benchmark instances (PolyBench suite and one additional instance from Moreira [21]). The methodology involves running the algorithms on these specific instances and measuring the quality of the partition (edge cut) and performance metrics. There is no mention of splitting the data into training and testing sets, nor is there a separate 'validation' dataset distinct from the 'testing' instances. The 'training' or 'tuning' in the context of evolutionary algorithms refers to the optimization process (evolution of the population) on the specific problem instance itself, not on a separate dataset of instances used to learn parameters. The evaluation is a direct comparison of algorithm performance on the benchmark instances."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper mentions that they 'provide supplementary material with detailed results per instance' in Section 6.1. However, no explicit URL (e.g., to GitHub, Zenodo, or a specific supplementary file) is provided in the text or footnotes to access these artifacts or the code implementation. Since the paper describes algorithms and implementations that could be shared but does not provide the links, it is classified as N."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly compares its proposed multi-level and evolutionary algorithms against a 'single-level algorithm' (referenced as their previous work [21] and described as the state of the art in the text). Section 6.1 presents convergence plots (Figure 3) and performance plots directly comparing 'Single-Level', 'Multi-Level', and 'Evo' (Evolutionary) methods. Additionally, Table 2 quantifies the improvement of the new methods compared to the 'state of the art single-level algorithm'. The real-world application evaluation in Section 6.2 also compares makespans against the previous heuristic."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper describes a multi-level graph partitioning algorithm enhanced with an evolutionary algorithm. The parameters mentioned, such as the number of coarsening iterations ($\\ell$), the imbalance parameter ($\\epsilon$), and the number of processors (PEs), are set to fixed values or chosen based on standard practices (e.g., '$\\epsilon = 3\\%$ since this is one of the values used in literature benchmarks'). There is no mention of using an automated hyperparameter tuning tool (like irace, SMAC, or Optuna) to optimize these parameters automatically. The authors manually select these values for their experiments."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the parameter ranges used in the evolutionary algorithm's mutation/recombination operators. In Section 5 (Evolutionary Acyclic Graph Partitioning), under the 'Cross Recombine' subsection, it states that the number of partitions $k'$ is chosen 'uniformly at random in [k/4, 4k]' and the imbalance parameter $\\epsilon'$ is chosen 'uniformly at random in [\\epsilon, 4\\epsilon]$'. These are specific search ranges for the hyperparameters during the algorithm's execution."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the computational budget for the evolutionary algorithm in Section 6.1. It states: 'We use 16 PEs of machine A and two hours of time per instance when we use the evolutionary algorithm.' It further clarifies that this time budget and resource allocation (16 PEs, two hours) was applied equally to the single-level and multi-level baselines to ensure a fair comparison ('gave 16 PEs and two hours of time to each of the algorithms'). Additionally, Section 6.2 mentions a 'time budget... of ten minutes' for the imaging application experiment. Thus, the tuning budget is clearly specified."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper describes an evolutionary algorithm with tunable parameters such as the number of iterations in the coarsening phase (l), population size, and specific random ranges for mutation (k' and epsilon'). While the paper specifies fixed values for the imbalance parameter (epsilon = 3%) and resource budgets (2 hours, 16 PEs), it does not report a final table or list of 'best' or 'tuned' hyperparameter values derived from an optimization process. The text mentions l is a tuning parameter but does not state the specific value used in the final results, nor does it provide a sensitivity analysis or a final configuration summary for the evolutionary operators' specific internal settings (e.g., exact population size or mutation rates if they varied)."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes an evolutionary algorithm and multi-level partitioning heuristics that involve hyperparameter tuning (e.g., tuning the number of coarsening iterations \u001c, population size, time budgets). The experimental section explicitly states that the algorithms use random seeds (e.g., 'different random seeds', 'random tie-breaking') and that results are averaged over multiple repetitions. However, the specific value or range of the random seed used for the tuning process or the experiments is not reported in the text."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes experimental runs using randomized algorithms (evolutionary, multi-level, single-level) and states that 'different random seeds' were used for repetitions and parallel executions. However, it does not list the specific numerical values of the seeds used for the final reported results or the range of seeds. It mentions that supplementary material contains detailed results but does not provide the seed list in the main text."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the number of repetitions in Section 6.1 (Evolutionary DAG Partitioning with Cut as Objective): 'We look at k \u007f{2, 4, 8, 16, 32} and performed three repetitions per instance.'"
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper states that specific parameters were chosen based on prior literature and manual selection. For the imbalance parameter, the authors state: 'we use the imbalance parameter \u0002 = 3% since this is one of the values used in literature benchmarks'. For the coarsening iterations, \u0003 is referred to as a 'tuning parameter' but no automated tuning process (like grid search or Bayesian optimization) is described in the experimental setup. The number of processing elements (16 PEs) and time limits (2 hours, 10 minutes) are fixed manually for the experiments. The evolutionary algorithm settings (population size, tournament selection) are described as part of the algorithm design, with random seeds used, but no automated hyperparameter tuning framework is applied to determine the algorithm's own configuration parameters (e.g., mutation rates, population sizes) relative to the problem instances."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the evaluation metrics used in the experimental section. In Section 6 (Methodology), the authors define how 'average values' are computed, specifying that they use the 'geometric mean of the average edge cut for each instance'. They also detail the construction of 'convergence plots' (referred to as $T^I_{min}$ and normalized sequences $N^I_{min}$) and 'performance plots' (describing the ratio calculation for the curves). The primary metric, 'edge cut', is formally defined in Section 3 (Problem Definition) as $\\sum_{i,j} w(E_{ij})$. Additionally, 'makespan' is used in Section 6.2 as a metric for the real-world application evaluation, described in the context of the cycle-true compiled simulator results."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics. In Section 6 (Methodology), the authors state they present 'average values' and describe the calculation of 'geometric mean of the average edge cut'. In Section 6.1, the results are discussed using averages (e.g., 'improves the result by 9% on average', 'average cuts that are 30% smaller'). Table 2 specifically lists the 'Average change of best cuts' for different values of k. Figure 3 also plots 'mean min cut' over time."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports that the algorithms were run with specific time budgets (e.g., 'two hours of time per instance', 'ten minutes') and mentions that execution times were used for load balancing estimates. However, it does not report aggregated runtime statistics (such as mean, median, or total wall-clock time) for the partitioning algorithms themselves. The authors explicitly state: 'Our focus is on solution quality, not algorithm running time'. The convergence plots use 'normalized time' which is scaled relative to the algorithm's own average time for that instance, rather than reporting absolute runtime values in seconds or minutes."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper performs experimental comparisons between different algorithms (Single-Level, Multi-Level, and Evolutionary) on various graph instances. It reports performance metrics such as average edge cut reduction (e.g., 9%, 30%) and uses visualizations like convergence plots and performance plots. However, the text does not mention the use of any statistical hypothesis tests (such as t-tests, Wilcoxon, Mann-Whitney, or ANOVA) to determine the statistical significance of these differences. The authors rely on average values and visual inspection of the plots without providing p-values or confidence intervals to validate the statistical significance of the improvements."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper presents an algorithmic comparison using convergence plots, performance plots, and average improvement percentages. While the authors use the word 'significantly' in a descriptive sense ('finds significantly smaller cuts'), they do not report specific p-values, confidence intervals, or conduct formal statistical hypothesis tests (such as t-tests or Wilcoxon signed-rank tests) with a defined alpha level. The evaluation relies on deterministic or repeated runs aggregated via geometric means and visual inspection of trends, characteristic of algorithm engineering papers rather than statistical hypothesis testing."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper presents an algorithmic contribution for graph partitioning (an NP-complete combinatorial optimization problem) and evaluates the solution quality using deterministic performance metrics (edge cut size, makespan). The evaluation section compares different algorithms using average values and geometric means over multiple instances and repetitions, but it does not employ statistical hypothesis testing (such as t-tests or ANOVA) to determine significance. Therefore, there is no multiple testing scenario requiring correction (e.g., Bonferroni or FDR)."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/kaHIP']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL 'https://github.com/kaHIP' is a link to the main repository or organization page on GitHub. It does not point to a specific commit hash, a tagged release, or a DOI. Therefore, it is not considered persistent as the content can change or the repository can be renamed/deleted."
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "The paper proposes a new multi-level evolutionary algorithm for acyclic graph partitioning. However, the provided repository information indicates that no files were found or accessible (file_count: 0). Additionally, the text states the algorithm was implemented within the KaHIP framework, but the specific code for this new algorithm is not explicitly linked to a public repository in the paper, nor is it present in the checked repository contents."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "The paper describes an algorithm for graph partitioning and provides experimental results using benchmark graphs (PolyBench) and a specific application instance. However, no code repository with data preprocessing or postprocessing scripts is provided in the repository contents (file count is 0). The 'data' in this context (graphs) are inputs to the algorithm, not raw data requiring cleaning in the traditional sense, and the evaluation code/results are not part of the provided artifacts."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper contains several figures (Figure 1, 2, 3) and tables (Table 1, 2) generated from experimental data. The repository URL 'https://github.com/kaHIP' is provided in the paper (referenced as the framework used for implementation), but the file listing shows 0 files accessible in the analysis context. Therefore, the specific code used to generate the figures and tables (plotting scripts, data processing) is not available."
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "The repository URL provided (https://github.com/kaHIP) is a general framework repository and contains no specific artifacts, data files, or scripts related to the experiments in this paper (file count is 0). The paper text mentions 'supplementary material with detailed results per instance,' but these are not provided in the repository or accessible via the link. Therefore, raw objective values are not available."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper provides aggregate performance metrics (average cuts, best cuts, percentage improvements) and convergence plots, but does not provide raw solution files (e.g., specific node-to-partition assignments) in the text. The associated repository (KaHIP) contains the implementation code but no specific solution artifacts for the instances tested in this paper."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper provides aggregated timing data and convergence plots (Figure 3) which show the evolution of the best cut over normalized time. It also mentions that supplementary material contains 'detailed results per instance', but no repository URLs or raw data files are provided in the metadata or text to access this raw data directly. Therefore, only aggregated results are verifiable."
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No code repository was provided or accessible for analysis. The repository file list is empty."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 6 (Experimental Evaluation) that the algorithms were implemented within the KaHIP framework using C++. The provided repository URL (https://github.com/kaHIP) corresponds to the KaHIP project. Although the specific file contents are not provided in the input (file_count is 0), the presence of the repository URL matches the software environment described in the paper. In academic artifact evaluation, providing the URL to the framework where the code is implemented (or maintained) is generally considered consistent with the paper's claims, especially when the code is integrated into a larger, established framework rather than provided as a standalone repository in the paper's context. There are no inconsistencies between the stated framework and the provided artifact link."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The paper references the KaHIP framework as the implementation base, and the repository URL (https://github.com/kaHIP) points to the general KaHIP project, not the specific artifacts for this paper. The provided repository contents show 0 files, indicating no specific code, data, or configuration files for this study are included in the submission. While the general framework exists, the specific multi-level acyclic graph partitioning and evolutionary algorithm implementations, along with the benchmark data (PolyBench instances) and hardware simulation details required to reproduce the specific results, are not fully available or clearly linked in the provided artifacts."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "The repository contents provided for this paper show an empty file set (file_count: 0) and a single URL 'https://github.com/kaHIP' which is not a valid GitHub repository (clone attempts return 'repository not found'). The cloned_repo directory does not exist in the sandbox. The paper states the authors implemented the algorithms within the KaHIP framework using C++ (g++ 4.8.0), but no actual code artifacts, source files, build scripts, or datasets are provided in the repository listing. There are no Python, C++, or any other executable files available to run. Since the referenced repository URL is invalid and no code is accessible, the artifacts cannot be executed."
+      },
+      "reusable": {
+        "value": "N",
+        "disambiguation": "The paper states that the algorithms were implemented within the KaHIP framework (Reference [26], https://github.com/kaHIP). While KaHIP is a highly reusable, well-structured, and documented open-source tool for graph partitioning, the specific code for the 'Evolutionary multi-level acyclic graph partitioning' described in this paper is not confirmed to be part of the public KaHIP repository (the provided file list is empty, and KaHIP typically focuses on undirected partitioning). Therefore, while the base framework is reusable, the specific artifacts (the DAG partitioner and evolutionary operators) are not provided or confirmed as part of a reusable public artifact, making it functional in context but not easily reusable without the specific implementation details or code."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper relies on specific custom implementations of multi-level and evolutionary acyclic graph partitioning algorithms. While the authors state that the code is implemented within the KaHIP framework, the provided repository link (https://github.com/kaHIP) only points to the standard KaHIP repository, which does not contain the specific directed acyclic graph partitioning extensions described in this paper. Furthermore, the repository file list is empty, and the paper does not provide a direct link to the specific implementation or the benchmark data used (specifically the 'Moreira [21]' instance and the specific PolyBench subset with directed weights/execution times). Without the specific source code for the DAG-aware coarsening and the evolutionary operators, as well as the exact input data files, the results cannot be reproduced purely from the provided artifacts."
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "Multi-layer local optima networks for the analysis of advanced local search-based algorithms": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Federal University of Technology Paran\u00e1 (UTFPR), Brazil; Aalborg University, Denmark."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Paper not found in the Best Paper Nominations list for GECCO 2020. Searched tracks: ACO-SI, CS, ECOM, EML, Neuroevolution of Self-Interpretable Agents, EMO, ENUM, GA, GECH, GP, RWA, SBSE, THEORY. The title 'Multi-layer local optima networks for the analysis of advanced local search-based algorithms' does not appear in the nominations."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Paper not found in GECCO 2020 Best Paper Awards list. The official Best Paper Awards page lists winning papers across tracks (GECH, ECOM, EMO, EML, GA, GP, RWA, SBSE-ENUM-THEORY, ACO-SI+CS); the title \u201cMulti-layer local optima networks for the analysis of advanced local search-based algorithms\u201d does not appear among the winners."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes an explicit pseudocode listing labeled as Algorithm 1: 'Algorithm based on Best-improvement - HC for constructing the Basins of attraction', with a step-by-step, multi-line procedure (input S and neighborhood type Nht, followed by loops and updates) used to construct basins of attraction. This constitutes clear pseudocode rather than plain prose."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly describes a combinatorial optimization problem (the NK-landscape model). It explains in natural language that there are N binary variables, each interacting with K others, with a fitness function whose ruggedness can be tuned by K (0 \u2264 K \u2264 N\u22121). It also discusses neighborhood operators (bit-flip and 1-swap) and the local search framework (LONs) used to analyze the landscape, which confirms it is treated as a combinatorial optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper provides formal mathematical definitions for a combinatorial optimization setting: NK-landscape fitness landscapes with N binary variables and K interactions; F(s) as the fitness function; two neighborhood operators (bit-flip Nhbf and 1-swap Nhsw); a best-improvement hill-climbing procedure to obtain local optima and basins Bj; probabilities p(s \u2192 s\u2032) for each operator (Eq. 1); basin-transition probabilities p(Bi \u2192 Bj) (Eq. 1); construction of Local Optima Networks (LONs) with basins as nodes and transitions as edges; extension to multi-layer Local Optima Networks (MLLONs) with inter-layer transitions defined via Pm_co and P,co and pM(Bi \u2192 Bj) (Eq. 2, 3); and KP- NK-landscape formalism for analyzing search landscapes, including aggregation/flattening of networks and a suite of landscape metrics. This constitutes explicit mathematical formulations of the combinatorial optimization problem rather than a purely empirical discussion."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "Experiments are described and use Python-based tools (Py3Plex and NetworkX) to build/analyze multi-layer LONs, but the paper does not report any hardware/OS specifications (CPU, RAM, OS, hardware platform, or cloud/cluster details)."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "No separate training (tuning) dataset is used. The experiments operate on NK-landscape instances with exhaustive enumeration and hill-climbing to construct basins of attraction; there is no train/test split or dataset designated for training a model."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper analyzes NK-landscape instances using exhaustive enumeration to construct LONs and compare operators. There is no separate testing/validation dataset or held-out benchmark; all experiments are conducted on generated landscape instances within a single study."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to artifacts (GitHub/Zenodo/supplementary materials) are provided in the paper. It mentions using Py3Plex and NetworkX for implementation, and provides methodological details and experiment setup, but does not share code or supplementary artifacts."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares baseline methods: single-layer Local Optima Networks built from bit-flip and 1-swap neighborhood operators, alongside the proposed multi-layer Local Optima Network (MLLON). It provides results (tables and discussion) for bit-flip, swap, and multi-layer networks, using these as baselines to analyze the benefits of the multi-layer approach."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "No automated hyperparameter tuning tool is reported or used. The paper fixes experimental parameters (e.g., NK-landscape with N=18, various K, two operators bit-flip and 1-swap, and probabilities for inter-layer transitions) and relies on predefined settings rather than an automated hyperparameter optimization process."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents the experimental parameter ranges: NK-landscape instances with N = 18 and K \u2208 {2,4,6,8,10,12,14,16}. They exhaustively enumerate the solution space for these K values, indicating discrete, specified options and min/max (2 to 16 stepping by 2) for the landscape ruggedness parameter. There is no ML hyperparameter tuning, but the parameter ranges used in experiments are clearly stated."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning is performed. The study conducts exhaustive enumeration of NK-landscape configurations (N=18, various K) and constructs Local Optima Networks, with no reported tuning budget (no number of configurations tried for tuning, time budgets, or tuning runs)."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "The paper does not report final tuned hyperparameter values. It describes a fixed experimental setup (N=18 for NK landscapes, K in {2,4,6,8,10,12,14,16}, two layers using bit-flip and 1-swap, with Pm_co=1 and P,co=0) and presents results across these settings rather than listing a final optimal configuration."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper does not report any hyperparameter tuning or tuning seeds. Experiments use fixed NK-landscape parameters (N=18, K values) and a Best-improvement Hill Climbing procedure without reporting random seeds or seed-based reproducibility statements. No tuning seeds are described in the methods or supplementary materials."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "Experiments are conducted via exhaustive enumeration of NK-landscape instances (N=18, K in {2,4,6,8,10,12,14,16}) with Best-improvement HC and multi-layer LONs. The paper does not report any random seeds or seed lists (nor a reproducibility section listing seeds). Therefore final-run seeds are not specified."
+      },
+      "number_of_repetitions": {
+        "value": "N",
+        "disambiguation": "Experiments were performed via exhaustive enumeration of the NK-landscape solution space (N=18, K in {2,4,6,8,10,12,14,16}) and Best-improvement hill climbing to identify basins, but the paper does not report any independent repetition count or number of trials. Therefore, repetitions are not specified."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The experimental setup and parameters are described explicitly by the authors (two layers with bit-flip and 1-swap operators, NK-landscape parameters N=18 and K in {2,4,6,8,10,12,14,16}, use of Best-improvement Hill Climbing to construct basins, and fixed probabilities Pm_co=1 and P_co=0). There is no evidence of automated hyperparameter tuning tools (e.g., grid search, random search, SMAC, IRACE) being used to select these values."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines and describes the metrics used for Local Optima Networks and Multi-Layer LONs. It lists and explains several metrics (nv, ne, knn, f_nn) as descriptive statistics; wcc, wccr, l, st, y2, zout, lGO as global metrics; and discusses local metrics like cumulative degree distribution and correlations with basin size and fitness. It provides formulas or clear descriptions for each metric (e.g., knn via Pearson correlation of neighboring node degrees, f_nn via correlation between a node\u2019s fitness and its neighbors\u2019 average fitness, wcc and wccr definitions, lGO as the average shortest path to the global optimum) in Section 3.3 and results in Section 4. The methodology also defines p(s\u2192s\u2032), p(Bi\u2192Bj) and pM(Bi\u2192Bj) for edge weights, which underpin the metric calculations. Therefore, metrics are defined or clearly described."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics. It provides descriptive statistics (Table 2: nv, ne, knn, f_nn) and global metrics (Table 3: wcc, wccr, l, st, y2, zout, lGO) averaged over landscapes (e.g., 'averaged for one landscape'), as well as discussion of aggregation/flattening of the multi-layer network. No explicit confidence intervals are shown, but averages across instances/landscapes are presented."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments on NK-landscape LONs and provides statistics on network features (nv, ne, knn, fnn, etc.) and other graph metrics, but it does not report any timing or runtime measurements (no execution times in seconds/minutes/hours, nor mean/median times)."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper uses descriptive statistics and network-metric comparisons (nv, ne, knn, f_nn, wcc, l, lGO, etc.) and reports correlations between metrics, but there are no p-values, confidence intervals, or formal statistical hypothesis tests (e.g., t-tests, Wilcoxon, ANOVA). Pearson correlations are presented but without significance testing. Therefore, no statistical tests are used to validate differences across methods."
+      },
+      "significance_level_reported": {
+        "value": "N",
+        "disambiguation": "The paper uses statistical measures (e.g., Pearson correlation coefficients) to analyze LON metrics, but it does not report any alpha level (e.g., \u03b1 = 0.05), significance thresholds, p-values, or confidence levels for statistical tests."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper reports descriptive statistics and correlations (e.g., Pearson correlations between metrics like strength, basin size, fitness, etc.) across multiple NK landscape settings and operators, but it does not report statistical significance tests (p-values) or apply multiple testing corrections (e.g., Bonferroni, Holm, FDR). Therefore, no multiple testing correction is applied or mentioned."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

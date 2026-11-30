@@ -1,0 +1,170 @@
+{
+  "Predict or screen your expensive assay: DoE vs. surrogates in experimental combinatorial optimization": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "MIGAL Research Institute, Leiden University (LIACS), Tel-Hai College"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper \"Predict or screen your expensive assay: DoE vs. surrogates in experimental combinatorial optimization\" was not found in the list of Best Paper Award winners or nominees for GECCO 2019."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Predict or screen your expensive assay: DoE vs. surrogates in experimental combinatorial optimization' was not found in the list of Best Paper Award winners or nominations for GECCO 2019. The winners listed include papers in tracks such as CS+GECH, DETA+SBSE+Theory, ECOM, EML, EMO, ENUM, GA, GP, and RWA, but the specific title in question does not appear."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains a formal pseudocode listing labeled 'Algorithm 1' on Page 4. This algorithm describes the 'MIES-based self-adaptive mutation operator utilized by the CatES', detailing steps such as updating the strategy parameter and mutating decision variables."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly deals with combinatorial optimization (CO). In Section 1, it provides a formal definition of a CO problem and, in Section 4.1 (Model-Based CO Problems), it presents natural language descriptions for four specific combinatorial problems: The Ising Model, LABS (Low-Autocorrelation Binary Sequence), N-Queens Problem, and MIVS (Maximum Independent Vertex Set). For each problem, the text describes the objective and constraints in natural language (e.g., 'The N-queens problem (NQP) is defined as the task to place N queens on an N x N chessboard in such a way that they cannot attack each other'), alongside their mathematical formulations."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines a combinatorial optimization problem formally as P = (S, f: S -> R+) in Section 1. Furthermore, Section 4.1 provides detailed mathematical formulations for specific benchmark problems, including the Ising Model (Eq. 1), LABS (Eq. 2), N-Queens (Eqs. 3-4 with constraints), and MIVS (Eq. 5 with constraints)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the hardware and operating system used for the experiments in Section 4.4 (Experimental Planning). It states: 'All the reported experiments were run using Python3 and executed on Linux Intel(R) Xeon(R) CPU E5-1620 v4 @ 3.50GHz with 8 processing units.'"
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents a separate dataset used for tuning (hyper-parameter calibration) distinct from the experimental (testing) dataset. In Section 4.4 (Experimental Planning), the authors state: 'The experiments were preceded by systematic parameter calibration using irace ... for the CatES, and SMAC ... for the surrogates.' They further clarify in Section 4.3 that they applied 'automated tuning approaches to assess and improve the quality of candidate configurations'. This tuning process is described as a preliminary step ('preceded by') to the main empirical experiments reported in the results tables (Task 1 and Task 2), indicating a distinct phase/dataset usage for optimization of algorithm parameters separate from the final evaluation runs."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper employs a standard benchmarking protocol for optimization algorithms (Black-Box Optimization Benchmarking). The 'datasets' are the benchmark problem instances (Ising, LABS, NQP, MIVS). The experiments compare algorithms on these same instances. There is no separate 'testing' dataset distinct from the 'training' or tuning data. While the surrogate models are trained on data collected during the optimization run (e.g., the first 20 iterations), and hyper-parameters are tuned (using irace/SMAC, likely on the same or similar benchmark instances as is standard practice), there is no held-out test set separate from the experimental benchmark problems used to report performance. The performance is evaluated on the benchmark problems themselves, not on a separate test dataset."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper describes the implementation of a Categorical Evolution Strategy (CatES) and its comparison with DoE methods, which constitutes reproducible software code. However, the text does not provide any links to code repositories (GitHub, GitLab, etc.) or supplementary files containing the code or data. The authors mention that experiments were run using Python and R, but no specific artifact links are shared in the document."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares the proposed methods (Categorical Evolution Strategy, CatES) against baseline methods, specifically standard Design of Experiments (DoE) techniques: Latin Hypercube Sampling (LHS), Fractional Factorial (FF) design, and D-Optimal Design. Additionally, the CatES with random initialization serves as a baseline for the surrogate-assisted variant (S-CatES). These methods are named, described in Section 3, and their performance is compared in Tables 2 and 3."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.3 (Hyper-Parameters Tuning) that it used two automated tuning tools: 'irace' and 'SMAC'. It further specifies in Section 4.4 that 'irace (in R)' was used for the CatES and 'SMAC (in Python3)' was used for the surrogates."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 4.3 that automated tuning approaches (irace and SMAC) were applied to the CatES and the three surrogates (RF, SVM, KNN). The Appendix (Table 4) lists the specific hyper-parameters that were tuned and their final obtained configurations (e.g., mutation rate, number of estimators, C, epsilon). However, the paper does not document the specific search ranges (min/max bounds or discrete option sets) used by irace and SMAC to explore these parameters. It only lists the parameters involved and the final values, not the space from which they were selected."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 4.3 and 4.4 that automated tuning was performed using 'irace' for the CatES and 'SMAC' for the surrogates, listing the tuned hyper-parameters in Table 4. However, the paper does not document the computational budget or specific limits used for this tuning process (e.g., number of configurations evaluated, time limit, or maximum iterations for the irace/SMAC runs). It only documents the budget for the actual optimization experiments (2100 function evaluations), not the tuning phase."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "Table 4 in the Appendix explicitly lists the hyper-parameters subject to tuning for CatES, Random Forest (RF), Support Vector Machine (SVM), and k-Nearest Neighbor (KNN), along with their specific 'obtained configurations' (final tuned values). For example, it lists the SVM 'C' parameter as 237.68 and the RF 'num. estimators' as 49."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 4.3 and 4.4 that hyper-parameter tuning was performed using the tools irace and SMAC for both the CatES algorithm and the surrogate models. Table 4 lists the tuned hyper-parameters and their optimal values. However, nowhere in the text, tables, or appendix is a random seed specified for the tuning processes (irace or SMAC) or the subsequent experimental runs. While 'random state' is listed as a hyper-parameter for the Surrogate - RF with a value of 7, this is a parameter of the Random Forest model itself, not the seed used to configure the tuning algorithms or ensure reproducibility of the tuning process as a whole. No specific seed for the tuning procedure is reported."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports empirical experiments (50 runs per experiment) but does not specify the random seeds used for the final performance evaluation runs. While a 'random state' of 7 is listed for the SVM hyper-parameters in Table 4, this is a configuration parameter for the machine learning model, not a list of seeds for the experimental runs of the optimization algorithms themselves. No specific seeds or seed ranges are provided in the methodology or reproducibility sections."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.4 (Experimental Planning) that 'We repeat 50 runs per each experiment.' Additionally, Table 2 and Table 3 provide the number of runs (denoted as 'Runs*') that achieved the maximal value for each specific configuration, confirming that multiple independent runs were conducted and the count is specified."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper explicitly states in Section 4.3 (Hyper-Parameters Tuning) that automated tuning approaches were applied to assess and improve the quality of candidate configurations for both the CatES and the three surrogates. Specifically, the authors used two automated tuning algorithms: irace (for the CatES) and SMAC (for the surrogates). Table 4 in the appendix lists the hyper-parameters that were subject to this tuning and the resulting obtained configurations."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the evaluation metrics used. In Section 4.4 (Experimental Planning), the authors explicitly state that they consider 'the objective function values attained upon exhausting the budget as the primary performance criterion.' Additionally, Section 5.1 clarifies that statistical comparisons are based on 'the averages of the attained objective function values' using Friedman and Wilcoxon tests. The objective functions for the specific benchmark problems (Ising, LABS, NQP, MIVS) are also formally defined in Section 4.1 with mathematical formulas."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in Tables 2 and 3. Specifically, the tables include columns for 'Mean' and 'Median' values across the multiple runs (50 runs per experiment as stated in Section 4.4). Additionally, the text mentions using Friedman and Wilcoxon tests, which are statistical methods for comparing performance distributions, and bolding is used to indicate statistical significance."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics in Tables 2 and 3. Specifically, the 'Time' columns in these tables list the execution time for each algorithm/problem combination in the format HH:MM:SS (e.g., 0:00:11, 1:39:41). Additionally, the text in Section 5.1 explicitly discusses the 'significant increase of run-time' associated with the surrogate-based approach, citing factors of up to 30 compared to baseline runs."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5 (Empirical Findings) that a Friedman test was used to ensure significant differences, followed by Wilcoxon tests to compare approaches. It mentions that null hypotheses were rejected at the 5% significance level, and results tables highlight winning states based on these statistical tests."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the significance level used for its statistical tests. In the 'Empirical Findings' section, the text reads: 'an entry is emphasized in bold when the null hypothesis is rejected at the 5% significance level per a given test-case'. Additionally, Table 2's caption confirms: 'An entry is emphasized in bold to indicate its winning state when the null hypothesis is rejected at the 5% level by the Wilcoxon tests.'"
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs numerous statistical comparisons between multiple algorithms (ES, S-CatES, LHS-CatES, FF-CatES, D-Optimal-CatES) across different problem instances and dimensions. Section 5 states that 'statistical Wilcoxon tests were conducted across all approaches' and that bold entries indicate 'winning state when the null hypothesis is rejected at the 5% level by the Wilcoxon tests.' However, the paper does not mention any method for correcting for multiple comparisons (such as Bonferroni, Holm, or Benjamini-Hochberg), despite performing many paired tests."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/automl/SMAC3']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL 'https://github.com/automl/SMAC3' is a link to the main repository branch on GitHub. It is not a persistent identifier (DOI) nor a link to a specific immutable commit or tag. Therefore, it is not considered persistent in the strict archival sense."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The paper proposes a specific algorithm, the Categorical Evolution Strategy (CatES), and its surrogate-assisted variants, along with specific experimental setups for comparing them against Design of Experiments (DoE) methods. The only repository URL found in the paper (or associated with it in the provided context) is for SMAC3 (https://github.com/automl/SMAC3), which is a general-purpose Bayesian optimization and hyperparameter tuning tool. The provided file contents for SMAC3 confirm it contains code for SMAC components (facades, models, intensifiers) but does not contain the CatES implementation, the specific DoE comparisons, or the experimental code for the benchmarks (Ising, LABS, NQP, MIVS) described in the paper. The authors did not provide a link to a public repository containing their specific algorithm implementation."
+      },
+      "pre_post_processing_code": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments on synthetic benchmark problems (Ising, LABS, N-Queens, MIVS) and mentions using Python and R for implementation and parameter tuning (irace, SMAC). However, the only repository URL found in the text is for the SMAC3 library itself (https://github.com/automl/SMAC3), which is a general-purpose hyperparameter optimization tool, not the specific experimental code for this paper. The repository does not contain the specific data preprocessing, benchmark definitions, or post-processing analysis scripts related to the paper's DoE vs. Surrogate comparison."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper contains several figures (e.g., Figure 1-5) and tables (Table 1-4) presenting experimental results comparing DoE and surrogate-based optimization methods. The only repository URL found in the paper is `https://github.com/automl/SMAC3` (Reference [34]), which is the source code for the SMAC hyperparameter optimization library, not the analysis code for this specific paper. The provided repository contents contain general library code, tests, and documentation examples, but no scripts or data specifically for reproducing the benchmarks (Ising, LABS, NQP, MIVS) or generating the specific figures and tables shown in the paper. Therefore, the analysis code is not available."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper provides only aggregated results in Tables 2 and 3 (Mean, Median, Max, and number of runs achieving Max). No repository containing the raw per-run objective values, code, or data files associated with this specific paper was found. The only repository URL listed in the paper (https://github.com/automl/SMAC3) is a general tool for hyperparameter optimization, not an artifact repository for the experiments conducted in this study. Therefore, raw individual objective values are not available."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper provides tables (Table 2 and Table 3) containing numerical results such as mean, median, and max objective function values for various instances and algorithms. However, it does not provide the raw solution data (i.e., the specific decision variable values or configurations) that correspond to these objective values. The repository provided is SMAC3, a general hyperparameter optimization tool, and does not contain the specific experimental results or solution files from the paper."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated runtime data in Table 2 and Table 3 (under the 'Time' column, e.g., '0:00:11', '0:18:09'). These values represent the total or average execution time for the entire experiment (50 runs) for each algorithm/problem instance combination. The repository provided (SMAC3) is a general hyperparameter optimization library and does not contain the specific per-run raw timing logs or result files from the experiments described in this paper (which used a custom Categorical ES and DoE methods, not just SMAC). No per-run timing files are available in the provided artifacts."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The paper cites the SMAC3 repository (https://github.com/automl/SMAC3) as a tool for hyper-parameter tuning. While the SMAC3 repository itself contains sufficient documentation for using the SMAC library (installation, API, and examples), it does not contain the specific code artifacts described in the paper (e.g., the Categorical Evolution Strategy (CatES) implementation, the specific DoE methods adapted for categorical variables, or the benchmark problems like Ising, LABS, NQP, and MIVS). Therefore, while the dependency (SMAC) is documented, the primary research code is not available or documented in the provided repository, making it insufficient to reproduce the paper's specific experiments."
+      },
+      "functional_consistency": {
+        "value": "N",
+        "disambiguation": "The repository provided (SMAC3) is a general-purpose Bayesian optimization library used as a dependency in the paper for hyper-parameter tuning. It is not the specific artifact for the paper 'Predict or screen your expensive assay', which focuses on comparing CatES, DoE methods, and surrogate-assisted evolutionary algorithms on specific combinatorial benchmarks (Ising, LABS, N-queens, MIVS). The repository does not contain the CatES implementation, the DoE initialization scripts (LHS, Fractional Factorial, D-Optimal), or the specific experimental code/datasets described in the paper's methodology."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The provided repository (https://github.com/automl/SMAC3) contains the source code for the SMAC3 library, which is a tool for hyperparameter optimization and is one of the components used for tuning in the paper (along with irace). However, it does NOT contain the specific artifacts required to reproduce the paper's results. Missing components include: 1. The implementation of the Categorical Evolution Strategy (CatES) and its specific mutation operator (Algorithm 1). 2. The objective function definitions for the benchmark problems (Ising Model, LABS, N-Queens, MIVS). 3. The experimental scripts that orchestrate the comparison between CatES, Surrogate-assisted CatES (S-CatES), and DoE methods (LHS, FF, D-Optimal). 4. The DoE implementation scripts (or specific configurations if relying on external libraries like R, which are not detailed in a runnable script format). 5. The specific hyperparameter configurations listed in Table 4 (though some defaults are mentioned, the tuned values for the specific experimental setup are not provided as configuration files). 6. The data/instances for the MIVS problem (though the formula is given, the code to generate the specific instances is missing). Without the core experimental code (CatES, benchmarks, and orchestration scripts), the paper's empirical findings cannot be reproduced using only the SMAC3 repository."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "The repository linked to this paper is SMAC3 (https://github.com/automl/SMAC3), which is a general-purpose Bayesian optimization/hyperparameter optimization package. While SMAC3 installed and ran successfully (verified with a simple quadratic function optimization), it does NOT contain the actual experimental code for this paper. The paper's specific code for comparing DoE methods (LHS, FF, D-Optimal) with CatES and surrogate-assisted CatES on benchmark problems (Ising 1D/2D, LABS, N-Queens, MIVS) is not present in this repository. The paper mentions using SMAC for hyperparameter tuning and R packages for DoE implementations, but the actual CatES implementation, DoE initialization code, benchmark problem definitions, and experimental scripts described in the paper are not included in the provided repository. The SMAC3 package is merely a tool referenced in the paper's methodology, not the paper's artifacts themselves."
+      },
+      "reusable": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly cites and links to the SMAC3 repository (https://github.com/automl/SMAC3) as a key component for its experiments. The provided repository is a mature, professional-grade open-source software library. It exhibits high reusability qualities: modular code structure (separating facades, intensifiers, models, and runners), extensive and high-quality documentation (including a 'Getting Started' guide, API references, and advanced usage guides), strict type hinting, automated testing, and clear licensing (BSD-3-Clause). It is designed as a versatile tool for general algorithm configuration, far exceeding the minimal functionality required for the specific paper's experiment."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper presents empirical results comparing Evolutionary Algorithms (CatES) with and without surrogates against Design of Experiments (DoE) methods on specific combinatorial optimization benchmarks (Ising, LABS, N-Queens, MIVS). However, the repository provided (https://github.com/automl/SMAC3) is a general-purpose library for Sequential Model-Based Algorithm Configuration (SMAC) for hyperparameter optimization. It does not contain the specific experimental code, implementations of the CatES, the DoE methods, the benchmark problem definitions, or the scripts used to generate the results and plots reported in the paper. Therefore, the paper's results cannot be reproduced from the provided artifacts."
+      }
+    }
+  }
+}

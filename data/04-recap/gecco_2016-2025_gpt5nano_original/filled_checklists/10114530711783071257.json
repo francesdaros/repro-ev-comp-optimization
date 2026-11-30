@@ -1,0 +1,170 @@
+{
+  "Approximating optimization problems using EAs on scale-free networks": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Ankit Chauhan \u2014 Hasso Plattner Institute for Digital Engineering gGmbH, Potsdam, Brandenburg, Germany; Tobias Friedrich \u2014 Hasso Plattner Institute for Digital Engineering gGmbH, Potsdam, Brandenburg, Germany; Francesco Quinzan \u2014 Hasso Plattner Institute for Digital Engineering gGmbH, Potsdam, Brandenburg, Germany. All authors share this affiliation."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2017 Best Paper nominations page. The nominations page lists Best Paper Award Nominations across tracks (e.g., ACO-SI, GA, GP, RWA, ECOM, ENUM, EMO, EML, CS, CSE, SBSE, DET, THEORY, RW) and Best Paper Award Winners; the title \"Approximating optimization problems using EAs on scale-free networks\" does not appear among them."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2017 Best Paper Award Winners or Nominations on the official GECCO 2017 site; the title \"Approximating optimization problems using EAs on scale-free networks\" does not appear in the Best Paper Awards lists."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit pseudocode blocks: Algorithm 1 (\u00b5 + 1) EA, Algorithm 2 GSEMO, Algorithm 3 Local Search Algorithm, and Algorithm 4 Greedy Algorithm for vertex cover, each with line-by-line steps. Hence pseudocode is present."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides explicit natural-language descriptions of several combinatorial optimization problems it studies, including Minimum Dominating Set (find a subset S \u2286 V of minimum size such that every vertex is in S or adjacent to S), Minimum Vertex Cover (each edge is incident to a vertex in S), Connected Dominating Set, and Maximum Independent Set, among others. These definitions are given in natural language within the text."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical treatment of combinatorial optimization problems on graphs, including explicit encodings and objective functions: for example, solutions as binary vectors x \u2208 {0,1}^n for problems like Minimum Dominating Set (MDS) and Vertex Cover (MVC); fitness functions such as F(x) = n^2 u(x) + |x|_1 (u(x) = number of uncovered vertices/edges) with a partition of the search space into infeasible/feasible sets S1/S2; and multi-objective formulations (F(x) = (u(x), |x|_1)) for GSEMO. The paper also defines problem-specific ratios and time bounds (\u03b1-approximation, O(n log n), etc.), and uses PLB properties in formal analyses, all of which constitute a mathematical formulation of the combinatorial optimization problems treated."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "OS is documented: experiments report running on Ubuntu 14.04.4 LTS. No explicit hardware (CPU/RAM) details are provided."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments using (1+1) EA and GSEMO on synthetic scale-free networks (PLB-U/L properties) and a real SNAP network. There is no mention of a separate training/tuning dataset that is distinct from a testing/validation dataset; results are based on running algorithms on given instances and evaluating performance, not on a training/testing split. Training data as a separate dataset is not applicable here."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper conducts empirical evaluations by running algorithms on graph instances (synthetic scale-free PLB graphs and a real-world SNAP network) and reports results across multiple runs. There is no explicit train/test split or a separate held-out testing dataset described; instead, results are based on evaluations over these instances rather than a distinct test set."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No external code repositories, supplementary materials, or data links are provided in the paper. The work includes algorithm descriptions (Algorithms 1\u20134) and experimental setup, and references datasets (e.g., SNAP) and arXiv versions, but it does not offer links to artifacts (GitHub, Zenodo, etc.). The paper\u2019s content could be reproduced from the described algorithms and setup, but no shareable artifacts are provided."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper documents baselines and comparisons, notably a greedy algorithm for vertex cover (Algorithm 4) which is used as a comparison baseline in experiments (e.g., against the (1+1) EA and GSEMO). The greedy method is described and analyzed, and results are reported contrasting EA-based approaches with this baseline. The text also discusses related baselines such as local search in related work."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "No automated hyperparameter optimization tool is mentioned or used. The paper analyzes and reports experiments with manually chosen parameters (e.g., population size \u00b5) and does not employ automated tuners (e.g., irace, SMAC, Optuna)."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper discusses tuning the population size \u00b5 in the (\u00b5 + 1) EA and shows results across different \u00b5 values in figures/text, but it does not report the exact search space, min/max values, or discrete options tested for \u00b5 (i.e., no explicit tuning range is documented)."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents tuning/evaluation budget in its experiments: it states that the (1+1) EA is run for \u0398(n log n) fitness evaluations (and \u0398(n log n) steps in another context), and the (\u00b5 + 1) EA is run for \u0398(n log n) fitness evaluations with a specified population size \u00b5. It also reports performing 102 runs. This provides a clear budget on the number of configurations evaluated and iterations."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "Final hyperparameter settings are not listed. The paper discusses using a (\u00b5 + 1) EA with population size \u00b5 and a mutation rate of 1/n and reports running for \u0398(n log n) fitness evaluations, but it does not provide a table or explicit final values for \u00b5 or other hyperparameters."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning seed is reported. The paper analyzes algorithmic behavior and uses fixed algorithm parameters (e.g., mutation rate 1/n; varying population size \u00b5 in experiments) and reports results across multiple runs, but does not document any random seed used for tuning or experiments."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports running multiple experiments (e.g., 102 runs) but does not list, enumerate, or provide the random seeds used for the final evaluation runs. There is no seed list or range in the experimental methodology or supplementary materials."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The Experiments section states that 102 independent runs were performed (for the artificial scale-free graphs) and results were summarized using the sample mean of the solution size, indicating a specified number of repetitions."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "Manual: The paper specifies parameter choices within the algorithms (e.g., mutation rate 1/n, population size mu, convergence-based termination) and evaluates with fixed budgets (\u0398(n log n) fitness evaluations) while varying mu. There is no mention of automated hyperparameter tuning tools (irace, SMAC, grid search, random search, Bayesian optimization) or use of default/literature-based defaults beyond standard algorithm design."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper defines and uses explicit evaluation metrics. It includes: (1) an explicit notion of approximation via Definition 2.4 (an \u03b1-approximation for a problem P, with \u03b1 defined differently for minimization vs. maximization). (2) Problem-specific objective/fitness functions used by the EAs: for Minimum Dominating Set (MDS) and Minimum Vertex Cover (MVC) F(x) = n^2 u(x) + |x|1, where u(x) is the number of uncovered elements and |x|1 is the number of selected vertices; for Connected Dominating Set (CDS) F(x) = n^2 (u(x) + (p(x) \u2212 1)) + |x|1, where p(x) is the number of connected components; for Maximum Independent Set (MIS) a different F(x) is used that combines |x|1 and the edge interactions; and for the multi-objective GSEMO, F(x) = (u(x), |x|1) with u(x) as the number of uncovered vertices. (3) The auxiliary quantities used in analysis (e.g., u(x), p(x), deg(v), etc.) and the run-time metric expressed as the number of fitness evaluations. Overall, all metrics used are defined or clearly described, with both single-objective and multi-objective formulations explicitly given."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "Aggregated statistics are reported. The experiments mention 102 runs and use the sample mean of the solution size, and Figure 2 caption states the shading represents the sample standard deviation. They also perform nonlinear regression and a t-test with p-values, indicating aggregation across multiple runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper discusses runtime in terms of the number of fitness evaluations or steps (e.g., \u0398(n log n) fitness evaluations) and sometimes uses the label "
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper reports explicit use of statistical tests in its Experiments section: a t-Student Test is performed on each model to determine if it outperforms random noise, with reporting of p-values, and the analysis includes nonlinear regression (lm in R) to fit trends. This indicates formal statistical tests and significance assessments were used to validate results."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The experiments section states that a t-test was performed and results are considered significant if p-value < 0.05 (alpha = 0.05); it also mentions very small p-values (e.g., p|t| < 10^-10) for strong significance."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper reports multiple statistical tests (t-tests) across different experiments/models and uses a p-value cutoff of 0.05, but there is no mention of any correction for multiple comparisons (e.g., Bonferroni, Holm, BH). Therefore, multiple testing corrections are not applied."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

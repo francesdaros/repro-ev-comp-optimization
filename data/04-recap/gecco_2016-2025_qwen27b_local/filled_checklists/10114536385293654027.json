@@ -1,0 +1,170 @@
+{
+  "Efficient Multi-Fidelity Neural Architecture Search with Zero-Cost Proxy-Guided Local Search": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "VNUHCM - University of Information Technology, Vietnam National University"
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Nominated in ECOM track"
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Efficient Multi-Fidelity Neural Architecture Search with Zero-Cost Proxy-Guided Local Search' was not found in the list of GECCO 2024 Best Paper Award winners. The award list includes papers in the CS+L4EC, ECOM, EML, EMO, ENUM+SI, GA+THEORY, GECH+NE, GP, and RWA tracks, but the specific title in question does not appear in any of these categories."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains a clearly formatted pseudocode block labeled 'Algorithm 1: Multi-Fidelity Local Search Successive Halving (MF-NAS)' on page 4. This block includes standard algorithmic structure with 'Input', 'Output', numbered steps, and comments describing the process."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper treats Neural Architecture Search (NAS) as a combinatorial optimization problem. In the Introduction (Section 1) and Methodology/Analysis (Section 3), the authors explicitly describe the problem components using natural language. Specifically, they define a 'fitness landscape' composed of 'a set of all feasible solutions in the search space', a 'neighborhood function', and a 'fitness function' (see footnote 1 on page 3). They also describe the search process in natural language, detailing how local search algorithms navigate the space, the use of zero-cost proxies as search objectives, and the application of Successive Halving to select the best architecture based on training-based metrics. This constitutes a natural language description of the combinatorial optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "NA",
+        "disambiguation": "The paper treats Neural Architecture Search (NAS) as a search/optimization problem in machine learning, utilizing heuristic methods like Local Search and Successive Halving. However, it does not provide a mathematical formulation (objective function and constraints using mathematical notation) of the underlying combinatorial optimization problem. Instead of defining the search space and objective mathematically (e.g., as a max-min problem or integer programming), the paper relies on the implicit definitions of the benchmarks (NAS-Bench-201/101) and describes the search process via pseudocode and fitness landscape analysis concepts (Local Optima Networks)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments conducted on NAS benchmarks (NAS-Bench-101, NAS-Bench-201, NAS-Bench-ASR) and mentions a GitHub repository for source code. However, the text does not specify the hardware (CPU, GPU, RAM) or the operating system used to run these experiments."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper evaluates Neural Architecture Search (NAS) algorithms on standard benchmark datasets (NAS-Bench-101, NAS-Bench-201, and NAS-Bench-ASR). These benchmarks are pre-computed performance lookups or standardized evaluation protocols where the 'training' process refers to training the neural network candidate to estimate its performance (or retrieving pre-trained results), not training a separate model for the search algorithm itself. The paper does not mention a separate dataset or subset of data used for 'tuning' or 'training' the search algorithm or any surrogate model distinct from the validation/test splits defined within the benchmarks themselves. In the context of NAS benchmarks like these, the distinction between a 'training dataset' for the search method and a 'testing dataset' is not applicable in the way it is for standard supervised learning models; the search uses the validation split for guidance (training-based metrics) and the test split for final evaluation, but no additional separate training dataset for the search methodology is documented or used."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the use of a separate testing dataset for evaluating the final performance of the found architectures. In Section 1, the text distinguishes between 'training-based' metrics (like validation accuracy) and 'test accuracy', noting that the latter represents the true performance. Throughout the experiments (Section 5), the algorithms are evaluated using training-based metrics (validation accuracy/loss) on training/validation splits to guide the search, but the final results reported in Tables 1, 2, and 3 are 'Test accuracies' or 'test phoneme error rates'. The values reported are compared against the 'Optimal (in the benchmark)' test accuracies (e.g., 94.37% for CIFAR-10 in NAS-Bench-201), which are held-out test set metrics. Thus, a separate test set is used and documented."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides a link to the source code in a footnote on page 5 (Section 5, Experiments): 'Source code is available at: https://github.com/ELO-Lab/MF-NAS'. Additionally, the paper references a Supplementary material containing additional results (Appendices A, B, and C), which constitutes supplementary artifacts."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares the proposed MF-NAS framework against several baseline methods. Specifically, Section 5 (Experiments) states that they experiment with Random Search (RS), Local Search (LS), Successive Halving (SH), Regularized Evolution (REA), REA with Warmup (REA+W), and FreeREA. Tables 2 and 3 present quantitative comparisons (test accuracy and error rates) between MF-NAS and these baselines on NAS-Bench-201, NAS-Bench-101, and NAS-Bench-ASR. Additionally, the supplementary materials mention comparisons with other state-of-the-art methods like RankNOSH and Shapley-NAS."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper proposes a Neural Architecture Search (NAS) framework (MF-NAS) that uses a deterministic local search algorithm (hill climbing) guided by zero-cost proxies and Successive Halving for evaluation. The hyperparameters for the search process (such as the number of evaluations M, top-k size k, and computation budget B) are explicitly set by the authors in the experimental setup (e.g., 'we set the maximum number of evaluations M to 2,000 and select out top-32 solutions'). There is no mention of using automated hyperparameter optimization tools (like Optuna, SMAC, or irace) to tune these parameters or the network training hyperparameters (learning rate, etc., which are part of the benchmark's fixed training procedure). The study focuses on architecture search rather than hyperparameter tuning of a specific model's configuration via an automated tool."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper performs hyperparameter tuning/search for various NAS algorithms (MF-NAS, Random Search, Local Search, Successive Halving, REA, etc.). The text explicitly states: 'Hyperparameters for all algorithms are listed in Appendix B of the Supplementary.' However, the provided full paper text (Pages 1-10) does not contain the Supplementary Appendix B. Within the main text, specific values for some parameters are given (e.g., M=2,000, k=32, budget B), but the search ranges or discrete options explored to determine these or other hyperparameters (like the specific settings for Successive Halving mentioned to be in Appendix B) are not documented in the available text. Therefore, tuning was performed (or at least parameter selection was done), but the ranges/search spaces are not specified in the provided document."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the computational budget for the search process. In Section 5 (Experiments), it states that the maximum number of evaluations M in the first stage is set to 2,000, and the total allowed computation budget B is set to 20,000 seconds for CIFAR-10, 40,000 seconds for CIFAR-100, and 120,000 seconds for ImageNet16-120, following the experimental settings in the NAS-Bench-201 literature. Additionally, for NAS-Bench-101 and ASR, specific budgets (20,000 seconds and 300 training epochs, respectively) are listed."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports the final tuned hyperparameters for the proposed MF-NAS framework in Section 5 (Experiments). Specifically, it states: 'For the local search stage, we set the maximum number of evaluations M to 2,000 and select out top-32 solutions (i.e., k = 32)... We set the total allowed computation budget B following the experimental settings in [7], i.e., 20,000 seconds for CIFAR-10, 40,000 seconds for CIFAR-100, and 120,000 seconds for ImageNet16-120.' Additionally, it references Appendix B for the settings of Successive Halving."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes a hyperparameter tuning process involving the selection of zero-cost proxies (13 variants tested), setting evaluation budgets (M, B), and selection parameters (k), as well as tuning settings for Successive Halving (referenced in Appendix B). The authors state that hyperparameters are listed in the Supplementary material. However, the provided text does not explicitly report a specific random seed used for the tuning process, the local search initialization, or the training-based evaluations in the main body. While reproducibility is addressed via code availability and benchmarks, the specific seed value is not listed in the provided document."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments involving stochastic processes (e.g., running each algorithm 500 times, using random search and local search with escape operators). However, the provided text does not list the specific random seeds used for these runs. While it references hyperparameters in Appendix B of the Supplementary material and provides a link to the source code, no specific seed values or ranges are mentioned in the main body of the paper."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5 (Experiments) that 'Each algorithm is run 500 times independently as in the literature [7, 16, 37].' Additionally, Figure 4 caption mentions 'We repeat the search process 500 times for each metric,' and Figure 5 caption refers to results 'over 500 trials'."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper states that hyperparameters were set based on prior literature and informal choices. Specifically, Section 5.1 mentions setting the maximum number of evaluations M to 2,000 and k to 32 without describing an automated tuning process. It also states that the total budget B was set 'following the experimental settings in [7]' (referencing prior literature). Additionally, the settings for Successive Halving are listed in an appendix, implying they were manually configured for the experiments rather than determined by a hyperparameter optimization tool like irace or SMAC."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper extensively uses standard evaluation metrics (test accuracy, validation accuracy, Spearman's rank correlation, FLOPS, parameters, phoneme error rate) which are well-known in the field of Neural Architecture Search. While it does not provide mathematical formulas for these standard metrics, it clearly defines them in the text and references their standard usage. For example, it defines zero-cost proxies as 'performance indicators that can be computed with a single pass through the network' and lists specific ones (Synflow, NWOT, etc.). It also explicitly mentions using Spearman's rank correlation to measure the relationship between proxies and accuracy. In academic contexts for standard benchmarks (NAS-Bench-101/201/ASR), citing the benchmark and using standard metrics without redefining the basic formula (like accuracy = correct/total) is considered sufficient definition/reference, especially when the context of how they are applied (e.g., 'validation accuracy after 12 epochs') is detailed. The core custom concept (MF-NAS framework) is defined via pseudocode and procedural description."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics in its results tables. Specifically, Table 2 and Table 3 present test accuracies (and error rates) in the format 'mean \u00b1 std' (e.g., '94.36 \u00b1 0.00', '93.16 \u00b1 0.26'), indicating that results are averaged across multiple independent runs (500 times, as mentioned in Section 5) with standard deviations provided."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper conducts extensive experiments (NAS benchmarks) and defines computation budgets in terms of time (e.g., '20,000 seconds for CIFAR-10', '120,000 seconds for ImageNet16-120') and training epochs. However, the reported results in the main tables (Table 2 and Table 3) focus exclusively on accuracy metrics (test accuracy and PER) with standard deviations. The paper does not report the actual aggregated timing statistics (mean or median runtime) of the algorithms. While 'search cost' is mentioned qualitatively and in terms of epochs for one comparison in the supplementary discussion, no specific timing values (seconds/minutes) for the execution of the proposed method or baselines are listed as results."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper presents extensive experimental comparisons between the proposed MF-NAS framework and state-of-the-art methods (e.g., Random Search, Local Search, REA, FreeREA) across multiple benchmarks (NAS-Bench-101, 201, ASR). The results are reported as means and standard deviations in Tables 2 and 3. However, the text does not mention any specific statistical hypothesis tests (such as t-tests, Mann-Whitney U, ANOVA, or Wilcoxon signed-rank tests) used to validate the significance of the performance differences. The authors rely on descriptive statistics (mean and std) and bolding of the best results to indicate superiority, but do not apply formal statistical tests to determine significance."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper does not employ statistical hypothesis tests (such as t-tests, ANOVA, or significance tests) to compare methods. Instead, it reports performance metrics (test accuracy, phoneme error rate) as means and standard deviations over multiple runs. While it uses descriptive statistics (Spearman's rank correlation, standard deviation) and comparisons of means, there is no mention of a p-value threshold or alpha level for determining statistical significance."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper is a study in Neural Architecture Search (NAS) within the evolutionary computation domain. It compares the proposed MF-NAS framework against baseline algorithms (Random Search, Local Search, Successive Halving, REA, etc.) using test accuracy and standard deviation as performance metrics. The paper does not employ hypothesis testing (such as t-tests, ANOVA, or paired comparisons with p-values) to determine statistical significance between the methods. Consequently, there is no multiple testing scenario requiring corrections like Bonferroni or Holm. The comparisons are descriptive based on mean performance over multiple runs."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/ELO-Lab/MF-NAS']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL is a standard GitHub repository link (https://github.com/ELO-Lab/MF-NAS). It points to the repository root or default branch rather than a specific immutable commit hash, and it is not associated with a DOI or an archival service like Zenodo. Therefore, it is not considered persistent."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "The paper proposes the MF-NAS (Multi-Fidelity Neural Architecture Search) algorithm. The repository 'https://github.com/ELO-Lab/MF-NAS' is accessible and contains the implementation. Specifically, the file `algos/sonas/mf_nas.py` contains the class `MF_NAS` which implements the two-stage process described in the paper: Stage 1 uses a local search (or other optimizer) with a zero-cost proxy metric, and Stage 2 uses Successive Halving with a training-based metric to select the final architecture. The repository also includes supporting code for local search (`algos/sonas/local_search.py`), successive halving (`algos/sonas/sh.py`), and zero-cost metric predictors (`zc_predictors/`)."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "The paper presents a Neural Architecture Search (NAS) method that operates on established benchmarks (NAS-Bench-101, 201, and ASR). The experiments rely on pre-computed benchmark databases for performance metrics (accuracy, loss) and zero-cost proxy values (synflow, etc.), which are downloaded in the repository's installation script rather than generated from raw data. Consequently, no data preprocessing (cleaning, raw data transformation) or postprocessing (result analysis/visualization) code is required or provided for the core methodology evaluation."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper contains several figures (Fig. 1-5) and tables (Table 1-3) presenting experimental results and fitness landscape analyses. The provided repository (https://github.com/ELO-Lab/MF-NAS) contains the core implementation of the NAS algorithms (MF-NAS, Local Search, Successive Halving, etc.) and scripts to run the experiments and generate the raw performance data (pickles/JSONs) for the tables. However, the repository does not contain the specific analysis or visualization scripts required to generate the figures, particularly the Local Optima Networks (LONs/MLONs) visualizations in Fig. 1, the landscape analysis plots in Fig. 2 and 3, or the trend plots in Fig. 4 and 5. The code stops at data generation and evaluation, leaving the final plotting and specific landscape analysis to be done externally."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The repository provides source code and configuration scripts to reproduce the experiments but does not contain raw data files with per-run objective function values. The paper reports results in tables and figures as aggregated statistics (mean and standard deviation) over 500 runs. The `main.py` script demonstrates that individual run results are saved to local pickle files (`search_results_run{run_id}.p`) in an `exp` directory which is not included in the repository (only a `.keep` file exists). Therefore, only aggregated results are available in the provided artifacts."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The repository provides source code to reproduce the experiments and contains scripts that save search results (genotypes/phenotypes) in pickle files (.p) within the experiment directory. However, the repository itself does not contain these result files; it only contains the code to generate them and links to download benchmark databases. The paper text reports objective values (test accuracy) in tables but does not list the specific architectures (solutions) found. Therefore, raw solution data is not directly available in the provided artifacts."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The repository contains code that tracks and logs the total search cost (time) for each run (e.g., in `main.py` where `search_cost` is saved to a pickle file, and in `algos/base.py` where `total_time` is accumulated). However, these values represent the aggregated runtime for the entire search process of a single trial, not raw per-evaluation or per-instance timing data. The paper reports these costs as aggregated statistics (mean/standard deviation) in the supplementary materials, and no raw data files containing individual step timings are provided in the repository."
+      },
+      "functional_documentation": {
+        "value": "Y",
+        "disambiguation": "The repository contains sufficient documentation to run the code. The `README.md` directs users to project-specific documentation files (`docs/MF-NAS.md` and `docs/R-MF-NAS.md`). These documentation files provide clear setup instructions (using `install.sh` which includes downloading necessary database files via `gdown`), detailed instructions on how to reproduce the results using provided shell scripts (e.g., `run_201_mfnas.sh`), and explanations of the configuration files. Additionally, a `requirement.txt` file is provided for dependency management."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "The repository artifacts are consistent with the paper's methodology. The paper proposes the MF-NAS framework, which consists of a first stage using Zero-Cost (ZC) proxies for local search and a second stage using Successive Halving (SH) with training-based metrics. The code in `algos/sonas/mf_nas.py` implements exactly this two-stage process (`MF_NAS` class) where it selects an optimizer for stage 1 (defaulting to FLS or RS) and uses `SuccessiveHalving` for stage 2. The local search implementation (`algos/sonas/local_search.py`) matches the described 'First-improvement Local Search' with an escape operator. The repository includes implementations for all search spaces mentioned in the experiments (NAS-Bench-101, NAS-Bench-201, NAS-Bench-ASR) and the necessary ZC predictors (Synflow, NWOT, etc.) in the `zc_predictors` directory. The configuration files (`configs/`) allow for setting the specific metrics and budget constraints described in the paper's experimental setup."
+      },
+      "functional_completeness": {
+        "value": "Y",
+        "disambiguation": "The repository provides all necessary components to reproduce the paper's results. The core algorithm (MF-NAS) is implemented in `algos/sonas/mf_nas.py` using the specified two-stage approach (Local Search with ZC proxies followed by Successive Halving with training-based metrics). The repository includes comprehensive configuration files (`configs/`) that match the hyperparameters described in the paper (e.g., `max_eval_stage1: 2000`, `n_candidate: 32`, and specific budgets implied by the problem definitions). The `scripts/` directory contains bash scripts (e.g., `run_201_mfnas.sh`, `run_201_with_different_zc_metrics_mfnas.sh`) that exactly correspond to the main experiments and ablation studies presented in the paper. The code supports all three benchmarks mentioned (NAS-Bench-101, NAS-Bench-201, NAS-Bench-ASR) via the `problems/` and `search_spaces/` modules. Additionally, the `install.sh` script provides links to download the pre-computed benchmark databases required for evaluation, ensuring that the experimental setup can be fully reconstructed."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "The code requires NAS-Bench-201 database files that are not included in the repository. The database/nb201/ directory only contains a .keep file. The install.sh script downloads these files from Google Drive (e.g., [NB201][cifar10]_data.p, zc_nasbench201.json, [NB201][cifar10]_pof.json), but the installation process timed out/failed to complete downloading these large files. Without these required database files, main.py cannot execute - the get_problem function in factory.py would fail when trying to load the pickle and JSON files from the database directories. I verified that all dependencies install successfully (pymoo, numpy, tqdm, gdown, fvcore, pyyaml, scikit-learn, scikit-image, transforms3d), and the code structure is complete with proper imports and configurations, but the critical runtime data files are missing and could not be downloaded in the sandbox environment. The code itself appears functional and well-structured, but cannot be executed without the benchmark databases."
+      },
+      "reusable": {
+        "value": "Y",
+        "disambiguation": "The artifacts are highly reusable and well-designed. The repository is structured with clear separation of concerns into `algos` (single and multi-objective), `search_spaces` (various NAS benchmarks), `problems` (evaluation logic), and `utils`. It includes a robust factory pattern for instantiating algorithms and problems, comprehensive documentation (`README.md`, specific docs for MF-NAS and R-MF-NAS), and ready-to-use scripts for reproducing experiments. The code is modular, allowing for easy extension to new search spaces or metrics, and includes necessary configurations and data download scripts."
+      },
+      "reproducibility": {
+        "value": "Y",
+        "disambiguation": "The paper provides a complete repository (https://github.com/ELO-Lab/MF-NAS) containing the source code for the proposed MF-NAS algorithm and all baselines (RS, LS, SH, REA, REA+W, etc.). The repository includes: 1) The main execution scripts and configuration files for the specific experiments reported in the paper (NAS-Bench-101, 201, and ASR). 2) An `install.sh` script that explicitly downloads the required benchmark databases (NAS-Bench-101/201/ASR/NATS data files) from Google Drive, ensuring that the specific pre-trained metrics and zero-cost proxy scores used in the experiments are available. 3) Implementations of the zero-cost proxies and search space models. 4) Clear documentation (`docs/MF-NAS.md`) with exact commands to reproduce the main results and ablation studies. Since the experiments are conducted on standard, publicly available NAS benchmarks and the code handles the data retrieval and algorithm execution end-to-end, the results can be independently reproduced."
+      }
+    }
+  }
+}

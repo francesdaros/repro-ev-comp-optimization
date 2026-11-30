@@ -1,0 +1,170 @@
+{
+  "A two-stage genetic programming hyper-heuristic approach with feature selection for dynamic flexible job shop scheduling": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "All authors (Fangfang Zhang, Yi Mei, Mengjie Zhang) are affiliated with Victoria University of Wellington, School of Engineering and Computer Science, New Zealand."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'A two-stage genetic programming hyper-heuristic approach with feature selection for dynamic flexible job shop scheduling' was not found in the GECCO 2019 Best Paper Awards list or the Nominations list provided in the website content. The nominations list includes papers from tracks such as RWA, GP, ENUM, EMO, EML, GECH, DETA, SBSE, ECOM, GA, Theory, and CS, but this specific title is not among them."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'A two-stage genetic programming hyper-heuristic approach with feature selection for dynamic flexible job shop scheduling' was not found in the list of Best Paper Award winners or nominations for GECCO 2019. The winning papers in the GP track were 'Lexicase Selection of Specialists' by Helmuth et al., and other tracks included different topics not matching the query."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper proposes a specific algorithmic framework (Two-stage Genetic Programming Hyper-heuristic with Feature Selection, named FSGP) and provides detailed descriptions of its components (niching, surrogate models, feature selection logic) and parameter settings. However, the algorithm is described using a flowchart (Figure 2) and textual explanations rather than a formal pseudocode listing (e.g., an 'Algorithm 1' environment with step-by-step code logic). Therefore, while the paper contains an algorithm, it does not present it in pseudocode format."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly treats a combinatorial optimization problem (Dynamic Flexible Job Shop Scheduling). In Section 2.1 ('Dynamic Flexible Job Shop Scheduling') and the Introduction, the authors provide a detailed natural language description of the problem, defining the sets of machines and jobs, the constraints on operations (optional machines, processing times), and the specific tasks of machine assignment (routing) and operation sequencing under dynamic events."
+      },
+      "cop_mathematical_formulation": {
+        "value": "N",
+        "disambiguation": "The paper treats a combinatorial optimization problem (Dynamic Flexible Job Shop Scheduling), but it does not provide a formal mathematical formulation of the problem itself (e.g., an objective function to minimize makespan/flowtime with decision variables and constraints). Instead, it describes the problem in text and uses mathematical equations (Eq. 1-3) only to define the heuristic feature selection mechanism (calculating feature importance/contribution), and Eq. 4 to define the utilization rate for simulation setup. There is no formal model (minimize f(x) subject to constraints) for the scheduling problem presented in the paper."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper presents experimental results (Section 4) involving simulation and genetic programming runs (50 independent runs over 100 generations). However, the 'Experimental Studies' section (Section 4) and other parts of the paper do not specify the hardware (CPU, GPU, RAM) or operating system used to perform these experiments. It only details the algorithmic parameters and simulation configuration."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the use of separate training and testing instances. Figure 1 illustrates the workflow where Genetic Programming Hyper-heuristics are applied to 'Training Instances' to evolve dispatching rules (heuristics), which are then applied to 'Test Instances' to generate schedules. Section 3.2.2 further confirms this distinction by describing a surrogate model used during the training/feature selection phase (5 machines) which is different from the test process (10 machines), and Section 4.3 reports performance metrics specifically as 'test objective value' based on the evolved rules."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly describes a training and testing process in Section 2.3 and Figure 1, stating that the output of the training process is a heuristic (dispatching rule) which is then used in a separate test process to generate schedules and measure performance. The experimental setup in Section 4.2 uses simulation instances for training the genetic programming algorithm, and the results in Table 3 report the 'test objective value' achieved by the evolved rules. This indicates a separation between the instances used to evolve the rules (training) and the instances used to evaluate the performance of those evolved rules (testing)."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper describes a computational algorithm (Two-stage GPHH) and presents experimental results based on simulations. However, there are no links provided to GitHub, GitLab, Zenodo, or any supplementary material containing the source code or data. Therefore, no artifacts are provided, but the work implies reproducible components."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly compares the proposed method (FSGP) against a baseline method named CCGP (Genetic programming with cooperative coevolution), which was previously proposed for DFJSS in reference [28]. Table 3 and Table 4 provide comparative results for both methods across six scenarios, including objective values and feature counts, with statistical significance tests applied."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not mention or use any automated hyperparameter tuning tools (such as irace, SMAC, or Optuna). The genetic programming parameters (e.g., population size, crossover rates, depth limits) are explicitly defined in Table 2 and appear to be set manually based on standard practices or previous work (referenced in the text as 'following the setting in [16]'). No automated search or tuning of these algorithmic hyperparameters is described."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper performs hyperparameter tuning/selection for the Genetic Programming (GP) algorithm, as evidenced by the detailed parameter settings provided in Table 2 (e.g., subpopulation size, depths, operator rates, tournament size). However, the paper does not document the ranges or search spaces from which these specific values were chosen. It only lists the final fixed values used in the experiments without specifying if they were the result of a search over a defined range (e.g., 'population size was tuned between 100 and 1000') or if they were simply adopted from prior literature or set based on standard practice. Therefore, tuning parameters are present, but their search ranges are not specified."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper specifies the GP parameters (e.g., population size, generations, rates) in Table 2 and mentions '50 independent runs' in Section 4.3. However, it does not document a hyperparameter tuning process (i.e., searching for the optimal values of these parameters) nor a budget for such tuning (number of configurations tried or time spent tuning). The parameters appear to be fixed/followed from previous work, and no tuning budget is listed."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "Table 2 in Section 4.1 ('Parameter Setting of Genetic Programming') explicitly lists the final parameter values used for the experiments, including population size (512), number of subpopulations (2), crossover/mutation/reproduction rates (80%/15%/5%), tournament selection size (7), and number of generations (100). These constitute the final tuned configuration for the genetic programming hyper-heuristic."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper reports hyperparameter settings for the Genetic Programming (GP) algorithm in Table 2 (e.g., population size, crossover rates, number of generations) and describes the simulation configuration in Section 4.2. However, while the text mentions that a 'pseudo-random number generator seed' is part of the problem instance definition, it does not specify the actual numerical value of the seed used for the GP tuning runs or the simulation instances in the reported experiments. No specific random seed value is listed in the text or tables."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results based on 50 independent runs (as seen in Table 3 and Section 4.3) to evaluate the proposed method. However, the text does not specify the random seeds used for these runs or any range of seeds. It mentions that a 'pseudo-random number generator seed' defines the problem instance in Section 4.2, but does not list the specific values used for the final performance evaluation."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in the caption of Table 3 that the results are based on '50 independent runs'. This is further confirmed in the text of Section 4.3 ('The scatter plot contains the 50 final results...') and Section 4.5 ('selected features... over 50 independent runs'). Therefore, the number of repetitions is specified."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states in Section 4.1 that the terminal set and function set were defined 'following the setting in [16]'. Furthermore, Table 2 lists specific values for GP parameters (such as population size, crossover rates, and depth limits) which are presented as fixed experimental settings without any mention of automated tuning methods like grid search, random search, or Bayesian optimization. The values were chosen by the authors, likely based on prior literature or standard practices, rather than an automated process."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the metrics used in the experiments. Specifically, in Section 4.2 (Simulation Configuration), the utilization rate is defined by the formula in Eq. (4). Additionally, the objective functions (max-flowtime, mean-flowtime, and mean-weighted flowtime) are explicitly described in the Introduction and Section 4.3 (e.g., 'mean-flowtime (i.e. the average time to process a job)'). The statistical significance test (Wilcoxon signed rank test) is also clearly referenced and described in Section 4.3."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics for its experimental results. Specifically, Table 3 presents the 'Best' and 'Mean(sd)' (mean and standard deviation) of the objective values over 50 independent runs for six different scenarios. Additionally, Table 4 provides the mean and standard deviation for the number of unique features in the evolved rules. The text also mentions using the Wilcoxon signed rank test, a statistical method for comparing these aggregated results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports extensive experimental results regarding the quality of solutions (objective values like mean-flowtime) and the complexity of the evolved rules (number of unique features). While the text mentions relative computational efficiency (e.g., stating that a generation in the first stage takes about 10% of the time of a standard GP generation to justify the surrogate model), it does not provide specific aggregated timing statistics (such as mean/median runtime in seconds, minutes, or hours) for the overall algorithm execution or the experiments."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.3 ('Test Performance') that 'Wilcoxon signed rank test with a significance level of 0.05 is used to verify the performance of proposed approach.' Additionally, Table 3 uses symbols '(-)' and '(-)' to denote statistically significant differences between the proposed method (FSGP) and the baseline (CCGP)."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.3 (Test Performance) that 'Wilcoxon signed rank test with a significance level of 0.05 is used to verify the performance of proposed approach.'"
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple pairwise comparisons between the proposed method (FSGP) and a baseline method (CCGP) across six different scenarios (Table 3 and Table 4). It explicitly states that the Wilcoxon signed-rank test was used with a significance level of 0.05 for these comparisons. However, the paper does not mention any correction for multiple comparisons (such as Bonferroni, Holm, or FDR) despite conducting 6 separate hypothesis tests for the objective values and additional tests for the number of unique features. Therefore, multiple tests were performed without correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "One-class constraint acquisition with local search": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Institute of Computing Science, Poznan University of Technology"
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Nominated in ECOM track"
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'One-class constraint acquisition with local search' was not found in the list of GECCO 2018 Best Paper Award winners. The awards list includes papers in tracks such as CS, DETA+THEORY+GECH, ECOM, EML, EMO, ENUM, GA, GP, and RWA, but does not contain the title or authors matching the query."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains a formatted algorithm block labeled 'Algorithm 1' on page 4, which provides the pseudocode for the proposed OCCALS method, including subroutines for x-means partitioning, local search, and dropping redundant constraints."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the problem of acquiring Mixed-Integer Linear Programming (MILP) constraints from training data, which is a combinatorial optimization/model acquisition problem. In Section 3.1 ('Constraint Acquisition Problem') and the Introduction, the authors provide a detailed natural language description of the problem: the goal is to find a set of constraints that tightly wrap the set of feasible examples (positive class) while excluding infeasible states, handling multimodal distributions, and minimizing the risk of infeasible optimal solutions. They explicitly discuss the constraints on the feasible region (convexity issues, need for binary variables for alternatives) and the objective of balancing tightness and generalization, which constitutes a natural language description of the optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the Constraint Acquisition Problem (CAP) in Section 3.1 using formal mathematical notation. It defines the state vector x, auxiliary binary variables b, and the constraint form c(x,b) as a logic clause involving weights w and a large constant L (w \u00b7 x + Lbj \u2264 w0 + L). It formally states the problem as finding a set of constraints C* such that \u2200c \u2208 C* \u2200x \u2208 X c(x,b). Additionally, Section 4 presents specific mathematical formulations for the benchmarks (Cube, Simplex, Ball) including objective functions and constraints, and Algorithm 1 provides a formal pseudocode representation of the optimization procedure."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper contains a detailed experimental section (Section 4) where the authors run benchmarks and compare their algorithm (OCCALS) against GOCCS. They provide details on the experimental software (open-source, with a GitHub link), parameters, and data sizes. However, they do not specify the hardware (CPU, GPU, RAM) or the operating system used to conduct these experiments."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents a separation between training and testing datasets. In Section 4 (Experiment), it states that 'The benchmarks... are sampled uniformly for training sets X of examples x, |X| = 1,000' and 'All results are calculated using test sets T, |T| = 500,000...'. It further clarifies that 'Experiments are repeated 30 times for different X and T', confirming that the training set (X) used to acquire the model is distinct from the test set (T) used to evaluate the model's performance."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4 (Experiment) that 'All results are calculated using test sets T, |T| = 500,000... Experiments are repeated 30 times for different X and T'. This confirms that a separate test set (T) was used, distinct from the training set (X, |X|=1,000), to evaluate the acquired models using metrics like F1 score and MCC."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4 (Experiment) that 'The experimental software is open-source' and provides a footnote containing a direct link to the GitHub repository: https://github.com/SzybkiDanny/ConstraintsSynthesis/releases/tag/v1.0.0"
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares the proposed method (OCCALS) against a state-of-the-art baseline method, GOCCS. Section 4.3 ('Comparison to GOCCS') explicitly details the comparison, providing the parameters used for GOCCS in Table 3 and presenting the performance results (F1 and MCC scores) of both methods side-by-side in Table 4. Statistical tests (Wilcoxon signed rank test) are also performed to verify the superiority of the proposed method over this baseline."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 4.1 ('Parameter tuning') that the authors used 'grid search' to tune the parameters kmin and cmax. While grid search is an automated hyperparameter optimization technique, the paper does not mention the use of any specific automated tuning tool (such as Optuna, SMAC, or irace). Therefore, it falls under the category of automated tuning without a specified tool."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the parameter ranges searched during the tuning phase in Section 4.1 ('Parameter tuning'). It states that a grid search was used for the minimal number of partitions (kmin) with values in the set {1, 2, 3} and the number of constraints sought using local search (cmax) with values in the set {50, 100, 500}. Additionally, Section 4.2 mentions verifying kmax with values {1, infinity}."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents the hyperparameter tuning budget in Section 4.1 ('Parameter tuning'). It explicitly states that a grid search was used to tune two parameters: `kmin` with values {1, 2, 3} and `cmax` with values {50, 100, 500}. This corresponds to evaluating 3 x 3 = 9 configurations. Table 1 presents the results for all these specific combinations."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the final tuned hyperparameter values in Section 4.1 (Parameter tuning). The authors state that they tuned kmin and cmax using grid search and identified the best setup based on mean ranks and Wilcoxon tests. Specifically, the text states: 'The lowest rank is achieved for kmin = 2 and cmax = 500... In the next experiments, kmin = 2 and cmax = 500 are used, unless stated otherwise.' These specific numeric values for the algorithm's parameters are clearly listed."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly describes a hyperparameter tuning process in Section 4.1 ('Parameter tuning'), where the authors use grid search to determine the values for 'kmin' and 'cmax'. However, the text does not mention any random seed used for this tuning process or for the stochastic components of the algorithm (such as the local search or k-means). While the code repository is provided, the paper itself does not report the specific seed values used to ensure reproducibility of the tuning or experimental results."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper conducts extensive experiments (Section 4) involving random processes (sampling training sets, stochastic local search in Algorithm 1, and genetic programming for the baseline). The text states that 'Experiments are repeated 30 times for different X and T, and the mean results are shown.' However, the paper does not list the specific random seeds used for these 30 runs, nor does it specify the range or list of seeds. Therefore, the seeds for the final runs are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4 (Experiment) that 'Experiments are repeated 30 times for different X and T, and the mean results are shown.'"
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper explicitly states in Section 4.1 (Parameter tuning): \"We tune using grid search the minimal number of partitions kmin... and the number of constraints sought using local search cmax...\". The authors evaluated multiple combinations of these parameters using a grid search strategy and selected the best performing configuration (kmin=2, cmax=500) based on F1 scores and statistical tests (Wilcoxon signed rank test)."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the evaluation metrics used in the experiments. In Section 4.1, the F1 score is introduced with a reference to its standard definition source [9] and an explicit description of its range ('attains values from 0 (bad) to 1 (good)'). In Section 4.2, the Matthews Correlation Coefficient (MCC) is introduced with a reference [17] and an explicit description of its range ('attains values from 1 (ideal classification), through 0 (random classification), to -1 (anti-ideal classification)'). Additionally, the Bayesian Information Criterion (BIC) is mentioned in the algorithm description with a reference to its definition [23]. Since the metrics are described and referenced, they are considered defined."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for its experiments. Specifically, in Section 4, the authors state that 'Experiments are repeated 30 times... and the mean results are shown.' Tables 1, 2, and 4 explicitly display 'Mean F1' and 'Mean MCC' values along with '0.95-confidence interval' bars. Additionally, p-values from Wilcoxon signed rank tests are provided in the table footnotes, further indicating the use of aggregated statistical analysis across multiple runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports extensive experimental results regarding model quality metrics such as F1 score and Matthews Correlation Coefficient (MCC) in Tables 1, 2, and 4. However, it does not report aggregated timing or runtime statistics (e.g., execution time in seconds, minutes, or computational cost comparisons). While the Discussion section qualitatively states that OCCALS is 'quick and fast' compared to GOCCS, no numerical timing data is provided."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly uses the Wilcoxon signed rank test to compare results. Specifically, in Section 4.1 (Table 1), a two-tailed Wilcoxon signed rank test is used to determine the best parameter setup. In Section 4.3 (Table 4), a two-tailed Wilcoxon signed rank test is used to confirm the superiority of OCCALS over GOCCS. P-values are reported in the tables."
+      },
+      "significance_level_reported": {
+        "value": "N",
+        "disambiguation": "The paper employs statistical tests, specifically the two-tailed Wilcoxon signed rank test, to compare the performance of the proposed method (OCCALS) against the baseline (GOCCS) and for parameter tuning. The results tables (Table 1 and Table 4) report p-values (e.g., 0.000, 0.010) derived from these tests. However, the text does not explicitly state the significance level (alpha, e.g., \u03b1 = 0.05) used to determine statistical significance; it only reports the resulting p-values."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple statistical comparisons (Wilcoxon signed rank tests) across various experimental conditions. Specifically, in Section 4.1 (Table 1), it compares the best parameter setup against eight other setups, reporting multiple p-values. In Section 4.3 (Table 4), it compares OCCALS against GOCCS across 30 different benchmark configurations (5 dimensions x 2 modes x 2 metrics), reporting p-values for the overall superiority. However, the paper does not mention applying any multiple testing corrections (such as Bonferroni, Holm, or FDR) to adjust the significance level for these multiple comparisons."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/SzybkiDanny/ConstraintsSynthesis/releases/tag/v1.0.0']"
+      },
+      "availability_persistent": {
+        "value": "Y",
+        "disambiguation": "The URL points to a specific GitHub release tag (v1.0.0) rather than a mutable branch like 'main'. This ensures the link resolves to a fixed version of the code and artifacts, making it persistent and suitable for archival reference."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that 'The experimental software is open-source' and provides a link to a GitHub release: https://github.com/SzybkiDanny/ConstraintsSynthesis/releases/tag/v1.0.0. However, the repository analysis indicates that the file count is 0 and no files were successfully retrieved or are accessible for analysis. Since the code is not present in the provided repository contents, the algorithm code is not available for inspection."
+      },
+      "pre_post_processing_code": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 4 that 'The experimental software is open-source' and provides a link to a GitHub release (https://github.com/SzybkiDanny/ConstraintsSynthesis/releases/tag/v1.0.0). The methodology involves data preprocessing steps such as partitioning the training set using x-means and centering the partitions (Algorithm 1, lines 2 and 5). However, the repository analysis provided shows 0 accessible files in the 'files' object, meaning the actual code containing these preprocessing steps could not be retrieved or inspected. Therefore, while the code is referenced, it is not available in the provided artifacts."
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "The paper contains figures and tables (Table 1, 2, 4, and Figure 1) generated from experimental results. The paper mentions that the experimental software is open-source and provides a URL (https://github.com/SzybkiDanny/ConstraintsSynthesis/releases/tag/v1.0.0). However, the provided repository contents show no accessible files ('files': {}, 'file_count': 0), meaning the analysis or visualization code is not available for inspection."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper provides aggregated experimental results (mean F1 and MCC scores with confidence intervals) in Tables 1, 2, and 4. The repository link points to a GitHub release, but no files were accessible or listed to verify the presence of raw per-run objective values. Therefore, only aggregated results are available from the paper text."
+      },
+      "raw_results_solutions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides raw solution data in Section 4.4 (Visualization). It lists the specific MILP constraints (18 linear inequalities) acquired for the 'Cube1_3' benchmark instance. Although the repository URL is provided, the file contents were not accessible in the input, but the raw solution (the set of constraints defining the model) is fully present in the text."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper provides timing information only in qualitative terms (stating OCCALS is 'quick and fast') and reports performance metrics (F1, MCC) as aggregated means with confidence intervals over 30 runs. No raw per-run timing data or runtime logs are provided in the text. The repository URL is a release link, and no files were accessible to check for raw data, but the paper text itself clearly aggregates the results without listing individual runtimes."
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "The paper provides a URL to a GitHub release for open-source software, but no files from the repository are accessible or provided for inspection (file_count is 0). Therefore, it is not possible to verify documentation quality, resulting in a 'No code provided' status."
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "The repository URL is provided in the paper (https://github.com/SzybkiDanny/ConstraintsSynthesis/releases/tag/v1.0.0), but the input indicates that no files were successfully retrieved or analyzed (file_count: 0, files: {}). Therefore, it is not possible to verify the consistency of the artifacts with the paper's methodology."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that the experimental software is open-source and provides a link to the code (https://github.com/SzybkiDanny/ConstraintsSynthesis/releases/tag/v1.0.0). However, the repository analysis indicates that the 'files' field is empty and 'file_count' is 0, meaning no actual code files, data generation scripts, or configuration files were retrieved or are present in the accessible artifacts. Without the source code for the OCCALS algorithm, the x-means implementation, the local search routine, or the benchmark generation scripts, it is impossible to reproduce the results. Therefore, the artifacts are insufficient."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "The paper references open-source experimental software at https://github.com/SzybkiDanny/ConstraintsSynthesis/releases/tag/v1.0.0. I cloned the repository at the v1.0.0 tag and inspected its contents. The project consists of: ConstraintsSynthesis (a C# solution), ConstraintsSynthesis.sln (a Visual Studio solution file), ConstraintsSynthesisTests, ExperimentDatabase, TestDataGenerator, and TestDataGeneratorTests. These are .NET/C# projects (a .sln file is a Microsoft Visual Studio solution file). The environment is a Linux (Debian) sandbox with Python 3.11, Java (OpenJDK), C/C++ (gcc/g++/make/cmake), and R, but no .NET SDK or Mono is provided, and the project uses Windows-targeted Visual Studio solution/project files. The paper does not state that the code can only run on Windows, but the artifacts are .NET C# solutions that are not executable in this environment (no .NET runtime/compiler is available). I was unable to build or run the code: there is no dotnet CLI and the .sln/.csproj files are not native to this sandbox. Therefore the provided artifacts cannot be successfully executed in the available environment, so I mark this as N."
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "Although the paper explicitly states that 'The experimental software is open-source' and provides a GitHub release link (https://github.com/SzybkiDanny/ConstraintsSynthesis/releases/tag/v1.0.0), no files or repository contents were provided for analysis in the input data (file_count is 0). Therefore, the quality, structure, and reusability of the artifacts cannot be assessed."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 4 that 'The experimental software is open-source' and provides a link to a GitHub release (https://github.com/SzybkiDanny/ConstraintsSynthesis/releases/tag/v1.0.0). However, the repository analysis indicates that the link is to a specific release tag rather than the main code repository, and the file count is 0. Typically, academic reproducibility requires access to the source code, not just a binary release or an empty repository state in the context of the provided artifacts. Without the actual source code files (e.g., Python/C++ scripts, configuration files, data generation scripts) in the repository provided in the metadata (which shows 0 files), the results cannot be reproduced purely from the provided artifacts. Additionally, the paper relies on synthetic benchmarks defined mathematically, which requires code to generate the data and run the experiments; since the code is not present in the provided file list, reproduction is not possible."
+      }
+    }
+  }
+}

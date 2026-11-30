@@ -1,0 +1,170 @@
+{
+  "Addressing Combinatorial Optimization with Estimation of Distribution Algorithms Based on Diffusion Models": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations: Intelligent Systems Group (ISG), University of the Basque Country (UPV/EHU), San Sebastian, Spain for both Roberto Santana and Jose A. Lozano."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in the GECCO 2026 Best Paper Nominations list. The given paper title \u201cAddressing Combinatorial Optimization with Estimation of Distribution Algorithms Based on Diffusion Models\u201d does not appear among the listed Best Paper nominations across all tracks (e.g., L4ECA, ECOM, GP, EMO, RWA, BBSR, ENUM, CS, EML, SIA, THEORY)."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "GECCO 2026 Best Paper Awards page: the title 'Addressing Combinatorial Optimization with Estimation of Distribution Algorithms Based on Diffusion Models' is not listed among the Best Paper Award winners."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit pseudocode blocks: Algorithm 1 Dendiff-EDA and Algorithm 2 DbD-EDA, each presented as step-by-step procedures with inputs, loops, and update rules. Additionally, the text provides procedural EDA steps (initialization, selection, model building, sampling, replacement)."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly frames the setting as discrete/combinatorial optimization, discusses binary decision variables {0,1}^D, and the goal of maximizing fitness. It references combinatorial problem instances (SAT, Ising, UBQP) and additive benchmarks, and provides natural-language descriptions of estimation-of-distribution algorithms applied to these discrete search problems in sections on EDAs, diffusion adaptations, and experimental framework."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit mathematical formulations for the combinatorial optimization setting. It represents solutions as binary vectors x \u2208 {0,1}^D, defines objective/fitness as f(x), and provides diffusion-based model equations (forward q(x_t|x_{t-1}), reverse denoising, and alpha-deblending) along with discrete adaptations (Gumbel-Softmax, cross-entropy loss, ranking/huber/weighted losses) and problem benchmarks (OneMax, Deceptive, HIFF, SAT, Ising, UBQP). Thus, it contains a formal mathematical formulation of the optimization problem and the sampling/modeling process, not merely a treatment."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper reports experimental evaluation on a heterogeneous x86_64-based cluster with AMD EPYC 7302P processors (16 cores, 32 threads per node, up to 3.0 GHz), which documents the hardware used. The operating system is not explicitly stated. It also notes that GPU acceleration could reduce runtimes but provides no GPU specifications."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "No separate training (or tuning) dataset is documented. The diffusion-based EDAs train their models on data derived from the current population (e.g., the selected solutions) within each generation, with no explicit train/validation/test split described. A preliminary hyperparameter tuning phase is mentioned, but it uses the same benchmark problem instances rather than a distinct training dataset."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments by running diffusion-based EDAs on benchmark problem instances (5 SAT, 4 Ising, 1 UBQP) and compares performance across methods. There is no explicit held-out testing or validation dataset separate from the training/evolving population; learning is done from the current population (and possibly selected subpopulations) within each run, and evaluation is performed on the same benchmark instances across runs. No external test set or validation split is documented."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly refers to a GitHub repository for code and supplementary information: https://github.com/rsantana-isg/diffusion_edas, indicating that artifacts (code and supplementary materials) are provided via a link."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper documents and uses multiple baselines for comparison, including traditional EDAs based on probabilistic graphical models (UMDA, Tree-EDA, EBNA, MN-FDAG) and neural baselines (C-VAE-EDA and VAE-EDA). These baselines are named and described in the Experimental Setup section (and related work), and results are presented in the tables comparing Diff-EDA and DbD-EDA against these baselines. "
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper discusses manual or heuristic tuning: it mentions preliminary tuning and exhaustive evaluation of alternative configurations (activation functions, loss functions, fitness guidance) and then reports default configurations. There is no mention of automated hyperparameter tuning tools (e.g., Optuna, SMAC, IRACE) being used."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper reports hyperparameter tuning and explicitly outlines the tuning spaces for key components: Activation functions (ReLU, ELU, Tanh), Loss functions (Huber, Ranking, CE, Weighted CE), and Fitness Guidance (Yes/No). It presents default configurations after preliminary tuning and enumerates best configurations per instance (Table 4), indicating a structured search over discrete parameter ranges. Note: explicit numeric ranges for some diffusion-specific hyperparameters (e.g., timesteps T, learning rate \u03b7, temperature \u03c4, decay \u03b3) are not provided in the excerpt."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper mentions preliminary tuning and that \u201cexhaustively evaluated alternative configurations\u201d were performed (Table 2 shows best configurations), but it does not report a numeric tuning budget (e.g., how many configurations were tried, time budgets, or iteration limits for hyperparameter tuning)."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports final tuned hyperparameters in tabular form: Table 2 lists best-performing configurations (activation function, loss function, and fitness-guided sampling) for the diffusion-based EDAs and C-VAE-EDA on selected problems, and Table 4 provides per-instance best configurations (Activation, Loss, Fitness Guided) and their associated fitness. It also explicitly states default configurations after preliminary tuning. This constitutes reporting final tuned parameter values for the discrete hyperparameters used in the experiments. Note that detailed numeric values for some continuous training parameters (e.g., learning rate, timesteps) are not provided in the text excerpt."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "Tuning was performed (preliminary tuning to select default configurations) but the paper does not report any random seed used during tuning. No reproducibility statement or seed value is mentioned in the main text (the GitHub repo is referenced for code/supplementary information, but seeds are not shown in the provided excerpt)."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports multiple experimental runs (e.g., results are given as success rates out of 20 runs) but does not list the random seeds used for the final evaluation runs. There are no explicit seed values, seed lists, or ranges provided in the methodology or supplementary materials."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper reports the number of experimental repetitions. In Table 1, 'Succ.' is described as the proportion of runs (out of 20) that reached the optimum, indicating 20 independent runs per function; subsequent results use averages over these multiple runs."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper states that after preliminary tuning on combinatorial problems, they set default configurations for Diff-EDA, DbD-EDA, and C-VAE-EDA (e.g., loss functions, activation functions, fitness guidance). There is no reference to automated hyperparameter tuning tools (grid search, random search, irace, SMAC, Bayesian optimization). The authors describe manual exploration and selection of defaults rather than an automated tuning process."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines evaluation metrics in the experimental framework (Section 7.1). It states that algorithms are compared based on: (i) success rate (proportion of runs reaching the optimum), (ii) average best fitness, and (iii) the generation at which the best solution is found. They also report computational time (Average elapsed Time) for runtime comparison. These metrics are used across additive functions and combinatorial problems (SAT, Ising, UBQP). Thus metrics are defined rather than merely used."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics: results tables show success rate (proportion of runs reaching the optimum), average best fitness, and the average generation at which the best solution was found, computed over multiple runs/instances (Tables 1\u20133 and related text). It uses means to summarize performance across experiments. It does not report standard deviations or confidence intervals."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper includes section 7.5 'Computational time' and Figure 3 'UBQP: Computational Time Comparison' which reports average elapsed time in seconds for each algorithm (aggregated statistics). They discuss that Diff-EDA and DbD-EDA have higher runtimes and compare runtimes, providing aggregated timing data (seconds) rather than only qualitative remarks."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper reports a Kruskal-Wallis test followed by pairwise post-hoc comparisons with Bonferroni correction across benchmark instances, and cites p-values (e.g., p < 0.05 for the majority of cases) to claim significant differences among algorithms. This indicates explicit use of statistical tests to compare results."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports a significance threshold via p < 0.05 in the Kruskal-Wallis test (with Bonferroni post-hoc corrections), which corresponds to alpha = 0.05."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "They state: 'We applied a Kruskal-Wallis test followed by a pairwise post-hoc comparisons with Bonferroni correction.' This confirms that a multiple testing correction was used for the post-hoc pairwise analyses."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/rsantana-isg/diffusion_edas']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided artifact URL is a GitHub repository (https://github.com/rsantana-isg/diffusion_edas) and is not a DOI nor a link to a specific commit. Therefore it is not a persistent artifact per the criteria. If there were a DOI or a commit-hash URL (or an archived DOI via Zenodo) present, it would be considered persistent."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that the code used for experiments is publicly available on GitHub and provides the repository link (https://github.com/rsantana-isg/diffusion_edas). This indicates public availability of the algorithm implementations for Diff-EDA and DbD-EDA."
+      },
+      "pre_post_processing_code": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that code for the experiments is available on GitHub (https://github.com/rsantana-isg/diffusion_edas). This codebase would include data handling and preprocessing steps for discrete diffusion (e.g., Gumbel-Softmax discretization, binary data handling, fitness-guided conditioning). Although the provided repository listing here shows no files (file_count: 0), the paper's text confirms the existence of pre/post-processing code in an external artifact."
+      },
+      "analysis_code": {
+        "value": "Y",
+        "disambiguation": "The paper claims code for the experiments is available at the GitHub repository https://github.com/rsantana-isg/diffusion_edas, indicating that analysis/visualization code is provided. Note: the provided repository snapshot lists 0 files/file_count, so direct inspection of files is not possible from the given data, but the artifact is stated to exist by the paper."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated results (success rate, mean best fitness, and generation) in tables, and discusses configurations; no per-run or per-instance objective values are provided in the text. The linked repository contains no data or artifacts (empty), so raw per-run objective values are not available."
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No raw solution data or decision-variable artifacts are provided in the supplied materials. The paper reports only objective values (best fitness, generations) and cites a GitHub repository for code and supplementary materials, but the provided repository snapshot has file_count 0 (no artifacts). Therefore solution storage is not provided."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated runtimes (e.g., a figure showing average time per algorithm) and discusses computational cost, but it does not provide per-run timings or raw timing logs. The repository link given appears inaccessible here and contains no files, indicating no raw timing artifacts are provided."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The paper indicates that code is available at https://github.com/rsantana-isg/diffusion_edas, but the provided repository data shows no files or README content to verify setup instructions, usage examples, or dependency information. Without accessible documentation or runnable examples, we cannot confirm that the code can be run directly from the repository."
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No artifacts (code, data, or configuration files) from the referenced diffusion_edas repository were provided. The paper describes two diffusion-model EDAs (Diff-EDA and DbD-EDA) and experiments on SAT, Ising, UBQP, and additive benchmarks, but the repository contents show the URL is inaccessible with file_count 0 and no files available. Without artifacts to verify, we cannot assess consistency between the repository and the paper's methodology or datasets."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "Artifacts are not sufficient for reproduction. Although the paper references a GitHub repository (https://github.com/rsantana-isg/diffusion_edas) for code and data, the provided artifact set shows no repository contents (file_count: 0; inaccessible: []). There are no code files, data generation scripts, configurations, or environment specifications available to reproduce the experiments (Diff-EDA, DbD-EDA, and baselines on SAT/Ising/UBQP, additive functions). Reproducibility would require access to the codebase, datasets or data-generation scripts, and configuration files used in the experiments."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "Exercisability could not be verified. The sandbox shows /workspace/cloned_repo containing only a .git directory with typical HEAD/config/refs structure but no checked-out sources or executable code files. Attempts to interact with the repository (e.g., git fetch) failed or required being inside the repository directory, suggesting the clone may be incomplete or not properly checked out in the sandbox. Without a usable codebase (e.g., run.py, requirements.txt, and sample data), there is no runnable artifact to execute or validate. Please provide a complete clone of the repository (or a properly checked-out subdirectory) for executable verification."
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No artifacts provided. The paper references a GitHub repository (diffusion_edas) as part of its experimentation, but the provided repository contents are inaccessible with file_count 0. Therefore, there is no codebase or files available to assess for reusability (modularity, documentation, extensibility, testing, etc.). If artifacts become available, a detailed reuse assessment could be performed."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The provided artifacts do not include the actual code, data, or environment details needed to reproduce the results. The paper cites a GitHub repository (https://github.com/rsantana-isg/diffusion_edas) as the source of code, but the repository contents in the submission are empty (file_count: 0) with no 1000-token previews of any files. Without runnable code, datasets, configuration scripts, or environment specifications (CPU/GPU, dependencies, random seeds), one cannot independently reproduce the reported diffusion-based EDAs (Diff-EDA and DbD-EDA) and their experimental results. If the external GitHub repository is publicly accessible, reproduction would require access to that external resource; however, based on the provided artifacts alone, replication is not possible."
+      }
+    }
+  }
+}

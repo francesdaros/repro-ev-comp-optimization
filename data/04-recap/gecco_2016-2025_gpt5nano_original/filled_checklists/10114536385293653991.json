@@ -1,0 +1,170 @@
+{
+  "An Adaptive Interactive Routing-Packing Strategy for Split Delivery Vehicle Routing Problem with 3D Loading Constraints": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Southern University of Science and Technology (SUSTech), Shenzhen, China; The Hong Kong Polytechnic University, Hong Kong; Lingnan University, Hong Kong. Authors' affiliations: Han Zhang \u2014 SUSTech; HK PolyU; Qing Li \u2014 HK PolyU; Xin Yao \u2014 SUSTech; Lingnan University."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper does not appear in the GECCO 2024 Best Paper Nominations list as provided; I searched the List of Best Paper Nominations across all tracks and found no match for 'An Adaptive Interactive Routing-Packing Strategy for Split Delivery Vehicle Routing Problem with 3D Loading Constraints'. If the nomination exists under another year or is listed under a different title, please provide the correct page."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper was not found in the GECCO 2024 Best Paper Awards list on the official site; the Best Paper Awards page lists papers across tracks (CS+L4EC, ECOM, EML, EMO, ENUM + SI, GA + THEORY, GECH + NE, GP, RWA) and none match the title 'An Adaptive Interactive Routing-Packing Strategy for Split Delivery Vehicle Routing Problem with 3D Loading Constraints'."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit pseudocode blocks: Algorithm 1 Our proposed interactive routing-packing strategy and Algorithm 2 Overall algorithm, each presented as numbered steps with inputs/outputs and procedural steps, i.e., standard pseudocode style for the methods."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides a natural language description of the combinatorial optimization problem (3L-SDVRP). In Section 2.1 Problem Description it describes the problem setting: split deliveries, three-dimensional loading, integration of routing and packing, objective to minimize number of vehicles (primary) and total travel distance (ttd) (secondary), constraints such as routing constraints (start/end, flow conservation, single visiting), 3D loading constraints (non-overlapping, non-splitting, support, size, LIFO), and notes the NP-hardness by combining SDVRP and 3D packing. It also explains the interaction between routing and packing and the use of a giant tour decoding framework."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper analyzes the 3L-SDVRP, a combinatorial optimization problem. It states that the complete mathematical formulations for 3L-SDVRP (objective to minimize the number of vehicles, with ttd as a secondary objective, and detailed 3D loading and routing constraints) are provided in the supplementary material. The main text also references and describes the problem in terms of objective and constraints (e.g., vehicle routing constraints, 3D loading constraints, LIFO, non-overlapping, stability, size), using mathematical notation (ttd, p, etc.). Therefore, a mathematical formulation is present (in supplementary material), even though full equations are not shown in the excerpt."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The Experimental Setting (Section 4.1) states that experiments were conducted in Python 3.7 on a server with 4x Intel Xeon Platinum 9242 @ 2.30GHz CPUs, 256 GB RAM, and Ubuntu 20.04, thereby documenting both hardware and operating system used."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper uses standard benchmark instances (B-Y, Shanghai, SD) for evaluation and performs parameter sensitivity analysis on these same datasets. There is no separate training/tuning dataset distinct from the testing/validation dataset, and no explicit train/test split or cross-validation described."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The experiments use three benchmark datasets (B-Y, Shanghai, SD) and perform multiple runs, but there is no separate testing/validation dataset distinct from any training or tuning data. Results are reported on fixed benchmark instances and compared to a state-of-the-art method rather than using a held-out test set."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No publicly accessible links to artifacts (e.g., GitHub, Zenodo, or supplementary data files) are provided in the accessible text. The paper mentions supplementary material and details of packing heuristics are deferred to it, but no URL or repository link is shown. Therefore, artifacts are not provided via links, though the paper includes algorithmic descriptions that could be reproduced."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares against baselines: SDVRLH2 (state-of-the-art 3L-SDVRP), P1R2 (packing-first routing-second), and R1P2 (routing-first packing-second). It describes these baselines in the background and presents comparative results (Table 2 and accompanying discussion) showing how the proposed method performs relative to each baseline."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper includes a parameter sensitivity analysis with manually defined configurations (A1\u2013A5) and selects configuration A2 for comparison. There is no mention of automated hyperparameter tuning tools (e.g., irace, SMAC, Optuna) or automated parameter search; hyperparameters are fixed by the authors (e.g., nout=4, niter=100, nno_imp=2) and chosen via manual experimentation."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper conducts a parameter sensitivity analysis (Section 4.2) and tests five discrete configurations for three hyperparameters of Algorithm 2: A1(2,100,2), A2(4,100,2), A3(4,100,6), A4(6,100,6), and A5(6,200,6). It explicitly states that nout, niter, and nn o_imp (the no-improvement limit) take these values, thereby documenting the search ranges used and showing how they affect performance (ultimately selecting A2 for comparison)."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper includes a parameter sensitivity analysis with five configurations (A1\u2013A5) and uses 30 runs per instance; it also specifies Algorithm 2\u2019s hyperparameters (nout=4, niter=100, nnoimp=2) and discusses an identical budget for fitness evaluations, indicating a documented tuning budget."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper includes a parameter sensitivity analysis (Section 4.2) and states that configuration A2 is selected as the final tuning for comparison with SDVRLH2. The final hyperparameters are nout=4, niter=100, and nn0imp=2 (i.e., A2(4,100,2))."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper performs hyperparameter sensitivity analysis (configurations A1\u2013A5) with 30 runs, but it does not report any random seed used for initialization or stochastic components, and no seed information is provided in the main text, supplementary material, or linked code."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper states that each instance is subjected to 30 runs, but it does not disclose the random seed values or seed lists used for these final evaluation runs in the provided text. Seeds are not specified in the main methodology; references to supplementary material exist, but seed values are not shown here."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that each instance is subjected to 30 runs for evaluation (e.g., 'Each instance is subjected to 30 runs'), and discusses results across 30 runs (best-of-30, etc.), indicating the repetition count is specified."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "Parameter settings for Algorithm 2 (nout, niter, nno_imp) were chosen via manual experimentation. The authors conducted a parameter sensitivity analysis with predefined configurations A1\u2013A5 and selected configuration A2 based on results. There is no indication of automated hyperparameter tuning tools (e.g., irace, SMAC, grid search, random search, Bayesian optimization) being used."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the primary evaluation metrics used: (1) the number of vehicles (primary objective) and the total travel distance (ttd) used to compare solution quality (stated as s1 better than s2 if fewer vehicles or, with equal vehicles, lower ttd); (2) computational metrics including CPU time (T) and the number of fitness evaluations (FE); (3) it references a formed space-saving metric \u03b4 (saving value) used in the SDVRLH2 algorithm to quantify the benefit of 2C-SP packing, though the exact formula is attributed to prior work and not re-derived in this paper. Overall, the core metrics are defined or clearly referenced and used in the experimental results."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results, including averages across 30 runs (e.g., Table 1 and Table 2 show Avg #v, Avg ttd, #FE, etc.), as well as best-of-30 results and cross-method comparisons. It also references statistical significance testing (Mann-Whitney U test). Hence aggregated statistics are provided. "
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics (CPU time) for each instance (column T) and provides averages across 30 runs. CPU time is discussed in seconds (e.g., 'T' values and statements such as 'less than 1% of the CPU time'), indicating timing statistics with units are reported."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper reports statistical testing (Mann-Whitney U test) to compare results. This is noted in Tables 1 and 2, where the Mann-Whitney U test is used to assess significance (significant differences marked at \u03b1 = 0.05 with underlined values) when comparing configurations and against state-of-the-art or alternative strategies. The experiments involve multiple runs (30 per instance), comparing metrics such as number of vehicles and total travel distance (ttd)."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports a significance level for statistical tests: Table 1 indicates the use of the Mann-Whitney U test and states that significant differences are determined at the significance level \u03b1 = 0.05 (0.05)."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper reports using the Mann-Whitney U test to compare parameter configurations and reports significance at \u03b1=0.05 for multiple pairwise comparisons across instances. However, there is no mention of applying any correction for multiple testing (e.g., Bonferroni, Holm, FDR) to adjust p-values or control family-wise error rate, so this constitutes multiple tests without correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

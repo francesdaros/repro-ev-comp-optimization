@@ -1,0 +1,170 @@
+{
+  "Just-in-time batch scheduling problem with two-dimensional bin packing constraints": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "University of Adelaide, Kuwait University"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Just-in-time batch scheduling problem with two-dimensional bin packing constraints' was not found in the GECCO 2017 Best Paper Award Winners or Nominations list provided."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Just-in-time batch scheduling problem with two-dimensional bin packing constraints' was not found in the list of Best Paper Award Winners or Nominations for GECCO 2017."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit pseudocode in Algorithm 1 (GroupFormation action of bin k) on page 6 and Algorithm 2 (GroupJoin action of item i) on page 7. These blocks detail the procedural steps of the proposed Agent-Based Heuristic (ABH)."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with a combinatorial optimization problem (combining 2D bin packing and just-in-time scheduling). It contains a detailed natural language description of the problem in the Introduction (Section 1). Specifically, it defines the problem components: items with width, height, due dates, and penalties; bins; the guillotine cutting constraints (non-overlap, containment); the relationship between packing and scheduling (completion times); and the objective function (minimizing weighted sum of earliness and tardiness). This textual description explains the logic and constraints of the optimization problem before mathematical modeling is introduced."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly presents mathematical formulations for the combinatorial optimization problem. Section 2.1 defines decision variables (e.g., $r_j$, $e_i$, $W_j$, $H_j$) with specific domains (Equations 1-17). Section 2.2 provides a formal Constraint Programming (CP) model with a defined objective function (Equation 18) and a system of constraints (Equations 19-37). Additionally, Section 3 defines a Linear Programming formulation, $WET(N)$, with an objective function (Equation 38) and constraints (Equations 39-41)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper specifies the hardware used for the experiments in Section 4 (Computational Results), stating: 'They are run on a personal computer with 4GB of RAM and a 3.06GHz Dual Core processor.' It also mentions the software environment (C# and IBM's ILOG Optimisation Studio's CP solver version 12.6.2). While the specific OS is not explicitly named, the hardware specifications (RAM and CPU) are documented."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper addresses a combinatorial optimization problem (Just-in-Time batch scheduling with bin packing) using constraint programming and agent-based heuristics. It does not involve machine learning or statistical modeling that requires a separate training dataset. The 'training' aspect mentioned in the text refers to parameter tuning (e.g., setting r=40 and rho=3) based on 'extensive experiments,' but no distinct training data split is documented or used for model training separate from the test instances. The instances are randomly generated for benchmarking."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper is a theoretical and computational study of a combinatorial optimization problem (heuristic evaluation), not a machine learning task involving model training. Therefore, the concepts of 'training' and 'testing' datasets in the ML sense do not apply. The authors generate a set of 1000 random benchmark instances to evaluate and compare the performance of two heuristics (CPH and ABH). They do not split these instances into separate tuning and testing sets; instead, they report aggregate statistics (mean performance ratios, runtimes) over the entire generated set or subgroups defined by size/class. The paper explicitly states these instances will serve as benchmark instances for future research."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper provides a link to the full set of test instances (benchmark data) in the 'Computational Results' section (Page 7). Specifically, it states: 'The full set of test instances is available at http://cs.adelaide.edu.au/~optlog/'."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares two distinct heuristic methods: a Constraint Programming Heuristic (CPH) using IBM CP Optimizer and an Agent-Based Heuristic (ABH). The computational results section explicitly compares the performance of these two methods (along with variations of CPH runtime) against each other on a set of 1000 randomly generated benchmark instances. The results show that CPH outperforms ABH on small instances while ABH outperforms CPH on larger instances, establishing them as baselines for comparison within the study."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not mention using any automated hyperparameter tuning tools (such as Optuna, SMAC, or irace). The authors state that the parameters for the Agent-Based Heuristic (ABH), specifically 'r' and 'rho', were set as a result of 'extensive experiments,' which implies a manual or ad-hoc experimental search rather than the use of a specific automated optimization algorithm. The Constraint Programming (CPH) approach uses the default settings/strategies of the IBM CP Optimizer solver without describing a tuning process for the solver's internal parameters."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper states that the parameters r and rho for the Agent-Based Heuristic (ABH) were set 'as a result of extensive experiments' and provides specific values used (r=40, rho=3). However, it does not document the ranges searched or the tuning process details (e.g., it does not list 'r was tested in range X-Y'). Additionally, the CPH solver runtime is tested at discrete points (10s, 30s) rather than tuned via a specified search space. Therefore, tuning was performed but the specific ranges searched are not specified."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that the parameters for the Agent-Based Heuristic (ABH), specifically r=40 and \u03c1=3, were 'set as a result of extensive experiments.' However, it does not specify the computational budget, number of configurations, or time limits used for this tuning process. It only describes the final values used and the rationale, without detailing the scope of the tuning runs themselves."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the final tuned hyperparameter values for the Agent-Based Heuristic (ABH) in Section 4 (Computational Results). It states: 'ABH is run with r = 40 and \u03c1 = 3. Both values are set as a result of extensive experiments.' The parameters 'r' (governing the width of the peak function in clustering) and '\u03c1' (number of items considered in GroupFormation) are defined earlier in Sections 3.1 and 3.2.1. While the CPH approach uses a fixed runtime (10 or 30 minutes) rather than tuned internal algorithmic hyperparameters, the explicit reporting of the tuned parameters for ABH satisfies the condition."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes the use of hyperparameter tuning. Specifically, in Section 4 (Computational Results), it states that for the Agent-Based Heuristic (ABH), the parameters 'r' and '\u03c1' were set to 40 and 3, respectively, 'as a result of extensive experiments'. This indicates that a tuning process was performed. However, the paper does not report any random seeds used for this tuning process or for the subsequent experimental runs on the benchmark instances."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports computational experiments on 1000 randomly generated instances using two heuristics (CPH and ABH). The 'Computational Results' section details the instance generation parameters (uniform distributions, etc.) and solver settings, but it does not specify any random seeds used for generating the instances or for the execution of the stochastic components of the algorithms. Therefore, while experiments were run, the seeds are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results from running the heuristics (CPH and ABH) on 1000 randomly generated instances. While the text specifies that '10 instances are generated' for each combination of parameters, and discusses statistical significance and confidence intervals (implying aggregation of results), it does not explicitly state that the algorithms were run multiple times (e.g., 30 independent runs) on each instance and averaged. In the context of comparing stochastic or approximate algorithms, the number of independent runs (replications) per instance is a specific parameter that is not explicitly reported in the provided text."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states that the parameters r and \u0007 for the ABH heuristic were 'set as a result of extensive experiments'. This indicates a manual tuning process based on preliminary informal experiments rather than an automated systematic search or optimization tool. Additionally, the CPH approach uses a 'preset runtime' and standard solver strategies from IBM CP Optimizer, which are also manually configured settings."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper clearly defines the evaluation metrics used in the computational results. In Section 4, the 'performance ratio' is explicitly defined as $z_H / z_{best}$, where $z_H$ is the objective function value for a specific heuristic and $z_{best}$ is the minimum objective value among the compared heuristics. Additionally, the primary objective function, the 'weighted sum of earliness-tardiness penalties', is formally defined in the Introduction (Page 2) as $\\sum_{i \\in N} (\\epsilon_i E_i + \\tau_i T_i)$, with earliness ($E_i$) and tardiness ($T_i$) also mathematically defined."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in Section 4 (Computational Results). Specifically, it presents the 'mean performance ratio' in Figure 4 and reports '95% confidence intervals of the mean runtime' in Figure 5. Additionally, the text discusses 'Analysis of variance tests' and 'statistical inferences' valid at a 5% significance level, confirming the use of aggregated statistical summaries across multiple runs (10 instances per configuration)."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports runtime statistics in seconds. Specifically, Section 4 (Computational Results) mentions the 'maximal mean runtime of 203 s of ABH'. Additionally, Figure 4.c-d plots the 'Mean runtime (s)' of ABH as a function of instance size and class, and Figure 5 displays '95% confidence intervals for the mean runtime (s) of ABH'. These are aggregated timing statistics with clear time units."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4 (Computational Results) that 'All statistical inferences are valid at a 5% significance level.' It further mentions using a 'paired statistical test' to support findings about runtime, 'Analysis of variance tests' (ANOVA) to show sensitivity to class and problem size, and a 'one-way analysis of variance' to confirm runtime insensitivity to due date distribution. Additionally, Figure 5 displays '95% confidence intervals' for mean runtime."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4 (Computational Results) that 'All statistical inferences are valid at a 5% significance level.' This corresponds to an alpha value of 0.05. Additionally, Figure 5 displays 95% confidence intervals."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper conducts multiple statistical analyses, including 'Analysis of variance tests' to check sensitivity to distribution, class, and problem size, and 'hypothesis test[s]' regarding runtime. It explicitly states that 'All statistical inferences are valid at a 5% significance level,' implying the use of standard alpha levels for these multiple tests. However, there is no mention of any multiple testing correction (such as Bonferroni, Holm, or Benjamini-Hochberg) being applied to adjust for the family-wise error rate or false discovery rate across these various comparisons."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['http://cs.adelaide.edu.au/~optlog/']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL (http://cs.adelaide.edu.au/~optlog/) is a personal or group webpage hosted on a university server. It is not a DOI, Zenodo DOI, or a link to a specific archival commit in a version-controlled repository like GitHub with a fixed hash. Therefore, it is not considered persistent."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The paper mentions that test instances are available at 'http://cs.adelaide.edu.au/~optlog/' (Footnote 1 on Page 7), but it does not provide a link to the algorithm code (CPH and ABH). The provided repository URL contains only unrelated PDF files (papers from 2018/2019) and no source code. Since the implementation code is not publicly available in the referenced or other accessible repositories, the value is N."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "The paper describes a theoretical and algorithmic contribution regarding a scheduling and bin-packing problem, providing mathematical formulations (CP and LP models) and heuristic algorithms (CPH and ABH). The instances used are randomly generated according to specific distributions described in the text, not real-world datasets requiring cleaning or complex preprocessing. While the paper mentions a URL for benchmark instances, the provided repository link contains only unrelated PDF papers and no code or data processing artifacts. Since the problem relies on synthetic data generation rather than real-world data processing, and no preprocessing code is provided or strictly required for the specific context of 'data preprocessing' typically associated with dirty data or external datasets, this is classified as NA."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper contains figures (Figure 1-5) and tables (Table 1) presenting computational results and problem illustrations. The text mentions that the code is implemented in C# and that the test instances are available at a specific URL (http://cs.adelaide.edu.au/~optlog/). However, the provided repository contains only PDF files of other research articles (related to evolutionary computation) and no C# source code or scripts for generating the specific figures and tables in this paper. Therefore, the analysis/visualization code is not available."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper presents experimental results in Section 4 using aggregated metrics such as mean performance ratios (zH/zbest) and mean runtimes in figures and text. The repository URL provided (http://cs.adelaide.edu.au/~optlog/) contains unrelated PDF files and does not provide the raw data files containing individual objective function values for the specific instances used in this study."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper provides detailed computational results in the form of objective function values (specifically performance ratios relative to the best-found solution) and runtime statistics in tables and figures (Section 4). However, no raw solution data (such as specific item-to-bin assignments, coordinates, or schedules) is included in the paper. The repository provided contains unrelated PDF files from other publications and does not contain the code or solution files for this specific paper. The test instances are mentioned to be available, but the solutions themselves are not provided."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper provides aggregated timing data (mean runtimes and confidence intervals) for the ABH heuristic and specifies time limits for CPH, but does not provide raw per-run timing files or individual instance runtimes. The repository provided contains only unrelated PDFs from other papers (2018 PPSN, AAAI 2019) and does not contain the data or code for this specific 2017 GECCO paper."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The repository URL provided (http://cs.adelaide.edu.au/~optlog/) contains only PDF files related to other publications (e.g., PPSN 2018, AAAI 2019) and does not contain the source code for the JIT with BP problem described in the paper. While the paper mentions that test instances are available at this URL, no code repository (e.g., C# source code, scripts, or data files) with documentation, setup instructions, or usage examples is provided. Therefore, there is no functional documentation to run the code."
+      },
+      "functional_consistency": {
+        "value": "N",
+        "disambiguation": "The paper mentions that the full set of test instances is available at 'http://cs.adelaide.edu.au/~optlog/'. However, the repository contents provided at this URL contain only PDF files of other unrelated papers (e.g., PPSN 2018, AAAI 2019) and do not contain the benchmark instances or any source code for the CPH or ABH algorithms described in the paper. Therefore, the artifacts are inconsistent with the paper's claim of providing data/code at that location."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The paper describes two heuristics (CPH and ABH) implemented in C# and mentions that the benchmark instances are available at a specific URL. The provided repository URL is a general directory page containing unrelated PDFs, with no source code (C# files), data generation scripts, or the specific benchmark instance files mentioned in the text. Therefore, the artifacts are insufficient for reproduction."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "The repository at /workspace/cloned_repo (mirrored at /workspace/data) contains only 7 PDF files, none of which are related to the paper 'Just-in-time batch scheduling problem with two-dimensional bin packing constraints'. The PDFs are: 2018ppsn-heavytailed.pdf, AAAI2019-SAT.pdf, 2018ppsn-emowecs.pdf, PPSN18-MOKP.pdf, AAAI19-Pareto.pdf, PPSN18-EXPKP.pdf, and 2018ppsn-init.pdf. There is no executable code (no Python, C#, or any other source files), no data files, no requirements.txt, no README, and no build configuration. The paper mentions CPH and ABH implemented in C# using IBM ILOG CP Optimizer and CPLEX, but no code artifacts were provided in the repository. Therefore, the artifacts cannot be executed because no executable code exists - this is a 'Not Applicable' (NA) case."
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "The paper references a URL (http://cs.adelaide.edu.au/~optlog/) where the full set of test instances is available, but the repository content provided for analysis contains only unrelated PDF files (from other conferences/years) and no source code, scripts, or specific artifacts for the 'Just-in-time batch scheduling problem' described in the paper. Without access to the C# implementations or the specific benchmark instance files described in the text, the reusability of the artifacts cannot be assessed, and no code artifacts are effectively provided in the analyzed repository."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper presents computational results for two heuristics (CPH and ABH) but does not provide the source code required to reproduce them. The repository URL provided in the paper (http://cs.adelaide.edu.au/~optlog/) contains unrelated PDF files (from other papers like PPSN 2018, AAAI 2019) and does not contain the C# implementation or the specific benchmark instance generation scripts for this JIT with BP problem. While the data generation parameters are described in the text, the actual implementation of the constraint programming models and the agent-based heuristic logic is missing."
+      }
+    }
+  }
+}

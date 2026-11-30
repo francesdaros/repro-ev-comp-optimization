@@ -1,0 +1,170 @@
+{
+  "Fitness landscape analysis around the optimum in computational protein design": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "LISBP, Universit\u00e9 de Toulouse, CNRS, INRA, INSA; MIAT, Universit\u00e9 de Toulouse, INRA; Universit\u00e9 du Littoral C\u00f4te d\u2019Opale"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Fitness landscape analysis around the optimum in computational protein design' was not found in the list of Best Paper Winners or Nominees provided for GECCO 2018. The provided list includes papers from tracks such as CS, DETA, THEORY, GECH, ECOM, EML, EMO, ENUM, GA, GP, and RWA, but does not contain this specific title."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Fitness landscape analysis around the optimum in computational protein design' was not found in the list of Best Paper Award winners for GECCO 2018. The official list includes papers by Adam Gaier, Vanessa Volz, Francisco Chicano, Grant Dick, Ke Shang, Kouhei Nishida, Wenxiang Chen, Thomas Helmuth, and Duc Le, but does not list the target paper."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper utilizes and describes several algorithms, specifically the ToulBar2 solver (using a Branch and Bound algorithm) and Simulated Annealing, to solve the Computational Protein Design (CPD) problem and perform fitness landscape analysis. However, the paper does not contain any formal pseudocode blocks, algorithm environments (e.g., 'Algorithm 1'), or step-by-step procedural listings. The algorithms are described in the text (e.g., in Section 3.1 and 3.3) and their implementation options are listed, but no visual representation of the code logic is provided."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with Computational Protein Design (CPD), which is explicitly stated to be an NP-hard combinatorial optimization problem. Section 1 (Introduction) and Section 3.2 (CPD modeling) provide natural language descriptions of the problem: finding the combination of rotamers at designable positions that minimizes the energy of the protein, given a fixed backbone and pairwise decomposable energy function."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly models the Computational Protein Design (CPD) problem using a formal mathematical framework. Specifically, in Section 3.2 'CPD modeling', it defines the energy function as a sum of constant, unary, and pairwise terms: E(c) = Et + \u03a3 E(ir) + \u03a3 E(ir, js). It further formalizes the problem by defining the Cost Function Network (CFN) structure in Definition 3.1, specifying variables, domains, cost functions, and the objective to find the minimum cost assignment (minimizing energy). This constitutes a mathematical formulation of the combinatorial optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper documents the software used for the experiments (ToulBar2, Rosetta, PyRosetta) and mentions in the Acknowledgments that the work relied on the HPC resources of the Computing Center of Region Midi-Pyr\u00e9n\u00e9es (CALMIP). However, it does not specify the exact hardware configurations (such as CPU models, GPU models, or RAM amounts) or the operating system used for running the specific experiments described."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "The paper performs a fitness landscape analysis on two specific Computational Protein Design (CPD) instances (2ckx and 2gkt). It uses exact optimization (CFN/ToulBar2) to find the global optimum and enumerate the neighborhood, and runs simulated annealing to test performance. There is no machine learning model training involved, and no separate training dataset is documented or used, as the study is a descriptive analysis of the structure of the search space for these fixed problems rather than a predictive modeling task."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper is a fitness landscape analysis of two specific Computational Protein Design instances (2ckx and 2gkt). The 'experiments' involve using an exact solver to find the global optimum and enumerate all solutions within a specific energy range of that optimum, followed by statistical analysis of these solutions (e.g., counting local minima, analyzing basins of attraction). There is no machine learning model training involved, and therefore no separation of data into training and testing/validation sets. The instances themselves are fixed benchmarks, not a dataset split for model evaluation."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper describes experimental results based on specific protein instances (PDB IDs 2ckx and 2gkt) and uses existing open-source tools (ToulBar2, Rosetta, PyRosetta) with standard parameter settings described in the Methods section. While the paper does not provide links to supplementary data files or a code repository containing the generated scripts or results, the methodology is fully described with specific command-line options and software versions, making the experiments reproducible with publicly available tools."
+      },
+      "baselines_documented": {
+        "value": "N",
+        "disambiguation": "The paper performs experiments by running the simulated annealing algorithm (implemented in Rosetta) on two protein instances (2ckx and 2gkt) and comparing their performance (finding the GMEC or not). However, the paper does not compare this method against other baseline algorithms (e.g., genetic algorithms, other local search methods, or other energy functions) to evaluate the relative performance of the search algorithms themselves. Instead, the paper uses the known behavior of the simulated annealing method (from the literature and their own runs) to motivate the fitness landscape analysis. The 'comparison' made is between the fitness landscape characteristics of the two different problem instances, not a comparison of competing baseline methods for solving the optimization problem. Therefore, while experiments were run, no baseline methods for comparison are documented in the sense of benchmarking different algorithms against each other."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not involve hyperparameter tuning. The study uses an exact optimization method (ToulBar2) to find the global optimum, and the 'parameters' mentioned (such as the enumeration radius of 2 kcal/mol or specific command-line flags for the solver) are fixed experimental settings used for data generation and analysis, not hyperparameters of a learning algorithm that were optimized."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on fitness landscape analysis using exact optimization methods (ToulBar2) to enumerate solutions. It compares these against a simulated annealing run using the default Rosetta implementation. The paper does not perform a hyperparameter tuning study or search for optimal algorithm parameters; therefore, no parameter ranges or search spaces for tuning are documented."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on the analysis of fitness landscapes using exact optimization methods (Cost Function Networks/ToulBar2) and exhaustive enumeration. The metaheuristic used for comparison (Simulated Annealing in Rosetta) was run with fixed parameters (1,000 trajectories) to reproduce previous results, and no hyperparameter tuning process (e.g., searching for optimal cooling rates or iteration counts via cross-validation or grid search) was performed or described. Therefore, there is no tuning budget to document."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the final parameters (command line options) used for the ToulBar2 solver to compute the optima and perform enumerations in Section 3.3 ('Models preparation'). It lists specific flags such as '-dee: -O=-3 -B=1 -A -s --cpd --scpbranch' for optimization and '-dee: -A -s -hbfs: --cpd --scpbranch --bestconf -a -ub=threshold' for enumeration. Although these are solver configuration parameters rather than traditional ML hyperparameters, they represent the final tuned settings used for the exact optimization experiments described."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper reports performing 1,000 trajectories of simulated annealing (a stochastic metaheuristic) to analyze the fitness landscape (Section 2 and Section 3.3). However, the text does not specify any random seeds used for these stochastic runs, nor does it mention seeds for the deterministic CFN solver (Toulbar2) in a context implying stochastic variation. Since the stochastic component (simulated annealing) was executed but the seed was not reported, the value is N."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments involving 1,000 simulated annealing trajectories for each of two protein instances (2ckx and 2gkt) using the Rosetta software. However, the Methods section (Section 3.3) does not specify any random seeds used for these stochastic runs. While the exact solvers (ToulBar2) are deterministic, the metaheuristic runs rely on randomness, and no seed values or ranges are provided to reproduce these specific experimental outcomes."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the number of experimental repetitions in the Results and Methods sections. Specifically, Section 2 mentions 'we ran 1, 000 trajectories of simulated annealing on both instances', and Section 3.3 confirms 'For each instance, 1, 000 simulated annealing trajectories were performed'. Additionally, a previous study referenced is noted to have used '1000 trajectories' and '1 million trajectories'."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The parameters for the computational experiments were set manually based on standard practices and prior literature. Specifically, the paper states that the structures were relaxed using 'PyRosetta, using the energy function beta_nov16' and the Dunbrack rotamer library, which are standard/default configurations in the field. The Toulbar2 solver options were explicitly listed in the text (e.g., '-dee: -O=-3 -B=1 -A -s --cpd --scpbranch') without mention of any automated tuning process, hyperparameter optimization framework, or grid/random search. The enumeration radius (2 kcal/mol) was also chosen as a fixed threshold for analysis rather than being tuned to optimize a specific performance metric."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper provides detailed definitions for the fitness landscape metrics used in Section 3.4 (Fitness landscape analysis). It formally defines the fitness landscape triplet, the Density Of States (DOS), Fitness Distance Correlation (FDC), Evolvability metrics (such as the number of improving neighbors $n^+(x)$ and Fitness Cloud concepts), Ruggedness metrics (including the autocorrelation function $\\rho(s)$ and autocorrelation length $\\ell$ with specific formulas), and Local Optima Network (LON) metrics (defining edge weights $w_{ij}$, node strength $s_i$, distance $d_{ij}$, and weighted clustering coefficient)."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics derived from exhaustive enumerations and multiple experimental runs. Specifically, it provides mean values for the distance to the optimal sequence (e.g., 'mean distance... of 6'), average node strengths in the local optima network ('on average 0.142 for 2gkt, and 0.093 for 2ckx'), average path lengths, and weighted clustering coefficients. Additionally, the results of 1,000 simulated annealing trajectories are summarized by counts (e.g., 'find the GMEC 24 times') and derived features of the resulting sample of solutions."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports extensive results from computational experiments, including the enumeration of solutions using the ToulBar2 solver and the execution of 1,000 simulated annealing trajectories using Rosetta. It reports metrics such as the number of local optima, basin sizes, fitness distance correlations, and success rates. However, it does not report the execution time or runtime (in seconds, minutes, etc.) for these computations. There are no tables or text sections providing mean/median execution times or computational cost comparisons in terms of time units."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper performs a comprehensive fitness landscape analysis comparing two CPD instances (2ckx and 2gkt). It uses various statistical metrics such as R-squared values, correlation coefficients, autocorrelation lengths, and network properties (clustering coefficient, path length). However, it does not employ formal statistical hypothesis tests (e.g., t-tests, Wilcoxon, ANOVA) or report p-values to validate the significance of the differences observed between the two instances. The comparisons are based on descriptive statistics and visual inspection of plots/distributions rather than inferential statistical testing."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper does not employ inferential statistical tests (such as t-tests, ANOVA, or chi-squared tests) to compare means or distributions with a specific null hypothesis. While it calculates descriptive statistics like the coefficient of determination (R\u00b2), linear correlation coefficients, and autocorrelation lengths to characterize the fitness landscapes, it does not report p-values or specify a significance level (alpha) to determine statistical significance. The analysis relies on deterministic exhaustive enumeration and descriptive comparisons rather than hypothesis testing."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper presents a deterministic fitness landscape analysis comparing two specific instances (2ckx and 2gkt) of a computational protein design problem. The analysis involves enumerating all solutions within a defined energy range and computing descriptive statistical metrics (e.g., correlation coefficients, local optima counts, basin sizes). There are no hypothesis tests, p-values, or multiple pairwise statistical comparisons performed that would necessitate a multiple testing correction. The differences reported are based on structural and algorithmic properties of the search spaces rather than inferential statistics on samples requiring correction for family-wise error or FDR."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

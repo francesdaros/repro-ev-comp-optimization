@@ -1,0 +1,170 @@
+{
+  "Parameter-less late acceptance hill-climbing": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Queen Mary University of London; Universidade do Algarve"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "GECCO 2017 Best Paper Nominations page: no entry matches the paper title 'Parameter-less late acceptance hill-climbing' among the Best Paper Nominees. The nominations list tracks (ECOM, EM L, EMO, ACO-SI, GA, RWA, GECH, CS, GP, ENUM, etc.) and their respective nominated papers; a search of the page did not reveal this title or an exact match."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2017 Best Paper Awards winners or nominations lists. The page lists Best Paper Award Winners and Best Paper Award Nominations, but the paper titled \"Parameter-less late acceptance hill-climbing\" does not appear."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper reproduces explicit pseudocode blocks for LAHC (Algorithm 1) and the seeded variant pLAHC-s (Algorithm 2) with step-by-step instructions. It also notes supplementary C++ code and a GitHub repository for implementation."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with combinatorial optimization problems (notably the Travelling Salesman Problem and exam timetabling). It uses natural language to describe the objective as a minimization of a cost function C(s) and discusses acceptance of solutions based on improving or non-worsening moves, which constitutes a natural language description of the optimization problem domain."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper treats a combinatorial optimization problem (TSP) via a formal cost-based objective: minimize a cost function C(s) for a solution s, and it uses comparisons of current and past costs (e.g., C(s), C(s*), fv) within the Late Acceptance Hill-Climbing framework. The algorithm is presented with explicit equations/inequalities (e.g., acceptance rules, idle iterations, and the use of C(s) values; it also references a probabilistic acceptance form in SA, P = exp((C \u2212 C*)/T)) and provides pseudocode (Algorithm 1). While a full problem-specific mathematical model (e.g., the explicit sum-of-distance formula for TSP) is not displayed, the objective and constraint-free cost-based formulation are clearly defined and used throughout."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "Experiments were run and results reported, but the paper does not provide hardware/OS details (e.g., CPU, RAM, operating system, hardware platform, or cluster configuration). It mentions using a C++ implementation and TSPLIB benchmarks, but no specifics about the machines used."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper evaluates LAHC and the parameter-less versions on a set of TSPLIB benchmark instances (e.g., rat783, u1060, etc.) with multiple independent runs. There is no separate training (or tuning) dataset described; there is no train/test split. The history-length parameter is eliminated via an automated restart strategy, not via training on a distinct dataset."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper conducts computational experiments on standard TSPLIB benchmark instances (e.g., rat783, u1060, fl1400, u1817, etc.) with multiple runs. There is no separate training vs testing split or validation dataset; the study evaluates the algorithm directly on fixed benchmark instances without training a model or tuning on a held-out set."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that the C++ source code for LAHC, pLAHC, and pLAHC-s is submitted as supplementary material and also provides a GitHub link (https://github.com/mbazargani/pLAHC) for access to the code and input files necessary to replicate the experiments."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents baseline comparisons: it presents results for LAHC with fixed history lengths (Lh = 1, 5000, 50000) across several TSP instances and uses these as baselines against which the parameter-less (pLAHC) and seeded (pLAHC-s) variants are evaluated. It also discusses external baselines (SA, TA, GDA) from Burke & Bykov, cited as prior comparison references, though the experiments in this paper primarily compare different LAHC configurations rather than unrelated algorithms."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper introduces an automated parameter-less strategy for LAHC (exponentially increasing history length with restarts and optional seeding) to eliminate manual tuning of the history length; no external hyperparameter-tuning tool (e.g., irace, SMAC, Optuna) is used or mentioned."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents hyperparameter ranges for the LAHC history length parameter (Lh). In the experiments with LAHC alone, they test Lh values of 1, 5000, and 50000, and provide results (Tables 1\u20133) for these discrete options. They also describe an automated restart scheme where Lh doubles on each restart, i.e., a defined growth schedule. Additionally, the parameter-less variants (pLAHC and pLAHC-s) are discussed as ways to remove manual tuning, but the paper still states the ranges used or explored (and how they are expanded), thereby documenting the ranges in the tuning process."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents tuning budget explicitly. It specifies per-run budgets and stopping criteria for LAHC: the run halts when idle iterations reach 2% of total iterations and, to avoid premature termination, at least 100,000 iterations are performed per LAHC run. It also reports, across 100 independent runs, the number of iterations needed to reach target solution qualities (Table 2/3) and the overhead factors for the parameter-less variants (Tables 3/4). The entire experimental setup is described in terms of iteration budgets and restart strategies (history length doubling), i.e., budgets are clearly documented."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "The paper presents a parameter-less LAHC (pLAHC) and variants, explicitly aiming to remove the need for tuning hyperparameters. It does not list final tuned hyperparameter values. While it specifies algorithmic defaults used in experiments (e.g., initial history length Lh=1, history-length doubling factor of 2, idle-iteration threshold, etc.), these are part of the proposed parameter-less framework rather than final tuned configurations to be reported as a result."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper proposes a parameter-less LAHC (pLAHC) to eliminate the need to set the history length, i.e., no hyperparameter tuning is performed. Consequently, it does not report any random seed for tuning. While the experiments use random initialization and multiple runs (100 independent runs) and provide code for replication, the manuscript does not disclose a seed value for the tuning process."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports performing 100 independent runs for several TSP instances and states that initial solutions are generated randomly, but it does not provide any specific random seed values or a seeds list in the main text or supplementary materials."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that LAHC (and its parameter-less variants) are run for 100 independent trials per instance and that results are averaged across these runs (e.g., \u201crun for 100 independent times\u201d / \u201caveraged over the 100 independent runs\u201d)."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper explicitly aims to remove the single LAHC parameter (history length Lh) by introducing an automated restart strategy that doubles Lh on each restart (parameter-less LAHC, pLAHC). A seeded variant (pLAHC-s) further automates restarts with information from previous runs. Thus, the parameter is determined automatically rather than set manually, with no per-instance manual tuning of Lh."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines and uses evaluation metrics: the primary metric is the cost function value C(s) (the objective to minimize, i.e., the TSP tour length), described in the methodology as the cost of a solution and used to decide acceptance/rejection of candidates. It reports results with Cost (best C(s) achieved), Iterations (number of LAHC iterations), and Idle iterations (Iidle, non-improving steps). It also defines an overhead factor OF as the ratio of runtimes/iterations between methods, and uses target qualities Cx (the quality achieved by LAHC with fixed history lengths) for comparison. While an explicit closed-form formula for the TSP cost is not spelled out (as is standard in TSP literature), the metrics are clearly defined and consistently employed throughout the experiments."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics across multiple runs. Specifically, experiments are conducted with 100 independent runs for each instance and results are averaged (e.g., \u201cThe results are averaged over the 100 runs\u201d in relation to Table 2; Tables 3 and 4 also present results averaged over 100 independent runs). The distribution analyses (e.g., figures describing the distribution of required history lengths across 100 runs) and the reported overhead factors are likewise based on aggregated data from multiple runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results using iterations and cost values, and overhead factors, but does not provide runtime measurements in time units (seconds/minutes/hours) or aggregated timing statistics."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper presents computational experiments comparing LAHC variants (pLAHC, pLAHC-s) using TSPLIB TSP instances and reports averages over 100 independent runs, along with tables/figures (costs, iterations, overhead factors). There is no mention of any statistical hypothesis tests or p-values (e.g., t-tests, Wilcoxon, ANOVA) to assess significance."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No statistical significance tests are reported in the paper. Results are presented as averages over 100 independent runs and comparisons are based on observed costs/iterations rather than p-values, alpha levels, or confidence intervals."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform statistical hypothesis testing or report p-values requiring multiple testing corrections. It provides averaged results over multiple runs (e.g., 100 independent runs) and comparisons between LAHC variants, but there is no mention of statistical significance tests or corrections such as Bonferroni, Holm, or FDR."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "Repository URLs found but not accessible: [{'url': 'htps://github.com/mbazargani/pLAHC', 'error': \"No connection adapters were found for 'htps://github.com/mbazargani/pLAHC'\"}]"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "Efficient Hill Climber for Constrained Pseudo-Boolean Optimization Problems": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Francisco Chicano \u2014 University of M\u00e1laga (Andaluc\u00eda Tech), Spain; Darrell Whitley \u2014 Colorado State University, Fort Collins, CO, USA; Renato Tin\u00f3s \u2014 University of S\u00e3o Paulo, Ribeir\u00e3o Preto, SP, Brazil."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2016 Best Paper Nominations list. I scanned the Best Paper Nominations page, which shows nominations across GP, GA, CS, EM, RW, ECOM, SBSE, THEORY, DET, and related tracks; the title \"Efficient Hill Climber for Constrained Pseudo-Boolean Optimization Problems\" does not appear among the listed nominations."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2016 Best Paper Awards page. The listed winners were: ACO-SI + CO + THEORY, DETA + PES + SBSE, EMO, GP, ECOM, RWA, CS, GA, EML. The paper \u201cEfficient Hill Climber for Constrained Pseudo-Boolean Optimization Problems\u201d is not present in this awards list."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit pseudocode blocks for the hill climbing method: Algorithm 1 Hill Climber and its subroutines Algorithm 2 (Procedure exploreFeasibleRegion) and Algorithm 3 (Procedure exploreUnfeasibleRegion), with inputs, loops, conditionals, and moves. These are presented as structured pseudo-code rather than prose, indicating explicit algorithmic descriptions."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides a natural-language description of the combinatorial optimization problem. It discusses constrained multi-objective pseudo-Boolean optimization, defining the objective as a vector function f: B^n -> R^d to maximize, with constraints g(x) >= 0 (g: B^n -> R^b), feasibility X_g, Pareto optimality PF, and local optima in the constrained setting. It also introduces vector Mk landscapes, co-occurrence graphs, and uses the knapsack example to illustrate constraints. This constitutes a clear natural-language description of the combinatorial optimization problem studied."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides formal mathematical formulations for the optimization problem. It defines vector Mk landscapes as multi-objective pseudo-Boolean functions, with objective f: B^n \u2192 R^d and constraint g: B^n \u2192 R^b expressed as g(x) \u2265 0. It specifies the feasible set X_g = {x \u2208 B^n | g(x) \u2265 0}, dominance relations and Pareto front PF, and local optima within neighborhoods. It introduces subfunctions f_i^(l) and their aggregation, the co-occurrence graph, and the move-based scores S(f)_v(x) = f(x \u2295 v) \u2212 f(x) and S(g)_v(x) for constraints. It also includes definitions and propositions about move interactions, and proves results (e.g., time per move, feasibility via g and Score updates). This evidence indicates explicit mathematical formulations of a constrained multi-objective combinatorial optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The Experimental Results section specifies the hardware and OS: Intel Core 2 Quad CPU (Q9400) @ 2.7 GHz, 3 GB RAM, Ubuntu 14.04 LTS, single-core usage; Java 1.6; and a public GitHub repository with the code."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper conducts experiments using randomly generated MNK landscape benchmark instances (with various N, d, b, r) and reports results over multiple independent runs. There is no mention of a separate training or tuning dataset distinct from a testing/validation dataset, nor dataset splits or cross-validation. Therefore, no separate training data is documented."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The experiments use a constrained MNK landscape benchmark (synthetic/randomly generated instances) and evaluate performance across multiple runs. There is no mention of a separate testing/validation dataset distinct from a training/tuning set; no train/test split is described."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that the source code is publicly available on GitHub and provides a link (https://github.com/jfrchicanog/EfficientHillClimbers), enabling access to artifacts such as code."
+      },
+      "baselines_documented": {
+        "value": "N",
+        "disambiguation": "The paper introduces and evaluates a constrained hill climber and reports results for its own method, but it does not document or compare against baseline/reference algorithms in experiments. Background cites prior baselines from related work, but there is no head-to-head comparison or results table with competing methods."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "No automated hyperparameter tuning tool is mentioned. The authors perform a manual parameter study (varying radius r, problem size N, number of constraints b, and objectives d) and implement a simple Multi-Start Hill Climber, with no use of tools like irace, SMAC, or Optuna for automatic hyperparameter optimization."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the experiment parameter ranges: r in {1,2,3}, d in {1,2}, b in {1,2}, N from 10,000 to 100,000, K=3 (thus k=4), and subfunction codomain ranges [-49,50] or [-50,49]. It also mentions using random weight vectors w for the search. These documented ranges constitute the hyperparameter search spaces used in the experiments."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents a tuning budget via a fixed time limit for experiments: each run is performed for a time limit of 1 minute, with 30 independent runs per configuration. They also report initialization time and time per move, indicating explicit budgeting of computational effort during tuning."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports tuning results for the exploration radius r of the Hamming ball. In the experiments (Section 5.2, Figures 5\u20136), they compare r = 1, 2, 3 and conclude that r = 2 is optimal for the constrained MNK-landscape instances used, providing a final tuned parameter value (r = 2) for those experiments. Other parameters (e.g., the weight vector w) are not tuned in the reported results."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper does not report a random seed used for hyperparameter tuning. It describes experiments with randomized problem instances and multiple runs, but no seed is provided for the tuning process. It mentions a public Github with code, but no seed value is listed."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports 30 independent runs and a randomized initialization, but it does not provide any random seeds, seed ranges, or a seed list for the final evaluation runs. There is no reproducibility section or supplementary material detailing seeds. The GitHub link is mentioned, but seeds are not specified in the text."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The Experimental Results section states that 30 independent runs were performed per configuration (\"We performed 30 independent runs of the algorithm for each configuration, and the results are the average of these 30 runs.\")."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper designs and uses configurable parameters (e.g., exploration radius r, the high-level weight vector w, and the multi-start hill climber setup). There is no mention of automated hyperparameter tuning tools (e.g., irace, SMAC, grid search, Bayesian optimization). The experiments vary r manually (r=1,2,3) and rely on a randomly generated or externally supplied weight vector w, indicating manual parameter setting rather than automated tuning."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines and uses several evaluation metrics in the experiments. It explicitly describes how time is measured: the average time per move is computed as the total run time divided by the number of moves after an initialization phase. It reports the average quality of the best found solution across multiple runs. It uses 50%-empirical attainment surfaces (50%-EAS) to compare multiobjective fronts and provides a brief definition of 50%-EAS. It also reports feasibility-related metrics such as the fraction of unfeasible solutions in problem instances. Additionally, the paper provides formal definitions (e.g., Pareto optimality, Score, feasibility) that underlie these metrics. Therefore metrics are defined or clearly described."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics (means) over multiple runs. In the Experimental Results section they state that they performed 30 independent runs per configuration and that the results are the average of these runs. They report metrics such as average time per move and average quality of the best solution, and use 50%-empirical attainment surfaces averaged over runs, indicating the use of aggregated statistics (mean)."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports runtime statistics with units: average time per move in microseconds across varying problem sizes (N), radii (r), objectives (d), and constraints (b), and initialization time in milliseconds (e.g., 138\u20136308 ms). The results are averaged over 30 runs and discussed alongside figures (e.g., Fig. 3\u20134), satisfying aggregated timing statistics reporting."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results based on 30 independent runs and presents averages and graphs (runtime per move, solution quality, 50%-Empirical Attainment Surfaces) but does not perform or report any statistical significance tests (no p-values, t-tests, Wilcoxon, ANOVA, or confidence intervals reported)."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No significance level (alpha) is reported. The paper presents empirical results (runtime, solution quality over multiple runs, 50%-EAS, etc.) but does not perform statistical hypothesis testing or report p-values, confidence levels, or an alpha threshold."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper does not report statistical hypothesis tests requiring multiple testing corrections (e.g., Bonferroni, Holm, FDR). It presents optimization algorithm results based on averages over multiple runs and empirical attainment surfaces, but no p-values or formal statistical tests that would necessitate multiple testing corrections are described."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/jfrchicanog/EfficientHillClimbers']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The URL points to a GitHub repository main page (https://github.com/jfrchicanog/EfficientHillClimbers) rather than a DOI or a specific commit URL. A generic GitHub repo page is not a persistent archival artifact; commit-specific URLs or DOIs would be considered persistent."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "Publicly available code found at https://github.com/jfrchicanog/EfficientHillClimbers. The paper (Efficient Hill Climber for Constrained Pseudo-Boolean Optimization Problems, GECCO 2016) states that the source code is publicly available on GitHub. The repository contains the hill climber implementations described in the paper, including RBallEfficientHillClimber and related constrained/multi-objective variants, as well as supporting components (e.g., NK landscape related classes, partition/crossover utilities, and hill-climber scaffolding) corroborating that the algorithm code is accessible publicly."
+      },
+      "pre_post_processing_code": {
+        "value": "Y",
+        "disambiguation": "The repository includes extensive data preparation and result handling code used by the paper's experiments. Notable preprocessing-related components and artifacts present: \n- NK/NMK landscape generation and configuration: NKLandscapes, MNKLandscape, NKLandscapeConfigurator, NKLandscapesCircularDynProg components, NKLandscapesTinosReader (parses NK format data to build problem instances), SumOfEmbeddedLandscapes (composes multiple embedded landscapes), and NKLandscapes-related builders that transform problem specifications into Mk landscapes.\n- Problem embedding and subfunction handling: EmbeddedLandscape, EmbeddedLandscapeConfigurator, PartitionCrossover utilities, and vector/Mk landscape translators (VectorMKLandscape, VectorMKSubfunctionTranslator) that organize and prepare data structures for optimization and evaluation.\n- Data loading/generation utilities for experiments: Driver, Experiments classes, MAXSATWriter, NKLandscapeConfigurator, NKLandscapes, NKLandscapesCircularDynProg, NKLandscapesCircularDynProgBigDecimal, etc., which construct and load problem instances (preprocessing before running hill climbers).\n- Parsers and problem loaders: NKLandscapesTinosReader, NKLandscapesAbstractReader and related parsing utilities, as well as various parsers for PX-related experiments.\n- Post-processing/analysis scaffolding: Pareto non-dominated archive utilities, AveragedSample, PBSolutionDigest, result writers, and modules for exporting/printing experiment results (PartitionCrossoverParser, PX test parsers, and various Experiment classes).\nIn short, the codebase provides end-to-end support for transforming raw problem specifications into the formats used by the experiments and for post-processing/printing results, i.e., explicit pre/post-processing code is available."
+      },
+      "analysis_code": {
+        "value": "Y",
+        "disambiguation": "Yes. The repository linked in the paper includes code that facilitates generating tables/LaTeX output (e.g., PartitionCrossoverResultsIntoLaTeX.java under neo.landscape.theory.apps.pseudoboolean.util). This class reads results and prints LaTeX-formatted tables, which corresponds to the paper's figures/tables generation workflow. Additionally, the repo contains extensive experiment code that produces data used for figures (runtime, solution quality, 50%-EAS), indicating artifacts to reproduce figures/tables beyond just the solver code. The paper itself even notes that the code is publicly available on GitHub. Therefore, code to generate figures/tables is available."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated results (e.g., average best solution quality, 50%-attainment surfaces, and runtime per move) across multiple runs, not per-run or per-instance raw objective values. The repository appears to contain code and problem instances but no artifacts containing raw per-run objective values."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "No raw per-instance solution data is present in the artifacts. The repository contains code, experiment setups, and instance lists related to the Efficient Hill Climber paper, but there is no stored raw solution data (e.g., explicit solution vectors or best-found solutions for each instance) provided with the paper. Some components expect/produce results files or summaries, but raw solution artifacts are not included in the available files."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper reports timing data only in aggregated form: (i) an average time per move across runs and configurations, (ii) initialization times per problem instance, and (iii) 30 independent runs averaged. There is no per-run timing file, nor raw per-instance runtimes or artifacts provided in the paper text or supplementary materials. Therefore, only aggregated timing data is available, not raw per-run measurements."
+      },
+      "functional_documentation": {
+        "value": "Y",
+        "disambiguation": "The repository contains a Maven-based Java project (pom.xml) and a README that describes how to build and run the code (including the jar name EfficientHillClimbers-0.18-LONSUPGRADE.jar) and provides example command lines for running experiments. Dependency information is declared in pom.xml, and the repo includes a build workflow and tests, indicating sufficient documentation to set up and execute the code."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "The repository includes Java implementations and datasets that align with the paper's methodology. Key consistencies include:\n- Vector Mk landscapes and co-occurrence graphs: NKLandscapes, MNKLandscape, NKModel handling, and associated translators/utilities are present, enabling Mk-landscape-style decomposition.\n- Moves in a Hamming ball and constant-time score updates: The codebase contains various Hill Climber implementations (e.g., RBallEfficientHillClimber, RBallEfficientHillClimberForInstanceOf, MultiobjectiveHammingBallHillClimber) and supporting move stores (ArrayBasedMovesStore, MemoryEfficientEntryRBallPBMove, etc.) that reflect the focus on constant-time (unconstrained) or linear-time per-move updates when constraints are present as described in the paper.\n- Constraint handling for multi-objective constrained pseudo-Boolean problems: ConstrainedMNKLandscape, MultiObjectiveConstrainedSelector, and related constrained hill-climbing components are implemented, capturing the paper\u2019s discussion of feasibility, g(x), S(g), and w-feasibility concepts.\n- Multi-objective extension and high-level integration: The repository includes multi-objective hill climbers (MultiobjectiveHammingBallHillClimber, MultiobjectiveHillClimberSnapshot/ForInstanceOf) and integration points with high-level search strategies, consistent with the paper\u2019s multi-objective MK landscapes approach.\n- Experimental setup with MNK landscapes: The project contains MNK/NK landscape classes and supporting configurators (MNKLandscapeConfigurator, NKLandscapeConfigurator), along with datasets and benchmarks resembling the paper\u2019s experimental milieu.\n- Additional artifacts (PX/DPX, partition crossover, etc.) reflect broader scope in the repository, but do not contradict the core methodology described in the paper.\nOverall, artifacts match the paper\u2019s scope and claims about efficient hill climbing for constrained pseudo-Boolean optimization, including representation (Mk landscapes), neighborhood structure, constraint handling, and multi-objective optimization."
+      },
+      "functional_completeness": {
+        "value": "Y",
+        "disambiguation": "The repository contains complete artifacts to reproduce the paper\u2019s results. It includes:\n- Implementation of the constrained hill climber (e.g., MultiObjectiveConstrainedHammingBallHillClimber and related components) for multi-objective constrained pseudo-Boolean problems, as described in the paper.\n- Problem generation and data support for MK landscapes (NKLandscapes, MNKLandscape, ConstrainedMNKLandscape) with configuration utilities (NKLandscapeConfigurator, MAXSATConfigurator) and embedding structures.\n- Benchmark data sources and problem instances (MNK/NK variants and MAX-SAT datasets) for experiments.\n- Build and execution infrastructure (Maven pom.xml, driver/experiment classes, supporting utilities) enabling reproduction of experiments.\n- Supporting utilities for Pareto handling, data structures, and solution representations (PBSolution, etc.).\nOverall, the artifacts cover code, data, and configuration required to reproduce the constrained hill-climbing experiments reported in the 2016 GECCO paper."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "I analyzed the repository in /workspace/cloned_repo and attempted to run the code to verify executability. The environment lacks Maven (mvn is not installed), as shown by mvn -v returning 'mvn: not found'. The repository contains Java source files and a pom.xml, indicating it is intended to be built with Maven, but without Maven (and without installing dependencies in this sandbox) the project cannot be compiled or executed here. I also checked for Python-based entry points (pytest) but there is no Python environment or tests configured to run in this repo. Therefore, the artifacts cannot be executed in the current sandbox. If I could install Maven (e.g., apt-get install maven) or run a prebuilt jar, I could verify execution, but under the current constraints the answer is N."
+      },
+      "reusable": {
+        "value": "Y",
+        "disambiguation": "Artifacts are provided and show reusable design quality. The paper (Efficient Hill Climber for Constrained Pseudo-Boolean Optimization Problems, 2016) is complemented by a substantial open-source Java codebase (EfficientHillClimbers) that implements the constrained multi-objective hill-climber framework described in the work. The repository exhibits modular structure: clearly separated components for problem representations (vector Mk landscapes, NK/MNK variants), constraint handling (g(x) and S(g)), hill-climber logic, move selectors, and crossover utilities. Interfaces such as Problem, MultiobjectiveProblem, HillClimber, and MovesSelector indicate an emphasis on modularity and extensibility, enabling reuse in related pseudo-Boolean optimization tasks. There are tests and problem templates (MNK/NK landscapes) that demonstrate practical reuse and evaluation. Documentation quality goes beyond basic usage through in-code comments and a broad architectural setup, though there is no single user guide; nonetheless, the core framework and components are reusable with reasonable effort for researchers aiming to adapt to similar constrained Mk-landscapes problems."
+      },
+      "reproducibility": {
+        "value": "Y",
+        "disambiguation": "The provided repository includes a complete Java-based implementation of the constrained multi-objective hill climber for Mk (vector Nk) landscapes, as described in the paper. Key artifacts supporting reproducibility are present: \n- Implementations of MK landscapes (NKLandscapes, MNKLandscape, ConstrainedMNKLandscape) with configurable n, k, q, and adjacency modes, enabling generation of the MNK instances used in the experiments. \n- The constrained hill-climbing framework (RBallEfficientHillClimber and related classes) plus multi-objective variants and constraint handling logic, consistent with the paper\u2019s methodology. \n- Driver code and experiments (e.g., Driver.java, DrilsExperiment, MultiObjectiveHammingBallHillClimberExperiment) that exercise the proposed algorithm on the MNK/Mk landscapes, including seed handling and time-budgeted runs. \n- Supporting utilities and data structures (PBSolution, TwoStatesIntegerSet, Move stores, etc.) that mirror the paper\u2019s computing model, plus tests illustrating basic behavior. \n- Public availability and explicit references in the README and code to the same experimental setup (1-minute runs, r values, d and b settings, etc.).\n\nOverall, the artifacts appear sufficient to independently reproduce the paper\u2019s main results, modulo identical software environment (Java 1.8, Maven) and random seeds. Potential caveats are typical: exact hardware, minor version differences, and any unseen dataset preprocessing in ancillary experiments."
+      }
+    }
+  }
+}

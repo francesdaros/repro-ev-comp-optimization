@@ -1,0 +1,170 @@
+{
+  "Automatic decomposition of mixed integer programs for lagrangian relaxation using a multiobjective approach": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "RMIT University, Monash University"
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Nominated in Evolutionary Combinatorial Optimization and Metaheuristics (ECOM) track"
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Automatic decomposition of mixed integer programs for lagrangian relaxation using a multiobjective approach' was not found in the GECCO 2020 Best Paper Awards list. The list includes winners from tracks such as GECH, ECOM, EMO, EML, GA, GP, RWA, SBSE/ENUM/THEORY, and ACO-SI/CS, but the title or authors of the given paper do not match any of the listed winning papers."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains a formal pseudocode listing in Section 4 (Page 6), specifically labeled as 'Algorithm 1 LR Algorithm'. It includes a 'Require' line, numbered steps (1-13), and control flow structures like 'while' and 'if-else', which constitutes pseudocode for the Lagrangian Relaxation framework."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with combinatorial optimization, specifically the decomposition of Mixed Integer Programs (MIPs) for Lagrangian Relaxation. Section 3.1 ('Decomposition creation') provides a natural language description of the optimization problem being solved: the goal is to identify a set of constraints to relax such that the resulting subproblems are small in size (few variables) while minimizing the number of constraints relaxed. The text explicitly states: 'We propose that good decompositions have both a small number of constraints relaxed and small subproblems in terms of the number of variables they contain' and 'we attempt to minimise both of these objectives using the multi-objective algorithm NSGA-II'. This constitutes a natural language description of the combinatorial optimization problem (selecting constraints to remove from a hypergraph to optimize two conflicting objectives)."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides mathematical formulations for the Mixed Integer Programming (MIP) problem and its Lagrangian Relaxation. Specifically, Section 2.2 presents Equation (1) defining the standard MIP (minimize c^T x subject to Ax >= b, x in {0,1}) and Equation (2) defining the Lagrangian Relaxation objective function (maximize L_R(lambda) = min c^T x + lambda(b - Ax)). Additionally, Section 3.1 mathematically defines the fitness functions for the multi-objective optimization approach used to find decompositions (minimizing the number of relaxed constraints and the size of the largest subproblem)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the hardware used in Section 4 (Experiments and Results). It states that 'Hypergraph partitioning and NSGA-II algorithms were run on an Intel i7-7500U CPU and all LR tests were carried out on the Multimodal Australian ScienceS Imaging and Visualisation Environment (MASSIVE) network, which runs on an Intel Xeon CPU E5-2680 v3 processor.' While the specific operating system is not named, the documentation of the CPU specifications and the specific cluster/computing environment satisfies the criteria for hardware documentation."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not use a separate training dataset. The experimental approach involves running the NSGA-II algorithm on specific instances from the MIPLIB 2017 library to generate decompositions. The parameters for the NSGA-II (crossover/mutation probabilities, population size) and Lagrangian Relaxation (step size, etc.) are fixed using default settings or arbitrary choices based on processing time, rather than being tuned on a distinct training set. The same instances are used to generate the decompositions and evaluate the resulting bounds."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper evaluates a heuristic algorithm (NSGA-II) for decomposing Mixed Integer Programs (MIPs) to generate bounds via Lagrangian Relaxation. The experiments use a set of 8 specific instances from the MIPLIB 2017 dataset. There is no machine learning model being trained, and therefore no separation of data into training and testing sets. The algorithm's parameters are set to defaults or fixed values without a described tuning phase on a separate training subset. The 'testing' consists of applying the algorithm to these benchmark instances and comparing the resulting bounds against baselines (LP, Random, Greedy) on the same instances. Thus, there is no separate testing or validation dataset distinct from the experimental benchmark set in the sense of a train/test split."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper describes a novel algorithmic approach (using NSGA-II for MIP decomposition) and presents experimental results, but it does not provide any links to code repositories (GitHub, GitLab, etc.) or supplementary data files. The text does not explicitly state that code is available, nor does it provide a URL for the implementation. Therefore, no artifacts are provided, but the work involves reproducible computational components."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares against three specific baseline methods for evaluating the quality of bounds generated by the proposed NSGA-II decomposition approach: (1) Linear Programming (LP) relaxation solved by CPLEX, (2) Random constraint relaxation/decomposition, and (3) Greedy constraint relaxation/decomposition. These comparisons are explicitly detailed in Section 4.3 ('Bound Benchmarking') and presented in Table 3, which lists the optimization gaps for 'CPLEX', 'Rand' (Random), 'Greedy', and 'NSGA' (the proposed method) across multiple MIPLIB instances."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states that the NSGA-II algorithm was run with 'default parameter settings' and that the population size was 'arbitrarily chosen'. Furthermore, regarding the Lagrangian Relaxation parameters, the authors state that the algorithm 'was not heavily tuned'. No automated hyperparameter tuning tools (such as iRACE, Optuna, or SMAC) were used to optimize the parameters of the evolutionary algorithm or the relaxation method."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that the NSGA-II algorithm was run 'with default parameter settings' and lists these values (Crossover Probability = 0.95, etc.). It also lists fixed values for the Lagrangian Relaxation parameters (alpha0=2, beta=0.6, n=10). However, the paper does not describe a process of hyperparameter tuning where different ranges were searched or compared to find optimal settings; instead, it relies on defaults and arbitrary choices, acknowledging that the LR algorithm was 'not heavily tuned'. Therefore, while parameters were used, no tuning ranges were documented."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper utilizes NSGA-II for optimization but explicitly states it was run with 'default parameter settings' from the Pagmo framework (e.g., Crossover Probability = 0.95, Mutation Probability = 0.01). Since the hyperparameters were set to library defaults and no search space, number of configurations, or tuning budget was evaluated or documented, the tuning budget is not specified."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports the specific parameter values used for the NSGA-II algorithm and the Lagrangian Relaxation (LR) framework. In Section 4, it states: 'The NSGA-II algorithm was run using the Pagmo framework [4] with default parameter settings. These settings include: Crossover Probability = 0.95, Distribution index for Crossover = 10.0, Mutation Probability = 0.01, Distribution index for Mutation = 50.0.' It also specifies the LR parameters: 'The inital step size parameter \ud835\udefc0, the update factor \ud835\udefdand the threshold of non improving iterations \ud835\udc5bin the LR algorithm used were set to values of 2, 0.6 and 10 respectively.' Although the authors note the NSGA-II parameters were 'default' and the LR was not 'heavily tuned', these specific numeric values constitute the final parameters used in the experiments."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper reports using the NSGA-II algorithm to find decompositions, which involves stochastic operations (crossover, mutation, selection) and random initialization of the population. The paper specifies the parameter settings for NSGA-II (e.g., crossover probability, mutation probability) and mentions a random factor in the Lagrangian Relaxation update step. However, it does not specify a random seed used for the NSGA-II runs or the random decompositions generated for benchmarking."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results involving stochastic algorithms (NSGA-II) and random decompositions (20 runs). However, the text does not specify the random seeds used for initializing the NSGA-II algorithm, the greedy-random initialization, or the random constraint selection in the baseline experiments. It only mentions default parameter settings and that random factors were included."
+      },
+      "number_of_repetitions": {
+        "value": "N",
+        "disambiguation": "The paper states that the NSGA-II algorithm was 'run once for every instance tested' and that for the Lagrangian Relaxation (LR) benchmarking, the algorithm was 'run once' for selected decompositions. While 'runs' of the algorithm are mentioned, the number of independent repetitions or statistical replicates of these experiments is not specified."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states that the NSGA-II algorithm was run using 'default parameter settings' provided by the Pagmo framework (Crossover Probability = 0.95, Mutation Probability = 0.01, etc.). Additionally, the population sizes (24 or 36) and number of generations (30) were 'arbitrarily chosen based on processing time considerations.' The Lagrangian Relaxation parameters (initial step size, update factor, threshold) were also set to fixed values (2, 0.6, and 10) without mention of a tuning process. Therefore, all parameters were set manually (via defaults or arbitrary choice) rather than through an automated tuning tool."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the primary evaluation metric used, which is the optimization gap. In Section 4.3 (Bound Benchmarking), the text explicitly states that the optimization gap is 'calculated as | UB - LB / UB | * 100, where UB is the true upper bound as stated on MIPLIB and LB is the lower bound found by the LR algorithm'. This definition is provided for the metric used in Tables 2 and 3 to compare the performance of different decomposition methods."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in Table 2 ('Summary of the optimization gaps...'), which explicitly lists Best Gap, Worst Gap, Mean Gap, and Stddev for the optimization gaps across multiple decompositions for each instance. Additionally, Table 3 reports the average bound for random decompositions based on 20 runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "Experiments were conducted (running NSGA-II and Lagrangian Relaxation on MIPLIB instances with a 300-second CPU time limit), and results regarding solution quality (optimization gaps, lower bounds, number of iterations) are reported in Tables 2 and 3. However, the paper does not report the actual runtime or computational time taken for the algorithms to converge or produce these results. The 300 seconds is a stopping criterion (time limit) rather than a reported statistic of execution time. No mean, median, or specific timing statistics in seconds/minutes are provided for the experiments themselves."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper conducts multiple comparisons between different decomposition methods (NSGA-II vs. Random vs. Greedy vs. LP) in Table 3. While the abstract claims the results are 'significantly better,' the experimental section reports only single-point metrics (best, worst, mean, standard deviation) and specific gap percentages. There are no mentions of statistical hypothesis tests (such as t-tests, Wilcoxon signed-rank, or Mann-Whitney U) to validate the statistical significance of these differences, despite the stochastic nature of the genetic algorithm and the random decomposition baseline."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper presents a deterministic optimization algorithm (NSGA-II) for decomposing Mixed Integer Programs and evaluates the results by comparing the optimization gaps (bounds) against benchmarks (LP, Random, Greedy). The evaluation relies on descriptive statistics (mean, std dev, best, worst) and direct comparison of performance metrics (percentage gap). No inferential statistical tests (such as t-tests, ANOVA, or Wilcoxon tests) are conducted to determine statistical significance, and therefore no significance level (alpha) is reported."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper presents a computational study involving the optimization of algorithmic parameters and the evaluation of bounds for Mixed Integer Programs. The results are reported as specific numerical values (optimization gaps, bound qualities) and averages over runs. There is no description of statistical hypothesis testing (e.g., t-tests, ANOVA) being performed to compare the methods. Therefore, the concept of multiple testing correction (Bonferroni, Holm, etc.), which applies to statistical tests, is not applicable."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

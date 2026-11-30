@@ -1,0 +1,170 @@
+{
+  "Learning to Select Initialisation Heuristic for Vehicle Routing Problems": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Victoria University of Wellington, Wellington, New Zealand (shared by all authors: Joao Guilherme Cavalcanti Costa, Yi Mei, Mengjie Zhang)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "I searched the GECCO 2023 Best Paper Nominations page and did not find the paper titled 'Learning to Select Initialisation Heuristic for Vehicle Routing Problems' under any track. The listed nominations include tracks such as GA, Theory, RWAA, CS, GAD, GECH, ACO-SI, ECOM, SBSE, ENUM, GP, EM L, EMO, and MO, among others, but there is no match to the target title."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in the GECCO 2023 Best Paper Awards list. The page lists winners by track (CS, ECOM, EML, EMO, GECH + Theory, ENUM, GA, GP, NE + SBSE, RWA, ACO-SI) and the given paper 'Learning to Select Initialisation Heuristic for Vehicle Routing Problems' is not among them."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "No explicit pseudocode blocks are present in the provided text. The paper discusses algorithms (KGLS, four initialisation heuristics CW100, CW, NN, SWEEP) and machine-learning classifiers, but does not include step-by-step pseudocode listings or Algorithm blocks."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper explicitly discusses the Vehicle Routing Problem (VRP), a combinatorial optimization problem, and provides a natural-language description of the problem in the Introduction: e.g., \u201cThe Vehicle Routing Problem (VRP) is one of the most studied combinatorial optimisation problems\u2026 The VRP consists of finding optimal routes\u2026 with minimal cost/distance,\u201d including mentions of depot, demands, vehicle capacity, and the objective to minimize total distance. This constitutes a clear natural-language description of the combinatorial optimization problem the paper studies and addresses."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper frames the Vehicle Routing Problem as a combinatorial optimization problem and provides a formal description: VRP represented as a graph G=(V,E) with a depot (node 0), each customer i having a demand q_i, vehicle capacity Q, and edges E representing routes. The objective is to minimize the total distance traveled, with solutions consisting of routes visiting all customers while respecting capacity constraints. Although explicit equations are not shown in the excerpt, the problem is clearly defined with the standard variables and constraints (graph structure, demands, capacity, objective), indicating a formal mathematical formulation."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results and the use of ML/classification methods (e.g., Scikit-learn) and time-based evaluation (e.g., 15-minute runs) but does not specify any hardware/OS details such as CPU/GPU, RAM, OS, or machine cluster configurations. It only implies Python/Scikit-learn usage without documenting the hardware platform."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper uses a fixed dataset of 100 VRP X-instances and explicitly performs a random 70%/30% train/test split for training and testing the machine learning model that selects the initialization heuristic. They also repeat this over 30 random splits to assess robustness, indicating a separate training dataset used for the experiments."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper uses a held-out test set: the 100 X instances are randomly split into 70% for training and 30% for testing, with results reported on the test portion and robustness checked over 30 random splits. They also validate generalization on external benchmarks (Li and Golden datasets) in a later subsection."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to code repositories, supplementary materials, or data artifacts are provided in the paper. While the study describes its methodology and uses standard ML tools (e.g., Scikit-learn) and a publicly referenced dataset ([35]), it does not supply downloadable artifacts (code, data, or supplementary files) with the article."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares multiple baseline initialization heuristics for VRP (CW100, CW, NN, SWEEP). It describes each baseline (CW100: Clarke\u2013Wright savings with only the 100 nearest customers; CW: original Clarke and Wright\u2019s savings; NN: Nearest Neighbour; SWEEP: Sweep) and presents results comparing their impact on the final solution when used with the KGLS local search. Tables 1\u20133 show costs and improvements for these baselines, with CW100 serving as a fixed baseline for comparison (and Best/Best-possible references in analyses). Hence baselines are clearly named, described, and compared."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper uses ML classifiers with default Scikit-learn parameters to predict the best initialisation heuristic; there is no automated hyperparameter-tuning tool (e.g., irace/SMAC/Optuna) used to search hyperparameters."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning is reported. The paper uses default parameters for all ML methods (as stated: \"default implementations and default parameters of the Scikit python library\"), and does not specify any hyperparameter search spaces or ranges."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper explicitly documents a budget for evaluating configurations: each run of the Knowledge-Guided Local Search (KGLS) is limited to 15 minutes, and they perform 10 runs per initialisation heuristic to label data (across 100 X instances). This constitutes a fixed computation budget for tuning/evaluating hyperparameter configurations (the initialisation heuristics). They also note using 70/30 train/test splits and that ML methods use default parameters, but the hyperparameter-tuning budget for the VRP initialisation methods is clearly specified."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning was performed. The authors used default parameters from Scikit-learn for all ML methods and did not report any final tuned hyperparameter values."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning was performed. The paper uses default implementations and default parameters from scikit-learn for ML methods and reports random data splits (70/30, with 30 independent splits) but does not provide random seeds. KGLS runs are described as deterministic, with only multiple runs to account for computer performance, not tuning seeds."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes multiple experiments and runs (e.g., 10 preliminary runs, 30 random data splits for training/testing, and 15-minute KGLS runs per instance) but does not list or disclose the random seeds used for these final evaluation runs or for generating the data splits in the provided text."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports repetition counts. In Section 3 it states \u201c10 runs of 15 minutes of the KGLS algorithm with each initial heuristic.\u201d In Section 5 it mentions the dataset is split 70%/30% for training/testing and that they \u201cperform the training and test on 30 independent random data splits.\u201d Additionally, Section 6 refers to \u201cone of the runs\u201d out of the 30 runs, confirming multiple repetitions were used for robustness. Therefore, the number of repetitions is specified (10 runs per analysis and 30 independent splits for robustness)."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper states that for the machine learning classifiers they used \u201call default implementations and default parameters of the Scikit python library,\u201d and there is no mention of any automated hyperparameter tuning tool (e.g., grid search, random search, Bayesian optimization, SMAC, or irace). This indicates parameters were set manually (via default values) rather than through an automated tuning process. The initialization heuristics (CW100, CW, NN, SWEEP) and other experimental settings (e.g., fixed 15-minute runs, 70/30 train-test split, multiple random splits) were selected by the authors rather than discovered by a tuner."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines and uses explicit evaluation metrics: (i) final solution cost (average cost) as the primary objective; (ii) GAP, interpreted as the percentage difference relative to the CW100 baseline (CW100_cost), i.e., GAP = (method_cost \u2212 CW100_cost) / CW100_cost \u00d7 100, where negative GAP indicates an improvement over CW100; (iii) \u201cBest possible\u201d or optimal selection and the corresponding GAP to that reference; (iv) classification accuracy of the ML predictors (Accuracy %); (v) additional relative cost differences (e.g., Difference to Default). The text and tables describe these metrics and provide the corresponding formulas or clear descriptions."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for its results. It presents averages across multiple instances (e.g., Table 1 shows average costs across 100 X instances; Table 2 and Table 3 include Average rows and Avg. GAP to CW100), and summarizes results over multiple runs (e.g., 30 independent random splits in Section 6 and Table 5 showing Average Cost per ML method). They explicitly describe averages across the 100 instances and across the 30 runs, and use aggregated summaries (costs, GAPs, accuracies) rather than only raw per-instance results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "Experiments were run and runtimes are discussed (e.g., 15 minutes per KGLS run, initial solutions generated in a few seconds), but the paper does not report aggregated timing statistics such as mean/median runtimes or runtime comparisons across methods."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper does not report or rely on statistical significance tests (e.g., t-tests, Wilcoxon, ANOVA). It uses multiple runs and reports averages, accuracies, and cost gaps, and even notes that statistical analysis is not required due to the determinism of the core method (KGLS). No p-values or significance statements are provided."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper reports no statistical tests and does not specify any alpha level. It explicitly states that KGLS is deterministic and there is no need for statistical analysis; they perform 10 runs only to account for computer performance, not for hypothesis testing. No alpha, p-values, or confidence levels are mentioned."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform statistical hypothesis tests with p-values or conduct multiple pairwise significance tests that would require correction. It reports accuracies and cost differences across ML methods and multiple runs but does not apply a multiple testing correction (e.g., Bonferroni, Holm, FDR)."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

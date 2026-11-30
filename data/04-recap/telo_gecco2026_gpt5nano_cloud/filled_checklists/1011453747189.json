@@ -1,0 +1,170 @@
+{
+  "Learning by Viewing: Generating Test Inputs for Games by Integrating Human Gameplay Traces in Neuroevolution": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Patric Feldmeier, University of Passau, Passau, Germany; Gordon Fraser, University of Passau, Passau, Germany."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in the GECCO 2026 Best Paper Nominations list on the official site. I scanned the Best Paper Nominations page; the given title does not appear among the listed tracks (L4ECA, ECOM, GP, EMO, RW A, ENUM, CS, etc.)."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The GECCO 2026 Best Paper Awards page lists winners across tracks (BBSR + ENUM, CS + NE, ECOM, EML, EMO, GA + SI, GECH + THEORY, GP, L4EC, RWA). The paper titled 'Learning by Viewing: Generating Test Inputs for Games by Integrating Human Gameplay Traces in Neuroevolution' does not appear in this list, so it did not win a Best Paper Award."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "No explicit pseudocode blocks or Algorithm environments are present in the paper. The work describes algorithms (e.g., Neatest, gradient-descent weight optimization) and provides procedural steps in prose (forward pass, loss computation, backward pass, weight updates, SGD variants) and tables of mutation operators, but it does not include formatted pseudocode listings (Algorithm 1, Procedure, etc.)."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides a natural language description of the combinatorial optimization problem: evolving neural networks (via NEAT/Neatest) to generate test inputs that reliably reach targeted statements in Scratch games under randomness. It describes the search space (discrete network topology mutations and continuous weight mutations), the objective/fitness (combining branch distance and approach level to target statements), the curriculum-based target selection, robustness checks, and extensions with gradient-descent mutation. This constitutes a clear natural-language description of a combinatorial optimization problem (network topology/weight optimization for test input generation)."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper includes formal mathematical formulations underlying the optimization approach: (i) an objective combining branch distance and approach level to guide Neatest; (ii) a specification distance s used for speciation, defined as s = c1 * W + c2 * C, where W is the average weight difference between matching connections and C is the number of non\u2011matching connections (with coefficients c1, c2); (iii) gradient-descent update rules \u0398_i = \u0398_i \u2212 \u03b1 \u2207\u0398_i with forward pass, loss L(y, \u0177), and backpropagation; (iv) loss functions for multitask learning (categorical cross-entropy for actions and squared error for parameters); (v) data formulation via training examples (snapshots) and datasets D, used as a surrogate optimization objective. In addition, the paper discusses the optimization of neural network topology via NEAT and gradient descent as a mutation operator, i.e., a combinatorial optimization over network structure and weights. "
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "Hardware is documented: the experiments were run on a dedicated computing cluster of nine AMD EPYC 7443P CPU nodes running at 2.85 GHz. The operating system is not specified in the text."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper documents creating a distinct training dataset D from recorded human gameplay traces, comprising (R_i, P_ci) pairs that map game states to actions, which is used to perform gradient-descent weight updates in Neatest. They also form training examples x_i from these traces and use a validation split from the training data for early stopping. This indicates a separate training/tuning dataset, distinct from the evaluation/test data (the Scratch games used to assess performance)."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly constructs a training dataset from human gameplay traces and, during gradient descent optimization, uses a validation split derived from that dataset (not used for computing gradients) to monitor validation error and apply early stopping. This constitutes a separate validation dataset distinct from the training data."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper states that dataset, parameter configurations, raw results, and scripts for reproducing the results are publicly available on Figshare (DOI: 10.6084/m9.figshare.28330343). This provides supplementary materials and replication artifacts."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares baseline methods. It uses Neatest (the original neuroevolution-based test generator) as the baseline and compares it against variants that incorporate gradient descent (0%, 30%, 60%, 100% usage of gradient-descent mutation). Results are reported in tables/figures (e.g., Table 7, Table 8, Fig. 6) across 10 Scratch games, including coverage, winrates, and statistical significance. This shows explicit baseline methods and direct comparisons against them."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper implements gradient-descent based weight optimization as an automated mutation operator within Neatest, using SGD with a fixed learning rate (0.1), multitask losses, and early stopping. This constitutes automated hyperparameter/weight optimization (an automated search method). No external hyperparameter-tuning libraries (e.g., irace, SMAC, Optuna) are reported; the optimization is embedded in the evolutionary process as an operator."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents hyperparameter search spaces used in experiments, listing discrete ranges and options for key parameters. Examples include: no-operation threshold settings \u03b4t (10/3m, 100/3m, \u221e/3m, \u221e/1m, \u221e/30s), recording durations (30s, 1m, 3m), and gradient-descent application probabilities (0%, 30%, 60%, 100%). It also specifies fixed choices or ranges for learning rate (\u03b1 = 0.1 after preliminary tests), early stopping threshold \u03b4e (30), max training epochs (1000), and Neat parameters (population size 150, five species, initial compatibility threshold \u03b4s = 3, mutation/ crossover rates). The authors present results across these configurations and identify preferred values, indicating explicit documentation of the tuning ranges rather than an undefined or omitted tuning process."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper documents explicit tuning budgets for hyperparameter experiments, including: a 5-hour search budget per experiment; per-network evaluation time capped at 10 seconds; population size of 150 networks; evaluation repetitions (30 runs per configuration); multiple hyperparameter configurations tested (gradient-descent probabilities of 0%, 30%, 60%, 100%); gradient-descent learning rate fixed at 0.1; early stopping with delta_e = 30 epochs and an upper limit of 1,000 training epochs for SGD; and overall experimental budget details across RQ1\u2013RQ5. These budgets indicate concrete resources allocated for tuning the hyperparameters of the Neatest+SGD approach. "
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports explicit final hyperparameter values and the final configuration used in experiments. For example, it fixes the learning rate alpha at 0.1 after preliminary tuning; identifies the best recording settings as 1-minute recordings without no-op actions; indicates the best gradient-descent probability (100%) in several configurations (RQ3); and provides detailed Neatest configuration values (e.g., population size 150, five species, initial compatibility threshold delta_s = 3, recording / mutation settings) and where to find replication data. Hence final tuned parameters are listed or clearly indicated in the text and accompanying materials."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes hyperparameter tuning in a preliminary phase (e.g., fixing the learning rate to 0.1 after preliminary experiments) but does not report any random seed used for this tuning process. While the study mentions multiple runs to mitigate randomness (e.g., 30 repetitions per configuration), it does not provide explicit seed values or a seed protocol for the tuning phase. Hence, a tuning seed is not specified in the paper."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper mentions repeating experiments (e.g., 30 runs per configuration and 10 dataset games) and notes that ground-truth evaluation uses varying random seeds (200 runs) for the Surprise Adequacy test oracle. However, it does not provide explicit random seed values or a seed list for the final experimental runs in the methodology or supplementary materials. Therefore, final-run seeds are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper explicitly states replication in experiments: \u201ceach algorithm configuration is run 30 times per project throughout all research questions,\u201d and an explicit replication plan is described in the Threats to Validity section: \u201cwe mitigate the effects of randomisation by repeating the experiments of RQ5 10 times and the experiments of the remaining RQs 30 times.\u201d"
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper describes manual/human-guided selection of hyperparameters: NEAT configurations (population size 150, five species, initial compatibility threshold delta_s = 3, 75% crossover, specific mutation rates like 3% for adding hidden neurons, 5% for new connections, 80% Gaussian weight perturbation, 10% enable toggle; network initialization without hidden layers; gradient-descent learning rate fixed at 0.1 based on preliminary experiments; several recording parameters (delta_t thresholds, recording durations) and gradient-descent probabilities are explored experimentally rather than optimized via automated tuning tools. They reference prior literature for some settings but do not report using automated hyperparameter tuning tools (e.g., grid/random search, Bayesian optimization, irace, SMAC). Therefore, parameters were set manually or drawn from literature rather than optimized with an automated process."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines and describes the evaluation metrics used: block coverage (Scratch statement coverage) denoted as C, win rate W (proportion of trials reaching winning states), and uses the Likelihood-Based Surprise Adequacy (LSA) metric as a fault-detection oracle (with a threshold, as cited from Kim et al. 2019). It also reports the mutation score for fault detection across mutants, and other related metrics such as average coverage, time to reach coverage, and speciation metrics (number of species and generations to first species). Some formulas (e.g., the LSA calculation) are not reproduced in full in the text but are referenced from prior work, and the paper provides sufficient description of the metrics and their usage."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper provides aggregated statistics of results, including means across games/configurations (e.g., Table 5 and Table 7 include a Mean row for average coverage and winrates) and mentions overall mean figures. It also reports other summaries such as median execution time and statistical tests (Mann\u2013Whitney U p-values and Vargha\u2013Delaney effect sizes), indicating reliance on aggregated statistics rather than only raw results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics with units. Examples include: (i) \u201cthe average search time [reduces] from 5 hours down to only 97 minutes\u201d (abstract), (ii) the median time to apply gradient descent per network is about 0.31 seconds, and (iii) across configurations, gradient-descent aided runs reduce required search time by about 57.19% to 67.56% (e.g., 5 hours to shorter durations like 99, 128, and 97 minutes). They also present per-game results over 5 hours of search, mean/median coverages and winrates over time."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper reports multiple uses of statistical testing to compare results. It explicitly uses the Mann\u2013Whitney U test (non-parametric) with a significance level \u03b1 = 0.05 to compare gradient-descent configurations (e.g., 30%, 60%, 100%) against the baseline (0%), and between different players/datasets. P-values are reported (e.g., p-values in Table 8) and effect sizes (Vargha and Delaney A12) are provided. They also indicate significance via boldface in tables and discuss statistical results in several RQs (e.g., RQ2, RQ3, RQ4, RQ5)."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports statistical significance tests and specifies a significance level: Mann-Whitney U tests with alpha = 0.05 (\u03b1 < 0.05); bolded results indicate significance, and p-values/effect sizes are presented (e.g., Tables 7 and 8)."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper reports multiple pairwise statistical tests (Mann\u2013Whitney U tests) across several configurations (gradient-descent probabilities, datasets/players, and 10 Scratch games) and provides p-values and effect sizes. It does not mention applying any multiple testing correction (e.g., Bonferroni, Holm, or FDR) to account for the many comparisons, so corrections for multiple testing were not applied."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://doi.org/10.6084/m9.figshare.28330343']"
+      },
+      "availability_persistent": {
+        "value": "Y",
+        "disambiguation": "The artifact URL uses a DOI (https://doi.org/10.6084/m9.figshare.28330343) resolving to a Figshare resource. DOIs and Figshare are persistent/archival repositories, so this URL is persistent access to the artifact (not a personal page or non-archival link)."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that the approach is implemented as an extension of the publicly available Neatest framework and that a replication package is publicly available (on Figshare, DOI 10.6084/m9.figshare.28330343) containing dataset, parameter configurations, raw results, and scripts to reproduce the results. This indicates that the algorithm code (the Neatest extension implementing learning by viewing with gradient descent) is publicly available via the replication package, even though the local repository listing only provides the external link."
+      },
+      "pre_post_processing_code": {
+        "value": "Y",
+        "disambiguation": "The paper describes a full data preprocessing and training-data generation pipeline: recording human gameplay traces, extracting structured game-state features (positions, headings, variables, distances, etc.), constructing training examples and sessions, and forming the training dataset for gradient-descent weight updates. It also states that dataset, parameter configurations, raw results, and scripts for reproducing results are publicly available in a replication package (figshare DOI). This implies that preprocessing (and postprocessing, e.g., preparing training data and applying gradient-descent updates) code is provided in the artifacts accompanying the work."
+      },
+      "analysis_code": {
+        "value": "Y",
+        "disambiguation": "The paper states that the dataset, parameter configurations, raw results, and scripts for reproducing the results are publicly available in a replication package hosted on figshare (doi: 10.6084/m9.figshare.28330343). This indicates that analysis/visualization code used to generate figures and tables is provided externally in that replication package."
+      },
+      "raw_results_objective": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that raw results are publicly available in the replication package (Figshare DOI given in the text): \u201cdataset, parameter configurations, raw results of the experiments and scripts for reproducing the results are publicly available.\u201d Given the experiments used 30 repetitions per configuration and report per-run metrics, the artifacts contain per-run/per-instance objective values (not only aggregated summaries)."
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "The repository listing shows 0 files (file_count: 0) and no first-1000-token contents are available for any files. Although the paper mentions a replication package with dataset, parameter configurations, raw results, and scripts, the provided artifacts do not include any raw solution data or solution representations to verify. Therefore, solution storage artifacts are not provided in the supplied data."
+      },
+      "raw_results_time": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that raw results (including timing data) are publicly available in the replication package on Figshare (https://doi.org/10.6084/m9.figshare.28330343). It also provides per-run timing figures (e.g., median update times for gradient descent around 0.31s per network, about 1.08s for larger training datasets) and reports a total search budget of 5 hours, indicating that raw per-run timings are included in the artifacts, not solely aggregated timings."
+      },
+      "functional_documentation": {
+        "value": "Y",
+        "disambiguation": "The paper presents a publicly available replication package (hosted on Figshare) containing dataset, experimental configurations, and scripts to reproduce results, and notes that the Neatest extension and related tooling are provided there. This indicates presence of setup instructions, usage examples, and dependency information sufficient to run the code, assuming the replication package includes a README and environment details as described in the manuscript."
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository contents or files were provided in the submission. The paper's methodology and datasets are described in the provided full text, but there are no repository files or first-1000-token extracts to compare against the described approach. The only repository reference is a Figshare DOI link, but no file contents were supplied for consistency checking."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The paper references a replication package hosted at a Figshare DOI that should contain dataset, parameter configurations, raw results, and scripts to reproduce the results. However, the provided repository snapshot shows no files and the only listed repo URL is inaccessible. Without accessible code, data files, configuration files, and runnable scripts, it is not possible to verify or reproduce the experiments from the paper based on the given artifacts. Therefore, the artifacts are not sufficient for full reproduction in this snapshot."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No executable artifacts available. The repository path /workspace/cloned_repo does not exist (ls returned 'No such file or directory'), and the repository contents show only a DOI/URL with no code files. Therefore, execution cannot be attempted."
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No artifacts are provided or accessible in the given data. The repository entry lists a figshare DOI for replication materials, but the file_count is 0 and nothing is accessible, so reuseability cannot be assessed from the provided artifacts. The paper describes replication materials that should be publicly available, but they could not be verified here."
+      },
+      "reproducibility": {
+        "value": "Y",
+        "disambiguation": "The paper states that a replication package is publicly available (Figshare) containing the dataset, parameter configurations, raw results, and scripts to reproduce the results (doi: 10.6084/m9.figshare.28330343). This suggests that all artifacts necessary for a full rerun\u2014data, code (Neatest extension with gradient-descent mutation), experiment scripts, and configurations\u2014are provided. Potential caveats include environment/dependency specifics and Scratch acceleration details, which the replication package is expected to document, but the artifacts exist to enable reproduction."
+      }
+    }
+  }
+}

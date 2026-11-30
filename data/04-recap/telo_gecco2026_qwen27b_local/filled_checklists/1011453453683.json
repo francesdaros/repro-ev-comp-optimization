@@ -1,0 +1,122 @@
+{
+  "Genetic Improvement of Routing Protocols for Delay Tolerant Networks": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "University of Trento (Department of Information Engineering and Computer Science)"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Genetic Improvement of Routing Protocols for Delay Tolerant Networks' was not found in the GECCO 2021 Best Paper Nominations list provided."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Genetic Improvement of Routing Protocols for Delay Tolerant Networks' was not found in the GECCO 2021 Best Paper Awards list. The awards listed include papers in the ACO-SI + ENUM + THEORY, CS, ECOM, EML + GECH + NE, EMO, GA, GP, and RWA tracks, but none of the titles match the given paper."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper proposes and uses an algorithm (Genetic Programming for protocol improvement) and provides a detailed step-by-step description of the process (e.g., in Section 3.1 and 3.3), along with configuration parameters (Table 3). However, it does not contain formal pseudocode blocks (such as 'Algorithm 1' or structured code listings that represent the algorithmic logic itself). Instead, it uses prose, tables, and actual Java code snippets (in the appendices and Figures) to illustrate the method."
+      },
+      "cop_natural_language_description": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that routing in Delay Tolerant Networks (DTNs) is an NP-hard problem (a class of combinatorial optimization problems) and aims to optimize delivery probability using Genetic Programming. However, the methodology relies on a black-box simulation approach (using The ONE simulator) where the protocol logic is evolved based on empirical fitness scores. The paper does not provide a formal or detailed natural language description of the specific combinatorial optimization instance (e.g., decision variables, constraints, objective function structure) that the routing problem represents; instead, it describes the heuristic search process and the network simulation setup."
+      },
+      "cop_mathematical_formulation": {
+        "value": "N",
+        "disambiguation": "The paper addresses routing in Delay Tolerant Networks (DTNs), which is explicitly identified as an NP-hard problem (a combinatorial optimization problem). However, the methodology presented is Genetic Improvement (Genetic Programming) applied to the *code logic* of routing protocols (specifically modifying the `update()` method in Java classes within The ONE simulator). The paper defines the fitness function (delivery probability) and metrics (overhead, latency, hop count) using formulas in Section 5.2, but it does not provide a formal mathematical formulation of the routing problem itself (e.g., an integer linear program, graph theory definitions with variables and constraints for flow or path selection). Instead of formulating the problem mathematically and then solving it, the authors treat the protocol code as the search space for the evolutionary algorithm."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents the computational environment in Section 4.3 ('Computing environment'). It specifies that experiments were performed on a High Performance Computing (HPC) facility, using JDK v1.8.0_201 64bit, Jenetics v5.2.0, and The ONE v1.6.0. It also notes that simulations were executed with 12 cores."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper employs Genetic Programming (a form of Genetic Improvement) where the 'training' process is the evolutionary search itself, driven by a fitness function calculated on the simulation results (delivery probability). The paper does not use a traditional supervised learning dataset separated into training and testing splits. Instead, the evolutionary algorithm evolves protocol logic on specific test cases (maps), and generalizability is assessed by applying the evolved protocol to a *different* test case (see Appendix A). However, there is no separate 'training dataset' distinct from the experimental setup; the 'training' signal is the fitness evaluation on the simulation environment used for the run. The paper does not document a separate tuning dataset used to train a model before testing; rather, it evolves the code directly for the specific scenarios."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the use of separate test cases for training (evolution) and validation (generalizability testing). In Appendix A, the authors assess the 'generalizability of the evolved protocols between different test cases,' describing experiments where a protocol evolved on a 'Source test case' is tested on a different 'Target test case.' The results in Table 10 show that protocols evolved on one map (e.g., Default) are applied to unseen maps (e.g., Helsinki or Manhattan) to verify their performance, which constitutes the use of held-out test instances distinct from the training/tuning instances."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides a link to the code repository in a footnote on page 12: 'Our code is publicly available at https://github.com/michiL96/evolution_routing_protocol.' Additionally, the complete code implementation of the baseline protocols used is referenced via a GitHub link in Appendix D."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares the proposed Genetic Improvement (GI) method against baseline routing protocols: Epidemic and PRoPHET. Additionally, the authors compare their evolved PRoPHET protocol against three specific variants from the literature: PRoPHET+, PRoPHETv2, and Evict PRoPHET. These comparisons are detailed in Tables 5, 6, and 7, which report delivery probabilities and statistical significance (p-values)."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 3 that the authors used the 'Jenetics library' for the implementation of the strongly typed Genetic Programming (GP) algorithm. They further specify in Section 4.3 that they used 'Jenetics v5.2.0'. The paper details how the parameters for this GP algorithm (such as population size, crossover probability, mutation probability, etc.) were configured (see Table 3), indicating the use of an automated evolutionary optimization tool to improve the routing protocols."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the hyperparameter settings for the Genetic Programming algorithm in Table 3 (Page 7). This table lists specific values for parameters such as Population size (150), Offspring fraction (0.6), Crossover probability (0.1), Mutation probabilities (0.12/3 individual, 0.11/3 node), Tournament selection size (3), and generation limits (Max 100, Steady fitness 50). Additionally, the search space for the evolved code structures is defined in Tables 1 and 2 (Page 6) by specifying the exact sets of non-terminal and terminal operators available to the algorithm, which constitutes the search space for the genetic improvement."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents the computational budget for the Genetic Programming (GP) process in Table 3, specifying a population size of 150, a maximum number of generations of 100, and a steady fitness stop criterion of 50 generations. Additionally, Section 4.3 explicitly states the total HPC runtime for the experiments, ranging from 3-5 hours to approximately 1 day depending on the test case complexity, and mentions that each simulation was executed with 12 cores."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports the specific hyperparameter settings used for the Genetic Programming algorithm in Table 3 (Section 3.1). These include population size (150), initialization depth (max depth 5, max nodes 50), offspring fraction (0.6), crossover probability (0.1), mutation probabilities, and selection tournament size (3). Although the 'final tuned parameters' in this context refer to the GP algorithm configuration rather than network protocol parameters (which are evolved as code trees), the explicit listing of the GP configuration constants constitutes reporting the final parameter values for the optimization method."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes using Genetic Programming (GP) to improve routing protocols, which is an optimization process. The authors mention running the GP algorithm for 10 runs with 'different seeds' and performing 10 simulations with 'different seeds', but they do not specify the exact random seed values used for these experiments in the text or appendices."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that experiments were conducted with 10 simulations for baseline protocols and 10 runs for the Genetic Programming algorithm using 'different seeds' (Section 5, 'Experimental Results': 'For each test case, we executed the baseline protocol for 10 simulations (with different seeds). Similarly, we executed 10 runs (with different seeds) of the GP algorithm on each test case.'). However, the specific numerical values of these random seeds are not listed in the main text, the appendices, or the configuration files provided. While the code is made available on GitHub, the paper itself does not report the specific seed values used for the final runs."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly specifies that the baseline protocols were executed for 10 simulations and the Genetic Programming (GP) algorithm was executed for 10 runs with different seeds. This is mentioned in the 'Experimental Results' section (Section 5) and supported by the statistical analysis (Wilcoxon rank-sum test with N=10) reported in Tables 5, 6, and 7."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper states in Section 3.1 that the Genetic Programming algorithm implementation follows the Jenetics library and uses 'default values in Jenetics' for its parameters (as seen in Table 3, e.g., Population size 150, Offspring fraction 0.6). The authors did not perform an automated parameter tuning search (such as grid search or Bayesian optimization) to determine these hyperparameters; they explicitly relied on the library's defaults. Additionally, simulation parameters were set according to the default parameters of the The ONE simulator (Section 4.1)."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the evaluation metrics used in Section 5.2 ('Evolved vs. baseline protocols: Tradeoff between data delivery probability and other network metrics'). It provides mathematical formulas for 'Overhead ratio', 'Latency (avg)', 'Hop count (avg)', and 'Buffer time (avg)'. Additionally, the primary metric, 'Delivery probability', is defined in Section 3.3 as 'the fraction of messages that reach their destination over the total number of messages generated during the simulation'."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics for its experimental results. Table 5, Table 6, Table 8, and Table 9 present the 'Median across 10 Simulations' for delivery probability and other network metrics. Additionally, Figures 7 and 9 display the 'mean \u00b1 std. dev.' of the best delivery probability found at each generation across 10 runs. The use of the Wilcoxon rank-sum test with p-values further confirms the use of statistical aggregation across multiple independent runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports wall-clock execution times for the experiments. Specifically, Section 4.3 (Computing environment) states that 'The total HPC runtime of our experiments changed based on the size of the map and the number of hosts, ranging from ~3\u20135 hours... to ~1 day'. Additionally, Section 3.3 mentions that 'the wall-clock time of a single simulation ranged between 1 minute in the simplest test case to 10 minutes in the most complex one' and that non-simulation steps take 'approximately 3 seconds per GP individual'."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5.1 that it performed a statistical analysis based on the Wilcoxon rank-sum test. Tables 5, 6, 7, and 10 report p-values from this test to compare the delivery probabilities of the baseline protocols, the evolved protocols, and other PRoPHET variants."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the significance level used for statistical testing. In Section 5.1, the text states that a statistical analysis was performed based on the 'Wilcoxon rank-sum test' with '(N = 10, \u03b1 = 0.05)'. This specification is repeated in the captions of Tables 5, 6, 7, and 10, where the p-values are compared against the alpha threshold of 0.05 to determine statistical significance."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple statistical comparisons (Wilcoxon rank-sum tests) across six test cases and multiple protocols (Epidemic, PRoPHET, and three variants). Specifically, Table 5 reports p-values for 6 comparisons, Table 6 for 6, Table 7 for 18, and Table 10 for 6, totaling 36 pairwise comparisons. The paper uses a fixed significance level of \u03b1 = 0.05 for these tests but does not mention any correction for multiple comparisons (such as Bonferroni, Holm, or Benjamini-Hochberg) to adjust for the increased risk of Type I errors associated with performing many tests."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/michiL96/evolution_routing_protocol', 'https://github.com/akeranen/the-one/tree/master/src/routing']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URLs point to standard GitHub repositories. The first link points to a repository root without a specific commit hash, and the second points to a specific file path in the 'master' branch. Since neither URL includes a persistent identifier like a DOI or a specific commit SHA (which ensures the code remains accessible even if the branch or repository is deleted), they are considered not persistent."
+      }
+    }
+  }
+}

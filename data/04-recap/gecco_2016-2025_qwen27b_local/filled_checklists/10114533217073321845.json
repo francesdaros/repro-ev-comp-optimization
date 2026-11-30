@@ -1,0 +1,122 @@
+{
+  "Algorithm selection using deep learning without feature extraction": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Edinburgh Napier University"
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Nominated in ECOM track"
+      },
+      "best_paper": {
+        "value": "Y",
+        "source": "Won best paper in ECOM track"
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains a formatted algorithm block on page 4 titled 'Algorithm 1 EA Pseudo Code'. It includes 'Require' statements and numbered lines describing the steps of an Evolutionary Algorithm used to generate problem instances."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the Algorithm Selection Problem (ASP) in the context of the 1-D Bin Packing Problem (BPP). In Section 3 ('1-D BPP: HEURISTICS AND PROBLEM INSTANCES'), the authors provide a clear natural language description of the combinatorial optimization problem: 'The objective of the one dimensional bin packing problem (BPP) is to find a packing which minimises the number of containers, b, of fixed capacity c required to accommodate a set of n items with weights... whilst enforcing the constraint that the sum of weights in any bin does not exceed the bin capacity c.'"
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the 1-Dimensional Bin Packing Problem (BPP) in Section 3 with formal mathematical notation. It states the objective to minimize the number of containers 'b' and provides Equation 1 defining the lower and upper bounds for 'b' in terms of item weights '\u03c9j' and bin capacity 'c'. It also defines the performance metric (Falkenauer's) in Equation 2. These constitute a mathematical formulation of the combinatorial optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents the hardware used for experiments in two places. On Page 5, it states: 'Experiments were conducted on a High Performance Cluster with 23 nodes each comprising 2 \u00d7 Xeon E5-2640v3 2.60GHz 8Core /16 Thread CPUs with 64gb 2133Mhz Memory per node.' On Page 7, regarding the deep learning model training, it states: 'Experiments are conducted on Google Colab with Tensor Processing Unite (TPU) run-time used to execute the experiments.'"
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5 ('Experiments and Results') that 'Each data set (DS1-5) was split into training (80%) and test (20%) sets'. Furthermore, it mentions that '10% of the training instances' were used for validation during 10-fold cross-validation. This confirms the existence of a separate training dataset distinct from the testing dataset."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5 (Experiments and Results) that 'Each data set (DS1-5) was split into training (80%) and test (20%) sets'. It further confirms that 'The best model from each experiment was then tested on the corresponding test set comprising 800 unseen instances.' Table 3 also presents results specifically from the 'test set'."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides a link to the GitHub repository containing the evolved datasets used in the study. In the Introduction section (Page 2), footnote 1 states: 'https://github.com/Kevin-Sim/BPP' and the text notes that the created data sets are 'available for other researchers'."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares the proposed RNN-LSTM model against several baseline methods. These include: (1) The Single Best Solver (SBS), defined as the single heuristic (Best Fit) that performs best on average; (2) The Virtual Best Solver (VBS), defined as the perfect mapping/oracle; (3) The individual heuristics (First Fit, Best Fit, Worst Fit, Next Fit); and (4) Conventional Machine Learning classifiers (Random Forest and Multi Layer Perceptron) which were tested in exploratory experiments and achieved lower accuracy (approx. 67%) compared to the proposed deep learning approach. Results in Tables 3, 4, and 5 provide direct quantitative comparisons between the LSTM predictions and these baselines."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper states in Section 5 that a 'preliminary empirical investigation was conducted to tune the LSTM architecture and hyper-parameters' and lists the specific values found for layers, batch sizes, and learning iterations. This indicates that automated or systematic tuning was performed, but no specific automated tuning tool (such as Optuna, SMAC, or irace) is mentioned by name; the process is described as manual empirical investigation."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents the hyperparameter tuning process in Section 5 ('Experiments and Results'). It explicitly states the ranges searched during preliminary empirical investigations: 'We undertook preliminary investigations using between one and four LSTM layers. Batch sizes of between 8 and 128 were used, with learning iterations varied between 100 and 700.' It then specifies the final selected values based on these findings."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper states that a 'preliminary empirical investigation was conducted to tune the LSTM architecture and hyper-parameters.' It specifies the ranges explored (1-4 layers, batch sizes 8-128, learning iterations 100-700) but does not document the specific computational budget, such as the number of configurations evaluated, total time spent, or number of runs per configuration."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the final tuned hyperparameter values in Section 5 (Experiments and Results). It states: 'Based on our findings we selected an LSTM with 2 layers, each layer composed of 32 neurons. We applied a batch-size of 32 using the \"Adam\" Optimiser with a learning rate of 0.001 and categorical cross-entropy used as the loss function... We used 300 learning iterations for DS1 and DS2 and 700 learning iterations for DS3, DS4 and DS5'."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that hyperparameter tuning was performed ('A preliminary empirical investigation was conducted to tune the LSTM architecture and hyper-parameters') and reports the selected parameters (2 layers, 32 neurons, batch size 32, Adam optimizer with learning rate 0.001). However, no random seed is mentioned in the methodology, experimental setup, or reproducibility statements to ensure the exact reproduction of the tuned results or the final model training."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes extensive experiments involving the training of RNN-LSTM models and the use of an Evolutionary Algorithm to generate datasets. While details on the EA parameters (like population size and iteration count) and the LSTM architecture (layers, neurons, batch size, optimizer) are provided, there is no mention of specific random seeds used for the initialization of the neural networks, the stochastic processes in the deep learning training, or the evolutionary algorithm. Therefore, the experiments were run, but the seeds were not specified."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper specifies in Section 5 ('Experiments and Results') that 'The LSTM was trained using 10-fold cross validation'. This explicitly defines the experimental repetitions as 10 folds."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states that a 'preliminary empirical investigation was conducted to tune the LSTM architecture and hyper-parameters.' It details that the authors manually tested ranges for layers (1-4), batch sizes (8-128), and learning iterations (100-700) and selected the final configuration (2 layers, 32 neurons, batch size 32, Adam optimizer with lr=0.001) based on their findings. No automated hyperparameter optimization tools (such as grid search, random search, or Bayesian optimization frameworks) are mentioned or used."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the metrics used. Falkenauer's performance metric is provided as Equation 2 in Section 3. The Virtual Best Solver (VBS) and Single Best Solver (SBS) are defined in Section 2. Cohen's Kappa is described in Section 5 as a measure of statistical agreement that accounts for chance, with specific interpretation thresholds (e.g., >75% for excellent) provided. Accuracy and precision are standard classification metrics reported in Table 3, and their usage is consistent with the classification task described."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in Table 2, explicitly listing 'Mean Kappa' and 'std' (standard deviation) for the experiments conducted on datasets DS1 through DS5. Additionally, Table 3 reports mean precision values for the test sets."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports extensive experimental results including classification metrics (Kappa, accuracy, precision), solution quality metrics (Falkenauer's performance metric), and resource usage in terms of the number of bins used. However, it does not report execution times or runtime statistics (e.g., in seconds, milliseconds) for the algorithms or the LSTM model training/inference. While it mentions the use of a High Performance Cluster and Google Colab/TPU, no specific timing data is provided in tables or text."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly uses the Wilcoxon signed-rank test to compare performance metrics. Specifically, on page 5, it states 'comparing BF and NF using a paired Wilcoxon Signed-Rank Test gives a p-value of 2.2e\u221216'. Furthermore, in Section 5 (Experiments and Results), the authors state 'We therefore use a Wilcoxon signed-rank test to evaluate significance in a pairwise fashion for all comparisons of performance' and report p-values in Table 3 comparing the proposed LSTM selector against the Single Best Solver (SBS) and Virtual Best Solver (VBS)."
+      },
+      "significance_level_reported": {
+        "value": "N",
+        "disambiguation": "The paper reports the results of statistical tests, specifically the Wilcoxon Signed-Rank Test, and provides p-values (e.g., 'p -value of 2.2e\u221216', 'p-value of 0.31'). However, it does not explicitly state the significance level (alpha, e.g., \u03b1 = 0.05) used as the threshold for determining statistical significance. While the p-values imply a standard comparison against 0.05, the alpha value itself is not reported in the text."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper conducts multiple statistical comparisons (Wilcoxon signed-rank tests) to evaluate the performance of the proposed LSTM selector against both the Single Best Solver (SBS) and the Virtual Best Solver (VBS) across five distinct datasets (DS1-DS5). This results in 10 separate hypothesis tests (5 datasets x 2 comparisons per dataset). While the paper reports the p-values for these comparisons (in Table 3 and the text), it does not mention applying any multiple testing correction methods (such as Bonferroni, Holm, or Benjamini-Hochberg) to account for the increased risk of Type I errors due to performing multiple tests."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/Kevin-Sim/BPP']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL is a standard GitHub repository link without a specific commit hash. This type of link points to the default branch (e.g., main/master), which is mutable and not archival, meaning the content can change over time. It is not a DOI or a specific versioned snapshot, so it is not considered persistent."
+      }
+    }
+  }
+}

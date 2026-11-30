@@ -1,0 +1,122 @@
+{
+  "MA-BBOB: A Problem Generator for Black-Box Optimization Using Affine Combinations and Shifts": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Diederick Vermetten \u2014 LIACS, Leiden University, Leiden, The Netherlands; Furong Ye \u2014 Institute of Software, Chinese Academy of Science, Beijing, China; Thomas B\u00e4ck \u2014 LIACS, Leiden University, Leiden, The Netherlands; Carola Doerr \u2014 Sorbonne Universit\u00e9, CNRS, LIP6, Paris, France."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in the GECCO 2025 Best Paper Nominations list. I scanned the Best Paper Nominations page across all tracks (e.g., BBSR, CS, ECOM, EMLE, ENUM, GA, GECH, GP, THEORY, etc.) and did not find a paper with the title \u201cMA-BBOB: A Problem Generator for Black-Box Optimization Using Affine Combinations and Shifts.\u201d"
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2025 Best Paper Awards list. The Best Paper Awards page lists winners across tracks (BBSR + ENUM, CS + NE, ECOM, EML, EMO, GA + SI, GECH + THEORY, GP, L4EC, RWA) and none match 'MA-BBOB: A Problem Generator for Black-Box Optimization Using Affine Combinations and Shifts'."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "No pseudocode blocks or algorithmic listings are present. The paper provides mathematical formulas and narrative procedural descriptions (e.g., a stepwise description of weight generation in Section 3.2.3), but no explicit pseudocode or Algorithm/Procedure code blocks."
+      },
+      "cop_natural_language_description": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on continuous, single-objective black-box optimization and MA-BBOB (a generator that creates affine combinations of BBOB functions). It does not address a combinatorial optimization problem, nor does it provide a natural-language description of such a problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "NA",
+        "disambiguation": "The paper introduces MA-BBOB, a generator for continuous black-box optimization problems by forming affine combinations of BBOB functions and related transformations. It provides formal equations for these continuous objective functions (e.g., pairwise and multi-function affine combinations, scaling, and optimum location). However, it does not present a combinatorial optimization problem with discrete decision variables and combinatorial constraints; hence no mathematical formulation of a combinatorial optimization problem is given."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper discusses experimental setup (algorithms used, budgets, runs, data generation, and reproducibility via IOHexperimenter and Zenodo) but does not report specific hardware/OS details (CPU, RAM, OS version, machine specs, or cloud/cluster platform)."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper discusses cross-validation and generalization experiments, and training of a random forest within cross-validation or transfer tests, but does not document a separate training (tuning) dataset that is distinct from the testing/validation data."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper constructs a separate MA-BBOB data set (1,000 generated functions from Section 3.2.3) and uses it to evaluate generalization of algorithm selectors, distinct from the BBOB training data. They perform cross-validation on BBOB and test on MA-BBOB (e.g., Fig.16), indicating a held-out test set/benchmark."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper states availability and reproducibility: the MA-BBOB generator is available in the IOHexperimenter package (part of the IOHprofiler project). It also points to a Zenodo repository (Vermetten et al. 2024) containing performance data and ELA features, and to Zenodo data for MA-BBOB function combinations (Vermetten et al., 2023d). DOIs are provided (e.g., 10.5281/zenodo.11547124; 10.5281/zenodo.7826036), and IOHanalyzer compatibility is noted."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and uses explicit baseline comparison methods: a portfolio of five standard optimization algorithms (Differential Evolution, Constrained Optimization by Linear Approximation, Diagonal CMA-ES, modular DE, and modular CMA-ES) for performance comparisons (Section 4.1; Fig. and text describe the setup); it also includes baseline comparison concepts such as a shuffled-label baseline for the ELA-based selector and the virtual best solver / Single Best Solver notions referenced in the results (Section 5.15 and related figures). These baselines are named and described and used throughout the experiments."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper states that all algorithms use default parameter settings and does not perform any hyperparameter tuning. While the Nevergrad framework is used to access optimization algorithms for benchmarking, there is no automated hyperparameter optimization conducted or tuning tool applied to tune algorithm parameters."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper uses fixed experimental settings (e.g., budgets, run counts, sampling sizes, and alpha stepping) and defines a default threshold T=0.85 for generating MA-BBOB weights, but it does not report any hyperparameter tuning process or a search over parameter ranges for optimization algorithms. Therefore, no tuning parameter ranges are documented."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning is performed in the study; all algorithms use default parameter settings. The paper reports fixed evaluation budgets for benchmarking (e.g., 2,000\u00b7d evaluations per run and 10,000 evaluations in figures), which are not tuning budgets."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports explicit final parameter values used to generate MA-BBOB functions, including: (i) final scale factors for the 24 base BBOB functions (Table 1), (ii) the default weight-threshold T = 0.85 used to determine non-zero weights (and the rationale that this yields on average 3.6 contributing functions among 24), (iii) the optimum location generated uniformly in the domain [-5, 5]^d, (iv) the scaling transformations Ri and Ri^{-1} with the specified scaling (Sec. 3.2.1), (v) the function budget per run (2,000 d) and the number of runs (50), and (vi) the alpha grid used for affine combinations (0 to 1 in steps of 0.05). These values constitute the final parameter settings used in the experiments, i.e., final tuned parameters for MA-BBOB generation. They are not framed as a separate hyperparameter optimization, but they are explicitly listed as the final configured values. "
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform hyperparameter tuning; it uses default parameter settings for all algorithms and describes randomness only in function instance generation and sampling, not in a tuning process. Consequently, no tuning seed is reported. Reproducibility is supported via code/data repositories (IOHexperimenter, Zenodo), but they do not list any tuning seeds."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes conducting 50 independent runs per function and provides details on budgets, algorithms, and reproducibility via a Zenodo repository, but it does not list any specific random seed values or seed lists for the final evaluation runs in the text. Seeds may be included in the accompanying data, but the manuscript itself does not report final-run seeds."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the number of repetitions: 50 independent runs per function (e.g., 'Each run we perform has a budget of 2,000d... We perform 50 independent runs per function.') and uses 50 runs across 25 instances for AOCC analysis (e.g., Fig. 13 notes 'AOCC values\u2026 calculated based on 50 runs on 25 instances')."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper details explicit, manually chosen design decisions for MA-BBOB (e.g., default threshold T=0.85 for sparsifying weights, static scale factors derived from a pilot sampling of 50,000 random points, optimum locations uniformly random in [-5,5]^d, and scaling/normalization choices). It references preliminary experiments to justify some factors but does not report any automated hyperparameter tuning or use of tuning tools (e.g., irace, SMAC, grid/random search, Bayesian optimization). Thus, parameters were set manually based on reasoning and exploratory experiments."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines and uses AOCC (normalized area over the convergence curve) as the primary performance metric for the optimization runs. It provides a mathematical definition/formula for AOCC, explains that it is computed on a log-scaled sequence of best-so-far values, uses specific bounds (e.g., 10^-8, log10 scaling) and 102 as the maximum, and states that AOCC is to be maximized. Thus, metric definitions are provided for the experiments conducted."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics (means and variances) across runs and instances for performance and landscape analyses. For performance, AOCC over multiple runs is averaged (e.g., AOCC values are calculated based on 50 runs on 25 instances). For landscape features, 44 ELA features are summarized by their means across instances, with variance indicated (e.g., figures show mean as color and variance as size). The text also discusses standard deviations in feature values, indicating explicit aggregation across runs/instances. Hence aggregated statistics are provided."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "Experiments described use budgets in function evaluations (e.g., 2,000*d per run, 50 repeats, 1,000 functions) and report performance metrics (AOCC, ELA features) but do not provide runtime measurements in seconds/minutes or aggregated timing statistics (no mean/median execution times)."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper reports empirical results using averages and distributions (AOCC, ELA features) across many runs and instances, but there is no mention of statistical significance testing (e.g., p-values, t-tests, Wilcoxon, ANOVA). Conclusions are based on descriptive statistics and empirical observations rather than formal statistical hypothesis testing."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper does not report a significance level (alpha) for statistical tests. It describes performance measures (AOCC, AUC) and uses averages over runs and descriptive analyses, but there is no mention of p-values, confidence levels, or hypothesis testing with a specified alpha."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper performs descriptive empirical analyses (AOCC, ELA features, rankings, cross-validation losses) with multiple runs and function instances but does not report statistical hypothesis tests or p-values, nor apply corrections (e.g., Bonferroni, Holm, FDR) for multiple comparisons. Therefore, this is not a scenario with a formal multiple-testing correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://GitHub.com/FacebookResearch/Nevergrad', 'https://github.com/PatrikValkovic/BBOBtorch', 'https://doi.org/10.5281/zenodo.7826036', 'https://doi.org/10.5281/zenodo.11547124']"
+      },
+      "availability_persistent": {
+        "value": "Y",
+        "disambiguation": "There are two DOIs (Zenodo records) provided: https://doi.org/10.5281/zenodo.7826036 and https://doi.org/10.5281/zenodo.11547124, which are persistent/archival. The two GitHub URLs (https://GitHub.com/FacebookResearch/Nevergrad and https://github.com/PatrikValkovic/BBOBtorch) point to repository homepages without a specific commit or DOI, and are not inherently persistent under the given criteria."
+      }
+    }
+  }
+}

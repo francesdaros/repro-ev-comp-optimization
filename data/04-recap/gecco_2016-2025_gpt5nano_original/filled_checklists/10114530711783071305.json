@@ -1,0 +1,170 @@
+{
+  "Building a better heuristic for the traveling salesman problem: combining edge assembly crossover and partition crossover": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Federal Technological University of Paran\u00e1 (UTFPR), Curitiba, PR, Brazil; Colorado State University, Fort Collins, CO, United States; University of S\u00e3o Paulo (Ribeir\u00e3o Preto campus), Ribeir\u00e3o Preto, SP, Brazil. All authors are academic affiliations."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "GECCO 2017 Best Paper Nominations page: no entry matches 'Building a better heuristic for the traveling salesman problem: combining edge assembly crossover and partition crossover'; searched across all tracks (GA, GP, EMO, EC, EML, ECOM, ENUM, THEORY, SBSE, etc.)."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in the GECCO 2017 Best Paper Awards list. The Best Paper Award Winners and Best Paper Award Nominations pages enumerate specific tracks and papers, and the given title 'Building a better heuristic for the traveling salesman problem: combining edge assembly crossover and partition crossover' is not present."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit pseudocode blocks labeled as Algorithm 1 (GPX2 Partition Crossover), Algorithm 2 (Recombination by EAX), Algorithm 3 (Standard EAX), Algorithm 4 (EAX+CLK), Algorithm 5 (EAX+CLK+GPX), and Algorithm 6 (EAX+CLK+GPXall), describing the crossover operators and their variants."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides a natural language description of the traveling salesman problem (TSP) as a combinatorial optimization problem. It defines a complete weighted graph G(V,E) with V={v1,...,vn}, edge weights w_ij, and the objective to find a Hamiltonian cycle with minimal total weight f(x) = w_{x_n,x_1} + sum_{i=1}^{n-1} w_{x_i,x_{i+1}}. It also discusses symmetric vs asymmetric TSP, and NP-hardness, presenting problem formulation in prose in the Introduction and related sections."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper formulates the Traveling Salesman Problem (TSP) mathematically: a complete weighted graph G(V,E) with weights w_{i,j}; the objective is to find a Hamiltonian cycle (permutation x) that minimizes f(x) = w_{x_n,x_1} + sum_{i=1}^{n-1} w_{x_i,x_{i+1}}. It defines X as the set of permutations (tours) and distinguishes symmetric vs asymmetric TSP. It also provides formal graph-based constructs (union graphs, recombining components, AB-cycles) and algorithmic procedures (EAX, GPX2, GPX) with cost/time considerations, constituting a formal mathematical treatment of a combinatorial optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents experimental hardware/OS: eight identical HP workstation xw6600 machines with quad-core 3.0 GHz Intel Xeon E5450 CPUs and 16 GB RAM, running Fedora Linux 24 (gcc-6.2.1) for all experiments."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "No separate training/tuning dataset is documented. The experiments use several TSPLIB instances and ja9847 as test datasets with fixed algorithmic parameter settings; there is no explicit train/validation split or cross-validation described."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper evaluates the proposed algorithms on multiple benchmark TSP instances (from TSPLIB and National instances) but does not report a separate training/validation/testing split. There is no held-out test set; experiments use several benchmark instances to compare performance."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to code repositories, supplementary materials, or data are provided in the paper. It includes detailed algorithm descriptions and pseudo-code (and references standard TSPLIB datasets) but does not supply artifacts (code, datasets, or supplementary files) for download. The TSPLIB instances used are publicly available elsewhere, not supplied as artifacts by the authors."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly uses the standard EAX (Nagata and Kobayashi) implementation as the baseline for comparison. It presents a table labeled \u201cTable 1: Standard EAX\u201d and states that the proposed variants (EAX+CLK, EAX+CLK+GPX, EAX+CLK+GPXall) are compared to the standard EAX, detailing performance improvements relative to this baseline. While it discusses other methods in the background, the documented baseline for evaluation is clearly named and described as the standard EAX."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper uses fixed, manually chosen parameter settings (e.g., Nch=50, popSize=200/400/800, stop after 100 generations) and does not mention any automated hyperparameter optimization tool (e.g., IRACE, SMAC, Optuna)."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents the parameter values and discrete options used in the experiments, effectively describing the tuning space: Nch = 50; stopping condition = 100 generations without improvement; popSize options = {200, 400, 800}; M = 20; Nclk = 200; GPX2 usage parameters (e.g., applied to best M CLK solutions, k = 5 generations for GPX2 application; GPX2 applied in all generations in EAX+CLK+GPXall). While there is no report of a formal grid/random search over these parameters, the ranges/options that were explored are clearly stated in the methods and results sections."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper uses fixed algorithmic parameter settings for experiments (e.g., Nch = 50, popSize values of 200/400/800, 100-generation stagnation stop) and reports results across multiple datasets with different configurations, but it does not document a hyperparameter tuning budget (no explicit number of configurations tried or time budget for tuning)."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states and uses concrete final hyperparameter settings in all experiments, e.g., Nch = 50, stagnation stop after 100 generations, popSize values of 200, 400, and 800, M = 20, Nclk = 200, and GPX2 usage patterns. These reported values constitute the final tuned parameters used in the study."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform hyperparameter tuning and does not report a tuning seed. It uses fixed parameter settings (e.g., Nch=50, various popSize values, M, Nclk) for experiments, and while random initialization is involved in generating populations, no seed value for tuning procedures is provided."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports multiple trials (e.g., 30 experiments for easy datasets and 10 for harder datasets) and various population sizes, but it does not list any random seeds, seed lists, or seed ranges in the experimental methodology, results, or supplementary materials."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the number of experimental repetitions: 30 experiments for the easy datasets (rl5934, rl5915, pla7397) and 10 experiments for the more complex datasets (ja9847, rl11849, usa13509, d15112). Tables 1\u20134 summarize results from all experimental trials, and the experiments were run on eight identical workstations."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states a fixed parameter setting for all experiments: Nch = 50, stopping condition of 100 generations without improvement, and popSize values of 200, 400, and 800. They also describe additional fixed choices (e.g., Nclk = 200, M = 20, GPX2 usage schedule) and say these settings are used across experiments, with no mention of automated tuning tools (grid search, random search, Bayesian optimization, SMAC, irace, etc.). This indicates manual parameter selection rather than an automated tuning process."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the TSP objective explicitly (Equation 1: f(x) = w_xn,x1 + sum w_xi,xi+1). It uses 'fitness' to refer to this tour length and reports experimental metrics such as Running Time (seconds), Generations, and Opt. Sol. counts across TSPLIB instances, effectively defining and describing the evaluation metrics. It also discusses performance in terms of 'fitness evaluation'. Therefore metrics are defined or clearly described."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The results tables (Tables 1\u20134) report aggregated statistics such as mean and standard deviation for fitness, generations, and running time across multiple trials; the text also references the number of experiments performed per dataset (e.g., 10\u201330 trials). Hence, aggregated statistics are provided."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics in seconds, including mean and standard deviation of running time (e.g., 'Running Time (sec.)' with Mean and Std. Dev in Tables 1\u20134), across multiple datasets and algorithm variants."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper reports results in terms of mean values and standard deviations across multiple trials and compares methods using these descriptive statistics, but it does not report any formal statistical significance tests (no p-values, t-tests, Wilcoxon, ANOVA, etc.)."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No alpha or significance level is reported. The paper presents results using means and standard deviations (and counts of optimal solutions) across multiple trials but does not mention any statistical hypothesis testing, p-values, or confidence levels."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper reports results as means and standard deviations across multiple datasets and algorithms but does not perform or report statistical significance tests (no p-values or multiple hypothesis tests), so there is no multiple testing scenario requiring correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['http://www.math.uwaterloo.ca/tsp/data/index.html']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL (http://www.math.uwaterloo.ca/tsp/data/index.html) is an institutional data page, not a DOI and not a link to a recognized archival repository or a specific GitHub commit. It is not guaranteed to be archival/persistent in itself and could change over time, so it is not considered a persistent artifact URL by the stated criteria."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The provided repository contains no algorithm code artifacts for the paper. It lists only a public data repository (TSPLIB) and an inaccessible TSPLIB95 link; there are no files present (file_count: 0). Therefore the paper's proposed EAX+GPX2 implementation does not appear publicly available in this repository. It may exist elsewhere (e.g., Nagata's EAX releases), but not in the supplied materials."
+      },
+      "pre_post_processing_code": {
+        "value": "N",
+        "disambiguation": "The repository contains no data pre/post-processing code. It only provides links to TSPLIB data; no artifacts (code) are provided for preprocessing or postprocessing."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper contains figures and tables, but the provided repository contents include no code artifacts (files/folders) to generate them. Only a TSPLIB data index URL is listed, with TSPLIB95 URL inaccessible due to timeout. Therefore, visualization/analysis code is not available in the artifacts."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated results (mean and standard deviation of fitness) across multiple trials (Tables 1\u20134) but does not provide per-run objective values. No raw per-run data or per-instance results are visible in the paper text or repository artifacts."
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "The paper reports only objective values (fitness, running time, etc.) for various TSPLIB instances and does not include raw solution data (e.g., tours or edge lists). The provided repository contains no artifacts (no local solution files or tours) and only a link to TSPLIB data, with first-1000-token files not available. Therefore, raw solution data is not provided or storage not applicable."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated running times (mean and std. dev) in tables (e.g., Tables 1\u20134) but provides no per-run timing data or per-instance runtimes. There are no timing artifacts downloaded or stored in the repository; only a link to TSPLIB/TSP data is present."
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "The provided repository listing contains no code or documentation. It shows 0 files and only external data URLs (e.g., TSPLIB data) with an inaccessible TSPLIB95 page, so there is no runnable code, README, or setup instructions to evaluate. Therefore no documentation can be assessed for running the code."
+      },
+      "functional_consistency": {
+        "value": "N",
+        "disambiguation": "The paper describes a GA using Edge Assembly Crossover (EAX) and Partition Crossover (GPX2) and evaluates on seven TSPLIB/National datasets (rl5934, rl5915, rl11849, d15112, ja9847, pla7397, usa13509). The repository artifacts provided contain only a TSPLIB data index URL and an inaccessible TSPLIB95 URL, with zero dataset files or code included. There is no evidence of the required datasets or of implementation artifacts (EAX/GPX2 algorithms, GPX2, 2-opt/CLK integrations) in the repo. One data source is unreachable, preventing validation of dataset presence. Consequently, the repository is not consistent with the paper\u2019s methodology and claims."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The repository provided contains no source code, data files, or configuration/parameter files necessary to reproduce the paper's results. It only lists a TSPLIB data index URL and an inaccessible/timeout TSPLIB95 link, with no actual files or scripts. Although the paper describes algorithms (EAX, GPX2) and gives parameter settings, there are no artifacts (code, datasets, or config) included to enable reproduction."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No executable code artifacts are provided in /workspace/cloned_repo. Repository contents show only data sources/links (e.g., TSPLIB data URL) and paper text. The path /workspace/cloned_repo was not found in the sandbox, indicating there is no runnable code to execute. Therefore evaluation is Not Applicable."
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No artifacts (code, data, scripts) are provided. The repository listing contains only a link to TSPLIB data and an inaccessible TSPLIB95 page; there are no code or data artifacts to assess for reusability, modularity, or documentation quality."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The provided artifact set includes only external links to TSPLIB data and no actual code, data files, or runnable scripts. The paper describes EAX and GPX2 with pseudo-code and parameter values but does not supply a reproducible software implementation, configuration, or data artifacts beyond public datasets hosted externally. One of the main required artifacts (source code or a ready-to-run experimental pipeline) is missing, making exact reproduction infeasible from the authors\u2019 artifacts alone. External data sources (TSPLIB) exist, but the repository does not include the code or data files needed to rerun the experiments, and at least one referenced link (TSPLIB95) is inaccessible in the provided artifacts."
+      }
+    }
+  }
+}

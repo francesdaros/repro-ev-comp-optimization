@@ -1,0 +1,170 @@
+{
+  "Moving between high-quality optima using multi-satisfiability characteristics in hard-to-solve Max3Sat instances": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Wroc\u0142aw University of Science and Technology, University of M\u00e1laga, University of S\u00e3o Paulo"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Moving between high-quality optima using multi-satisfiability characteristics in hard-to-solve Max3Sat instances' was not found in the provided list of GECCO 2025 Best Paper Nominations. I searched all tracks (BBSR, CS, ECOM, EML, EMO, ENUM, GA, GECH, GP, L4EC, NE, RWA, SI, THEORY) and the title does not match any of the nominated entries."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Moving between high-quality optima using multi-satisfiability characteristics in hard-to-solve Max3Sat instances' was not found in the list of Best Paper Award recipients for GECCO 2025. The awards listed include papers from tracks such as BBSR+ENUM, CS+NE, ECOM, EML, EMO, GA+SI, GECH+THEORY, GP, L4EC, and RWA, but the specific title in question does not appear in any of these categories."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains five distinct pseudocode blocks labeled 'Pseudocode 1' through 'Pseudocode 5'. These describe the ILS+P3+PX Optimizer, DirectedFIHC function, DirectedILS function, LongConnection function, and the proposed Max3Sat Optimizer With Clause-Satisfiability Manipulation (MOCSM)."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the Max3Sat (Maximum 3-Satisfiability) problem, which is a combinatorial optimization problem. In Section 2 (Related Work) and Section 3, the authors provide a natural language description of the problem structure. Specifically, Section 2 states: 'Max3Sat is a sum of 3-element clauses where each element can be negated or not, e.g., (x1 \u2228 \u00acx2 \u2228 x3) + ...'. Section 3 further explains the objective in the context of finding optimal solutions and satisfying clauses (e.g., 'solutions with only one unsatisfied clause', 'maximizing the number of clauses satisfied by one variable'). This constitutes a clear natural language description of the combinatorial optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides formal mathematical formulations for the Max3Sat problem and related metrics. Specifically, Equation (1) defines the additive subfunction representation of the objective function $f(x)$, Equation (2) presents the Walsh decomposition, Equation (3) defines the proposed clause-satisfiability function $f_{cf}$, and Equation (4) defines the backbone distance metric. Additionally, the paper uses standard mathematical notation for logical operators and variable interactions throughout the methodology and analysis sections."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the hardware used for experiments in Section 6 (Experimental effectiveness comparison) and Section 3. It states that the optimizers were executed on an 'Intel core i7-14700KF, 64GB RAM computer'. While the operating system is not specified, the hardware specifications are clearly provided."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper focuses on optimization (Metaheuristics/Gray-box optimization) rather than supervised machine learning. The experiments involve running optimizers (MOCSM, IPP, P3) on generated Max3Sat instances to evaluate performance (time to find optimal solutions, success rate). There is no mention of a training phase, a separate training dataset, or hyperparameter tuning on a distinct validation set. The instances are generated and solved directly, which is standard for combinatorial optimization benchmarking."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "This paper focuses on optimization (specifically Max3Sat) rather than supervised learning, so there is no 'training' dataset in the traditional sense. The experiments use generated Max3Sat instances (both artificial and industrial-like) to evaluate the performance of the proposed optimizer (MOCSM) against baselines. The paper does describe an analysis phase where specific 'hard-to-solve' and 'easy-to-solve' instances were identified using backbone analysis (which required prior optimal solutions), but the final experimental comparison (Section 6) runs the optimizers on these generated instance sets without explicitly splitting them into separate 'training' (tuning) and 'testing' subsets for the optimizer's parameter selection or validation. The optimization algorithms are evaluated directly on the benchmark instances. Therefore, a separate testing dataset distinct from the data used for analysis/tuning is not documented."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides a GitHub link in a footnote on page 9 (footnote 1: 'https://github.com/plebian1/Max3Sat-multi-satisfiability/tree/main') for the code and instances. Additionally, Reference [8] on page 10 points to a Zenodo replication package (doi.org/10.5281/zenodo.15183853) containing supplementary materials."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares its proposed optimizer (MOCSM) against baseline methods. Section 6 ('Experimental effectiveness comparison') states that they consider 'MOCSM-mixed and IPP as competing optimizers' and report results of 'P3 in the black-box setting' as a baseline for hard-to-solve instances. Table 3 and Figure 5 provide quantitative results (computation time, solved instance rate, FFE) comparing MOCSM, MOCSM-mixed (MIX), IPP, and P3."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not mention the use of any automated hyperparameter tuning tools (such as irace, SMAC, or Optuna). The algorithm proposed (MOCSM) utilizes fixed parameters, for example, the 'LongConnection' step limit is explicitly stated as being set to 25. Furthermore, in the conclusion, the authors list 'eliminating the sewed-in parameters it uses within its procedure' as future work, confirming that parameters were manually set or hard-coded rather than tuned using an automated tool."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper describes optimizers (IPP, MOCSM, MOCSM-mixed) with specific algorithmic parameters, such as the 'stepsLimit' for the LongConnection procedure (set to 25) and the perturbation mask size (reduced to 25% of variables). While the paper mentions in the conclusion that improving the optimizer by 'eliminating the sewed-in parameters' is future work, it does not document any hyperparameter tuning process (e.g., grid search, random search) or provide the search ranges (min/max or discrete sets) from which these fixed values were selected. The values appear to be fixed heuristically rather than tuned over a documented range."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the computational budgets used for running the optimizers. In Section 3, it states that the IPP optimizer was executed for '1 hour' to generate solutions for backbone analysis. In Section 5.2, it specifies that the P3 optimizer had its stop condition set to '12 hours'. In Section 6, for the effectiveness comparison, it states that MOCSM, MOCSM-mixed, and IPP were each executed with '1 hour of computation time'. These explicit time limits constitute a documented tuning/evaluation budget."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper presents optimizers (IPP, MOCSM, MOCSM-mixed) that contain specific parameters, such as the LongConnection step limit (fixed at 25) and the perturbation mask reduction rate (fixed at 25%). However, the authors explicitly state in the conclusion that a future research direction is to 'improve MOCSM by eliminating the sewed-in parameters it uses within its procedure,' indicating that these are fixed, non-tuned values. No hyperparameter tuning process (e.g., grid search, sensitivity analysis) is described, and no 'best configuration' or table of tuned parameters is reported."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes the use of stochastic optimization algorithms (MOCSM, IPP, P3) and mentions fixed parameters (e.g., LongConnection steps = 25), but it does not report the random seed used for the hyperparameter tuning or the experimental runs. While seeds are mentioned in figure labels (e.g., 'Seed=0', 'Seed=2') for specific instance generation or analysis examples, the paper does not specify a global or tuning-specific seed for the optimizer configuration process, nor does it claim that the optimizers are parameter-free (it explicitly mentions 'sewed-in parameters' in the conclusion). Therefore, since optimization/tuning was performed but the specific seed value is not documented, the value is N."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results (Tables 3, Figures 4-5) from running stochastic optimizers (MOCSM, IPP, P3) on Max3Sat instances. While Figure 2 and 3 display results for specific seeds (0, 1, 2, 3, 14) used in the preliminary analysis of backbone overlaps (Section 3), the final effectiveness comparison and scalability analysis (Section 6) do not specify the random seeds used for the reported final runs. The paper mentions a replication package is available but does not list the seeds for the final reported performance evaluations in the text."
+      },
+      "number_of_repetitions": {
+        "value": "N",
+        "disambiguation": "The paper describes running experiments on multiple instances (100, 150, 200, etc. variables) and uses multiple seeds for the instance generation (e.g., Seed=0, 1, 2, 3, 14 in Figure 2). It also reports 'Solved instance rate' in Figure 5a, which implies multiple runs per instance size. However, the specific number of independent repetitions (e.g., '30 runs', '50 trials') for each data point or instance is not explicitly stated in the text provided."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states in Section 4.3 that the step limit for the LongConnection mechanism was manually set: 'The procedure is held for a given number of steps... In this work, we set this value to 25.' Additionally, in Section 4.2, the perturbation mask size reduction is described as 'randomly choosing 25% of its variables,' which is a fixed parameter chosen by the authors. The conclusion also mentions that 'improve MOCSM by eliminating the sewed-in parameters it uses within its procedure' as future work, confirming that these parameters were hard-coded manually rather than tuned via an automated search process."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the specific metrics and evaluation criteria used in the experiments. The primary fitness metric for Max3Sat is implicitly defined as the number of satisfied clauses (referenced in Section 3 as 'solutions with only one unsatisfied clause' and '99.5% of satisfied clauses'). The paper explicitly defines a custom metric, 'backbone distance' (Formula 4), used for the difficulty measurement procedure in Section 5.1. Additionally, standard performance metrics such as 'Solved instance rate' and 'P3 - FFE until optimal' (Figure 5) are clearly described in the text and figure captions, and the statistical test used (Spearman test) is named in Section 5.3."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in the experimental results. Specifically, Table 3 is titled 'Average time [in seconds] for finding the optimal result' and reports mean values for computation time. Figure 5b is titled 'P3 \u2013 FFE until optimal' but the text in Section 6 refers to it as the 'average computation time', and the y-axis represents Fitness Function Evaluations (FFE) which are typically averaged in such scalability analyses. Additionally, Figure 5a reports the 'Solved instance rate', which is an aggregate percentage over multiple runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics in seconds in Table 3, which lists the 'Average time [in seconds] for finding the optimal result' for various optimizers (MOCSM, MIX, IPP) across different clause ratios. Additionally, Figure 5b presents the average computation time (labeled as 'Time until optimal sol.' but discussed in text as 'average computation time') required to find the optimal solution for instances of increasing size."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that the results were confirmed using the Spearman test (a non-parametric statistical test). Specifically, Section 5.3 and Table 2 present the Spearman correlation coefficients to verify the statistical significance of the correlation between the proposed difficulty measurement and the FFE budget required by the black-box optimizer P3."
+      },
+      "significance_level_reported": {
+        "value": "N",
+        "disambiguation": "The paper utilizes the Spearman correlation test to analyze the relationship between the proposed difficulty measurement and the FFE budget required by the P3 optimizer (Section 5.3). While the authors discuss the strength of the correlations and state that the results are 'statistically significant' or 'significant', they do not explicitly report the p-values or the significance level (alpha, e.g., 0.05) used for the statistical tests."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple statistical comparisons in Section 5.3 to validate the difficulty measurement. Specifically, Table 2 presents Spearman correlation coefficients for multiple distinct groupings (by clause ratio cr and by instance size). The text states that these correlations are 'statistically significant' and interprets the magnitude of the coefficients (e.g., 'values... above 0.6 can be considered as related to strong... correlation'). However, the paper does not mention applying any multiple testing correction (such as Bonferroni, Holm, or Benjamini-Hochberg) to adjust for the multiple comparisons performed across these different groups and parameters. While standard practice in evolutionary computation often focuses on effect size (the correlation coefficient) rather than strict hypothesis testing with p-values for every single group, the explicit claim of statistical significance for multiple correlated variables without adjustment fits the 'Multiple tests performed without correction' category."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/plebian1/Max3Sat-multi-satisfiability/tree/main']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL is a link to the 'main' branch of a GitHub repository (https://github.com/plebian1/Max3Sat-multi-satisfiability/tree/main). It is not a DOI, nor does it point to a specific immutable commit hash. Since the 'main' branch is mutable and subject to change or deletion, it is not considered a persistent or archival link."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The paper proposes a new algorithm (MOCSM) and provides a GitHub link (https://github.com/plebian1/Max3Sat-multi-satisfiability/tree/main). However, the repository contains 0 files, indicating that the code is not publicly available or the repository is empty/broken."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "The repository provided in the paper is empty (0 files). Therefore, no code for data preprocessing, postprocessing, or the optimizer itself is available to check."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper contains multiple figures (Figures 1-5) and tables (Tables 1-3) showing experimental results and analysis. The authors provide a GitHub repository URL (https://github.com/plebian1/Max3Sat-multi-satisfiability) and a Zenodo replication package in the text. However, the provided repository data shows 0 files and empty content. Without access to the actual code files in the repository, it cannot be verified that the code for generating the specific figures and tables is present and executable. Since the metadata indicates no files were retrieved/provided in the context of this check, the code availability is not confirmed."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper provides aggregated experimental results in Table 3 (average time in seconds) and Figure 5 (scalability analysis plots). It references a GitHub repository for code and instances, but no raw data files (such as per-run objective values or logs) are provided in the repository contents or the paper text itself. Therefore, only aggregated results are available."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper provides objective values (e.g., fitness/function evaluations and computation times) in tables and figures (Table 3, Fig 5) but does not contain the raw decision variable values (the specific binary vectors/solutions) that constitute the optimal solutions. The repository URL is provided, but no file contents were available to verify if solution files are stored there; based on the paper text alone, only performance metrics are reported."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper provides aggregated timing data in Table 3 (average time in seconds for finding the optimal result) and Figure 5b (average computation time). The repository contains no files (0 files found), so no raw per-run timing data is available."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The paper provides a GitHub repository URL (https://github.com/plebian1/Max3Sat-multi-satisfiability/tree/main) containing code. However, the analysis of the repository contents indicates that no files were accessible or parsed (file_count: 0), meaning no README, setup instructions, or dependency information could be verified. Since code exists but sufficient documentation to run it cannot be confirmed from the provided repository data, the documentation is considered lacking."
+      },
+      "functional_consistency": {
+        "value": "N",
+        "disambiguation": "The paper explicitly provides a GitHub repository URL (https://github.com/plebian1/Max3Sat-multi-satisfiability/tree/main) and references a Zenodo replication package. However, the provided repository metadata indicates that 'files': {} and 'file_count': 0. Since the repository is empty, it does not contain the code, data, or instances described in the paper (such as the MOCSM optimizer, IPP baseline, or Max3Sat instance generators), resulting in an inconsistency between the paper's claims of available artifacts and the actual repository content."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The paper explicitly provides a GitHub repository URL (https://github.com/plebian1/Max3Sat-multi-satisfiability) and a Zenodo replication package link, indicating that artifacts are intended to be provided. However, the analysis of the repository contents shows that 0 files were successfully retrieved or parsed ('file_count': 0, 'files': {}). Without access to the source code, instance generators, or configuration files, it is impossible to reproduce the results, despite the paper containing pseudocode and detailed descriptions. Therefore, the artifacts are insufficient."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository artifacts were actually made available in the sandbox at /workspace/cloned_repo (the directory did not exist and the workspace only contained empty data/uploads folders). The repository metadata reported 0 files with empty file contents, and no actual source code was provided to execute. The paper references a GitHub repository (github.com/plebian1/Max3Sat-multi-satisfiability) and a Zenodo replication package, but the artifacts themselves were not accessible/populated for me to attempt execution. Therefore, there were no code artifacts to run, making executability Not Applicable."
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "Although the paper references a GitHub repository (https://github.com/plebian1/Max3Sat-multi-satisfiability) and a Zenodo replication package, the provided repository contents indicate 0 files and no accessible data. Therefore, no artifacts are provided for evaluation."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper explicitly mentions a replication package (Zenodo) and a GitHub repository (https://github.com/plebian1/Max3Sat-multi-satisfiability/tree/main) containing code and instances. However, the repository analysis indicates that no files are accessible or provided in the current context (file_count: 0). Without access to the source code for the MOCSM optimizer, the instance generators, or the analysis scripts, the results cannot be independently reproduced based on the provided artifacts."
+      }
+    }
+  }
+}

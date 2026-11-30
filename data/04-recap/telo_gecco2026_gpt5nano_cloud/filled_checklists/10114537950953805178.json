@@ -1,0 +1,170 @@
+{
+  "Accelerating LLM-Based Algorithm Evolution for the 3D Container Loading Problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Mixed",
+        "notes": "Affiliations found: The University of Manchester (Guorui Quan; Mingfei Sun; Manuel L\u00f3pez-Ib\u00e1\u00f1ez) and Arcelor Mittal, Avil\u00e9s, Spain (Nicol\u00e1s \u00c1lvarez-Gil; Silvino Fern\u00e1ndez Alzueta)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in Best Paper Nominations for GECCO 2026. The Best Paper Nominations page lists tracks such as L4ECA, ECOM, GP, EMO, RWA, BBSR, ENUM, CS, THEORY, etc., with titles like 'From Prompts to Pareto Fronts: Using Code LMs as Semantic Genetic Operators for Compiler Bug Discovery' and 'Exploration of Pareto-preserving search-space transformations...' The target paper title 'Accelerating LLM-Based Algorithm Evolution for the 3D Container Loading Problem' does not appear in the nominations list."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in the GECCO 2026 Best Paper Awards list. The official Best Paper Awards page for GECCO 2026 lists specific papers across multiple tracks (e.g., BBSR + ENUM, CS + NE, ECOM, EML, EMO, GA + SI, GECH + THEORY, GP, L4EC, RWA). The queried title \"Accelerating LLM-Based Algorithm Evolution for the 3D Container Loading Problem\" does not appear among them."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "No explicit pseudocode blocks or Algorithm-style listings are present. The paper provides detailed methodological descriptions and equations (e.g., AAC-tuning mutator with an optimization problem, pruning and complexity controls) but does not include step-by-step pseudocode or formal algorithm blocks in a pseudo-code format."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides a natural-language description of the combinatorial optimization problem. In Section 3.1 (The Single Container Loading Problem), it verbally defines the problem (packing items into a container), the decision variables (orientations g_j and positions p_j, q_j, r_j), the constraints (containment and non-overlap), and the objective (maximize volume utilization). This constitutes a clear natural language problem description alongside a formal mathematical formulation."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper presents a formal mathematical definition of the Single Container Loading Problem (SCLP): item types I with dimensions (l_i, w_i, h_i), quantities q_i, and orientations \u03a9_i; a container C with dimensions (L_C, W_C, H_C); a packing plan that assigns to each item j an orientation g_j and a coordinate (p_j, q_j, r_j); a validity constraint (items inside container and non-overlapping); and an objective to maximize volume utilization (sum of placed item volumes divided by container volume). It also specifies the total number of items |J| = sum_{i\u2208I} q_i. This constitutes a formal combinatorial optimization formulation with variables, constraints, and an objective function."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The Experimental Setup section lists hardware: a server with 24 cores (Intel Xeon Gold 6442Y) and 128 GB RAM, 10 parallel workers, and GPU resources (two NVIDIA A100 80GB GPUs). It also notes software components (C++ for some modules and Python for heuristics). The operating system is not specified, but the hardware (CPU, RAM, GPUs) is explicitly documented, satisfying the hardware documentation criterion."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly uses a separate training (tuning) dataset for experiments. It states that for the BR benchmark sets (BR0\u2013BR7, 100 instances each), the first 10 instances serve as the training set (for tuning/evaluation of candidate heuristics) and the remaining 90 serve as the test set. Additionally, a 5-fold cross-evaluation partitions all 800 instances into five disjoint sets of 160 each, where mutations are evaluated on the training-like subset and performance is reported on test partitions. This confirms a distinct training/tuning dataset separate from the evaluation/test data."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents a training/test split: from each of 8 BR datasets (BR0\u2013BR7), the first 10 instances are used for training and the remaining 90 instances (720 total) are used for testing. They report train and test performance and also perform a 5-fold cross-evaluation by partitioning 800 instances into five disjoint sets for evaluation. This shows a clearly separated testing dataset separate from training data."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper references Supplementary Material available on Zenodo (Supplementary Material, Zenodo DOI 10.5281/zenodo.19367112). This constitutes an artifact link; no explicit code repository link is evident in the provided text, but supplementary materials are provided."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents baselines and compares against them. It explicitly evaluates against state-of-the-art human-designed heuristics (VCS Score, BCS Score, and G2LA) as well as an EoH/Vanilla EoH baseline, with results reported in comparative tables (Table 1) and discussions of how our method stacks up to these baselines. Names are provided and described in context, fulfilling baseline documentation requirements."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper introduces an AAC-tuning mutator that offloads hyperparameter tuning to an automated hyperparameter optimizer, specifically SMAC3, to optimize the parameter dictionary \u0398. This shows explicit use of an automated tuning tool for hyperparameter optimization."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper discusses an AAC-tuning mutator that tunes a subset P of hyperparameters \u0398 and describes using search intervals [lp, up] to form a search region, but it does not report the actual numeric ranges (min/max values) or discrete option sets for the tuned hyperparameters in the text (nor in the supplementary material excerpt provided). Therefore, while tuning is performed, the specific parameter ranges are not documented in the available material."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents hyperparameter-tuning budgets. It states that a full evolutionary run uses 4,000 mutations (~4 hours). It also reports explicit AAC-tuning budgets in experiments (Table 3) with P/T configurations (e.g., AAC-tuning 3/10, 3/25, 5/10, 5/25), where T denotes the number of evaluation trials. Additional budget-related details include LLM mutation time (approximately 20\u201330 seconds per mutation) and that SMAC3 is used as the hyperparameter optimizer. These details collectively provide concrete budgets for tuning."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "Tuning was performed (AAC-tuning mutator with SMAC3) and Table 3 reports performance for various configurations (P/T), but the paper does not disclose the final tuned hyperparameter values \u03b8* themselves. It only describes the process and provides aggregated results; explicit final parameter values are not listed in the main text (supplementary material may contain them, but they are not reported here)."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper uses AAC-tuning with SMAC3 as the hyperparameter optimizer, and reports six independent random seeds for the overall evolutionary experiments, but does not specify or report a random seed dedicated to the hyperparameter tuning process (SMAC3) in the main text or supplementary material."
+      },
+      "final_run_seeds": {
+        "value": "Y",
+        "disambiguation": "The paper states that experiments were run across six independent random seeds for the final evaluation. While the main text does not list the exact seed numbers, the seed values are provided in the Supplementary Material accompanying the paper (Supplementary Material [19]), satisfying reporting of the final run seeds"
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper reports explicit repetition counts: six independent random seeds for the main experiments (Figure 1 caption) and a5-fold cross-evaluation where each fold uses three independent evolutionary runs; thus the number of repetitions is specified."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper describes an AAC-tuning mutator that offloads hyperparameter tuning to an automated hyperparameter optimizer (SMAC3). The LLM generates a fixed code structure with a separate hyperparameter dictionary \u0398; a subset P of \u0398 is assigned search intervals, and a hyperparameter optimizer solves for \u03b8* = arg max\u03b8 in the region Fitness(C, \u03b8). The resulting child heuristic uses the optimized \u03b8*, replacing the LLM defaults. This indicates parameters are selected via automated tuning rather than manual setting. (Initial values may be seeded from literature, but final choices come from automated optimization.)"
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper defines the core evaluation metric as volume utilization: the ratio of the total volume of placed items to the container volume (defined in Section 3.1). It reports results as percentage volume utilization on BR benchmarks (Tables 1 and 5) and discusses training vs. test splits. It also defines the optimization objective Fitness(C, \u03b8) via Equation (1) and uses additional metrics in the ablation study: Success Rate (SR, fraction of mutations outperforming the parent) and Gain (mean percentage fitness improvement) as described in Section 6.1. Timings/effort metrics (e.g., T_LLM, T_Eval) and evolutionary steps are reported as part of the experimental setup, but the metric definitions themselves are provided (volume utilization, SR, Gain, Fitness)."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics (mean \u00b1 standard deviation) for results across multiple runs. For example, Table 1 presents results with Mean \u00b1 Std for Train, Test, and Overall performance across six seeds, and Table 2 and the cross-evaluation section report mean values with associated standard deviations (e.g., LLM Scores mean \u00b1 std). This shows aggregation over multiple experimental repetitions rather than solely raw individual runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper reports timing data in time units: average solving time per instance is about 0.05 seconds, a full evolutionary run with 4,000 mutations takes roughly 4 hours, and individual mutations take ~20\u201330 seconds with 10 parallel workers. This provides aggregated timing statistics across experiments."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper reports performance metrics (mean \u00b1 std across multiple seeds/runs and cross-evaluation) and compares methods, but it does not perform or report any statistical significance tests (no p-values, t-tests, Wilcoxon, etc.)."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No statistical hypothesis tests or alpha levels are reported in the paper. Results are presented as means \u00b1 standard deviations across seeds and tables, with no p-values, confidence intervals, or significance testing described."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper reports multiple experiments (8 BR datasets, training/test splits, 5-fold cross-evaluation, and results over several seeds) and presents means and standard deviations, but does not perform or report statistical significance tests (no p-values) or apply any multiple testing corrections (e.g., Bonferroni, Holm, FDR). Therefore, no multiple testing correction is observed."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

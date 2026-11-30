@@ -1,0 +1,122 @@
+{
+  "Population-based vs. Single-solution Heuristics for the Travelling Thief Problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Mohamed El Yafrani and Bela\u00efd Ahiod are both affiliated with Mohammed V University in Rabat, specifically with the LRIT research unit associated with CNRST."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper \"Population-based vs. Single-solution Heuristics for the Travelling Thief Problem\" was not found in the list of Best Paper Nominations for GECCO 2016 provided in the website content."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Population-based vs. Single-solution Heuristics for the Travelling Thief Problem' was not found in the list of GECCO 2016 Best Paper Awards provided. The awarded papers are listed for specific tracks (ACO-SI/CO/THEORY, DETA/PES/SBSE, EMO, GP, ECOM, RWA, CS, GA, EML), and this title does not appear among them."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper proposes two heuristic algorithms (CS2SA and MA2B) and describes their components (initialization, local search, crossover, etc.) in prose and through flowcharts (Figure 1 and Figure 2). However, it does not contain formal pseudocode blocks (e.g., Algorithm 1, structured lines of code-like logic) listing the specific step-by-step logic of the algorithms."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the Travelling Thief Problem (TTP), which is a combinatorial optimization problem. In the Abstract and Section 1 (Introduction), the problem is described in natural language: 'In the TTP, we are given n cities and m items scattered among these cities, a thief with his rented knapsack must visit all n cities, exactly once per each, and pick up some items. The more the knapsack gets heavier, the more the thief becomes slower. The objective is to find the best path and picking plan in order to achieve the maximum bene\ufb01ts.' Section 2.1 further details the problem formulation in text."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical formulation of the Travelling Thief Problem (TTP) in Section 2.1. It explicitly defines the decision variables (tour $x$ and picking plan $z$), parameters (distances $d_{ij}$, profits $p_k$, weights $w_k$, knapsack capacity $W$, rental price $R$, velocity limits $v_{min}, v_{max}$), and constraints (e.g., $\\sum w_m z_m \\leq W$). Furthermore, it provides specific equations for the objective function: Equation 1 defines the velocity $v_{xi}$, and Equation 2 defines the total travel gain $G(x, z)$ which is to be maximized."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents the hardware and operating system used for the experiments in Section 5 (Experimental Setup). Specifically, it states that tests on CS2SA and MATLS were performed on a 'core i3-2370M CPU 2.40GHz machine with 4 GB of RAM, running Linux', while tests for MA2B and S5 were executed on a 'core i7-5700HQ CPU 2.70GHz with 8 GB of RAM, also running Linux'."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "The paper addresses the Travelling Thief Problem (TTP) using heuristic optimization algorithms (CS2SA, MA2B, MATLS, S5). These are metaheuristics that solve specific optimization instances directly without a machine learning phase involving a separate training dataset for model parameter tuning. The 'training' mentioned in the context of heuristics typically refers to the algorithm's search process on the test instances themselves, not a separate dataset split for training a model. Therefore, the concept of a separate training dataset (as used in supervised learning or even parameter tuning studies like FOS/GP which might use a training set) does not apply here in the standard sense of distinguishing training vs testing data splits for model development."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "This paper presents heuristic optimization algorithms for the Travelling Thief Problem (TTP), which is a combinatorial optimization task rather than a machine learning task involving model training. The experiments evaluate the performance of the proposed algorithms (CS2SA, MA2B) and baseline algorithms (MATLS, S5) by running them on a set of standard benchmark instances (e.g., from TSPLIB and the TTP benchmark library). There is no mention of training, tuning, or validation datasets, nor is there a separate held-out test set; the 'testing' is the execution of the optimization heuristics on the available benchmark instances to compare solution quality."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper introduces two new algorithms (CS2SA and MA2B) and provides detailed pseudocode/logic descriptions and parameter settings in Sections 3 and 4, making the components reproducible. However, there are no links provided for the source code of these new algorithms (CS2SA or MA2B). The paper explicitly provides links for the competing state-of-the-art algorithms (S5 and MATLS) in footnote 4 and 5 of Section 5, but not for its own proposed contributions. Therefore, artifacts for the paper's own results are not provided."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares the proposed algorithms (CS2SA and MA2B) against two state-of-the-art baseline methods: MATLS and S5. Section 2.2 and 2.3 provide detailed descriptions of these baseline algorithms, and Tables 1, 2, 3, and 4 present experimental results comparing the performance of all four methods on various Travelling Thief Problem instances."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly lists fixed values for the hyperparameters of the proposed algorithms (CS2SA and MA2B). For example, in Section 3, the Simulated Annealing parameters are stated as 'Tabs... set to 1', 'T0... set to 100', and '\u03b1... set to .95'. In Section 4, parameters like population size (40), selection rate (75%), and local search iterations (50/10) are defined as fixed constants for the experiments. There is no mention of an automated tuning tool (such as irace, SMAC, or Optuna) or any automated parameter search method; the parameters were manually selected/fixed for the study."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper performs hyperparameter tuning (explicitly mentioned as \"tweaked\" and discussing the selection of parameters like population size, crossover, and local search limits). Specific fixed values are provided for many parameters (e.g., SA temperature T0=100, alpha=0.95; MA2B population=40, selection rate=75%, local search iterations=10/50). However, the paper does not document the *ranges* searched or the space of values from which these parameters were selected (e.g., it does not state that the population size was tested between 10 and 100, or that the temperature alpha was varied between 0.90 and 0.99). It presents the final chosen values without detailing the search process or bounds used to determine them."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper defines the algorithms with specific fixed parameters (e.g., population size of 40, SA parameters T0=100, alpha=.95, tournament size 6, local search limits). While the text mentions that 'Our tests also confirm that MPX performs better than ERX' and that local search iterations are limited to reduce runtime, it does not document a systematic hyperparameter tuning process, nor does it specify a budget (such as number of configurations evaluated or time spent on tuning) for these choices. The parameters appear to be set based on prior knowledge or quick tests, but no explicit tuning budget is reported."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly lists the specific parameter values used for the proposed algorithms in Sections 3 and 4. For CS2SA, the Simulated Annealing parameters are listed as Tabs=1, T0=100, and alpha=0.95. For MA2B, the population size (40), selection rate (75%), local search iteration limits (50 for initialization, 10 during search), tournament size (6), and stopping criteria (generations limits and runtime) are all provided with specific numeric values."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes algorithms with stochastic components (Simulated Annealing, Memetic Algorithm with random initialization/crossover) and reports results from multiple runs (e.g., '10 runs were performed per instance' in Section 5.3). However, the text does not specify the random seed(s) used for these experiments, nor does it provide a link to code where seeds are fixed for reproducibility. Therefore, tuning/experimentation was performed, but the seed was not reported."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes experimental runs involving stochastic algorithms (CS2SA, MA2B, MATLS) and reports results based on multiple runs (specifically '10 runs were performed per instance' in Section 5.3). However, the text does not specify the random seeds used to initialize these runs or the randomness within the algorithms (e.g., the seed for the Simulated Annealing or population initialization). Therefore, the seeds are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the number of repetitions in Section 5.3 (Experiment 3), where it says: 'In addition, 10 runs were performed per instance.'"
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly lists the specific values used for the algorithm parameters without mentioning any automated tuning process, grid search, or parameter optimization tool. For the CS2SA algorithm, the authors state: 'Tabs: the absolute temperature, set to 1', 'T0: initial temperature, set to 100', and 'alpha: temperature cooling parameter, set to .95'. For the MA2B algorithm, they specify fixed settings such as a 'population of 40 individuals', a 'selection rate of 75%', 'tournament population of 6 individuals', and specific limits for local search iterations (50 for initialization, 10 during search). These values are presented as direct design choices rather than results of an automated search procedure."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the primary evaluation metric, which is the objective function of the Travelling Thief Problem (Total Travel Gain), in Section 2.1 using Equation 2: G(x, z) = g(z) - R * f(x, z). It also defines the component parts (total value and total travel time) and the velocity formula (Equation 1). Additionally, the paper mentions 'Relative Standard Deviation (rsd)' and 'runtime' in the experimental results (Section 5.3). While the formula for rsd is not explicitly written out, it is a standard statistical measure and the primary objective function is clearly defined, which constitutes defining the metrics used to evaluate solution quality."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in Experiment 3 (Tables 2, 3, and 4). Specifically, the results for each algorithm across 20 TTP instances show the mean objective value and the Relative Standard Deviation (rsd) based on 10 runs per instance. The text explicitly states: 'For each algorithm, three values are shown: the objective value (objective), the Relative Standard Deviation (rsd), and the runtime (time).'"
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics in Tables 2, 3, and 4 (Experiment 3). Specifically, the tables include a 'time' column for each algorithm (MATLS, S5, CS2SA, MA2B) across various instances and categories. These values represent the average runtime (in seconds) for 10 runs per instance, as stated in Section 5.3."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper conducts multiple experiments comparing four heuristic algorithms (CS2SA, MA2B, MATLS, S5) across various instances and categories. It reports mean objective values and Relative Standard Deviation (RSD) for each algorithm. However, there is no mention of statistical tests (such as t-tests, Mann-Whitney U, Wilcoxon signed-rank, or Friedman tests) being used to determine the statistical significance of the differences between the algorithms. The comparisons are made based on raw mean values and visual inspection of heatmaps/tables without formal hypothesis testing."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper compares the performance of heuristic algorithms (MATLS, MA2B, CS2SA, S5) by reporting objective values, relative standard deviation (rsd), and runtime for multiple runs. It does not employ formal statistical hypothesis tests (such as t-tests, Wilcoxon signed-rank tests, or Friedman tests) to compare the algorithms, nor does it report p-values or significance levels (alpha)."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper is a comparative study of metaheuristic optimization algorithms (memetic algorithms vs. single-solution heuristics) for the Travelling Thief Problem. The experimental results are presented as descriptive statistics (best objective value, relative standard deviation, and runtime) in tables and heatmaps. The authors do not perform statistical hypothesis tests (such as t-tests or Mann-Whitney U tests) to determine the significance of performance differences between the algorithms. Consequently, there is no scenario of multiple statistical comparisons requiring correction (e.g., Bonferroni, Holm, or FDR)."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['http://cs.adelaide.edu.au/~optlog/research/combinatorial.php', 'http://homepages.ecs.vuw.ac.nz/~yimei/Research-LSGO.html']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URLs are personal academic webpages (Adelaide University and Victoria University of Wellington). They are not DOIs, specific commit hashes, or archival repository links (like Zenodo or a specific release tag on GitHub). Therefore, they are not considered persistent in the context of artifact archival."
+      }
+    }
+  }
+}

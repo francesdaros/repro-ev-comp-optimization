@@ -1,0 +1,170 @@
+{
+  "In the Search of Optimal Tree Networks: Hardness and Heuristics": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Mixed",
+        "notes": "Affiliations found: Jane Street Europe Limited; Aberystwyth University; Institute of Science and Technology Austria (ISTA); City, University of London; St George's, University of London; ITMO University; Technical University of Berlin."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in the GECCO 2025 Best Paper Nominations list. I scanned the Best Paper Nominations page (tracks include BBSR, CS, ECOM, EMLE, ENUM, GA, GECH, GP, L4EC, NEE, THEORY, etc.). The paper titled \"In the Search of Optimal Tree Networks: Hardness and Heuristics\" does not appear among the nominated works."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "GECCO 2025 Best Paper Awards page lists winners across BBSR + ENUM Tracks, CS + NE Tracks, ECOM Track, EML Track, EMO Track, GA + SI Tracks, GECH + THEORY Tracks, GP Track, L4EC Track, and RWA Track. The paper 'In the Search of Optimal Tree Networks: Hardness and Heuristics' is not present among these winners, so it did not win a Best Paper Award."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper discusses several algorithms and operators (e.g., maximum spanning tree initializer, optimal binary search tree initializer, and mutation/crossover operators like edge switch, subtree swap, and optimal edge replacement) and provides their descriptions, time complexities, and procedural steps in text and math. However, it does not present explicit pseudocode blocks or Algorithm environments (no Algorithm 1, Procedure, etc.), only narrative descriptions and mathematical formulations."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides a clear natural language description of the combinatorial optimization problem. It defines the objective as designing an optimal binary tree topology to minimize the total communication cost, given a symmetric demand matrix W and a distance function D between nodes in the tree. It introduces the cost C(D,W) = sum_{i,j} W_{ij} D(i,j), and formal problems such as the Optimal Binary Tree (OBT) and Optimal Linear Arrangement (OLA) with explicit natural-language explanations, followed by NP-hardness results and discussions of related optimization approaches. Thus, there is a natural language description of the combinatorial optimization problem (binary-tree network design) in sections 2\u20133 and beyond."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit mathematical formulations of the combinatorial optimization problem. It defines a symmetric demand matrix W and a cost function C(D,W) = sum_{i,j} W_{ij} D_{ij} (Equation (1)); introduces the Optimal Binary Tree Problem (OBT) as finding a binary tree B that minimizes or keeps within a cost bound \u2211_{i,j} W_{ij} D_B(i,j); defines distance D_G(i,j) on a graph/tree; presents Problem 2 (OLA) and reduces OLA to OBT to prove NP-completeness (Theorem 3.1); provides formal problem definitions, objective functions, and constraints, establishing a formal mathematical formulation of the problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper reports hardware used for experiments: an Intel Core i7-8700 CPU @ 3.20 GHz with 12 cores and 64 GB RAM. It also notes the experiments were run using Java (OpenJDK 17). An explicit operating system is not stated in the provided text, but hardware and compute environment details are documented."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments evaluating optimization heuristics on synthetic workloads and several real-world workload graphs (Facebook, FacebookBig, ProjecToR, Microsoft, HPC, pFabric). There is no description of a separate training/tuning dataset distinct from the evaluation data, nor a train/test split or cross-validation."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not train a model or perform a train/test split. It evaluates optimization algorithms on predefined benchmark instances (synthetic and real-world demand graphs) with multiple runs, but there is no separate testing/validation dataset distinct from any training or tuning data since no learning from data is performed."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper provides a link to a GitHub repository containing code for the described methods (The code is available in a GitHub repository; URL: https://github.com/mbuzdalov/tree-for-network/releases/tag/v1/). No explicit supplementary materials or additional data repository references are found in the provided text."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and uses explicit baseline/comparison methods: (i) maximum spanning tree (MST) based initializer, (ii) optimal binary search trees (BST) constructed from permutations of vertex ordering, including BST/rand (random permutation) and BST/next (lexicographical order), and references to the algorithm from [39] that yields optimal BSTs for a given order. They compare these baselines against their gray-box local search methods in Table 1 and discuss results, indicating clear baseline reporting. The paper also notes availability of code (GitHub), supporting reference implementations."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper discusses a gray-box optimization framework with manually designed initializers, mutations, and crossovers, evaluated under fixed budgets. There is no mention of automated hyperparameter-tuning tools (e.g., irace, SMAC, Optuna) or automated parameter search; hyperparameters appear to be set by the authors rather than by an automated tuner."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning search spaces are reported. The paper evaluates a fixed set of algorithmic components (initializers and mutation operators) and uses fixed resource limits (e.g., two-hour runs) across multiple test instances. There is no documentation of ranges/min-max values or discrete options for tunable hyperparameters."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents a tuning budget: they ran 10 independent runs per test with a time limit of 7200 seconds (2 hours) per run and report the number of fitness evaluations (queries) per algorithm (Table 1). They also describe stopping criteria (null return when time limit is exceeded), indicating explicit time budgets and configuration counts for tuning/evaluations."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper describes several optimization components (initializers, mutations, crossovers) and reports results comparing multiple algorithm variants, but it does not provide a single final tuned hyperparameter configuration with explicit numeric values (e.g., mutation rates, selection pressures, population sizes). Experimental settings include a fixed time limit per run (7200 seconds) and multiple variants, plus a one-off 600-second crossover run, but no final parameter vector is listed."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper does not report any hyperparameter tuning process or a tuning seed. It discusses various algorithm configurations (initializers/mutations) and reports results over multiple runs, but no hyperparameter tuning procedure or seed is described. Therefore, no tuning seed is reported or required."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports performing 10 independent runs per algorithm/test but does not disclose the random seed values, seed lists, or ranges. There is no reproducibility section or supplementary material listing seeds, only a note that experiments used a time limit and that code is available online. Therefore, final run seeds are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper explicitly states in the Experiments section (Section 4.3) that they conducted 10 independent runs for each algorithm and test, with a time limit of 7200 seconds (2 hours). It also mentions a parallelization detail (five parallel runs across cores), but the reported repetition count is 10 independent runs per algorithm/test."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper describes manually chosen optimization components (initializers such as MST and BST, mutation operators, and crossovers) and fixed experimental settings (time limit of 7200 seconds, 10 independent runs). There is no mention of using automated hyperparameter tuning tools (grid search, random search, Bayesian optimization, irace, SMAC, etc.). Therefore the parameters were set manually rather than tuned automatically."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the main evaluation metric as the arrangement cost C(D,W) = sum_{i,j} W_{ij} * D_B(i,j), where W is a symmetric demand matrix and D_B(i,j) is the distance between i and j in the tree B. They explicitly define W_{ij}, D_{ij}, and the fitness value as this cost (Equation 1), and describe how to compute distances via LCA. They also report results (costs, number of queries) based on this metric. Therefore, metric definitions are provided."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics: Table 1 explicitly states 'median costs (fitness values) and numbers of queries' across 10 independent runs per test; they also use the Wilcoxon rank-sum test with p-values to compare results, i.e., results are summarized rather than only listing raw per-run data."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results in terms of costs and number of queries, and mentions hardware and a two-hour run limit (7200 seconds) per experiment, but it does not provide aggregated timing statistics (e.g., mean/median runtimes or actual runtime measurements in seconds/minutes/hours)."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper conducts experiments comparing multiple heuristic methods and reports statistical significance using the Wilcoxon rank-sum (non-parametric) test (implemented in R) to compare medians of costs/queries across algorithms (e.g., p<9.1e-5, p=5.41e-6), indicating explicit use of statistical tests for comparisons."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports a significance threshold for statistical tests: it uses the Wilcoxon rank-sum test and states a significance level p < 9.1\u00d710^\u22125 (and notes p = 5.41\u00d710^\u22126 in some comparisons), indicating an explicit alpha-like threshold for significance."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper reports p-values from Wilcoxon rank-sum tests to compare many algorithms across synthetic and real workloads, but there is no mention of any correction for multiple hypothesis testing (e.g., Bonferroni, Holm, BH). Given the large number of pairwise comparisons, a multiple-testing correction would be appropriate, yet it is not reported in the text."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/mbuzdalov/tree-for-network/releases/tag/v1/']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The URL points to a GitHub release tag (not a DOI or archival repository). It is not a DOI and does not point to a dedicated archival artifact; release URLs can be unstable over time. A commit-specific GitHub URL or an artifact in an archival repository (e.g., DOI via Zenodo) would be considered persistent."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The paper states that code is available at the GitHub URL https://github.com/mbuzdalov/tree-for-network/releases/tag/v1/, but the provided repository data shows no files (file_count: 0) and no accessible 1000-token previews, so public availability cannot be verified from the supplied artifacts."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "The paper states that code is available in a GitHub repository, but no repository contents or first-1000-token previews were provided here to verify the presence of data preprocessing or postprocessing scripts. Therefore I cannot confirm their availability."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper states that code is available in a GitHub repository (link provided). However, the provided repository data shows no files (file_count: 0) and no artifacts to inspect, so we cannot verify any analysis/visualization code. Thus, although figures/tables exist in the paper, the generation code is not available in the supplied artifacts."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated results (medians) in Table 1 and discusses 10 independent runs, but does not publish per-run or per-instance raw objective values. The provided repository snapshot contains no raw data artifacts; thus per-run objective values are not available."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper presents objective values (costs, number of queries) and discusses algorithms, but does not provide raw solution data or explicit per-instance decision-variable values in the text. There is a GitHub repository link for code, but no raw solution artifacts (e.g., serialized trees or full solution mappings) are included in the provided materials."
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "The paper discusses wall-clock experiments and a two-hour time limit per run, but it does not publish per-run timings or any raw timing artifacts. The repository link is provided, but there are no files present (file_count: 0), so no timing logs or artifacts are available. As a result, no raw per-run timing data is provided; only aggregated metrics (costs, number of queries) and the time limit are reported."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The repository URL given points to a release page, but the provided data shows no files (file_count: 0) and no README, setup instructions, usage tutorials, or dependency information accessible. Without runnable code or documentation, we cannot verify how to install/run the code; documentation is insufficient."
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "Artifacts for repository contents are not provided. Only the repository URL is given (matching the citation in the paper), but there are no first-1000-token extractions or file contents available to verify consistency with the described methodology (gray-box optimizers, initializers, mutations, crossovers). Consequently, we cannot assess whether the repository implements the paper's algorithms or uses the claimed datasets. If code files and tokens are supplied, we can perform a detailed consistency check."
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No artifacts provided in the submission. The paper cites a GitHub repository for code, but the provided repository data shows 0 files and inaccessible, with no first-1000-token snippets or configurations available. Without accessible code, data generation scripts, or configuration files, reproduction cannot be verified from the supplied artifacts."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No executable artifacts were provided in the repository snapshot. The repository contents appear to be inaccessible or not a functional codebase (the provided link points to a GitHub release page, not a git repository, and /workspace/cloned_repo cannot be accessed). As a result, we cannot verify executability. If code artifacts are supplied, we can re-run the checks."
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No artifacts provided or accessible for evaluation. The paper cites a GitHub repository for code (https://github.com/mbuzdalov/tree-for-network/releases/tag/v1/), but the supplied repository contents show file_count: 0 and no first-1000-token files to inspect. Without actual source files or documentation in the repo, we cannot assess modularity, documentation quality, or reusability. If artifacts were provided, we would evaluate those aspects."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper reports empirical results requiring bespoke Java code and multiple input workloads (synthetic and six real-world datasets) to reproduce. In the provided artifacts, the repository is only referenced by URL (GitHub release v1) and the repository contents are shown as empty (file_count 0, no files or data provided). No source code, data files, preprocessing/analysis scripts, or environment specifications beyond the general description are included in the artifacts given here. Without access to the authors\u2019 code, data, and exact experiment setup (datasets, random seeds, and evaluation pipeline), the results cannot be independently reproduced purely from the supplied artifacts. If the linked GitHub repo is publicly accessible and contains the required code and data, reproduction would become feasible, but based on the current artifacts, the reproducibility is N."
+      }
+    }
+  }
+}

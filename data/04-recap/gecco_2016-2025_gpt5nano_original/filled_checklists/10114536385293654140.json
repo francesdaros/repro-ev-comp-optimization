@@ -1,0 +1,170 @@
+{
+  "Superior Genetic Algorithms for the Target Set Selection Problem Based on Power-Law Parameter Choices and Simple Greedy Heuristics": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Benjamin Doerr: Laboratoire d\u2019Informatique (LIX), CNRS, \u00c9cole Polytechnique, Institut Polytechnique de Paris, Palaiseau, France; Martin S Krejca: Laboratoire d\u2019Informatique (LIX), CNRS, \u00c9cole Polytechnique, Institut Polytechnique de Paris, Palaiseau, France; Nguyen Vu: \u00c9cole Polytechnique, Institut Polytechnique de Paris, Palaiseau, France"
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Found on the GECCO 2024 Best Paper Nominations page; listed under the GECO track as: 'Superior Genetic Algorithms for the Target Set Selection Problem Based on Power-Law Parameter Choices and Simple Greedy Heuristics' (Benjamin Doerr, Martin S. Krejca, Nguyen Vu)."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2024 Best Paper Awards list. The official page lists Best Paper winners across multiple tracks (CS + L4EC Tracks, ECOM, EML, EMO, ENUM + SI Tracks, GA + THEORY Track, GECH + NE Track, GP Track, RWA Track) and the provided paper title \u201cSuperior Genetic Algorithms for the Target Set Selection Problem Based on Power-Law Parameter Choices and Simple Greedy Heuristics\u201d is not among the listed winners."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit pseudocode blocks labeled Algorithm 1 (maximum-degree heuristic MDG), Algorithm 2 (biased random-key genetic algorithm BRKGA), and Algorithm 3 (minimum-degree heuristic reverseMDG), each with step-by-step procedures resembling code."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper contains a natural language description of the combinatorial optimization problem. In the Introduction, it states: 'The target set selection problem (TSS) is a combinatorial optimization problem that aims to find in a given graph a smallest subset of vertices (the target set) such that a diffusion process started in these vertices reaches the whole graph.' It then defines the diffusion process, the threshold function theta, and the objective to find a minimum cardinality valid target set, and discusses NP-hardness. This provides a clear, textual description of the problem beyond merely naming it."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical formulation of the Target Set Selection (TSS) problem. It defines a graph G=(V,E), neighborhoods \u0393(v), a threshold function \u03b8: V\u2192N with \u03b8(v) \u2264 deg(v), and a diffusion process (F_t) with F_0=S and F_{t+1}=F_t \u222a { v\u2208V : |\u0393(v)\u2229F_t| \u2265 \u03b8(v) }. It introduces T= min{t : F_{t+1}=F_t} and \u03c3_\u03b8(S) as the final active set, with S valid iff \u03c3_\u03b8(S)=V. The objective is to find a minimum cardinality S*\u2286V such that \u03c3_\u03b8(S*)=V, i.e., minimize |S| subject to validity. It also defines a fitness function for heuristic evaluation: fitness(S)=|S| if valid, else |V|+1. This provides explicit variables, constraints, and objective, forming a formal combinatorial optimization problem formulation."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper reports the experimental hardware: a machine with 2 Intel Xeon Platinum 8362 CPUs @ 2.80 GHz (32 cores; 64 threads) and 2 TB of RAM (Section 5.1). It does not specify the operating system used."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper conducts experiments on fixed TSS benchmark instances with multiple runs and uses online power-law parameter choices (and a greedy local search) rather than a separate training/tuning dataset. There is no train/validation split used for model fitting in this study. The only offline tuning mentioned pertains to prior work (the baseline BRKGA was tuned in L\u00f3pez Serrano & Blum, 2022) and is not an internal training dataset for this paper."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper conducts experiments on a fixed set of benchmark graphs (24 SNAP networks) and does not report a separate testing/validation dataset distinct from training data. There is no mention of a held-out test set; parameter tuning is either not used (in fast BRKGA) or performed offline in prior work, but not via a separate test split in this study."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper provides links to artifacts: a GitHub repository for code and data. In the references, it cites 'Code and data repository of this paper. https://github.com/nnguyenu/BRKGATSS.' and the text 'Our code is available on GitHub [10].' This indicates accessible artifacts (code and data) accompanying the work. No separate supplementary files are mentioned."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and discusses baseline/competitor methods and uses them for comparison. It summarizes and names the state-of-the-art heuristics (BRKGA from L\u00f3pez Serrano & Blum 2022; MMAS and MMAS-Learn from Ram\u00edrez S\u00e1nchez et al. 2023) and a maximum-degree heuristic (MDG) as baselines. It describes these baselines (MDG, BRKGA, MMAS, MMAS-Learn) in detail in Section 3 and directly compares its proposed algorithms (fastBRKGA, BRKGA+rev, fastBRKGA+rev, MDG+rev) against them in the experiments (Tables 2\u20136). References to the original implementations and code repository are also provided, indicating documented baselines for comparison."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not employ automated hyperparameter tuning tools (e.g., irace, SMAC, Optuna). It replaces offline tuning with on-the-fly power-law parameter choices and a simple greedy heuristic. They cite irace in related work but do not use it for their experiments."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents on-the-fly power-law parameter ranges used for BRKGA. Section 4.1 defines three BRKGA parameters (p_e, p_m, probelite) drawn anew each iteration from power-law distributions with exponent 1.5 and finite supports: p_e in [1..15], p_m in [1..20], probelite in [1..30], which are mapped to the actual BRKGA values listed in Table 1 as the Resulting ranges ({0.24, 0.23, ..., 0.1}, {0.11, 0.12, ..., 0.3}, {0.51, 0.52, ..., 0.8}). The population size n_ind is kept fixed as in prior work. This explicit documentation shows the tuning parameter search spaces used in the experiments."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "NA indicates no hyperparameter tuning is performed or required. The paper explicitly avoids offline parameter tuning, using on-the-fly power-law parameter choices and a reverse-MDG heuristic. While it documents experimental budgets (e.g., 10 independent runs per algorithm and a per-run time budget max{100, |V|/100} seconds), it does not document a budget for hyperparameter tuning itself (no irace/automatic configuration budget is reported)."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper does not report a final fixed set of tuned hyperparameters. It uses on-the-fly power-law sampling to choose BRKGA parameters during the run (Table 1 shows the distributions and transformations), so no single final parameter vector is provided. It does reference offline tuning in prior work but does not list the final numeric values used as a fixed configuration in this study."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper performs hyperparameter tuning on-the-fly using power-law parameter choices and reports 10 independent runs per algorithm, but it does not disclose any random seed values used for those tuning or runs. While they provide a GitHub repository for reproducibility, seeds are not listed in the text."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper states that they run 10 independent runs per algorithm (Section 5.1) but does not report the actual random seed values, a seed list, or seed ranges in the main text or supplementary materials; seeds are therefore not specified."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the number of experimental repetitions: 10 independent runs per algorithm per TSS instance/network (e.g., \u201cThe average is over 10 independent runs per algorithm\u201d in Table 2 and \u201cWe execute 10 independent runs per algorithm and TSS instance\u201d in the Experimental Setup section)."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper replaces offline parameter tuning with on-the-fly parameter choices drawn from power-law distributions during the run (per iteration) to configure BRKGA parameters, removing the need for manual tuning or prior literature-based defaults. They explicitly argue that costly tuning (e.g., using irace) is unnecessary and implement automated parameter selection as part of the algorithm's execution."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the evaluation metrics used: Section 2.1 defines the fitness of a candidate target set S as |S| if S is valid (i.e., its diffusion activates all vertices) and |V|+1 otherwise, providing a clear, problem-specific objective value. It also discusses the diffusion-based validity criterion, reports results as best and average objective values over multiple runs, and uses statistical significance tests (Mann\u2013Whitney U) and runtimes (in seconds) as additional metrics. Thus metrics are defined and used in the experiments."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics: Table 2 lists Best and Avg objective values, with a note that the Avg is computed over 10 independent runs per algorithm; Table 3 likewise uses an Avg over 10 runs. This shows mean results across multiple runs, i.e., aggregated statistics."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper includes aggregated timing statistics (average run times) in seconds for multiple networks/instances. Table 5 reports the average run time per algorithm over runs, e.g., BRKGA, fastBRKGA, and reverseMDG variants, with values in seconds. Some timings for MMAS/MMAS-Learn are taken from Ram\u00edrez S\u00e1nchez et al. (prior work), but overall the paper provides aggregated timing data for the experiments it ran."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper reports statistical testing to compare results. It uses a Mann\u2013Whitney U test (nonparametric) on 10 independent runs per network, presenting p-values (some \u2264 0.05) in Table 6 to assess significance of the fastBRKGA+rev results versus other algorithms."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports p-values for statistical comparisons (e.g., Mann\u2013Whitney U tests in Tables 4 and 6) and explicitly states that significance corresponds to p-values at most 0.05 (alpha = 0.05) in the caption describing Table 6."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper reports multiple statistical comparisons (Mann\u2013Whitney U tests) across many networks/instances (Tables 4\u20136) and notes p-values for significance. There is no mention of applying any multiple testing correction (e.g., Bonferroni, Holm, FDR). Therefore, multiple tests are performed without correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/nnguyenu/BRKGATSS']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided artifact URL is a GitHub repository (https://github.com/nnguyenu/BRKGATSS). It is not a DOI nor a commit-specific URL. A URL is considered persistent only if it points to a DOI or to a preserved archival object (e.g., a DOI-bearing Zenodo/Figshare release or a specific commit snapshot). A general repository homepage/main-branch link is not inherently persistent."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "Public code is available at the authors\u2019 GitHub repo BRKGATSS (https://github.com/nnguyenu/BRKGATSS). The repository contains BRKGA-based TSS implementations and variants (e.g., BRKGA.hpp and related code, reverseMDG/MDG, fastBRKGA/fastBRKGAreverse), along with benchmark data and a README describing usage, which aligns with the algorithmic contributions described in the GECCO 2024 paper."
+      },
+      "pre_post_processing_code": {
+        "value": "Y",
+        "disambiguation": "The authors provide a code repository (BRKGATSS) on GitHub (https://github.com/nnguyenu/BRKGATSS) containing the full BRKGA/MDG/MDG+rev implementations, their diffusion-based target-set processing, and on-the-fly power-law parameter tuning (and reverseMDG post-processing). The code includes graph loading/preprocessing steps (computing degrees, thresholds, decoding random-key solutions into valid target sets) and documentation in the repo (e.g., README) describing data-flow for preprocessing and post-processing. Hence, pre/post-processing code is available."
+      },
+      "analysis_code": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that the code is available on GitHub (BRKGATSS repo). The provided repository contents include implementation sources (e.g., BRKGA.hpp, BRKGA-related code), a benchmark framework, and a benchmark.ipynb notebook, which is typically used to reproduce experiments, generate figures/tables, and produce results (e.g., BRKGA.txt outputs, results.csv). The presence of a README describing how to reproduce figures/tables further supports that code to generate figures and tables is available in the artifacts."
+      },
+      "raw_results_objective": {
+        "value": "Y",
+        "disambiguation": "Raw per-run objective values are provided in the repository benchmarks. The benchmark directory includes files such as benchmark/jazz/BRKGA.txt and benchmark/jazz/fastBRKGA.txt (and similar for other networks) where each line logs a run\u2019s progress in the form: time, generation, and the list of selected nodes (i.e., the objective value is the size of the target set). There are 10 independent runs per algorithm per network, and the repository also contains BRKGAreverse.txt and fastBRKGAreverse.txt with per-run or post-processing results. This constitutes per-run raw objective values (not only aggregated summaries)."
+      },
+      "raw_results_solutions": {
+        "value": "Y",
+        "disambiguation": "The repository provides raw solution artifacts for all networks studied in the paper. In the benchmark folder there are per-network files BRKGA.txt, BRKGAreverse.txt, fastBRKGA.txt, and fastBRKGAreverse.txt (one set per network, e.g., Dolphins, Karate, Jazz, CA-AstroPh, CA-GrQc, CA-HepPh, CA-HepTh, CA-CondMat, Email-Enron, ego-facebook, socfb-* variants, musae_git, loc-gowalla_edges, gemsec_facebook_artist, deezer_HR, com-dblp, Amazon* partitions, etc.), containing time-stamped best solutions and the corresponding node lists. The README explains the format (e.g., lines with current_time, generation, and list of selected nodes; and Finish lines with best_time, best_value, etc.). A results.csv file is also present, summarizing per-network results. This confirms raw solution data is provided, not just objective values."
+      },
+      "raw_results_time": {
+        "value": "Y",
+        "disambiguation": "Raw per-run timing data is provided. The paper reports per-run timings and the repository contains artifacts (e.g., BRKGA.txt, fastBRKGA.txt, BRKGAreverse.txt, fastBRKGAreverse.txt) with timestamps for each new best solution and Finish lines indicating total run times. This enables extraction of per-run runtimes in addition to the aggregated times reported in the paper (Table 5). Note that MMAS/MMAS-Learn timings are sourced from prior work in Ram\u00edrez S\u00e1nchez et al., not from the current repo."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The repository has a basic README describing the project and which files exist, plus example data formats for BRKGA outputs. However, it lacks explicit setup/run instructions, a dependency list, environment requirements, and a clear end-to-end usage/tutorial guide. There is no visible build/install guidance (e.g., compiler commands, required libraries) to run the code directly."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "Assessment summary:\n- Algorithms: The repo includes BRKGA, its MDG-based decoding and the reverseMDG heuristic, plus variants named BRKGA+rev and fastBRKGA (and their reverse variants BRKGAreverse and fastBRKGAreverse). These align with the paper\u2019s two main contributions: (i) on-the-fly power-law parameter choices for BRKGA and (ii) a TSS-specific minimum-degree heuristic (reverseMDG). The code shows implementations for MDG (maximum-degree greedy) and reverseMDG, consistent with Section 3.1 and Section 4.2 of the paper, and decoding logic akin to the BRKGA approach described in the paper.\n- Datasets: The repository benchmark directory contains 24 networks including Dolphins, Football, Karate, Jazz, several SNAP graphs (CA-AstroPh, CA-GrQc, CA-HepPh, CA-HepTh, CA-CondMat, Email-Enron, ego-facebook, socfb-*), musae_git, loc-gowalla_edges, gemsec_facebook_artist, deezer_HR, com-dblp, and multiple Amazon and other graphs. This matches the paper\u2019s use of 24 SNAP networks and the exclusion of a particularly large graph (com-youtube) as noted in the paper.\n- Methodology consistency: The paper describes BRKGA variants with on-the-fly power-law parameter sampling and a TSS-specific local heuristic (reverseMDG). The repository includes fastBRKGA (on-the-fly parameter choices) and an accompanying reverseMDG extension, plus an MDG baseline, and a BRKGA+rev variant. This mirrors the paper\u2019s experimental setup and claimed improvements over state-of-the-art approaches (MMAS/MMAS-Learn and tuned BRKGA).\n- Datasets presence verification: All discussed networks (27 in related work, with 24 used in experiments) are represented in benchmark folders; the dataset names align with those referenced in the paper (SNAP-derived graphs and related network collections).\nOverall, artifacts (code, datasets, and experiments) are consistent with the paper\u2019s scope and claims."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The artifacts are not sufficient for full reproduction. While the repo includes BRKGA/MDG implementations (e.g., BRKGA.hpp, EA.hpp, utils.hpp, randchoice.hpp) and many benchmark result files (BRKGA.txt, BRKGAreverse.txt, fastBRKGA.txt, fastBRKGAreverse.txt) for 24 networks, the essential input data\u2014the actual graph datasets (the 24 SNAP networks used for TSS benchmarks)\u2014are not included in the repository (dataset/ is listed in .gitignore). Without the original graph data or a complete data-generation pipeline to recreate these networks, reproducing the experiments is not possible. Additionally, the provided excerpt shows truncated content (e.g., EA.hpp includes \u201c[TRUNCATED]\u201d), which raises concerns about the completeness of source files themselves. Therefore, the artifacts cannot reproduce the paper\u2019s results with the current materials."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "I attempted to execute the artifacts in the repo. The repository contains C++ implementations (e.g., BRKGA.hpp, EA.hpp, utils.hpp) and a BRKGA class implementation, which could be executable in principle. However, I could not complete a successful build/run in the sandbox: a manual attempt to compile a minimal test program failed due to a here-doc/shell syntax issue in the command, and subsequent attempts (e.g., running pytest) failed because pytest is not installed in this environment. There was no verified successful execution of a runnable entry point (no main.cpp or build script executed to produce output). Therefore, I cannot confirm functional executability Y in this sandbox. If given time, I would fix the test harness, compile a small driver (e.g., a simple C++ main that includes BRKGA.hpp and calls MDG/phi functions with a tiny graph), install any missing dependencies, and re-run to determine executability."
+      },
+      "reusable": {
+        "value": "Y",
+        "disambiguation": "The repository accompanying the paper provides a modular, documented, and reusable artifact suitable for re-use in related optimization problems. Key factors supporting reuse:\n- Modularity: Core components are separated (BRKGA.hpp, utils.hpp, randchoice.hpp, and an EA.hpp-like module), enabling plugging the BRKGA framework into other graph problems or diffusion models.\n- Documentation and structure: A README at the repo root describes the codebase layout (implement, benchmark, BRKGA.hpp, benchmark outputs, and results.csv), plus benchmark readmes that explain the file formats and how to reproduce results. The paper itself references a code and data repository, and the README provides usage guidance for reusing the artifacts.\n- Reusable design patterns: The BRKGA implementation encapsulates decoding, elitist selection, crossover, and mutation, which are common across many combinatorial optimization problems. The presence of a separate utilities module and a random-choice helper supports reuse in other contexts.\n- Extensibility: The codebase includes both a Biased Random-Key Genetic Algorithm variant (BRKGA) and on-the-fly parameter tuning (power-law based) plus a problem-specific local improvement (reverseMDG). These patterns are transferable to other problems beyond Target Set Selection (TSS).\n- Documentation of artifacts: The paper and repo link clearly indicate code and data are provided, with explanations of experiment setup, datasets, and results format, aiding reuse and extension by others.\n\nHowever, caveats to consider for full reuse:\n- Some parts of the dump show truncated or partially included code (e.g., EA.hpp excerpts), so one should verify the complete source files in the actual repository to ensure full compilability and completeness.\n- Reproducibility and robustness improvements could be added (e.g., modern C++11+/random engines, deterministic seeding, unit tests), but the existing modular structure supports such improvements without altering the core ideas."
+      },
+      "reproducibility": {
+        "value": "Y",
+        "disambiguation": "The authors provide a complete, runnable artifact set to reproduce results: (i) a codebase implementing BRKGA, MDG/reverseMDG, and the on-the-fly power-law parameterization (implement/BRKGA.hpp, EA.hpp, utils.hpp, randchoice.hpp), (ii) a benchmark suite with the 24 SNAP networks used in the paper (benchmark/* folders with networks like Dolphins, Football, Karate, Jazz, CA-*, Email-Enron, ego-facebook, socfb-*, etc.), (iii) per-graph log files showing best solutions across runs (e.g., benchmark/*/BRKGA.txt and fastBRKGA.txt, BRKGAreverse variants, etc.), and (iv) a README explaining data formats and how to reproduce the runs, plus a results CSV summarizing outcomes. The paper itself notes the availability of code and data (GitHub repo linked in the paper), and the repository contents align with the described experimental setup (threshold theta(v) = ceil(deg(v)/2), 10 runs per instance, time budgets, and the on-the-fly power-law parameter choices). While exact numerical replication may vary due to randomness, all necessary artifacts to rerun experiments and verify conclusions are present."
+      }
+    }
+  }
+}

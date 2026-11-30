@@ -1,0 +1,122 @@
+{
+  "GRASP-RVND Metaheuristic for the Traveling Salesman Problem with Drone Launch Station Location": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Federal University of Vi\u00e7osa (UFV), Department of Computer Science, Vi\u00e7osa, Minas Gerais, Brazil (authors: Tarc\u00edsio Barroso Marques and Jos\u00e9 Elias Claudio Arroyo)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in the GECCO 2026 Best Paper Nominations list. I checked the Best Paper Nominations page, which displays tracks such as L4, ECOM, GP, EMO, RWA, BBSR, ENUM, CS, etc., and did not locate a paper titled \u201cGRASP-RVND Metaheuristic for the Traveling Salesman Problem with Drone Launch Station Location.\u201d"
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "GECCO 2026 Best Paper Awards page: the listed winners across BBSR+ENUM, CS+NE, ECOM, EML, EMO, GA+SI, GECH+THEORY, GP, L4EC, and RWA tracks do not include the paper titled 'GRASP-RVND Metaheuristic for the Traveling Salesman Problem with Drone Launch Station Location'."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper describes algorithms (MILP formulation and a GRASP\u2013RVND metaheuristic) and their components, including initialization, constructive phase, and RVND neighborhoods, but it does not present any explicit pseudocode blocks or algorithm listings. Descriptions are in prose with mathematical equations and flowcharts rather than formatted pseudocode."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides a natural language description of the combinatorial optimization problem: it introduces the Traveling Salesman Problem with Drone Launch Station Location (TSP-DLSL) and explains in prose that a set of customers can be served either by a truck or by drones launched from strategically located stations. It states the decisions to make (which stations to open, which customers will be served by drones, and the truck route) and the objective (minimize total cost of truck and drone movements plus station opening costs). It also includes a detailed problem-definition section describing the graph model, decision variables, and constraints, confirming it is a combinatorial optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides a MILP formulation for the Traveling Salesman Problem with Drone Launch Station Location (TSP\u2013DLSL), including an objective function and a full set of constraints. It defines decision variables (e.g., x_{lr} for truck edges, y^k_{sc} for drone assignments, z_s for station openings, u_i for MTZ subtour elimination) and corresponding equations (the objective and constraints (2)\u2013(12)), along with energy feasibility preprocessing and problem data definitions. This constitutes a formal mathematical formulation of the combinatorial optimization problem. "
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper\u2019s Computational Experiments section specifies the hardware and OS: an AMD Ryzen 7 5700U processor, 16 GB of RAM, running Linux Mint 22 (64-bit). It also notes software used (Gurobi solver via Python interface) and a 3600 s time limit, indicating explicit hardware/OS documentation."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "No separate training (or tuning) dataset is described. The study evaluates 30 TSPLIB instances, comparing MILP and GRASP\u2013RVND, and while algorithm parameters (e.g., it_GRASP iterations, RCL alpha, DBSCAN eps/min_samples) are tuned, this tuning occurs within the experimental setup on the same instance set rather than on a distinct training dataset."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper evaluates methods on 30 TSPLIB instances without describing a separate training/validation/testing split. Parameter tuning is mentioned as experimental but there is no explicit held-out test set or external benchmark separate from the evaluation set."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper does not provide any links to supplementary materials, code repositories, or datasets hosted by the authors. It discusses the methods and experiments and cites external resources (e.g., TSPLIB, COIN-OR jorlib, Gurobi) but offers no downloadable artifacts or repository links for replication."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents baseline methods and directly compares them to the proposed GRASP\u2013RVND. It uses MILP baselines (MILP1: model without preprocessing; MILP2: model with preprocessing) and reports their objective values, gaps, and runtimes in Table 1, along with a direct comparison against GRASP\u2013RVND (including aMILP2 vs GRASP\u2013RVND comparison in Fig. 7). The MILP variants serve as explicit baselines for evaluating the metaheuristic."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper reports automated tuning of DBSCAN parameters eps and min_samples using an adaptive grid search, which is an automated parameter search method. However, no specific hyperparameter optimization tool (e.g., Optuna, SMAC, irace) is cited or used. Other GRASP\u2013RVND parameters are described as being set experimentally, i.e., manual tuning without a named tool."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents hyperparameter search ranges for key parameters: (i) DBSCAN used in initialization with eps tuned via an adaptive grid search (eps is estimated based on the distance to the 4th nearest neighbor) and min_samples varied in the interval [5, 11]; (ii) GRASP constructive phase parameter alpha (\u03b1) with discrete sets that depend on the number of candidate stations VS: \u03b1 \u2208 {0.1,0.2,0.3,0.4,0.5,0.6} for VS \u2264 20, \u03b1 \u2208 {0.1,0.2,0.3,0.4} for 21 \u2264 VS \u2264 40, and \u03b1 \u2208 {0.1,0.15,0.2,0.25,0.3} for VS > 40; (iii) the number of GRASP iterations it_GRASP is fixed at 20 as part of the experimental tuning. The text explicitly states that DBSCAN parameters are tuned via adaptive grid search and provides the ranges for min_samples and the adaptive approach for eps, thereby documenting the search spaces used for tuning. Other parameters (e.g., battery count B, number of batteries nd, and cost constants) are fixed rather than tuned. "
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper discusses tuning of hyperparameters (e.g., 20 GRASP iterations; adaptive tuning of DBSCAN eps/min_samples; RCL parameter alpha variations by VS size), but it does not report a concrete tuning budget such as the exact number of configurations tried or a time budget allocated for tuning. It provides parameter ranges and the tuning approach (adaptive grid search) without specifying a tuning budget count or explicit tuning time."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports explicit final values for several hyperparameters used in the experiments: energy/model constants B = 8 A/h (22.2 V), number of batteries nd = 20, cost relation c_t = 10 \u00d7 c_d, station opening costs f_s = 2(|V_C| + |V_S|); energy model constants rz = 3.5, ne = 0.66, f_sb = 1.25, m_a = 10.1 kg, g = 9.81; metaheuristic knob it_GRASP = 20; and they describe \u03b1 being selected per iteration with sets such as \u03b1 \u2208 {0.1, 0.2, 0.3, 0.4, 0.5, 0.6} (varying by |V_S|). The initialization uses DBSCAN with eps and min_samples tuned by adaptive grid search, but the paper does not report a single fixed final value for these two DBSCAN parameters. Thus, several final parameter values are provided, but some hyperparameters (notably the DBSCAN eps/min_samples and exact per-run \u03b1 scheduling) are described as tuned rather than fixed in a final configuration."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes tuning of GRASP\u2013RVND parameters (e.g., it_GRASP = 20 and random selection of \u03b1 from predefined sets) but does not report any random seed used for these experiments, nor provide reproducibility statements, supplementary materials, or code. Therefore, the tuning seed is not reported."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results for 30 TSPLIB instances and provides detailed parameter settings (e.g., it_GRASP=20, alpha values for RCL, DBSCAN eps/min_samples, energy parameters, time limits, hardware) but does not disclose any random seeds or seed lists used for the final performance runs. There is no reproducibility section or supplementary material listing seeds."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The experiments report GRASP\u2013RVND results across 20 runs per instance, listing the best value, the average value over 20 runs, and the standard deviation (i.e., an explicit repetition count)."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper explicitly states that DBSCAN parameters (eps and min_samples) are tuned through an adaptive grid search, i.e., automated systematic tuning. The remaining GRASP\u2013RVND parameters (e.g., it_GRASP iterations and the alpha-based RCL sizing) are described as being defined experimentally after several computational tests (manual tuning). Overall, the presence of an automated tuning step (adaptive grid search for DBSCAN) supports classifying parameter setting as Automated. "
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper clearly defines the evaluation metrics used. It defines the objective function F(S) (the total cost of truck travel, drone operations, and station openings) in equation (2) and reports F values for the MILP variants and for GRASP\u2013RVND (Best F, Avg F, and sigma). It defines GAP as the difference between the MILP\u2019s best bound and the best integer solution and reports GAP% in Table 1. It also reports computational time t(s) and discusses the time limit (3600 s) and the meaning of \u221e in the results (representing inability to obtain a feasible solution within resources). Additionally, it uses derived analyses such as convergence curves and neighborhood contribution boxplots to assess performance."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results of the GRASP\u2013RVND method: in Table 1, for GRASP\u2013RVND it provides Best F, Avg F, and \u03c3 (standard deviation) across 20 runs, i.e., mean and variability of results across multiple executions."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports timing in seconds (t(s)) for each instance (time associated with the best solution) in Table 1. It also provides average objective values over 20 runs and their standard deviation, but does not present a single aggregated runtime across runs; nonetheless, timing data in time units are provided."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper reports comparative results (best, average, standard deviation, and gaps) for MILP vs GRASP\u2013RVND, including run times, and discusses convergence but does not perform any formal statistical significance tests (no p-values, t-tests, Wilcoxon, etc.). Thus, while comparisons are made, no statistical tests are used."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No statistical tests or significance level (alpha) are reported in the paper. The experimental results present best/average objective values, gaps, standard deviation, and runtimes over 30 TSPLIB instances, but there is no mention of alpha, p-values, confidence levels, or statistical hypothesis testing."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform statistical hypothesis tests or report p-values, and there is no use of multiple testing corrections (e.g., Bonferroni, Holm, FDR). Comparisons are descriptive (best, average, and standard deviation across instances and runs) rather than inferential tests requiring correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/coin-or/jorlib']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The URL points to a GitHub repository (https://github.com/coin-or/jorlib) and is not a DOI or an archival snapshot. It is a general repository URL rather than a specific commit or a DOI-based/archival record, so it is not inherently persistent."
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "Fast Heuristics for the Multiple Traveling Thieves Problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: University of New South Wales at Australian Defence Force Academy (ADFA), Canberra, Australia; The University of Adelaide, Adelaide, Australia."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The GECCO 2016 Best Paper Nominations page provided does not list a paper titled 'Fast Heuristics for the Multiple Traveling Thieves Problem' in any track; no match found in the nominations list."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "GECCO 2016 Best Paper Awards page lists winners across tracks: ACO-SI + CO + THEORY; DETA + PES + SBSE; EMO; GP; ECOM; RWA; CS; GA; EML. The paper 'Fast Heuristics for the Multiple Traveling Thieves Problem' is not present among the listed best paper award winners."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper describes MTTP and several algorithmic operators (DropCity, CrossThiefMutation, BitFlip, Insertion, 1+1 EA) and higher-level heuristics (S1\u2013S5, C1\u2013C3) as text, but it does not present any formatted pseudocode blocks, algorithms, or procedure listings (e.g., Algorithm 1, Procedure) in pseudocode form."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides a natural-language description of the combinatorial optimization problem, introducing the Multiple Traveling Thieves Problem (MTTP) in Section 3.2. It explains, in prose, how multiple thieves travel among cities, how items are picked up with knapsack constraints, how cities can be visited by multiple thieves, and that not all cities/items must be visited/picked. It also describes the relationship to the Traveling Thief Problem (TTP) and the motivation for MTTP, alongside a description of the objective (maximize collective profit) and problem components, thereby furnishing a clear natural-language description of the problem in addition to mathematical formulations. "
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper defines the MTTP with explicit mathematical formulation: items have profits p_ik and weights w_ik, binary variables y_ik indicate if an item is taken; Wi is the total weight when leaving city i; capacity W; renting rate R; speeds \u03c5_max and \u03c5_min with \u03bd = (\u03c5_max-\u03c5_min)/W; a tour \u03a0 and packing plan P; and an explicit objective function Z(\u03a0, P) that combines total item profits and travel cost, plus the corresponding constraints and parameters. This constitutes a formal combinatorial optimization formulation."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper states that all computations were performed on machines with Intel Xeon E5430 CPUs (2.66GHz) and Java 1.8, documenting the hardware and software environment used for experiments. RAM and OS are not specified, but the CPU and Java runtime are clearly reported."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "No separate training (or tuning) dataset is documented. The paper evaluates heuristics on a fixed set of benchmark MTTP/TTP instances (72 instances) with multiple randomized runs, using existing instances from the literature and without reporting a training/validation split or any learned model that would require a separate training dataset."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The experiments reuse an existing benchmark set of MTTP/TTP instances (72 instances from Polyakovskiy et al. and Faulkner et al.), run multiple repetitions per instance, and report results on these same instances. There is no separate testing/validation dataset or held-out test set described."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper states that code and results are available online, and footnote 2 provides a repository link: http://cs.adelaide.edu.au/~optlog/research/ttp.php. This indicates that artifacts (code/data) are shared via a repository link."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents baselines and compares against them. It explicitly ties one of its complex MTTP heuristics (C1 with one thief) to the best-performing single-thief TTP algorithm reported in Faulkner et al. (2015) and states that this baseline is outperformed by MTTP approaches. It also references and contextualizes against other TTP baselines (e.g., SH, Random Local Search, (1+1)-EA, DH/CoSolver) from the literature, and uses the same TTP instance set to benchmark performance, presenting results that compare MTTP methods to these baselines."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "Manual tuning; no automated hyperparameter optimization tool is mentioned or used. The paper explores various fixed initialization schemes and local search operators and runs experiments with a set time budget and repetitions, but does not report any automated hyperparameter search (e.g., irace, SMAC, Optuna) being employed."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly enumerates and tests discrete tuning options, such as initialization schemes (Init1\u2013Init4), local search variants (S1\u2013S5), and complex algorithms (C1\u2013C3), as well as varying the number of thieves and the time budget per instance. Although it does not present continuous hyperparameter ranges, it documents the exact discrete configurations explored, i.e., the parameter search space was defined and investigated."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning is documented. The paper provides an experimental budget (max 10 minutes per instance and 30 independent repetitions) and describes various initialization schemes and operators, but it does not report a hyperparameter tuning procedure or the number of configurations tried for optimizing parameters."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper conducts extensive comparative studies to identify which initialization schemes, numbers of thieves, and local search operators perform best (e.g., Init4 is preferred, two thieves is generally optimal, C1 is best for larger instances, etc.). However, it does not provide a single, finalized numeric set of tuned hyperparameter values or a complete final parameter vector. The recommended configurations are described qualitatively and are conditional on instance size, not enumerated as final fixed hyperparameters."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform hyperparameter tuning and does not report a tuning seed. It evaluates fixed algorithm configurations with predetermined parameters and mentions randomized runs (30 repetitions) but provides no seed values for tuning or reproducibility; code and results are available online."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper states that each instance was run with 30 independent repetitions, but it does not provide the actual random seeds or a seed list for these runs in the main text (though it notes that code and results are available online). Therefore, final run seeds are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper states in the Experimental Setup: 'We run all algorithms for a maximum of 10 minutes per instance. Due to their randomized nature, we perform 30 independent repetitions of the algorithms on each instance.' Therefore, the number of repetitions is specified (30 independent runs per instance)."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper presents manually designed initialization schemes (Init1\u2013Init4) and MTTP-specific operators, and uses fixed experimental budgets (10 minutes per instance, 30 repetitions) without mentioning automated hyperparameter tuning tools (grid search, random search, Bayesian optimization, irace, SMAC, etc.)."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the MTTP objective function Z(\u03a0, P) with an explicit formula in Section 2.1 (sum of item profits minus rental cost based on travel time and speeds). Results are reported as average objective scores (i.e., averages of Z across runs) and as per-instance rankings based on Z. Therefore the evaluation metric is clearly defined (and standard metrics like accuracy are not used)."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics: it runs 30 independent repetitions per instance and computes average objective scores across these runs. Standard deviations are also reported for ranks (e.g., average ranks with standard deviations in Figures 2 and 3), indicating aggregated statistics (means and variability) are provided for the results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper sets a fixed time budget of 10 minutes per instance and reports results in terms of objective scores and rankings (with 30 repetitions and CPU details), but it does not provide aggregated timing statistics (no mean/median runtimes or per-run runtimes in seconds/minutes)."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The study reports average objective scores and average ranks with standard deviations over multiple independent runs (30 repetitions) but does not include p-values or perform formal statistical hypothesis tests (e.g., t-tests, Wilcoxon, ANOVA) to compare methods. Hence, no statistical tests were used to validate the results."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper reports averages and standard deviations (and ranks) over multiple repetitions, but there is no alpha value or any statistical significance tests (no p-values) reported."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper compares several MTTP heuristics and reports average objective scores and ranks (with standard deviations) across instances, but it does not perform statistical hypothesis tests (no p-values) nor report any correction for multiple comparisons (e.g., Bonferroni, Holm, FDR). Therefore there is no explicit multiple testing correction in this study; the NA choice reflects lack of a formal multiple testing scenario with statistical tests."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "Repository URLs found but not accessible: [{'url': 'http://www.tsp.gatech.edu/concorde/downloads/downloads.htm', 'error': 'Connection failed'}, {'url': 'http://cs.adelaide.edu.au/~optlog/research/ttp.php', 'error': 'Connection failed'}]"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

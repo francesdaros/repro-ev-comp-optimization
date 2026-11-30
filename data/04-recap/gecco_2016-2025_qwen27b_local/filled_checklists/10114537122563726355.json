@@ -1,0 +1,170 @@
+{
+  "Large Neighborhood Search for Capacitated Facility Location with Customer Incompatibilities": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Vienna University of Technology (TU Wien), University of Udine"
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Nominated in ECOM track"
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Large Neighborhood Search for Capacitated Facility Location with Customer Incompatibilities' was not found in the list of Best Paper Awards for GECCO 2025 across any of the tracks (BBSR + ENUM, CS + NE, ECOM, EML, EMO, GA + SI, GECH + THEORY, GP, L4EC, RWA)."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains a formatted algorithm block titled 'Algorithm 1 LNS framework' on page 4, which provides pseudocode for the Large Neighborhood Search method."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with a combinatorial optimization problem, specifically the Multi-source Capacitated Facility Location Problem with Customer Incompatibilities (MS-CFLP-CI). In Section 2 ('Problem Definition'), the authors provide a detailed natural language description of the problem. They define the entities (customers with demand, facilities with capacity and opening costs, shipping costs) and the constraints (capacity limits, demand satisfaction, and customer incompatibilities where specific pairs cannot be served by the same facility). They also explicitly state the objective: to minimize the sum of opening and shipping costs. This constitutes a clear natural language description of the optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly presents a complete mathematical formulation of the Multi-Source Capacitated Facility Location Problem with Customer Incompatibilities (MS-CFLP-CI) in Section 2. It includes the objective function (Equation 1), constraints for demand satisfaction (2), capacity (3), incompatibility (6), and variable definitions (7-9). These equations formally define the combinatorial optimization problem being solved."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the hardware and operating system used for the experiments in Section 5 (Evaluation). It states: 'Previous results... have been obtained on an AMD Ryzen ThreadripperPRO 3975WX with 32 cores (3.50 GHz), with 64 GB of memory and running Ubuntu Linux 22.4, on a single core. For a direct comparison, we were able to run the LNS experiments on the same machine.'"
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "Section 5.3 (Parameter Configuration) explicitly states: 'The instances used for the tuning stage are wlp01-wlp20.' It further explains that this specific subset of 20 instances was used during the tuning procedure (using the tool irace). The final experimental results reported in Sections 5.4 and 5.5 include these tuning instances along with others (totaling 80 instances from datasets 'wlp' and 'cflp-ci'). Thus, a specific subset of instances was used for parameter tuning (training configuration) which is distinct from the broader set used for the final comparative evaluation, although there is overlap. In the context of metaheuristics, 'tuning instances' serve the role of the training/tuning dataset."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "This is a deterministic combinatorial optimization paper, not a machine learning study, so there is no concept of 'training data'. The authors tuned their algorithm (LNS) using a subset of instances (wlp01-wlp20) for parameter configuration (Section 5.3) and then evaluated the final method on the complete available benchmark datasets (wlp and cflp-ci). The final evaluation includes the instances used for tuning, and there is no separate held-out test set distinct from the tuning set mentioned in the context of the final results reported in Sections 5.4 and 5.5."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper does not provide a link to its own code repository or supplementary materials containing the proposed LNS algorithm. While it references existing public datasets (via GitHub links in the text: https://github.com/MESS-2020-1/Instances and https://github.com/iolab-uniud/ms-cflp-ci), these are inputs from previous works, not artifacts produced by the current paper. The paper states that seeds are recorded for reproducibility but does not make the code or data publicly available in the document."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares its proposed Large Neighborhood Search (LNS) method against several state-of-the-art baseline methods. In Section 5 (Evaluation), the authors list the baselines as: MineReduce-based Multi-Start Iterated Local Search (MR-MS-ILS), Greedy Randomized Adaptive Search Procedure (GRASP), Permutation-coded Evolutionary Algorithm (PcEA), Multi-start Greedy (MG), and Simulated Annealing (SA) from Ceschia and Schaerf [4]. These methods are cited with their original references, and their results are directly compared against the new LNS method in Figures 3-9 and Tables 4-5 to demonstrate the superiority of the proposed approach."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly mentions the use of the automatic parameter configuration tool 'irace' in Section 5.3 (Parameter Configuration). The text states: 'For the other parameters, we use the automatic parameter configuration tool irace [10].' It details the tuning process, including the use of 20 instances and a budget of 2000 experiments, and reports the parameter values confirmed by this tool in Table 3."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "Table 3 in Section 5.3 explicitly lists the parameters used for the LNS algorithm (v, p_MC, p_CW, t_g), their descriptions, the domains (ranges) used during the tuning process with irace (e.g., [10, 200], [0, 1]), and the final selected values."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the tuning budget in Section 5.3 ('Parameter Configuration'). It states that the automatic parameter configuration tool 'irace' was used with 'a budget of 2000 experiments in the tuning process with a timeout of 300 seconds per experiment' on a specific subset of 20 instances (wlp01-wlp20)."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports the final tuned hyperparameter values in Table 3 titled 'Parameter values used for the LNS'. It lists specific numeric values for the sub-problem size (v=50), probability to use minimum cost facilities (p_MC=0.5), probability to use cheapest facilities (p_CW=0.9), and time given to Gurobi (t_g=20). The text in Section 5.3 also confirms these values were determined using the irace tool and manual trials."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 5.3 that hyperparameter tuning was performed using the automatic parameter configuration tool 'irace'. However, the paper does not report the specific random seed used for this tuning process. While it mentions that seeds for the final evaluation runs were recorded for reproducibility (Section 5), no such information is provided for the tuning phase itself."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper states in Section 5 that 'we report the results of 10 runs with different seeds, which are recorded for reproducibility purposes.' However, the specific values of these random seeds are not listed in the main text or the provided appendix references. The seeds are mentioned as being recorded but are not explicitly provided in the document."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5 (Evaluation) that 'we report the results of 10 runs with different seeds'. This number is reaffirmed in Section 5.2 ('average results of 10 runs'), Section 5.4 ('minimum and average costs obtained over 10 runs'), and Section 5.6 ('average and the minimum results from 10 runs'). Thus, the number of repetitions is specified."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "Section 5.3 'Parameter Configuration' explicitly states that the authors used 'the automatic parameter configuration tool irace' to tune parameters such as sub-problem size, probabilities, and weights. Although one parameter (Gurobi time limit) was set via manual trials, the core algorithmic parameters were determined using this automated tool."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the primary evaluation metric, the percentage gap value, in Section 5 (Evaluation) using Equation (11): GAPsol = (Zsol - BKS) / BKS * 100. It also explains that Zsol is the objective function value and BKS is the best-known solution. While the objective function itself (sum of opening and shipping costs) is defined in the problem formulation (Equation 1), the specific metric used to compare algorithm performance (the gap) is clearly defined and referenced throughout the results section."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics from multiple runs (10 runs per instance). Specifically, Table 1 reports average cost and time for different parameter values. Tables 4 and 5 report the minimum ('min') and average ('avg') objective function values for groups of instances for both SA and LNS methods. Additionally, the text mentions that gap values in figures are based on 'average results of 10 runs' and statistical tests (Friedman, Wilcoxon) are performed on these aggregate results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics in Table 1, which lists the average time in seconds for different initial solution configurations. Additionally, the text in Section 5.1 specifies a time budget of 7200 seconds for exact solvers, and Figure 10 plots gap values over time (in seconds)."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly uses statistical tests to validate results. In Section 5.2 (Ablation Analysis), the authors state they performed the Friedman test and the Nemenyi post-hoc test using the R script 'scmamp', reporting a p-value for the Friedman test. In Section 5.4 and 5.5 (Results), they perform the Wilcoxon signed-rank test using Python's scipy module to compare LNS and SA, reporting specific p-values (e.g., 3.13 \u00d7 10^-10 and 1.78 \u00d7 10^-15). Critical difference plots are also provided to visualize statistical significance."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the significance level used for statistical tests. In Section 5.5, when performing the Wilcoxon signed-rank test, the authors state: 'With a significance level \u03b1 = 0.05, a p-value 3.13 \u00d7 10\u221210 is obtained.' This is repeated for another test in the same section: 'With a significance level \u03b1 = 0.05 the obtained p-value 1.78 \u00d7 10\u221215 shows that LNS significantly outperforms SA.'"
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper applies multiple testing corrections in its statistical analysis. Specifically, in Section 5.2 (Ablation Analysis), the authors use the Friedman test followed by the Nemenyi post-hoc test to compare seven different operator configurations. The Nemenyi test is a standard method for correcting for multiple comparisons in non-parametric ranking tests, and the results are visualized using a critical difference plot (Figure 2), which explicitly indicates pairs of configurations that do not differ significantly after correction. Additionally, in Section 5.4 and 5.5, the Wilcoxon signed-rank test is used for pairwise comparisons, which does not require Bonferroni-style correction for a single comparison, but the presence of the corrected Friedman-Nemenyi protocol confirms the value Y."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/MESS-2020-1/Instances', 'https://github.com/iolab-uniud/ms-cflp-ci']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URLs are links to GitHub repositories ('https://github.com/MESS-2020-1/Instances' and 'https://github.com/iolab-uniud/ms-cflp-ci'). These are standard repository home pages, not specific commit hashes, tags, or DOIs. While GitHub provides some level of permanence, without a specific version identifier (like a commit hash) or a DOI from an archival service like Zenodo, the links are considered not strictly persistent in the context of archival availability for long-term reproducibility."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The paper proposes a novel Large Neighborhood Search (LNS) algorithm with specific destroy and repair operators. However, the provided repositories (`https://github.com/MESS-2020-1/Instances` and `https://github.com/iolab-uniud/ms-cflp-ci`) do not contain the code for this new LNS algorithm. The `ms-cflp-ci` repository contains instances, best solutions, and source code for a *different* algorithm: the Multi-Neighborhood Simulated Annealing (SA) method from a previous paper by Ceschia and Schaerf (referenced as [4] in the current paper). The file `FLP_Main.cc` explicitly configures Simulated Annealing parameters (e.g., `CSKSAtb`), which contradicts the LNS approach described in the current paper (which uses Gurobi for repair and specific destroy operators like CW/EC). Since the code for the proposed LNS is not present in the accessible repositories, the answer is N."
+      },
+      "pre_post_processing_code": {
+        "value": "Y",
+        "disambiguation": "The repository contains the source code for the SA-Solver (specifically in `SourceCode/FLP_Input.cc` and `SourceCode/FLP_Input.hh`) which performs data preprocessing. Upon reading the instance files, the code computes and stores 'preferred suppliers' for each customer based on supply costs and specific thresholds (sqrt_ratio and diff_threshold), effectively reducing the search space as described in the related work (Ceschia and Schaerf). This constitutes data preprocessing for the optimization algorithm."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper contains several figures (Figures 1-10) and tables (Tables 1-5) presenting experimental results and statistical analyses. However, the provided repositories (https://github.com/MESS-2020-1/Instances and https://github.com/iolab-uniud/ms-cflp-ci) do not contain the code for the LNS method proposed in this specific paper. The repository `iolab-uniud/ms-cflp-ci` contains the source code for the Simulated Annealing (SA) baseline method (C++), while `MESS-2020-1/Instances` contains only data instances. Neither repository provides scripts to generate the specific plots or perform the statistical tests (Friedman/Nemenyi/Wilcoxon) shown in the paper's figures and tables."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The repositories provided (https://github.com/MESS-2020-1/Instances and https://github.com/iolab-uniud/ms-cflp-ci) contain the benchmark instances, the best-known solutions (BKS) for previous state-of-the-art methods, and source code for a Simulated Annealing solver from a previous paper (Ceschia & Schaerf, 2024). However, they do not contain the results from the new Large Neighborhood Search (LNS) method proposed in the current paper. The paper itself reports results in aggregated forms (box plots, critical difference plots, and tables of average/minimum costs over 10 runs grouped by instance size), but does not provide the raw objective values for each of the 80 instances and 10 runs for the LNS algorithm in a downloadable data file. The .ods files in the repository are logs for the SA method, not the LNS method."
+      },
+      "raw_results_solutions": {
+        "value": "Y",
+        "disambiguation": "The repository contains a 'Results' directory with a 'BestSolutions' subdirectory for both the MESS-2020-1 (wlp) and CFLP-CI datasets. These files (e.g., `sol-wlp01.txt`, `sol-cflp-ci_00.txt`) contain the raw decision variable values (customer-facility assignments and quantities) for the best-found solutions, not just objective values."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper provides only aggregated results (average costs and gap values from 10 runs in Table 4, 5, and figures). While the repository contains solution files and .ods log files, the provided file previews show only the directory structure and binary headers of the spreadsheets, confirming the presence of raw logs but not exposing the specific per-run timing data within the text analysis. The paper itself does not report raw timing measurements per run."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The paper does not provide a repository link for the proposed Large Neighborhood Search (LNS) code; it only cites repositories for benchmark instances and the Simulated Annealing (SA) baseline method. While the repositories contain code for the baseline method with sufficient documentation to run that specific code, they do not contain the code for the method proposed in this paper (LNS). Therefore, users cannot run the proposed algorithm based on the provided artifacts."
+      },
+      "functional_consistency": {
+        "value": "N",
+        "disambiguation": "The repository provided (https://github.com/iolab-uniud/ms-cflp-ci) contains source code and results for the Simulated Annealing (SA) method described in a different, prior paper by Ceschia and Schaerf (2024), not the Large Neighborhood Search (LNS) method described in the current 2025 paper. Specifically: 1) The source code in the repository implements a Simulated Annealing solver (using EasyLocal++ with 'CSKSAtb' method, cooling rates, etc.), whereas the paper proposes an LNS algorithm with specific destroy operators (CW, CC, EC) and a MIP repair phase (Gurobi). 2) The README explicitly states the code is for the 'Multi-Neighborhood Simulated Annealing' paper. 3) The results in the repository correspond to the SA baseline, while the paper claims to outperform these exact results using a new LNS method. Therefore, the artifacts do not match the methodology or contributions of the provided paper."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The provided artifacts contain the datasets (instances and previous best-known solutions) from the MESS-2020+1 and CFLP-CI repositories, as well as the source code for the Simulated Annealing (SA) baseline method. However, the paper proposes a Large Neighborhood Search (LNS) method, which is the primary contribution. The code for this new LNS method, including the specific destroy operators (CW, CC, EC) and the repair phase implementation using the Gurobi solver, is missing from the repository. Therefore, the artifacts are insufficient to reproduce the paper's proposed results."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "The repository is the MESS-2020-1 / CFLP-CI dataset repo referenced by the paper. It contains a C++ source code directory (SourceCode/) with a Makefile that requires the EasyLocal++ framework (EASYLOCAL=../easylocal-3) and Boost program_options. I attempted to compile the solver using `make`. The build fails immediately with: `fatal error: easylocal.hh: No such file or directory` because the required EasyLocal++ framework is not included in the repo. I attempted to clone EasyLocal++ from bitbucket (git@bitbucket.org:satt/easylocal-3.git) per the README instructions, but the clone failed with `Host key verification failed` (no SSH access to bitbucket from the sandbox; HTTPS would require authentication for that private repo). Boost program_options is also not installed on the system and is not provided in the repository. Additionally, the source code in the repo is actually for the prior Ceschia & Schaerf Simulated Annealing solver (referenced as related work [4] in the paper), not for the new LNS method proposed in this paper, so the artifact doesn't even implement the paper's contributions. With missing external dependencies (EasyLocal++, Boost) that cannot be installed in the sandbox, the code cannot be compiled or executed, so the artifacts are not functionally exercisable."
+      },
+      "reusable": {
+        "value": "N",
+        "disambiguation": "The provided artifacts consist of benchmark instances, result files, and source code for a Simulated Annealing (SA) solver from a previous paper by the co-authors (Ceschia & Schaerf). This repository does not contain the implementation of the Large Neighborhood Search (LNS) algorithm, which is the primary contribution of the current paper. While the provided C++ code is reasonably modular and documented, it is not reusable for the method described in this paper. Users would have to implement the LNS destroy/repair operators and the integration with the Gurobi MIP solver from scratch using only the paper's description."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The provided repositories contain the benchmark data instances and the source code for the Simulated Annealing (SA) baseline method (Ceschia & Schaerf, 2024), which the paper compares against. However, they do not contain the source code for the proposed Large Neighborhood Search (LNS) method, which is the main contribution of this paper. Additionally, the repair phase of the proposed LNS relies on the Gurobi solver, which is a proprietary commercial tool not included in the open-source repositories, making it impossible to independently reproduce the results purely from the provided artifacts without access to that specific software license and the missing code."
+      }
+    }
+  }
+}

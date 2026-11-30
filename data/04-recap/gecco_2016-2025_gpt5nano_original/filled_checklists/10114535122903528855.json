@@ -1,0 +1,170 @@
+{
+  "Evolving labelings of graceful graphs": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: University of Minnesota Duluth, Duluth, Minnesota, USA (Luke Branson; Andrew M. Sutton)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2022 Best Paper Nominations. I reviewed the official nominations page listing all tracks (e.g., GP, GA, ECOM, EMO, RWA, ENUM, NE, CSEvolving, Theory, etc.). The title \u201cEvolving labelings of graceful graphs\u201d does not appear in the list."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2022 Best Paper Awards list on the official site. I checked all tracks (CS, ECOM, EML, EMO, ENUM + Theory, GA, GECH, GP, NE + SBSE, RWA) and the paper 'Evolving labelings of graceful graphs' is not listed as a Best Paper Award recipient."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit algorithm blocks labeled Algorithm 1 ((1+1) EA), Algorithm 2 (Symmetry-breaking restart framework for the (1+1) EA), and Algorithm 3 ((1+1) EA\u2113\u2032), each providing step-by-step pseudocode-like procedures for the evolutionary algorithm and its variations."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly presents the combinatorial optimization problem of finding graceful labelings of graphs in natural language. It describes searching permutations of vertex labels to maximize the number of unique induced edge labels, introduces fitness functions (funit, flin, fexp), and frames the problem as an instance of combinatorial optimization tackled by an evolutionary algorithm. The abstract and sections describe the problem context, objective, and methods in natural language (e.g., \u201cAs a combinatorial problem, it has applications...,\u201d and \u201cwe pose the problem of finding graceful labelings as an instance of combinatorial optimization\u2026\u201d)."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper formalizes the combinatorial optimization problem of finding graceful labelings as an optimization task. It defines a graph G=(V,E) and candidate labelings as permutations x of {0,1,...,m} (where m=|E|), which induce vertex labels and edge labels |x_u - x_v|. It introduces L_i(x) = |{edges with induced label i}| and \u03c7_i(x) = 1 if L_i(x)=1, else 0, and then defines a fitness function f(x) as the product over i of w_i \u03c7_i(x) (with variants f_unit, f_lin, f_exp for weights). It also describes the (1+1) EA algorithm, the mutation via random exchanges, and the stopping/runtime notions, thereby providing a formal objective and constraints for the optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The Experiments section reports running experiments on a heterogeneous HPE cluster with AMD Rome compute nodes, and mentions GNU Parallel and the Gecode constraint solver. This provides hardware details (cluster type and CPU architecture). The operating system is not specified in the text."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper conducts experiments comparing evolutionary algorithms with a complete constraint solver on predefined graph classes (paths, cycles, bicliques, etc.) using fixed algorithm configurations. There is no separate training or tuning dataset; there is no train/test split or cross-validation. The graphs themselves serve as test instances for evaluating runtime performance, not as training data for a model."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments comparing algorithms on predefined graph classes (paths, cycles, wheels, bicliques) and against a CSP solver. There is no train/validation/testing data split or held-out external benchmark. The study evaluates performance on problem instances rather than learning from a dataset, so a separate testing dataset in the ML sense is not applicable."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to GitHub, Zenodo, supplementary materials, or other artifact repositories are provided in the paper. The article includes algorithms (Alg. 1\u20133), symmetry-breaking approaches, and experimental setups that could be reproduced from the description, but no downloadable artifacts are shared."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper documents a baseline method: a complete constraint solver (Gecode CSP solver) used for comparison against the evolving labelings algorithms. They refer to the baseline as the 'Gecode constraint solver' and describe it in the Experiments section (citation [15]), including experimental setup (graphs sizes n=5\u201350, 50 trials per n, 2-hour cutoff) and use as a baseline for comparison with the EA variants."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper describes and analyzes fixed, hand-designed hyperparameters for the (1+1) EA (e.g., Poisson(lambda=1) mutation, symmetry-breaking partial labeling, and predefined budgets), and does not report using any automated hyperparameter tuning tool (e.g., irace, SMAC, Optuna) or automated parameter search."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper uses fixed parameter settings (e.g., Poisson mutation with \u03bb=1, a runtime budget b, and constant c for symmetry breaking) and compares variants; it does not report a hyperparameter tuning process or ranges tested, so no tuning parameter ranges are documented."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform hyperparameter tuning or report a budget for tuning hyperparameters. It uses fixed algorithmic configurations (e.g., mutation via Poisson(1), partial labeling frameworks) and documents experimental budgets such as two-hour cutoffs and per-run budgets, but does not enumerate or optimize a budget over multiple hyperparameter configurations."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning is described or reported in the paper. The study analyzes fixed algorithm configurations (e.g., Poisson(lambda=1) mutation, symmetry-breaking with fixed partial labelings, and different fitness variants) and provides theoretical results and empirical comparisons, but it does not list final tuned hyperparameter values or a best-configuration parameter set."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform hyperparameter tuning; it analyzes fixed algorithm configurations and reports experiments with fixed parameter choices (e.g., Poisson(lambda=1) mutation steps, and different fitness variants). It does not report random seeds used for tuning or reproducibility seeds in code or supplementary materials, so no tuning seed is provided."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "Experiments are described with multiple trials (e.g., 50 trials per graph class) and a two-hour cutoff, and randomness is used in mutation and shuffling. However, the paper does not report any random seed values or a seed list for the final evaluation runs, and no seed information appears in the main text or provided supplementary materials."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The Experiments section states that for each graph size n (5 to 50) they collected data for 50 trials of each search algorithm, i.e., 50 repetitions per configuration, with a two-hour cutoff."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper uses fixed, manually chosen parameter values (e.g., Poisson parameter \u03bb = 1 for the mutation count, a fixed runtime budget b, and constant c = O(1) for partial labelings) and reports experiments without any automated hyperparameter tuning tools (no grid/random search, irace, SMAC, Bayesian optimization)."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines its metrics explicitly: the fitness function f(x) is defined as a weighted sum over indicators \u03c7_i(x) for edge-label uniqueness, with three variants f_unit, f_lin, and f_exp (using weights w_i). It defines L_i(x) = |{edges with induced label i}| and \u03c7_i(x) as 1 if L_i(x)=1 and 0 otherwise. The objective is to maximize f(x), i.e., maximize the number of unique induced edge labels. Runtime is defined as the number of fitness evaluations, and the experiments report wall-clock time (time in seconds) to compare against a constraint solver. Therefore, metrics are defined in the methodology and results sections."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports empirical experiments with multiple trials (50 trials per graph size, n from 5 to 50) and presents timing data (e.g., Figure 5) comparing algorithms. This indicates aggregation of results across runs (likely means) rather than presenting only raw per-run values, though explicit mean/std values are not shown in the excerpt."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper includes empirical timing data (wall-clock runtime) with units (seconds) for several graph classes, shown in figures 5\u20138; experiments were run as 50 trials per size with a two-hour cutoff, providing aggregated timing statistics (mean runtimes) alongside theoretical bounds."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper presents empirical comparisons of running times between evolutionary algorithms and a constraint solver across graph classes/sizes, but it does not report any statistical significance tests (p-values, confidence intervals, t-tests, etc.). Results are shown as observed runtimes and timings, without formal statistical inference."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper includes theoretical runtime analyses and empirical timing results, but does not report any significance level (alpha) or perform statistical hypothesis tests. No p-values, confidence levels, or alpha thresholds are mentioned."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper provides theoretical runtime analyses and empirical timing results, but does not report statistical hypothesis testing with p-values or multiple comparisons that would require correction. There is no scenario with multiple statistical tests (e.g., Bonferroni, BH, etc.) being performed and corrected."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://doi.org/10.5281/zenodo.16303']"
+      },
+      "availability_persistent": {
+        "value": "Y",
+        "disambiguation": "The URL is a DOI (10.5281/zenodo.16303) resolving to Zenodo, which is an archival repository. DOIs provide persistent identifiers, so this artifact URL is considered persistent."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The Zenodo repository listed (https://doi.org/10.5281/zenodo.16303) contains two binary tar archives (parallel-20150322.tar and .tar.bz2) with no accessible source code or scripts shown. There is no readable or extractable algorithm implementation provided in the repository contents as given, so we cannot confirm public availability of the authors' code for the paper. If code is present inside the archives, please provide extracted files or a non-binary code archive to enable verification."
+      },
+      "pre_post_processing_code": {
+        "value": "N",
+        "disambiguation": "No data pre/post-processing code is available in the provided materials. The paper describes the evolutionary algorithms and experimental setup but does not provide runnable preprocessing or postprocessing scripts. The repository contains two binary tar archives (parallel-20150322.tar and .tar.bz2) whose contents are not accessible here, so it cannot be confirmed whether any preprocessing code is included inside those artifacts."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The provided repository entry points to two binary tar archives (parallel-20150322.tar and parallel-20150322.tar.bz2). There are no accessible, readable source code files or scripts in the first-1000-token previews to generate figures or tables. The paper describes results and plots but does not provide readily usable analysis/visualization code in the artifacts, so generation code is not available in the provided materials."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated runtime results (e.g., time to find graceful labelings, comparisons to a CSP solver) and discusses averages/bounds over runs, but it does not provide per-run or per-instance raw objective values. The repository contents contain binary archives with no accessible raw experiment data. Therefore, raw objective values are not available in the artifacts."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper discusses evolving labelings and reports runtime results and comparisons to a CSP solver, but it does not provide per-instance raw solutions (i.e., explicit graceful labelings) or a dataset of best-found labelings. The repository contents show binary archives that appear to be old parallel-execution artifacts rather than raw solution data. Therefore, raw solution data is not provided; only objective metrics (runtime, success indicators) are reported."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper reports timing results and includes timing plots (aggregated results) but does not provide raw per-run timing data in the repository artifacts. The available repository contents are binary archives with no accessible per-run timing files; thus only aggregated timing information appears to be available."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The Zenodo repository contains two binary tar archives but provides no README, setup/run instructions, usage examples, or dependency information in the repository listing. Without documented build/run steps or dependencies, there is insufficient documentation to run or reproduce the code from the repository."
+      },
+      "functional_consistency": {
+        "value": "N",
+        "disambiguation": "The repository only provides two binary tarballs (parallel-20150322.tar and parallel-20150322.tar.bz2) purportedly for GNU Parallel, which the paper cites as part of its experimental setup. However, the paper\u2019s methodology relies on custom evolutionary algorithm implementations ((1+1) EA and EA\u2113\u2032) and a constraint solver (Gecode CSP) used to evaluate and compare performance on graph classes (P_n, C_n, W_n, K2,n\u22122, etc.). The artifacts do not include the authors\u2019 EA implementations, any script or data for generating the test graphs, or the CSP solver integration. Therefore the artifacts do not fully match or enable verification of the paper\u2019s methodology, only a partial alignment via GNU Parallel."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "Artifacts exist as two binary tarballs (parallel-20150322.tar and parallel-20150322.tar.bz2) in the repository, but there is no accessible source code, data-generation scripts, configuration files, or build/run instructions provided here. The paper describes an EA-based approach (with variants funit, flin, fexp) and symmetry-breaking and a CSP solver (Gecode), requiring concrete implementations, graph data (Pn, cycles, wheels, bicliques), and parameter/config files to reproduce results. Without visible source code or runnable artifacts and with only binary archives whose contents cannot be verified from the provided tokens, reproduction is not currently supported. The Zenodo link is present but not fetched here, so completeness cannot be confirmed."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No executable code or runnable artifacts are present in the provided repository snapshot. The sandbox path /workspace/cloned_repo does not exist, and the repository contents only include two binary tar archives with no scripts, data, or setup to run. Therefore, execution verification is not applicable."
+      },
+      "reusable": {
+        "value": "N",
+        "disambiguation": "The repository provides only binary archives (parallel-20150322.tar and parallel-20150322.tar.bz2) with no accessible source code, documentation, build instructions, or licensing Information. There is no clear modular structure, API, or tests, making reuse of the underlying algorithms or code difficult. Without access to the contents of the binaries or accompanying docs, the artifacts are not readily reusable for independent adaptation or verification."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The repository only provides two binary tarballs (parallel-20150322.tar and parallel-20150322.tar.bz2) with no accessible source code, data, or build/run instructions. There is no clear evidence of reusable artifacts such as: (i) the authors\u2019 implementation of the (1+1) EA or the symmetry-breaking variant, (ii) the graph instance data (Pn, cycles, wheels, bicliques) or scripts to generate them, (iii) environment/dependency specifications (e.g., specific compiler, Gecode constraint solver version, HPC configuration), or runnable experiment pipelines. Without readable code and reproducible environment/setup details, one cannot independently rerun the experiments or verify the reported results purely from the provided artifacts. Hence, not reproducible from the supplied materials."
+      }
+    }
+  }
+}

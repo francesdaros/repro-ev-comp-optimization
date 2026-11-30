@@ -1,0 +1,170 @@
+{
+  "Doubly Stochastic Matrix Models for Estimation of Distribution Algorithms": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "University for Foreigners of Perugia, University of Basque Country"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Doubly Stochastic Matrix Models for Estimation of Distribution Algorithms' was not found in the GECCO 2023 Best Paper Nominations list. The list includes papers from tracks like GA, Theory, RWA, CS, GEC, ACO-SI, ECOM, SBSE, ENUM, GP, NE, EML, CMAP, EMO, but does not contain this specific title."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Doubly Stochastic Matrix Models for Estimation of Distribution Algorithms' was not found in the GECCO 2023 Best Paper Awards list. The winning papers in various tracks are listed (e.g., CS Track: 'MAP-Elites with Descriptor-Conditioned Gradients...', GA Track: 'First Improvement Hill Climber with Linkage Learning...', etc.), but the specific title in question is absent from the official awards page provided."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains a clearly formatted pseudocode block labeled 'Algorithm 1: Algorithmic scheme of the proposed EDA' on Page 6. This block details the step-by-step procedure for the Estimation of Distribution Algorithm using Doubly Stochastic Matrices, including input parameters, initialization, and the main loop logic."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly deals with combinatorial optimization, specifically focusing on permutation matching problems and the Quadratic Assignment Problem (QAP). In Section 6.1 ('Experimental setting'), the paper provides a clear natural language description of the QAP: 'In the QAP, we are given two square matrices B ... and H ... of parameters and the goal is to find the permutation \u03c3 \u2208 S_n that minimizes the objective function...'. Additionally, Section 2 describes the general nature of matching problems in natural language."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly formulates the Quadratic Assignment Problem (QAP), a combinatorial optimization problem, using mathematical notation. Specifically, in Section 6.1, it defines the objective function to be minimized as f(\u03c3) = \u03a3\u03a3 b_ij * h_\u03c3(i)\u03c3(j). Additionally, it provides formal mathematical definitions for Doubly Stochastic Matrices (constraints on rows and columns summing to 1) and equations for learning and sampling procedures."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments (Section 6) involving the implementation of algorithms in C++ and Python, but it does not specify the hardware (CPU, GPU, RAM) or the operating system used to run these experiments."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments where the proposed Estimation of Distribution Algorithms (EDAs) and competitor algorithms are run on a set of 12 benchmark instances from the QAPLIB (tai15a/b, tai20a/b, etc.). In the context of optimization benchmarking, the 'training' data for the model (the DSM) is generated on-the-fly from the best solutions found during the search on the specific instance being tested. There is no separate, fixed dataset used to tune or train the algorithm's hyperparameters or model structure prior to testing on a held-out validation or testing set. The experiments directly evaluate the performance on the benchmark instances, comparing results against known best solutions, without a distinct training/validation split."
+      },
+      "testing_instances": {
+        "value": "NA",
+        "disambiguation": "The paper presents experiments on combinatorial optimization instances (Quadratic Assignment Problem) rather than a machine learning task with a supervised dataset. The algorithms are evaluated by running them on the benchmark instances and measuring the quality of the solutions found (Relative Deviation) and computational efficiency. There is no distinction between a 'training' set and a 'testing' set because the optimization algorithms do not require a separate dataset for training in the traditional sense; they learn from the current population during the run. The instances themselves serve as the test cases for the algorithm's performance."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper proposes new algorithms (DSM-based EDAs) and presents experimental results, implying the existence of code and potentially data. However, the text does not contain any links to GitHub, GitLab, Zenodo, or any supplementary material repository where the code or data can be downloaded. The authors mention the QAPLIB website for benchmark instances, but do not provide a link to their own implementation."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares the proposed DSM-based algorithms (DSM-PS, DSM-AS) against three existing baseline methods: Mallows EDA under the Cayley distance (EDA-MC), Mallows EDA under the Kendall distance (EDA-MK), and Plackett-Luce EDA (EDA-PL). These baselines are named in Section 6.1, their results are presented in Table 1, and statistical comparisons are provided in Figure 2."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper states that the algorithmic parameters (sample size \u03bb, selection size \u03bc, and smoothing factor \u03b1) were 'hard-coded' and set based on 'previous experiences in the field' or problem size (e.g., \u03bb=10n, \u03bc=n, \u03b1=1/n^2). The authors explicitly mention in the conclusion that a 'deeper analysis of the parameters' setting (now hard-coded)' is future work. There is no mention of using any automated hyperparameter tuning tools (such as irace, SMAC, etc.) or performing automated search strategies to optimize these settings."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states that the algorithmic parameters (sample size \u03bb=10n, selection size \u03bc=n, and smoothing factor \u03b1=1/n\u00b2) were 'set on the basis of the problem size n and according to previous experiences' and were 'hard-coded in the algorithm' (see Section 5 and Section 7). The authors do not report performing hyperparameter tuning (searching over ranges) for this work; instead, they acknowledge in the conclusion that conducting a 'deeper analysis of the parameters\u2019 setting (now hard-coded)' is left for future work. Therefore, no tuning parameter ranges are documented because no tuning was performed."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper does not describe any hyperparameter tuning process. The parameters (sample size \u03bb=10n, selection size \u03bc=n, and smoothing factor \u03b1=1/n^2) are explicitly stated to be set based on 'previous experiences in the field of EDAs' and are 'hard-coded in the algorithm'. The authors explicitly list 'conducting a deeper analysis of the parameters\u2019 setting' as future work, confirming that no tuning was performed or budgeted for in this study."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "The paper does not report a set of final tuned hyperparameters obtained through a tuning process (such as grid search or Bayesian optimization). In Section 5 (The Proposed EDA) and Section 6.1 (Experimental setting), the authors state that the parameters (sample size lambda=10n, selection size mu=n, smoothing factor alpha=1/n^2) were set based on 'previous experiences' and 'guidelines' from existing literature, rather than being tuned for this specific study. The Conclusion explicitly mentions that 'deeper analysis of the parameters' setting' is a future work, confirming that no tuning was performed in this paper."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes an EDA where parameters (sample size, selection size, smoothing factor) are set based on problem size $n$ according to previous experiences, implying a form of parameter selection or tuning (though fixed formulas are used). However, the paper does not report the specific random seed used for the 20 repetitions or the random initialization of the population."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results from 20 repetitions for each algorithm on 12 QAP instances, but it does not specify the random seeds used for these runs. The methodology section mentions the number of repetitions and parameters but omits details about the random seed initialization or list."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the number of experimental repetitions in Section 6.2 (Effectiveness): 'we executed each algorithm for 20 repetitions on the selected set of benchmark instances'. Additionally, in Section 6.4 (Sampling convergence), it mentions that '5 repetitions for each algorithm were performed' for the convergence analysis."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states that the parameters were set manually based on prior experiences and guidelines. In Section 5, it states: 'In lines 1\u20133, three algorithmic parameters are set on the basis of the problem size n and according to previous experiences in the field of EDAs [7, 17].' Specifically, sample size $\u001c=10n$, selection size $\u001d=n$, and smoothing factor $\u0013=1/n^2$ are hard-coded. Section 6.1 reiterates: 'A general parameter setting has been decided for all the algorithms, following the guidelines of the EDA competitors in the literature.' No automated tuning tools or systematic search processes were used."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the primary evaluation metric, Median Relative Deviation (MRD), in Section 6.2 (Equation 7) as MRD_a,i = (median_a,i - best_i) / best_i. It also describes the methodology for the secondary statistical evaluation, Bayesian performance analysis, citing the relevant literature for the procedure used to generate credibility intervals."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for its experimental results. Specifically, Table 1 presents the Median Relative Deviations (MRD) for each algorithm across 20 repetitions on 12 QAP instances. Additionally, Figure 2 displays credibility intervals derived from a Bayesian performance analysis, which summarizes the probability of each algorithm being the best, representing an aggregate of the experimental data. Figure 3 also shows average execution times."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics in Section 6.3 (Efficiency). Specifically, Figure 3 presents the 'Average execution time (log seconds)' for the evaluated algorithms across different problem sizes, showing the computational cost comparisons between the proposed DSM-based algorithms and existing EDAs."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper uses a Bayesian performance analysis to statistically assess the differences between the proposed algorithms and competitors. Specifically, Section 6.2 states, 'To statistically assess the differences among the different alternatives (combination of parameters), a Bayesian performance analysis was carried out [21]' and presents 'credibility intervals' in Figure 2 to show the probability of each algorithm being the best."
+      },
+      "significance_level_reported": {
+        "value": "N",
+        "disambiguation": "The paper conducts statistical analysis to compare the performance of different algorithms, specifically utilizing a 'Bayesian performance analysis' and presenting 'credibility intervals' (Figure 2) to assess the probability of algorithms being the best. However, the text does not specify a significance level (alpha), p-value threshold, or confidence level (e.g., 95%) for these Bayesian intervals or any other statistical tests. Therefore, statistical tests were used, but the significance level was not reported."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 6.2 (Effectiveness) that 'a Bayesian performance analysis was carried out' to statistically assess the differences among the different algorithm alternatives. Bayesian performance analysis is a standard method used in evolutionary computation (referenced as [21]) to handle the multiple comparisons arising from evaluating several algorithms on multiple instances, effectively providing corrections or credible intervals for the probabilities of being the best algorithm. This constitutes a form of multiple testing correction/handling."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

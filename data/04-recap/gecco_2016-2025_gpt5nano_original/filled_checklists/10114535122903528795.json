@@ -1,0 +1,170 @@
+{
+  "Negative learning Ant colony optimization for network alignment": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations: Guillem Rodr\u00edguez Corominas \u2014 Artificial Intelligence Research Institute (IIIA-CSIC), Bellaterra, Spain; Christian Blum \u2014 Artificial Intelligence Research Institute (IIIA-CSIC), Bellaterra, Spain; Maria J. Blesa \u2014 Universitat Polit\u00e8cnica de Catalunya (UPC - BarcelonaTech), Barcelona, Catalonia, Spain."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Negative learning Ant colony optimization for network alignment' (2022) does not appear in the GECCO 2022 Best Paper Nominations list provided. The official nominations page lists papers across tracks such as SBSE, EC, EMO, EML, GA, GP, RWA, GECH, etc., but this title is not present in the list."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in the GECCO 2022 Best Paper Awards page. The page lists Best Paper winners for CS Track: Hierarchical Quality-Diversity for Online Damage Recovery; ECOM Track: Local Ranking Explanation for Genetic Programming Evolved Routing Policies for Uncertain Capacitated Arc Routing Problems; EML Track: Absumption based on Overgenerality and Condition-Clustering based Specialization for XCS with Continuous-Valued Inputs; EMO Track: The (1+( , )) Global SEMO Algorithm; ENUM + Theory Tracks: Crossover for Cardinality Constrained Optimization; GA Track: Simple Genetic Operators are Universal Approximators of Probability Distributions (and other Advantages of Expressive Encodings); GECH Track: Theory-inspired Parameter Control Benchmarks for Dynamic Algorithm Configuration; GP Track: Evolvability Degeneration in Multi-Objective Genetic Programming for Symbolic Regression; NE + SBSE Tracks: Evolutionary Neural Cascade Search across Supernetworks; RWA Track: Learning the Characteristics of Engineering Optimization Problems with Applications in Automotive Crash. The queried paper title does not appear in the awards list."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes a clearly formatted algorithm block labeled Algorithm 1 'Solution construction procedure' with step-by-step pseudocode (lines 1\u201312) describing the construction of a solution, including procedures like selectNextNode and selectCandidate."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper includes a clear natural-language description of the combinatorial optimization problem. In the abstract and introduction, it defines the Network Alignment (NA) problem in NL terms, e.g., \"The Network Alignment (NA) problem is a hard Combinatorial Optimization problem with a wide range of applications... Given two networks, the goal is to find a mapping between their respective nodes that preserves the topological and functional structure.\" Additionally, it states that the objective is to find an optimal alignment with respect to a quality measure. This constitutes a natural language description of the combinatorial optimization problem rather than a purely mathematical formulation."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides mathematical formulations for the Network Alignment (NA) problem. It defines performance measures (EC, ICS, S3) with corresponding formulas, and presents an ILP model to maximize conserved edges, using binary variables x_ij (alignment of v_i in G1 to v_j in G2) and c_ijkl (conserved edge pairs). Constraints (3)-(7) enforce one-to-one alignments and edge conservation, respectively, and the objective maximizes the number of conserved edges. Additionally, the negative learning mechanism involves a separate pheromone model and equations (e.g., updating rules) embedded in the algorithm. Overall, the paper contains explicit mathematical formulations (objective(s), variables, constraints) for a combinatorial optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents hardware used in experiments: a cluster of computers with Intel Xeon 5670 CPUs (12 cores at 2933 MHz) and 32 GB RAM. It also notes software details (ANSI C++ with GCC 7.5.0, CPLEX 20.1) but does not specify the operating system. Hence hardware specifications are documented (OS not specified)."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper includes a dedicated Tuning section (section 3.2) where hyperparameters are tuned using two separate network pairs as tuning instances: ec-sp and sp-mm. They run separate tuning experiments (irace) to optimize for EC and S3 scores, distinct from the main evaluation set of 66 instance pairs, indicating a separate training/tuning dataset."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper evaluates on a fixed set of benchmark networks (12 PPI networks from HINT) and all pairwise combinations (66 instances) with multiple runs. There is a tuning phase on a subset of networks, but no explicit separate testing/validation dataset distinct from the training/tuning data is reported (no held-out test set or external benchmark)."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to supplementary materials or code repositories are provided in the paper. The article describes the algorithmic approach, ILP sub-instances, and experimental setup, but does not include a linked code repository, supplementary files, or data artifacts. It does reference external reports (e.g., a CSIC technical report and a master\u2019s thesis) but those are not artifacts accompanying this GECCO paper."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and uses baseline/comparison methods: AntNetAlign (the original ACO approach), Netal, and L-Graal are treated as competing methods, with results presented (in tables/figures) for EC and S3 scores. The Baselines are named, described, and implemented (or their implementations are used from the original authors) to compare against the proposed AntNetAlignneg approach."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly uses the irace automatic configuration tool to tune hyperparameters. It states: 'For the remaining parameters, we make use of the irace tool in order to choose their best settings.' They describe two tuning runs on selected network pairs, with budgets of 750 (AntNetAlign) and 1000 (AntNetAlignneg), and list tuned parameters (nants, \u03c1, dsselect_rate, dalign_rate, \u03c1neg, MIP emphasis), indicating automated hyperparameter optimization rather than manual tuning."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents hyperparameter tuning ranges in Table 2. It lists parameter domains (e.g., nants in {3,5,10,20}; rho in {0.1, ..., 0.5}; dselect_rate in {0.0, ..., 1.0}; dalign_rate in {0.0, ..., 0.9}; rho_neg in {0.1, ..., 0.5}; emphasis in {0, ..., 5}) and shows the tested values for AntNetAlign and AntNetAlignneg, along with chosen values. It also describes tuning methodology (irace), tuning instances (EC and S3 objectives, with ec-sp and sp-mm as instances), and budgets/time limits. Therefore, parameter search spaces are clearly documented."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper clearly documents tuning budget details. Section 3.2 describes two tuning runs (one for AntNetAlign and one for AntNetAlignneg) with irace budgets of 750 and 1000 respectively. It also specifies additional budget-like constraints: a maximum of 1000 solution constructions per run and, for AntNetAlignneg, a maximum run time of 1 hour. These elements constitute an explicit tuning budget. "
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper reports final tuned hyperparameters in Table 2 (Tuning results) for both AntNetAlign and AntNetAlignneg, under EC and S3 tuning. It lists the chosen values for key parameters such as nant s (number of solution constructions per iteration), \u03c1 (learning rate), dselect_rate (determinism rate for the source), dalign_rate (determinism rate for the target), \u03c1neg (negative learning rate), and emphasis (MIP emphasis) across the two tuning objectives. This indicates explicit final parameter settings resulting from the tuning process (irace), not just the fact that tuning was performed."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes tuning with irace (two tuning runs for AntNetAlign and AntNetAlignneg, with budgets 750 and 1000, and parameter domains) but does not report any random seed used for the tuning process. No seed value is provided in the text or supplementary materials."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports that each problem instance is evaluated by running the algorithms 10 times (section 3.3), but it does not provide any random seed values, seed lists, or seed ranges for the final evaluation runs. There is no reproducibility or supplementary material listing seeds."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in the Experimental Evaluation section that, since the algorithms are stochastic, each algorithm is run 10 times per problem instance (i.e., 10 repetitions per experiment)."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper states that for the remaining parameters they used the irace tool to choose their best settings, conducting two tuning runs (one maximizing EC and one for S3) with a tuning budget (750 for AntNetAlign and 1000 for AntNetAlignneg). They also report some parameters being set by preliminary experiments (e.g., maximum number of solution constructions per run = 1000 and a 1-hour time limit for ILP solving). This shows an automated parameter tuning process (irace) dominating the selection, with a few fixed defaults from preliminary experiments. "
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines structural quality metrics used for evaluating network alignments: Edge Correctness (EC) with its formula, Induced Conserved Structure (ICS) with its formula, and Symmetric Substructure Score (S3) with its formula. These definitions appear in the methodology (Section 1.2) and are used to report results (EC and S3), confirming metric definitions are provided."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results. In the experiments, each algorithm is run 10 times per problem instance, and Figures 1 and 2 depict the mean result with error bars corresponding to the standard deviation across those runs (i.e., aggregated statistics: mean and std dev for S3 and EC scores)."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated performance statistics (mean/SD for EC and S3 across runs) but does not provide aggregated timing/runtime statistics in time units. It does specify time limits used (e.g., up to 60 seconds for the ILP sub-instances and a 1-hour overall run limit) and hardware details, but no reported execution times or runtime aggregates."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper reports results as means and standard deviations across 10 runs and presents qualitative/graphical comparisons (e.g., S3 and EC scores), but does not report any statistical significance tests (no p-values or tests such as t-test/ANOVA/Wilcoxon)."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No statistical tests are reported in the paper. The experiments run multiple trials and report means and standard deviations, but there is no alpha level, significance testing, p-values, or confidence levels mentioned."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper compares several algorithms across many problem instances and reports means and standard deviations, but there is no report of statistical hypothesis testing or p-values, nor any correction for multiple comparisons (e.g., Bonferroni, Holm, or FDR). Hence, multiple tests are performed without explicit correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

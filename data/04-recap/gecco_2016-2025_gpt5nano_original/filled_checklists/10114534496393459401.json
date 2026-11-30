@@ -1,0 +1,170 @@
+{
+  "Generating hard inventory routing problem instances using evolutionary algorithms": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Wroclaw University of Economics and Business, Department of Information Technologies, Wroclaw, Poland (author: Krzysztof Michalak)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2021 Best Paper Nominations. I scanned the Best Paper Nominations list for GECCO 2021 (across all tracks) and could not locate the paper titled 'Generating hard inventory routing problem instances using evolutionary algorithms' among the nominated works."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "GECCO 2021 Best Paper Awards page does not list a paper titled 'Generating hard inventory routing problem instances using evolutionary algorithms'. The page lists the following Best Paper recipients: 'Self-Adjusting Population Sizes for Non-Elitist Evolutionary Algorithms: Why Success Rates Matter', 'Biodiversity in Evolved Voxel-based Soft Robots', 'Genetic Algorithm Niching by (Quasi-)Infinite Memory', 'Policy Gradient Assisted MAP-Elites', 'Greedy Approximated Hypervolume Subset Selection for Many-objective Optimization', 'A Novel Surrogate-assisted Evolutionary Algorithm Applied to Partition-based Ensemble Learning', 'A Generalizability Measure for Program Synthesis with Genetic Programming', and 'Evolutionary Minimization of Traffic Congestion'. No match with the given title."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit pseudocode blocks: Algorithm 1 (Generating mutated copies of the reference IRP instance) with inputs/outputs and a procedural loop, plus decoding steps (Figure 2) and EA procedures described in code-like form. This constitutes pseudocode for the evolutionary algorithm used to generate hard IRP instances."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides a natural-language description of the combinatorial optimization problem, namely the Inventory Routing Problem (IRP). It explains in prose what the IRP entails (routing decisions \u03c0t, delivery sizes xs,t, horizon H, inventories Is,t, constraints such as vehicle capacity and stock levels, and costs in the objective), discusses feasibility and NP-hardness, and also presents the mathematical formulation. This constitutes a clear natural-language description of the combinatorial optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper presents a formal mathematical formulation of the Inventory Routing Problem (IRP) variant it studies. It defines decision variables (e.g., production rs,t, sales rs,t, inventories Is,t, Bt), inventory constraints (Eq. 1), up-to-level replenishment for deliveries (Eq. 2), vehicle capacity constraint (Eq. 3), and cost components (Eq. 4 for inventory costs; Eq. 5\u20136 for transportation costs via rounded Euclidean distances and route cost). It also provides a compact instance representation S (Eq. 7) and discusses that the full MIP model (Eq. 1\u201316) is detailed in a referenced work. Thus, a concrete mathematical formulation with objective and constraints is present."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "Hardware details are provided: experiments run on machines with Intel Xeon E5-2670v3 (Haswell) @ 2.3 GHz and Intel Core i7-6700HQ @ 2.6 GHz, with an 8 GB memory limit; calculations used resources from the Wroclaw Centre for Networking and Supercomputing; the solver used is CPLEX 12.9. The paper does not state an operating system (e.g., Linux/Windows), but hardware is documented."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "No separate training (or tuning) dataset is documented. The study uses reference IRP instances absXnYY to seed and validate the evolutionary search and generates hard instances for benchmarking, but does not report a distinct training dataset split. There is solver parameter tuning (TuneParam) and an ML attempt to predict run times using 10-fold cross-validation on data from generated instances, but this does not constitute a separate training dataset separate from testing/validation data in the experiments."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not employ a separate testing/validation dataset distinct from training data. It uses reference IRP instances absXnYY for model verification and seeding, and evaluates generated hard instances by solving them with CPLEX across multiple runs, but there is no held-out test set or external benchmark partition described."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper provides a link to artifacts: the problem instances/benchmarks are available at https://krzysztof-michalak.pl/research/0067/index.html. This qualifies as shareable data for reproducibility. The text does not indicate a separate code repository, only the benchmark data."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper uses baseline reference IRP instances absXnYY (X=1..5, YY=10..35) from Archetti et al. 2007 as benchmarks and compares CPLEX solving times on these reference instances against the hard instances generated by the evolutionary algorithm (tref vs thard). They explicitly name and describe these baselines and present comparison results, establishing a baseline for evaluation."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper reports tuning CPLEX solver parameters using the TuneParam method (section 3.1.2), i.e., automated hyperparameter tuning of the solver with two measures ('average' and 'minmax') across multiple repetitions."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents the hyperparameter search space for generating hard IRP instances. It encodes IRP instance parameters as a vector v \u2208 [0,1]^{6n+6} (Section 2.2.1) and decodes them via a maximum-value vector described in Section 2.1.2, i.e., C = C'\u00b7v[0], etc. The maxima are explicitly defined: C' = 2C; R' = 2 max_s' a's', max_s' b's'; r'R = 2 max_s rs; r'S = 2 r0; U'R = 2 max_s Us,0; I'R = 2 max_s Is,0; I'S = 2 I0,0; h' = 2 max_s' hs'. These define the allowed ranges for each parameter, and the paper notes that these maxima limit the range of values produced by the evolutionary algorithm, thereby documenting the search spaces used during tuning."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents a tuning budget for hyperparameter tuning of the solver. In section 3.1.2 they describe tuning CPLEX parameters using the TuneParam method with two measures ('average' and 'minmax') and a set of repetitions (2, 4, 6, 8, 10), performing 10 optimization runs per tuning setting. This provides an explicit budget for tuning the solver's parameters."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper provides explicit final hyperparameter values for the evolutionary algorithm used to generate IRP instances. Reported settings include: population size Npop=100; solution representation and decoding details; crossover operators (single point, two-point, uniform, SBX with distribution index \u03b7=20); five mutation operators with Pmuts=0.1 and Pmutm=1/(6n+6) (plus polynomial mutation with \u03b7=20 and uniform mutation); autoadaptation based on operator success rates; stopping criteria tmax=48 hours for n=10\u201320 and tmax=96 hours for n=25\u201335; and memory limit of 8 GB. These values are described in sections 2.2.4 and 2.2.5, enabling replication of the EA configuration. Note: they also tune CPLEX solver parameters (not EA hyperparameters) using TuneParam."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper reports tuning of CPLEX parameters (TuneParam) to study effects on running times and mentions 10 independent runs, but it does not disclose any random seed values used for tuning or the experiments. Therefore, a tuning seed is not reported."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports 10 independent runs per reference instance, but does not disclose random seed values or a seed list used for these final runs."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper states that for each reference IRP instance absXnYY, X = 1..5 and YY = 10,15,20,25,30,35, 10 independent runs of the evolutionary algorithm were performed to evaluate and generate hard instances; results (e.g., thard) are reported as averages over these runs."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The evolutionary algorithm used to generate hard IRP instances employs manually specified hyperparameters (e.g., Npop = 100, 20% infeasible fraction, tmax depending on n) and ranges derived from reference instances, with an autoadaptation mechanism for operator selection rather than a full automated hyperparameter tuning process. There is automated solver parameter tuning for CPLEX via TuneParam in a separate experiment, but the main EA parameter settings themselves are not obtained through automated hyperparameter optimization."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper explicitly defines its evaluation metrics in the methodology: the primary objective f1 is the time to solve an IRP instance with the CPLEX solver (section 2.2.2). The secondary objective f2 is the magnitude of constraint violations, implemented as the number of violated constraints reported by CPLEX (also section 2.2.2). The empirical results use CPLEX running times (tref, thard, max(thard)) as a performance metric (section 3.1 and Table 1). Additionally, the paper describes a distance measure between generated IRP instances by representing each instance as a vector in [0,1]6n+6 and using Euclidean distance to quantify similarity/difference between instances (section 2.2.1 and section 3.4). Feasibility is defined as a requirement (no stock-out) in the problem formulation, which underpins the evaluation of feasible instances (section 2). These definitions show both well-known metrics (time) and problem-specific metrics (constraint violations, instance distance)."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results. It provides mean running times (tref, thard) across 10 independent runs per reference instance, includes the maximum of hard-instance running times (max(thard)), and even reports a mean with standard deviation (e.g., average running time = 27 028.54 seconds with \u03c3 = 30 691.42 seconds) across multiple runs. Hence, aggregated statistics (means and variability measures) are reported."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "Timing statistics are reported in seconds. The paper provides aggregated CPLEX running times (tref, thard, max(thard)) in Table 1, averages over 10 runs (e.g., average thard and an overall average 27,028.54 s with \u03c3 = 30,691.42 s), and discusses per-run and per-instance timings, fulfilling the criteria for aggregated timing statistics."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental comparisons (CPLEX running times) using averages and standard deviations over multiple runs but does not perform any statistical hypothesis tests (no t-tests, Wilcoxon, ANOVA, etc.) to assess significance of differences between reference and hard IRP instances."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No statistical significance tests (alpha) are reported in the paper. The study reports CPLEX runtimes and related statistics, but does not perform hypothesis testing or report p-values or alpha levels."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper does not report any statistical hypothesis testing or multiple comparison corrections (e.g., Bonferroni, Holm, FDR). It presents descriptive statistics (means, maxima, and in some sections standard deviations) of solving times across reference and hard IRP instances and independent runs, but no p-values or multiple-testing corrections are described."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "Repository URLs found but not accessible: [{'url': 'https://krzysztof-michalak.pl/research/0067/index.html', 'error': 'Connection failed'}]"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

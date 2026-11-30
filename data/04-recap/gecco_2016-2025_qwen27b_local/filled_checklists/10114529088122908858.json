@@ -1,0 +1,170 @@
+{
+  "A Simulated Annealing Algorithm for Maximum Common Edge Subgraph Detection in Biological Networks": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Mixed",
+        "notes": "University of Southern Denmark, Odense University Hospital, Princess Margaret Cancer Centre"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'A Simulated Annealing Algorithm for Maximum Common Edge Subgraph Detection in Biological Networks' was not found in the GECCO 2016 Best Paper Nominations list provided. The list includes nominations from tracks such as GP, GA, CS, EML, RWA, EMO, PES, CO, SBSE, ACO-SI, ECOM, DETA, and THEORY, but does not contain this specific title or authors."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'A Simulated Annealing Algorithm for Maximum Common Edge Subgraph Detection in Biological Networks' was not found in the GECCO 2016 Best Paper Awards list. The awarded papers are: 'The (1+1) Elitist Black-Box Complexity of LeadingOnes is \u0398(n^2)', 'Demonstrating the Feasibility of Automatic Game Balancing', 'A Multi-Objective Evolutionary Algorithm based on Parallel Coordinates', 'A Dispersion Operator for Geometric Semantic Genetic Programming', 'Extension of the CMSA Algorithm: An LP-based Way for Reducing Sub-instances', 'Planning Inspection Paths through Evolutionary Multi-objective Optimization', 'Quantifying Deception: A Case Study in the Evolution of Antimicrobial Resistance', 'Breaking the Billion Variable Barrier in Real-World Optimization Using a Customized Evolutionary Algorithm', and 'Evaluation of a Tree-based Pipeline Optimization Tool for Automating Data Science'."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains a formatted algorithm block labeled 'Algorithm 1: Algorithm overview' on Page 3, which provides pseudocode for the proposed Simulated Annealing/Iterated Local Search method."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly deals with the 'multiple maximum common edge subgraph problem' (multi-MCES), which is a combinatorial optimization problem (noted as NP-hard in Section 2.1). In Section 2.1, the problem is described in natural language: 'Given a set of graphs X, the multiple maximum common edge subgraph problem (multi-MCES) consists of \ufb01nding a graph H that is isomorphic to a subgraph (not necessarily induced) of each graph in X with maximum number of edges.' This constitutes a clear natural language description of the problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly formulates the 'multiple maximum common edge subgraph problem' (multi-MCES) using mathematical notation. Section 2.1 defines the input graphs $X = \\{G_1, \\dots, G_n\\}$, the alignment as a set of injective functions $\\{f_i\\}$, and the edge count function $C(u,v) = \\sum_{i=1}^n \\mathbb{1}((f_i(u), f_i(v)) \\in E_i)$. It further defines the objective fitness function $f(A) = \\sum_{u,v \\in V(A)} C(u,v)^2$ used to evaluate solutions, and provides formulas for the probability acceptance function in simulated annealing and pheromone updates."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents the hardware specifications in Section 4.2 (Evaluation). It states: 'All simulations were executed on a server with 500 GB RAM and two Intel Xeon E5-2680 CPUs with 2.5 GHz and 12 cores each, two logical cores per physical core. We used eight threads of the available 48 for testing.' Although the specific operating system is not mentioned, the presence of detailed CPU and RAM specifications satisfies the condition for hardware documentation."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper describes a heuristic optimization algorithm (simulated annealing/local search) for a graph problem (Maximum Common Edge Subgraph). The 'training' parameters (such as temperature schedules and pheromone limits) are selected experimentally on a per-instance basis or kept generic, rather than being learned from a separate labeled training dataset distinct from the test data. The experiments evaluate the algorithm's performance on specific instances (synthetic and real-world networks) without a distinct train/test split for model learning."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not employ a machine learning approach with separate training and testing datasets. Instead, it proposes a heuristic algorithm (simulated annealing/iterated local search) for the Maximum Common Edge Subgraph problem. The 'experiments' involve evaluating the algorithm's performance on a set of specific benchmark instances (synthetic scale-free networks and real protein-protein interaction networks). For these instances, the 'ground truth' or upper bound for evaluation is derived from the data itself (e.g., the number of edges in the smallest graph for self-alignment or as an upper bound for cross-alignment), rather than using a held-out test set distinct from a tuning set. The paper explicitly states, 'only an internal evaluation was performed' comparing different strategy combinations on the same set of instances."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in the Abstract and in Section 7 (Supplementary Materials) that the source code and test data are available online at http://sailmcs.compbio.sdu.dk."
+      },
+      "baselines_documented": {
+        "value": "N",
+        "disambiguation": "The paper performs experiments to evaluate its new algorithm (Section 4). However, in Section 4.2, the authors explicitly state: 'To the best of our knowledge, there is no other MCES algorithm being able to handle large graphs... Hence, we could not meaningfully compare our method's performance to any existing results. Thus, only an internal evaluation was performed.' Consequently, the paper does not document or compare against any external baseline methods from the literature. Instead, it only compares different configurations (local search strategies and annealing schedules) of its own algorithm and its own perturbation strategies."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states in Section 4.2 that \"Temperature values for the annealing schedules were selected experimentally on a per-instance basis\". It does not mention any automated hyperparameter tuning tools (such as irace, SMAC, or Optuna) nor does it describe an automated search procedure for the parameters. The tuning appears to be manual/experimental."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper states in Section 4.2 that 'Temperature values for the annealing schedules were selected experimentally on a per-instance basis and are omitted here.' While some parameter values are fixed (e.g., tau_min=1.0, rho=0.3), the ranges or specific values for the temperature parameter T (and its associated parameters like lambda for adaptive annealing) which were tuned are not documented."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents a specific time budget for the experiments. In Section 4.2 (Evaluation), the authors state: 'We choose a total running time for each instance, mainly because it is required for the linear annealing schedule.' Table 2 lists the specific time limits (e.g., 10m, 1h, 2h, 5h) used for different instances. Additionally, Section 4.2 describes that temperature values were 'selected experimentally on a per-instance basis' and fixed for the runs, which constitutes the parameter tuning configuration, with the time budget serving as the constraint."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 4.2 that 'Temperature values for the annealing schedules were selected experimentally on a per-instance basis and are omitted here.' While some parameters like pheromone evaporation rate (rho=0.3) and lower limit (tau_min=1.0) are listed, the key tuned parameter for the simulated annealing schedule (temperature) is not reported for the final results."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes a heuristic algorithm involving hyperparameter tuning. Section 4.2 explicitly states that \"Temperature values for the annealing schedules were selected experimentally on a per-instance basis and are omitted here.\" While specific values for pheromone limits ($\tau_{min} = 1.0$, $\rho = 0.3$) are provided, the random seed used for the stochastic components (simulated annealing, random initialization, random perturbation) is not reported anywhere in the text or supplementary information."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments using a stochastic algorithm (Simulated Annealing with random perturbation) and reports results in Table 2, Figure 2, and Figure 3. However, the text does not specify any random seeds used for these runs. While it mentions that initial solutions are selected uniformly at random and temperatures were selected experimentally, no specific seed values or lists of seeds for reproducibility are provided."
+      },
+      "number_of_repetitions": {
+        "value": "N",
+        "disambiguation": "The paper describes running multiple experiments to evaluate different algorithm configurations (local search strategies and annealing schedules) on synthetic and real-world networks. In Section 4.2.3, the authors mention comparing \"three runs\" for the pheromone-based perturbation strategy against a naive approach, and Figure 3 shows results from \"three runs\". However, for the main experimental results presented in Table 2 (which covers the bulk of the evaluation), the paper does not specify how many independent runs or repetitions were performed to generate the reported solution qualities and average times. It is unclear if these values are single-run results or averages over multiple trials."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states that 'Temperature values for the annealing schedules were selected experimentally on a per-instance basis and are omitted here.' Additionally, specific parameters like the pheromone lower limit ($\\tau_{min} = 1.0$) and evaporation rate ($\\rho = 0.3$) were set to fixed values by the authors. The selection of local search strategies and annealing schedules was done via manual comparison of different implementations (an ablation study), not through an automated hyperparameter optimization tool like irace or SMAC."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the evaluation metrics used in the experiments. Specifically, in Section 4.2 'Evaluation', the authors define the 'edge correctness' metric with the formula: EC(H, X) = |E(H)| / min_{G\u2208X} |E(G)|. They state that this measures the fraction of aligned edges out of the theoretical maximum. This metric is then used to report results in Table 2 (showing both raw edge counts and percentages) and in the comparisons in Figures 2 and 3."
+      },
+      "aggregated_statistics": {
+        "value": "N",
+        "disambiguation": "The paper reports raw results (specific values) for single runs or best-found solutions in Table 2 (solution quality) and Table 3 (average time per iteration). It does not report aggregated statistics such as means, medians, or standard deviations across multiple independent runs for the same configuration. The authors acknowledge running multiple simulations but present the results as single data points (likely the best or representative run) without statistical summaries (e.g., 'mean \u00b1 std')."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports timing statistics in Table 3, which lists the 'average time (in seconds) spent on a full iteration' for different local search strategies across various instances. Additionally, Table 2 specifies the total running time limits (e.g., '10m', '1h', '5h') used for each experiment."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper performs experiments comparing different algorithm configurations (local search strategies and annealing schedules) on various datasets. While it compares results (e.g., Table 2, Figure 2, Figure 3) and uses qualitative language like 'significantly better' or 'outperformed,' there are no statistical tests (such as t-tests, Wilcoxon, ANOVA, or Friedman tests) applied to validate the significance of these differences. No p-values or confidence intervals are reported for the performance comparisons."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper evaluates a heuristic algorithm for graph alignment using performance metrics such as solution quality (edge correctness) and runtime. It reports results in tables and figures but does not employ statistical hypothesis testing (e.g., t-tests, chi-square, ANOVA) or report significance levels (p-values or alpha). The authors explicitly state that 'only an internal evaluation was performed' because no comparable existing results were available to test against, and they describe observed differences qualitatively (e.g., 'significantly better') without providing statistical tests or significance levels."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper presents a computational algorithm (heuristic search) for the Maximum Common Edge Subgraph problem. The experiments involve comparing the performance of different algorithm configurations (local search strategies and annealing schedules) on specific instances. The results are reported as descriptive metrics (edge count, edge correctness percentage, and time) and visual comparisons (figures showing trajectories over time). The paper does not perform statistical hypothesis testing (such as t-tests, ANOVA, or chi-square tests) to determine if differences between method groups are statistically significant. Consequently, there is no scenario of multiple statistical comparisons requiring multiple testing corrections like Bonferroni or FDR."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "Repository URLs found but not accessible: [{'url': 'http://sailmcs.compbio.sdu.dk', 'error': 'Connection failed'}]"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

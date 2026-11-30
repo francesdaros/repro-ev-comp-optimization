@@ -1,0 +1,122 @@
+{
+  "Improved regression models for algorithm configuration": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Universidade do Estado de Santa Catarina, Universidade Federal do Rio Grande do Sul"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Improved regression models for algorithm configuration' was not found in the GECCO 2022 Best Paper Nominations list provided. While there is a paper in the GECH track titled 'Theory-inspired Parameter Control Benchmarks for Dynamic Algorithm Configuration' by Andr\u00e9 Biedenkapp et al., the title and authors do not match the query."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Improved regression models for algorithm configuration' was not found in the list of Best Paper Award winners for GECCO 2022. The GECH Track award went to 'Theory-inspired Parameter Control Benchmarks for Dynamic Algorithm Configuration' by Andr\u00e9 Biedenkapp et al., but no other track lists the queried paper."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper proposes regression models (linear, piecewise, log-log) for algorithm configuration and describes the mathematical formulations for these models (e.g., equations for linear and piecewise linear interpolation). However, it does not include any formatted pseudocode blocks, algorithm environments (e.g., 'Algorithm 1'), or step-by-step procedural listings for the implementation of the configuration method or the target algorithms."
+      },
+      "cop_natural_language_description": {
+        "value": "N",
+        "disambiguation": "The paper deals with combinatorial optimization problems (specifically Unconstrained Binary Quadratic Programming, Permutation Flowshop Scheduling, Test-Assignment, and Clique Partitioning Problem) as test scenarios for algorithm configuration. However, it does not provide a detailed natural language description of the formal definitions of these optimization problems (e.g., objective functions, constraints, decision variables). Instead, it focuses on describing the *algorithms* used to solve them and their *parameters*, citing external sources for the problem definitions and instances."
+      },
+      "cop_mathematical_formulation": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on algorithm configuration (hyperparameter tuning) using regression models (linear, piecewise linear, log-log) to map instance size to parameter values. While it evaluates algorithms on combinatorial optimization problems (UBQP, Flowshop Scheduling, Test Assignment, Clique Partitioning), the paper itself does not provide a mathematical formulation (objective function, constraints, decision variables) for any of these combinatorial optimization problems. It treats the combinatorial problems solely as benchmark instances for testing the configurator's performance."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the hardware and operating system used for the experiments in Section 4.1 (Experimental Setup). It states that experiments were conducted on a computer with a '12-core AMD Ryzen 9 3900X processor running at 3.8GHz and 32GB main memory, under Ubuntu Linux'. It also specifies software versions such as Python 3.8.10 and irace version 3.3."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents separate training and testing datasets for all four configuration scenarios in Section 4.1 (Experimental Setup). For example, for the ILSBQP scenario, it states: 'There are 10 instances of each size, from which we use 3 for training, and the remaining 7 for testing.' Similarly, for BSFS, 'We selected the first instance of each group for training, and all instances for testing'; for HHTA, 'We randomly selected 12 instances for training, and use all instances for testing'; and for TSCPP, 'We use 5 randomly chosen instances for training, and all 10 instances for testing.' The configuration models are calibrated (trained) on the training instances, and the resulting configurations are evaluated on the separate test instances."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the use of separate training and testing datasets for each of the four configuration scenarios (ILSBQP, BSFS, HHTA, TSCPP) in Section 4.1. For example, in the ILSBQP scenario, it states 'we use 3 for training, and the remaining 7 for testing.' Similarly, for BSFS, 'We selected the first instance of each group for training, and all instances for testing,' and for HHTA, 'We randomly selected 12 instances for training, and use all instances for testing.' The experimental setup confirms that configurations are evaluated on 'a set of test instances' distinct from the training instances used by the configurator."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides links to source code and supplementary materials in the 'Computational Experiments' section (Page 4) and the References section (Page 10). Reference [15] links to the Python implementation of the proposed models (https://github.com/souzamarcelo/regression-models-ac), and Reference [16] links to supplementary material including configuration scenarios, algorithm source code, and problem instances (https://github.com/souzamarcelo/supp-models-ac). Additionally, specific algorithm implementations for the test scenarios are linked in references [13], [14], and [45]."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares the proposed regression models (linear, piecewise linear, log-log) against the traditional 'constant' model (standard instance-independent algorithm configuration). This comparison is explicitly detailed in the experimental setup (Section 4.1), where 'irace' is used with both model types, and presented in the results tables (Tables 2-5), which show side-by-side performance metrics (average deviations) for 'Constant' vs 'Linear' models across four different algorithm configuration scenarios (ILSBQP, BSFS, HHTA, TSCPP). Additionally, Section 3.3 and Figure 2 provide a comparative analysis of constant vs. linear models on an artificial scenario."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.1 (Experimental Setup) that 'we use irace [33], one of the most used configurators in the literature' for the experiments. Additionally, Section 4.1 specifies 'using irace version 3.3'."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "Table 1 in the paper explicitly lists the 'Scenario', 'Parameter', 'Type', and 'Range' for all parameters used in the four experimental configurations (ILSBQP, BSFS, HHTA, TSCPP). For example, the perturbation size for ILSBQP is defined with the range [1, 2500], and the tabu tenure for HHTA is [1, 395]. These ranges define the search space explored by the configurator (irace)."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the computational budget for hyperparameter tuning in Section 4.1 (Experimental Setup). It states that experiments were run with different configuration budgets defined by a maximum number of executions. Specifically, the text lists budgets of 300, 1000, and 2000 total executions for the ILSBQP and BSFS scenarios, and budgets of 1000, 2000, and 5000 total executions for the HHTA and TSCPP scenarios. These budgets are consistently referenced in the results tables (Tables 2-5) and Figure 3."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper reports performance metrics (e.g., average deviations) for various configuration budgets and models (Tables 2-6) and visualizes the resulting parameter regression models in Figures 3 and 4. However, it does not provide a table or list of the specific final numerical parameter values (e.g., the exact coefficients for the linear models, or the specific parameter values at support points for the piecewise models) for the 'best' or final configuration produced by the tuning process (irace). The visualizations show the curves, but the precise underlying values are not explicitly listed in the text or tables."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 4.1 that they 'run five replications of irace' for all configuration settings, which constitutes hyperparameter tuning. However, the text does not specify the random seeds used for these irace runs or the subsequent evaluations. While it mentions that instances were randomly selected (e.g., 'We randomly selected 12 instances for training'), it does not report the seed value used for this selection or the stochastic processes within the configurator (irace) or the algorithms themselves."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports that experiments were run using 'five replications of irace' and 'five replications' for test instances to evaluate performance. However, the text does not specify the random seed values or ranges used for these runs. While supplementary material is referenced (reference [16]), the specific seed values are not listed in the provided paper text, so they cannot be verified as reported."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.1 (Experimental Setup): 'To evaluate the proposed approaches, we run five replications of irace for all configuration settings... For each replication, the best configuration returned by irace is evaluated on a set of test instances with five replications.' This specifies the number of experimental repetitions (5)."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper explicitly states that 'irace', an automated algorithm configuration tool, was used to calibrate the proposed regression models. The text notes: 'In our experiments we use irace [33], one of the most used configurators in the literature... we run five replications of irace for all configuration settings'. The parameter values (coefficients of the models) are determined by this automated search process rather than being set manually by the authors."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the evaluation metrics used. In Section 4.1 (Experimental Setup), the authors state: 'To evaluate algorithm performance, we compute the average deviations from the best known solutions.' Furthermore, the results tables (e.g., Table 2 and Table 3) explicitly label the columns as 'Average absolute deviations' and 'Average relative deviations,' clearly describing the metric as the deviation from the best known solutions. Additionally, Mean Squared Error (MSE) is used in the illustrative example in Section 3.3 and defined by its name and formula usage in that context."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in the form of 'average absolute deviations' and 'average relative deviations' across multiple test instances and configuration budgets (e.g., in Tables 2, 3, 4, 5, and 6). It also mentions performing five replications of the configurator (irace) and averaging the results, which constitutes aggregation of experimental runs. Statistical significance is further assessed using the Mann-Whitney U test (referred to as Mack-Skillings in the text, likely a typo or specific variant, but indicating statistical summary tests on the aggregated data)."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports extensive experimental results comparing algorithm performance based on solution quality metrics (average absolute or relative deviations from best known solutions) in Tables 2 through 6. However, it does not report aggregated timing or runtime statistics (e.g., mean execution time, wall-clock time per run) for the configuration runs or the evaluation runs. While 'running time limits' are mentioned as constraints for specific scenarios (e.g., 10s or 30s), no statistical summary of the actual time consumed by the algorithms is provided."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.1 (Experimental Setup) that the comparison is based on a 'Mack-Skillings test with a confidence level \u03b1 = 0.05 and Bonferroni correction for multiple tests.' Additionally, the results sections (e.g., Section 4.2, 4.3, 4.4, 4.5) cite specific p-values (e.g., 'p < 0.001', 'p > 0.05') to support claims of statistical significance between the constant and linear models."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the significance level used for statistical tests in Section 4.1 (Experimental Setup). It mentions: 'The comparison is based on a Mack-Skillings test with a confidence level \ud835\udefc = 0.05 and Bonferroni correction for multiple tests.' Additionally, p-values are reported in the results sections (e.g., 'all p < 0.001', 'p > 0.05')."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.1 (Experimental Setup) that the comparison is based on a 'Mack-Skillings test with a confidence level \u03b1 = 0.05 and Bonferroni correction for multiple tests.' This indicates that a multiple testing correction method (Bonferroni) was applied to handle the multiple pairwise comparisons made across different configuration scenarios and budgets."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/souzamarcelo/hhta', 'https://github.com/souzamarcelo/ilsbqp', 'https://github.com/souzamarcelo/regression-models-ac', 'https://github.com/souzamarcelo/supp-models-ac']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided repository links are standard GitHub URLs pointing to specific repositories (e.g., `https://github.com/souzamarcelo/hhta`). They are not DOIs and do not point to specific commit hashes, meaning they resolve to the main branch which is mutable and not guaranteed to be archived in a persistent identifier system like Zenodo or DataCite."
+      }
+    }
+  }
+}

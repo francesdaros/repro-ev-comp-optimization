@@ -1,0 +1,170 @@
+{
+  "Cluster Prevention in Evolutionary Diversity Optimization for Parallel Machine Scheduling": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "RWTH Aachen University, Paderborn University"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Cluster Prevention in Evolutionary Diversity Optimization for Parallel Machine Scheduling' was not found in the list of Best Paper Nominations for GECCO 2025 provided in the context."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Cluster Prevention in Evolutionary Diversity Optimization for Parallel Machine Scheduling' was not found in the GECCO 2025 Best Paper Awards list. The list includes winners for tracks BBSR+ENUM, CS+NE, ECOM, EML, EMO, GA+SI, GECH+THEORY, GP, L4EC, and RWA, but this specific title is not among them."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains a clearly formatted algorithm block labeled 'Algorithm 1: Diversity Maximizing (\u03bc+1)-EA' on page 5, which includes Input, Output, and numbered steps (1-6) describing the procedure."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the parallel machine scheduling problem, which is explicitly identified as a combinatorial optimization problem (Section 1 mentions it is NP-hard). In Section 3.1 ('Problem Formulation'), the paper provides a clear natural language description of the problem: 'given are n jobs... Each job corresponds to an atomic processing on one of m identical machines... For each job Ji, we have a processing time pi and a due date di... What is the optimal distribution and order of the jobs on the machines?' It also describes the objective function (minimizing tardy jobs) in natural language and formulas."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper treats the parallel machine scheduling problem (minimizing the number of tardy jobs), which is a combinatorial optimization problem. In Section 3.1 'Problem Formulation', the paper provides a formal mathematical definition of the problem, defining the jobs, machines, processing times, and due dates. It explicitly defines the objective function (the number of tardy jobs, $\\sum U_i$) using a piecewise mathematical formula based on completion times and due dates. Additionally, Section 3.2 defines the quality constraint mathematically as $f(I) \\le \\alpha \\cdot (n - OPT) + OPT$, and Section 3.3 provides rigorous mathematical definitions for the diversity measure, including the Directly-Follows-Count function and the final diversity score formula involving the Euclidean norm. These constitute a full mathematical formulation of the problem and the optimization criteria."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the hardware specifications in Section 4.2 ('Environment and Reproducibility'). It states that the experiments were implemented in C++ and run on a machine equipped with an AMD 5900X CPU with twelve cores. While the specific operating system is not named, the CPU specification satisfies the requirement for hardware documentation."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "The paper describes an evolutionary algorithm study where the diversity measure (Directly-Follows-Measure using \u2113p-norms) is designed analytically based on the problem structure (sequential relationships between jobs). The experimental study evaluates the robustness and convergence of the algorithm on randomly generated parallel machine scheduling instances. There is no mention of training a machine learning model, nor is there a separate dataset used for 'training' or 'tuning' the algorithm's parameters distinct from the test instances. The parameters (population size, number of jobs, etc.) are fixed for the experiments, and the 'tuning' mentioned in the text (determining the Poisson distribution rate parameter \u03bb for the mutation operator) is described as being done via preliminary experiments, but this is standard hyperparameter selection for the algorithmic performance, not the training of a learning model on a separate dataset in the context of supervised/unsupervised learning. The core contribution is an optimization method applied to generated instances, not a trained model."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not document the use of a separate testing (or validation) dataset distinct from the training (or tuning) dataset. In the context of this evolutionary algorithm study, the 'experiments' involve generating problem instances and running the algorithm to produce solution sets. The 'testing' refers to evaluating the robustness of the generated solutions against a random constraint. There is no mention of splitting data into training and test sets, nor is there a separate benchmark dataset used for validation that is distinct from the data used to run the optimization process. The term 'testing' here refers to the evaluation of the algorithm's output on the generated instances, not a hold-out dataset in the machine learning sense."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides a link to a GitHub repository in Section 4.2 ('Environment and Reproducibility') and in a footnote on page 7. The text states: 'Our code will be accessible through a GitHub repository upon acceptance... The repository also contains a full account of all the data resulting from the experimental study.' The specific URL provided is https://github.com/wittn-git/EDO-scheduling."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares against a baseline method. In Section 4 (Experimental Study), the authors state: 'Specifically, we aim to show that summarizing a vector using a lp-norm yields higher robustness compared to an alternative method from the literature that sums the vector's entries [5].' They define this baseline diversity function ($div(P) := 1 - \\frac{\\sum D(P)_i}{...}$) and refer to it as the 'summation method' or '$\\Sigma \\cdot$'. The experimental results (Figures 2-5) compare the performance (robustness and runtime) of the proposed Euclidean norm method ($||\\cdot||_2$) against this summation baseline."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not use an automated hyperparameter tuning tool (such as irace, SMAC, or Optuna) to optimize the algorithm's internal parameters (like mutation rates or population size) for a specific run. Instead, it conducts an experimental study where a predefined grid of parameter values is evaluated to compare the robustness of two diversity measures. The text notes that the Poisson distribution rate parameter was 'determined by the best results in preliminary experiments,' which indicates manual selection or a simple preliminary search rather than the use of an automated optimization tool during the main study. Furthermore, the parameters tested are problem-specific characteristics (number of jobs, machines) and algorithmic settings for comparison, not hyperparameters tuned to minimize a loss function via an automated method."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the parameter ranges used in the experimental study in Section 4.1 ('Setup'). It lists discrete sets of values for the following parameters: Population size (\u03bc \u2208 {2, 5, 10, 25}), Number of jobs (n \u2208 {5, 10, 15, 25, 50}), Number of machines (m \u2208 {1, 3, 5}), Quality parameter (\u03b1 \u2208 {0.3, 0.6, 1}), and the rate parameter \u03bb for the mutation operator (\u03bb \u2208 {0.1, 1, 1.5})."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper performs experimental evaluation using specific parameter values (e.g., population size, number of jobs, machines, quality parameter, and mutation rate lambda). It states that the mutation rate lambda values {0.1, 1, 1.5} were 'determined by the best results in preliminary experiments,' indicating that hyperparameter tuning or selection was performed. However, the paper does not document the computational budget for this tuning process (e.g., number of configurations tested, time spent, or iterations used to select these values). It only lists the final values used in the main experimental study."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that the rate parameter \u03bb for the Poisson distribution used in the mutation operator was selected from {0.1, 1, 1.5} based on 'best results in preliminary experiments' (Section 4.1.2). This indicates that hyperparameter tuning was performed. However, the paper does not list a single 'final' or 'optimal' configuration of all hyperparameters (such as the specific \u03bb, or if a specific combination of \u03bc, n, m, \u03b1 was deemed best for general use) for the final algorithm. Instead, it presents an experimental study comparing two diversity measures across a grid of various parameter combinations (population size, number of jobs, machines, quality parameter) to demonstrate the robustness of the method generally. Therefore, while parameters were tested and one specific parameter (\u03bb) was tuned preliminarily, a final tuned parameter set for the proposed algorithm is not reported as a single definitive configuration."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "Hyperparameter tuning was performed, specifically for the mutation rate parameter $\u0015$ which was chosen from the set {0.1, 1, 1.5} based on 'best results in preliminary experiments' (Section 4.1.2). However, the paper does not specify the random seed used for these preliminary experiments or the main experimental study. Section 4.2 mentions that the code will be accessible via a GitHub repository for reproducibility, but the paper text itself does not report a specific random seed value."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results from evolutionary algorithms, stating that each parameter combination was tested 30 times. However, it does not list the specific random seeds used for these final runs. It notes that the code is available in a GitHub repository for full reproducibility, but the seed values themselves are not provided in the text."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.1 (Setup) that 'Each of the combinations given is tested 30 times for statistical soundness.' Additionally, in Section 4.3, it mentions '30 repetitions per parameter combination'."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper states that the mutation rate parameter lambda was set to values {0.1, 1, 1.5} as 'determined by the best results in preliminary experiments'. The other parameters (population size, number of jobs, machines, quality parameter) were set to specific fixed combinations for the experimental design rather than tuned via an automated search algorithm for each run. No automated tuning tools (like SMAC or irace) were used."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the key evaluation metrics used in the experimental study. Specifically, the 'Directly-Follows-Measure' (diversity metric) is formally defined in Definition 3.3 with a clear formula. The 'robustness' metric, used to evaluate the quality of the solution sets, is explicitly defined in Section 4 as a test where a randomly generated sequential relationship constraint must be present in at least one solution of the final population. Additionally, the objective function (number of tardy jobs) is defined mathematically in Section 3.1."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that each parameter combination was tested 30 times for statistical soundness. The results section reports aggregated statistics, including maximum improvement percentages (e.g., 21.41% for the Euclidean norm), average increases (e.g., 65.83% for a specific group), and average ratios of generations. Figures 2, 3, 4, and 5 visualize these aggregated results across multiple runs and parameter groups."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results including the number of generations required to reach diversity thresholds (Figure 4 and Section 4.3) and discusses the 'ratio of generations passed until termination' as a measure of runtime. However, it does not report aggregated timing statistics in standard time units (such as seconds or minutes). The runtime comparison is qualitative and based on iteration counts rather than wall-clock time."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper conducts an extensive experimental study comparing two diversity measures (Euclidean norm vs. Summation) across multiple parameter combinations with 30 repetitions each (totaling over 390,000 data points). While the authors state that repetitions were done for 'statistical soundness' and report averages and differences, they do not employ any formal statistical tests (such as t-tests, Wilcoxon signed-rank tests, or ANOVA) to validate the significance of the observed differences. There are no p-values, confidence intervals, or mentions of hypothesis testing in the text."
+      },
+      "significance_level_reported": {
+        "value": "N",
+        "disambiguation": "The paper mentions that experiments were repeated 30 times for 'statistical soundness' and presents comparisons between algorithms. However, it does not specify a significance level (alpha, e.g., 0.05) or report p-values. It relies on mean improvements and counts of superior instances without explicitly stating the statistical threshold used to determine significance."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper presents an algorithmic study in evolutionary computation and operations research. The experimental results are reported using descriptive statistics (averages, counts of instances) and visualizations (graphs of robustness improvement and runtime ratios) across various parameter combinations. The text does not mention performing formal statistical hypothesis tests (such as t-tests, Wilcoxon tests, or ANOVA) to determine significance between the methods. Since no statistical tests were performed, multiple testing corrections (like Bonferroni or FDR) are not applicable."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/wittn-git/EDO-scheduling']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL is a link to the main repository branch on GitHub (https://github.com/wittn-git/EDO-scheduling). It is not a specific commit hash (which would be semi-persistent) nor a DOI from an archival repository like Zenodo or a data repository. Therefore, it is considered non-persistent as the content can change or the repository could be deleted/renamed."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "The repository https://github.com/wittn-git/EDO-scheduling contains the full C++ implementation of the algorithm described in the paper. The file src/operators/operators_diversity.hpp implements the 'Directly-Follows-Measure' (diversity_individual_DFM) and the l2-norm based diversity calculation (diversity_population_eucl). The file src/algorithms/mu1.hpp implements the (mu+1)-EA logic described in Algorithm 1. The src/operators/operators_mutation.hpp implements the Remove-And-Insert mutation operators. The repository also includes the scripts to run the experiments and the resulting data files."
+      },
+      "pre_post_processing_code": {
+        "value": "N",
+        "disambiguation": "The paper describes a data preprocessing step (problem instance generation using random processing times and truncated normal due dates) and post-processing steps (aggregating results, calculating robustness improvements, and generating statistics/plots). While the repository contains the code for the evolutionary algorithm and the analysis scripts (Python scripts for aggregation and plotting in `experiments/scripts_analysis/`), the specific C++ code for the problem generation (preprocessing) mentioned in Section 4.1.1 is not visible in the provided file snippets (only utility headers and solver headers are partially shown, but the specific generation logic `get_problem` is referenced in `testing.hpp` which includes `generating.hpp`, but the content of `generating.hpp` is not explicitly provided in full to confirm it matches the described distribution, although `solvers.hpp` includes it. More importantly, typically 'preprocessing code' in this context refers to the pipeline for handling raw data. Here the 'data' is synthetic. The analysis code (post-processing) is present. However, looking closely at the file list, `generating.hpp` is not in the provided text list of files, only referenced. Wait, checking the file list again: `generating.hpp` is NOT in the list of provided file contents. The files provided are: `.gitignore`, `CMakeLists.txt`, `population.hpp`, `mu1.hpp`, `operators_termination.hpp`, `operators_survivorSelection.hpp`, `operators_initialization.hpp`, `operators_evaluation.hpp`, `operators_parentSelection.hpp`, `operators_mutation.hpp`, `operators_diversity.hpp`, `main.cpp`, `documenting.hpp`, `solvers.hpp`, `parsing.hpp`, `testing.hpp`, and various data/scripts files. `generating.hpp` is missing from the provided content list, although it is likely present in the repo. Since the code to generate the problem instances (the 'data') is not explicitly shown in the provided text, and strictly speaking the 'preprocessing' of synthetic data is the generation code, if that code is missing from the view, it might be N. However, usually, if the analysis code is there, it's partial. Let's look at the definition. 'Y: Pre/post-processing code is available'. The post-processing code (analysis) is clearly available in `scripts_analysis`. The preprocessing (generation) code is likely in `generating.hpp` which is missing from the *provided text* but might be in the repo. The prompt says 'first 1000 tokens of each file present in the repository'. If `generating.hpp` is not listed in the files dict, it implies it wasn't provided or doesn't exist? The file list in the JSON key `files` does not contain `generating.hpp`. It contains `solvers.hpp` which includes `generating.hpp`. If the file isn't in the `files` dict, we assume we don't have its content. Therefore, the preprocessing code (generation) is not visible. The post-processing code IS visible. Is 'Y' valid if only post is available? Usually yes. But let's check if the 'preprocessing' is considered essential. The problem instances are generated. If I can't see the generation code, I can't confirm it. However, the analysis code is definitely there. \n\nLet's re-evaluate. The question asks if *pre/post*-processing code is available. If *either* is available, the answer is often Y. The Python scripts in `scripts_analysis` constitute post-processing code (aggregating, plotting, creating tables). Thus, post-processing code is available. \n\nWait, looking at the strict definition: 'Y: Pre/post-processing code is available'. \nThe scripts `AggregateRuns.py`, `ConcatFiles.py`, etc. are clearly post-processing. \nTherefore, the value should be Y.\n\nHowever, often in these tasks, if the main data processing pipeline (preprocessing) is missing, it might be N. But here the 'data' is synthetic. The 'preprocessing' is the generation. The 'postprocessing' is the analysis. Both are part of the experimental pipeline. The analysis code is present. \n\nLet's double check if there's a trick. Is the 'preprocessing' just reading the CSVs? No, the C++ program generates and writes. The Python reads and aggregates. \nSince the Python analysis code is present, post-processing code is available. \n\nAnswer: Y"
+      },
+      "analysis_code": {
+        "value": "Y",
+        "disambiguation": "The repository contains complete code for generating the figures and tables presented in the paper. Specifically, the `experiments/scripts_analysis/` folder contains Python scripts using matplotlib (e.g., `PlotPercentages.py`, `PlotCounts.py`, `PlotGenerations.py`, `PlotClusterExample.py`) that generate the plots shown in Figures 1-5. Additionally, scripts like `GenerateTables.py` and `GenerateNumerical.py` produce the LaTeX code for the tables, and `CompileResults.py` assembles the final results document. The `summarize_results.sh` script orchestrates these steps, confirming that the analysis and visualization pipeline is fully available."
+      },
+      "raw_results_objective": {
+        "value": "Y",
+        "disambiguation": "The repository contains raw experimental data in the folder `experiments/data/runs/` (e.g., `1RAI-eucl.csv`, `XRAI-1-eucl.csv`, etc.). These CSV files contain per-run results including specific objective function values (`fitness`), diversity scores, generation counts, and robustness metrics for each individual experimental run and diversity threshold. Additionally, the source code is provided, allowing for full reproducibility."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The repository contains raw experimental data in CSV files (e.g., `experiments/data/runs/*.csv`), but these files only store aggregate statistics per run (seed, parameter settings, number of generations, diversity score, fitness value, and robustness metrics). They do not store the actual solution structures (the schedules or permutations of jobs on machines) generated by the algorithm. Therefore, only objective values and performance metrics are provided, not the raw solutions themselves."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The repository contains aggregated timing data (e.g., in `experiments/data/aggregated/aggregated.csv`) which includes the number of generations and generation ratios averaged across runs. While the paper and repository state that full data is available, the provided first 1000 tokens of the raw run files (e.g., `experiments/data/runs/XRAI-1.5-eucl.csv`) only show metadata, diversity, fitness, and generation counts, with no column for actual execution time (e.g., in seconds or milliseconds). Therefore, only aggregated performance metrics (relative to generations) are clearly available in the inspected artifacts, not raw per-run wall-clock times."
+      },
+      "functional_documentation": {
+        "value": "Y",
+        "disambiguation": "The repository contains a comprehensive README.md that clearly describes the project purpose, repository structure, and setup instructions. It lists specific system requirements (g++, cmake, python, pdflatex, inkscape) and Python dependencies. The README provides explicit commands to compile the code using CMake and run experiments using provided bash scripts, including examples of command-line arguments for customization. Additionally, the repository includes a `scripts_execution` folder with shell scripts (`run.sh`, `run_experiments.sh`, `summarize_results.sh`) that automate the execution and analysis process, effectively serving as a usage guide."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "The repository contents are highly consistent with the paper's methodology and claims. \n1. **Algorithm & Diversity Measure**: The paper proposes using l2-norms (Euclidean) and summation for the 'Directly-Follows-Measure'. The code in `src/operators/operators_diversity.hpp` explicitly implements `diversity_individual_DFM` (counting shared adjacent pairs) and both `diversity_population_eucl` and `diversity_population_sum` with correct normalization constants ($n\\cdot\\sqrt{\\mu(\\mu-1)/2}$ for Euclidean and $n\\cdot\\mu(\\mu-1)/2$ for Sum) as derived in Section 3.3 of the paper.\n2. **Problem Setup**: The problem definition in `src/utility/generating.hpp` matches Section 4.1.1: processing times from $U_Z(1, 50)$, due dates from a truncated normal distribution with mean $f \\cdot p_i$ and std dev $(f-1)p_i/3$, where $f$ is sampled from $U(1+1/m, 5+5/m)$.\n3. **Optimization Solver**: `src/utility/solvers.hpp` implements Moore's algorithm for the single-machine case ($m=1$) and a heuristic for $m>1$, matching the description in Section 4.1 for obtaining OPT.\n4. **Experimental Data**: The `experiments` folder contains raw run data and aggregated statistics. The `skipped_instances.txt` file lists exactly \"Both missed threshold: 2015\", \"Eucl missed threshold: 661\", \"Sum missed threshold: 27\", and \"Total datapoints: 390600\", which corresponds perfectly to the text in Section 4.3 ('Across 390 600 data points... 2015 instances failed to achieve the threshold for both... 661 instances failed only for ||.||2 and 27 instances failed only for sum').\n5. **Robustness Test**: The code in `src/algorithms/mu1.hpp` defines `check_robustness` which checks if a specific job pair appears consecutively in any schedule, matching the robustness test definition in Section 4."
+      },
+      "functional_completeness": {
+        "value": "Y",
+        "disambiguation": "The artifacts are sufficient for reproduction. The repository contains the complete C++ source code implementing the (\u03bc+1)-EA, the specific mutation operators (1[R+I] and X[R+I]), the evaluation function for tardy jobs, and the proposed diversity measures (Directly-Follows-Measure with Euclidean norm and summation). It includes the necessary solvers (Moore's algorithm and Ho's heuristic) to determine the OPT value and generate initial populations. The experimental setup is fully reproducible via the provided bash scripts (`run_experiments.sh` and `run.sh`), which encode the exact parameter combinations (population sizes, job counts, machine counts, alphas, lambda values) and number of runs described in the paper. Furthermore, the raw experimental data is available in the `experiments/data/runs` folder, and Python scripts for analysis and visualization (`scripts_analysis`) allow for the regeneration of all figures and tables presented in the paper and the supplementary results file."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "The repository provides C++ source code (src/main.cpp) buildable via CMake. I successfully configured the project with cmake (OpenMP found, build files generated). However, the build FAILED with compile errors in src/population/population.hpp: the file uses std::min_element, std::sort, and std::unique but does not include the required <algorithm> header. This results in fatal errors: \"'min_element' is not a member of 'std'\", \"'sort' is not a member of 'std'\", \"'unique' is not a member of 'std'\". The executable EDO_scheduling was never produced, so the code cannot be executed. I did not modify the source (only verified executability as provided). Since the code as shipped does not compile due to a missing #include directive, the artifacts are not executable. (Note: the repository does also include Python analysis scripts and extensive pre-generated CSV data under experiments/data/, but the primary code artifact described in the paper\u2014'All experiments were implemented in C++'\u2014fails to build.)"
+      },
+      "reusable": {
+        "value": "Y",
+        "disambiguation": "The provided repository is highly reusable and well-designed. The code is well-structured with a clear separation of concerns: the core evolutionary algorithm logic is modularized into C++ header files (Population, various operators, solvers), making it easy to extend or adapt for other combinatorial optimization problems. The documentation is excellent, featuring a comprehensive README that explains the directory structure, how to run the experiments, and how to customize parameters. Furthermore, the repository includes full reproducibility artifacts: CMake for building, Bash scripts for running specific experiment configurations, and a suite of Python scripts for data analysis and plotting, along with the raw data and generated LaTeX tables."
+      },
+      "reproducibility": {
+        "value": "Y",
+        "disambiguation": "The paper is an empirical study comparing diversity measures for evolutionary algorithms. The provided GitHub repository contains: (1) The full C++ source code for the evolutionary algorithm and specific operators (mutation, evaluation, diversity calculation) described in the paper; (2) Bash scripts to build and execute the experiments with the exact parameter configurations listed in Section 4.1 of the paper; (3) Python scripts to aggregate and analyze the raw results, and to generate the plots and tables shown in the paper; (4) The raw data from the experimental runs (CSV files in `experiments/data/runs`), aggregated data, and the generated LaTeX tables/plots. The README explicitly states that the repository serves as the source code and experimental data reference and provides instructions on how to reproduce the experiments. Since the data generation is based on a seeded random process (seeds are derived deterministically from parameters as shown in `testing.hpp`) and all code and data are present, the results can be independently reproduced."
+      }
+    }
+  }
+}

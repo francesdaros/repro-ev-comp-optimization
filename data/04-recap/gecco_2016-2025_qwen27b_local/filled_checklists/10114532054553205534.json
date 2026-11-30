@@ -1,0 +1,170 @@
+{
+  "A heuristic algorithm based on tabu search for the solution of flexible job shop scheduling problems with lot streaming": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Universidad Aut\u00f3noma Metropolitana \u2013 Azcapotzalco"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'A heuristic algorithm based on tabu search for the solution of flexible job shop scheduling problems with lot streaming' was not found in the GECCO 2018 Best Paper Nominations list provided. The list includes nominations for tracks such as CS, DETA, ECOM, EML, EMO, ENUM, GA, GP, RWA, and Theory, but this specific paper title and authors are not present among the nominees or winners."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'A heuristic algorithm based on tabu search for the solution of flexible job shop scheduling problems with lot streaming' was not found in the list of Best Paper Awards for GECCO 2018. The awarded papers were in the CS, DETA+THEORY+GECH, ECOM, EML, EMO, ENUM, GA, GP, and RWA tracks, none of which matched the title provided."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains a formatted pseudocode block labeled 'Algorithm 1 Tabu Search algorithm' on Page 6, which outlines the steps of the proposed heuristic."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper treats a combinatorial optimization problem (Flexible Job Shop Scheduling with Lot Streaming). In Section 1 (Introduction) and Section 2, the authors provide detailed natural language descriptions of the problem, explaining the constraints such as machine flexibility, lot streaming rules, and the objective to minimize makespan. Section 3.1 also explicitly states the problem assumptions in natural language."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly presents a Mathematical Programming model for the Flexible Job Shop Scheduling Problem with Lot Streaming (FJSSP-LS) in Section 3. It defines sets, parameters, and variables, and provides a complete set of equations (1 through 14) detailing the objective function (minimizing makespan) and constraints (such as machine capacity, precedence, and lot streaming definitions). This constitutes a formal mathematical formulation of the combinatorial optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes computational experiments (Section 5) where a Tabu Search algorithm and GUROBI solver were run with specific time limits and parameter settings. However, the text does not specify the hardware (CPU, RAM, GPU) or the operating system used to perform these experiments."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "This paper addresses a combinatorial optimization problem (Flexible Job Shop Scheduling Problem with Lot Streaming) using a heuristic algorithm (Tabu Search) and an exact solver (GUROBI). The experiments are conducted on a set of 48 benchmark instances. There is no machine learning model involved, and therefore no distinction between a 'training' dataset (used for learning parameters) and a 'testing' dataset. The algorithm parameters (such as tabu list sizes and stopping criteria) were tuned via sensitivity analysis and fixed for the experiments, but this does not constitute a separate training dataset in the context of supervised learning or distinct training/test splits for generalization evaluation."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper is a heuristic optimization study for scheduling problems, not a machine learning study. Consequently, there is no separation into training and testing datasets. The experiments are conducted on a set of 48 benchmark instances (adapted from Hurink et al. [7]) to evaluate the performance of the proposed Tabu Search algorithm against a GUROBI solver. The 'testing' instances are the same standard benchmarks used to validate the algorithm's effectiveness; there is no held-out set or train/test split."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper proposes a Tabu Search algorithm and a mathematical programming model for the Flexible Job Shop Scheduling Problem with Lot Streaming. While it contains reproducible components (algorithm pseudocode, parameter settings, and description of test instances), it does not provide any links to code repositories (e.g., GitHub, GitLab) or supplementary data files. The authors explicitly state that the instances were newly created but do not provide them as downloadable artifacts, nor do they mention a code release."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares its proposed Tabu Search algorithm against two main baselines: 1) The GUROBI mixed-integer linear programming solver, which is used to obtain upper bounds for all 48 instances (Table 2). 2) The Best Reported Solutions (BRS) from the literature (specifically Hurink et al. [7]) for the Flexible Job Shop Scheduling Problem (FJSSP) without lot streaming, used to validate the algorithm's performance on the flexible routing aspect (Table 3). The results tables explicitly list these competing methods/baselines."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper states in Section 5.2 ('Parameter settings') that the tabu list sizes were determined 'After sensitivity analysis' and the non-improvement limit ($n_{it}$) was 'tuned in order to avoid useless evaluations'. These descriptions indicate a manual or semi-manual adjustment process (trial-and-error/sensitivity analysis) rather than the use of an automated hyperparameter optimization tool like irace, SMAC, or Optuna."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper states in Section 5.2 that the tabu list sizes were determined 'After sensitivity analysis' (set to 17, 13, and 17) and that the non-improvement limit 'nit' was 'tuned' (set to 10,000 or 40,000). However, the paper does not document the specific ranges or search spaces explored during this tuning process (e.g., it does not state that tabu list sizes were tested from 10 to 30, or nit from 5,000 to 50,000). It only reports the final selected values."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper states in Section 5.2 that the tabu list sizes (17, 13, and 17) were set after 'sensitivity analysis' and the iteration limits (10,000 or 40,000) were 'tuned'. However, the paper does not specify the computational budget, number of configurations tried, or time spent for this tuning/sensitivity analysis process, only the resulting values."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "Section 5.2 ('Parameter settings') explicitly reports the final tuned hyperparameter values. It states that the stopping criterion parameter 'nit' was set to 10,000 for instances LA04-LA20 and 40,000 for LA24-LA38. It also reports that the tabu list sizes were set to 17, 13, and 17 for the three different neighborhoods following a sensitivity analysis."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper reports performing hyperparameter tuning (specifically for the parameter 'nit' and tabu list sizes) in Section 5.2, stating that values were 'tuned in order to avoid useless evaluations' and after 'sensitivity analysis'. However, the paper does not specify the random seed used for the stochastic Tabu Search algorithm or the tuning process itself. While it mentions running the heuristic 10 times to study robustness, no seed is provided to ensure reproducibility of these random runs or the tuning."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports computational experiments comparing a Tabu Search heuristic against the GUROBI solver on 48 instances. The stochastic TS algorithm was run 10 times per instance to assess robustness (Section 5.2), and results are reported as means and standard deviations (Table 2). However, the specific random seed values or the method for generating the random numbers used in these 10 independent runs are not specified in the text, parameter settings section, or elsewhere in the paper."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper specifies the number of repetitions in Section 5.2 (Parameter settings). It states: 'Due to its stochastic nature, however, the heuristic algorithm was run 10 times to study its robustness.' Additionally, Section 5.3 mentions that the standard deviation was calculated 'over 10 TS executions'."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states in Section 5.2 that the non-improvement iteration limit (nit) values (10,000 for smaller instances and 40,000 for larger ones) were 'tuned in order to avoid useless evaluations.' Additionally, it states that the tabu list sizes (17, 13, and 17) were set 'After sensitivity analysis.' These descriptions indicate that the parameters were determined through manual experimentation and informal analysis rather than a fully automated systematic search tool."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the primary evaluation metric, makespan ($C_{max}$), within the mathematical model in Section 3.2. Specifically, Equation (1) states the objective is to minimize $C_{max}$, and Equation (2) defines it as greater than or equal to the completion time of all jobs ($C_j$), with Equation (3) defining $C_j$ based on sublot completion times. Additionally, Section 5.3 explicitly provides the formula for the 'Improv. (%)' metric used in Table 4 to analyze the benefit of lot streaming."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for the Tabu Search heuristic results. Specifically, Section 5.2 states that the heuristic was run 10 times to study robustness. Table 2 explicitly presents columns for 'Avg' (mean) and 'SD' (standard deviation) alongside the 'Best' solution for each instance. The text also discusses these mean and standard deviation values when analyzing robustness and performance compared to GUROBI."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "Table 2 in Section 5.3 explicitly reports the 'average computational time' for the Tabu Search algorithm on each instance. The column header is labeled 'At (s.)' and the footnote clarifies this as 'average time in seconds'. Specific numerical values (e.g., 181.8, 418.9, 3,120.4) are provided for all 48 instances."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper performs extensive computational experiments comparing a Tabu Search heuristic against a GUROBI solver and best reported solutions across 48 instances. It reports descriptive statistics such as means and standard deviations, and discusses relative distances and improvements. However, it does not employ any formal statistical hypothesis tests (e.g., t-tests, Wilcoxon signed-rank test, Mann-Whitney U test) to validate the significance of the differences between the methods or to confirm the robustness claims beyond descriptive metrics."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper presents a computational comparison between a Tabu Search heuristic and a GUROBI solver for solving scheduling instances. It reports performance metrics such as makespan (best, average, standard deviation) and computational time. However, it does not employ formal statistical hypothesis tests (such as t-tests or Wilcoxon signed-rank tests) to compare the algorithms, nor does it specify a significance level (alpha) or confidence interval for any statistical inference. The term 'significant' is used qualitatively in the text to describe the magnitude of improvements, not as a statistical threshold."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper presents a computational study comparing a Tabu Search heuristic against a Gurobi solver for the Flexible Job Shop Scheduling Problem with Lot Streaming (FJSSP-LS). The analysis relies on descriptive statistics (best, mean, standard deviation) and relative performance metrics (improvement percentages, relative distance to best known solutions). No inferential statistical tests (such as t-tests, ANOVA, or Wilcoxon signed-rank tests) were performed to determine significance, and consequently, no multiple testing corrections (like Bonferroni or Holm) were applied or required."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

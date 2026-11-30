@@ -1,0 +1,170 @@
+{
+  "To Repair or Not to Repair? Investigating the Importance of AB-Cycles for the State-of-the-Art TSP Heuristic EAX": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Technical University of Dresden, Colorado State University, ScaDS.AI Dresden/Leipzig"
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Nominated in ECOM track"
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'To Repair or Not to Repair? Investigating the Importance of AB-Cycles for the State-of-the-Art TSP Heuristic EAX' was not found in the list of Best Paper Award winners for GECCO 2025."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper proposes a novel algorithmic check to determine if an AB-cycle produces a valid tour (Section 5) and introduces improved variants of the EAX heuristic. While Section 5 describes the steps of the check algorithmically (identifying portals, determining inner/outer portals, tracing cycles), it is presented as a descriptive procedure with a formal proof, rather than in a formatted pseudocode block (e.g., no 'Algorithm 1' environment or explicit 'Input/Output/Step 1...' code listing). Therefore, algorithms are described, but no pseudocode is present."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the Traveling Salesperson Problem (TSP), which is a classic combinatorial optimization problem. In Section 1 (Introduction), the paper provides a clear natural language description of the problem: 'Let V be a set of N nodes... E be a set of edges... c: E -> R a cost function... Then, the goal of the TSP is to find a round trip along all nodes... so that each node is visited exactly once and the cost for the entire tour is minimal.' This meets the criteria for a natural language description of the combinatorial optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper treats the Traveling Salesperson Problem (TSP), which is a combinatorial optimization problem. In Section 1 (Introduction), the paper provides a formal mathematical definition of the problem, defining the set of nodes $V$, the set of edges $E$, and the cost function $c: E \\rightarrow \\mathbb{R}$. It explicitly states the objective: to find a round trip (Hamiltonian cycle) visiting each node exactly once with minimal cost. Furthermore, in Section 2, the paper uses set notation to formally define the construction of offspring solutions from parents using AB-cycles (e.g., $E_C := (E_A \\setminus (E_A \\cap E_{c_{AB}})) \\cup (E_B \\cap E_{c_{AB}})$). These elements constitute a mathematical formulation of the problem and the specific operations analyzed."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes extensive experimental studies involving 10,000 TSP instances and benchmarks various EAX variants, reporting runtimes and PAR10 scores. However, it does not specify the hardware (CPU, RAM, GPU) or operating system used to run these experiments. The only hardware-related mention is in the Acknowledgments section, where the authors thank the NHR Center of TU Dresden for providing computing time on a high-performance computer, but no specific configuration details are provided."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "This paper investigates heuristic algorithms (EAX) for the Traveling Salesperson Problem, which is a combinatorial optimization task where the algorithm is designed to solve instances directly rather than a model trained on labeled data. While the paper uses 'evolved' TSP instances to analyze behavior and benchmark performance, there is no mention of a machine learning training set, tuning set, or parameter optimization process distinct from the testing/benchmarking set. The term 'training' is not applicable in the context of dataset splitting for supervised or unsupervised learning; the algorithm parameters are fixed or manually tuned based on general knowledge and small-scale experiments, not via a separate training dataset."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper is an algorithmic study on a heuristic for the Traveling Salesperson Problem (TSP) and does not involve machine learning models that require a separation between training/tuning data and testing data. While the authors use specific subsets of instances (e.g., 10,000 instances for analysis in Section 4 and 100 instances for benchmarking in Section 6), these serve as the experimental data sets for evaluating the algorithm's performance and characteristics, rather than a 'training set' used to tune a model against a separate 'test set'. In the context of combinatorial optimization benchmarks, the entire suite of instances used to report performance metrics constitutes the testing set. There is no evidence of a separate dataset being held out for testing distinct from a tuning/training set, as no such training process is described."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper describes algorithmic improvements and experimental results but does not provide links to code repositories (e.g., GitHub, GitLab) or supplementary materials containing the implementation. While the paper contains reproducible components (algorithm descriptions and experimental setups), the specific artifacts (code) are not explicitly provided via links in the text."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares against baseline methods. Specifically, the benchmark study in Section 6 compares the proposed 'ratio-based' and 'only-complete' EAX variants against the 'vanilla' version of EAX+Restart, which is identified as the current state-of-the-art. Additionally, the experimental setup in Section 4 and the background in Section 1 reference and utilize the Lin-Kernighan-Helsgaun (LKH) heuristic as a competing method to define the test instances (LKH-friendly vs. EAX-friendly), and LKH is cited as a primary alternative state-of-the-art solver in the introduction. Figure 8 explicitly plots the performance of the vanilla EAX as a baseline for comparison."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not report the use of an automated hyperparameter tuning tool (such as irace, SMAC, or Optuna) for the final evaluation of the proposed variants. While the authors mention in the conclusion that 'there is a high chance that automated algorithm configurators will find a more powerful default configuration,' this is presented as future work or a general observation, not as a method applied in this study. The parameter for the number of offspring in Stage II (set to 20) was determined through manual experimentation ('we experiment with different settings... which we adopt as the fixed parameter'), and the primary contributions focus on structural changes to the heuristic (AB-cycle checking) rather than automated parameter optimization."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents the range searched for the parameter 'number of offspring generated per parent pair' (also referred to as 'Number of Children' in Figure 8). In Section 6, the authors state: 'we experiment with different settings for the number of offspring generated per parent pair. Our findings indicate that, for the evaluated set of instances, an optimal setting is 20 offspring, which we adopt as the fixed parameter for stage II.' Figure 8 visually presents the performance across this search space, with the x-axis ranging from 1 to 30 (marked with 1, 10, 100, 1000 on a log scale, but the ticks and data points clearly cover the range including 1, 5, 10, 20, 30). The text explicitly mentions varying this parameter and identifies the optimal value within that explored range."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper describes tuning the number of offspring parameter in Stage II of the EAX algorithm. The authors state they 'experiment with different settings for the number of offspring generated per parent pair' and found an 'optimal setting is 20 offspring'. However, the paper does not document the specific budget of this tuning process, such as the number of configurations evaluated or the time limit used to find this setting. Therefore, tuning was performed, but the budget is not specified."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 6 that the authors experimented with different settings for the number of offspring and found that 'an optimal setting is 20 offspring, which we adopt as the fixed parameter for stage II.' This reports a specific final tuned hyperparameter value."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper involves hyperparameter tuning/configuration. In Section 6 ('Benchmarking New EAX-Variants'), the authors explicitly state they 'experiment with di\ufb00erent settings for the number of o\ufb00spring generated per parent pair' and identify an 'optimal setting' of 20 offspring for Stage II, which they then adopt. However, the paper does not report the random seed used for the stochastic components of the EAX algorithm (such as the random tracing of AB-cycles or parent selection) during these experiments or the final benchmark runs. No seed values are mentioned in the methodology, results, or supplementary information provided in the text."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports extensive experimental results, including benchmarking new EAX variants against state-of-the-art methods (Section 6), noting that configurations were 'each run 10 times on 100 instances'. However, the text does not specify the random seeds used for these runs, nor does it mention that seeds were fixed or list any specific values in the methodology, results, or reproducibility sections."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "In Section 6 (Benchmarking New EAX-Variants), the text explicitly states: 'Figure 8 presents the performance results across different algorithm configurations, each run 10 times on 100 instances of the respective group.' This specifies that the experiments were repeated 10 times."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper states that the parameters are the 'default settings proposed by Nagata and Kobayashi' (the original EAX authors). Additionally, for the proposed variants, the authors manually selected a fixed parameter for stage II based on experimental findings: 'Our \ufb01ndings indicate that, for the evaluated set of instances, an optimal setting is 20 o\ufb00spring, which we adopt as the \ufb01xed parameter for stage II.' There is no mention of using automated hyperparameter tuning tools (e.g., irace, SMAC) to determine these settings; they were chosen based on defaults from literature and manual observation of experimental results."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the primary metric used for benchmarking, which is the Penalized Average Runtime (PAR10). In Section 6, the text explicitly states: 'The performance is measured in terms of the penalized average runtime (PAR10), which penalizes timeouts by setting the respective runtime to ten times the cuto\ufb00time... and subsequently computes the mean over all runs per instance.' Additionally, other evaluation measures such as 'success rate' (percentage of offspring selected to replace parent) and 'ratio of gained optimal edges to lost optimal edges' are clearly described in Section 4."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics in its results. Table 1 lists the 'Average time' for checking and repairing operations across different instance sizes. Furthermore, Section 6 and Figure 8 describe benchmarking results where each algorithm configuration was 'run 10 times' and the performance is presented as the 'mean(PAR10)' (Penalized Average Runtime), which is an aggregate statistic derived from multiple runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports timing statistics in seconds. Specifically, Table 1 on page 8 lists the 'Average time (in seconds) per instance' for checking versus repairing AB-cycles across different instance sizes (e.g., 2.2 seconds for checking size 500). Additionally, Figure 8 displays the mean PAR10 scores in seconds for various algorithm variants."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper presents extensive experimental results comparing the performance of different EAX variants (vanilla, only-complete, ratio-based) across 10,000 instances, using metrics like PAR10 (Figure 8) and scatter plots (Figure 9). However, there is no mention of any statistical significance tests (such as t-tests, Wilcoxon, Mann-Whitney, or ANOVA) or p-values to validate the significance of the observed performance differences. The conclusions are based on visual inspection of the plots and average values without statistical hypothesis testing."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper presents a benchmark study comparing algorithm performance using mean PAR10 scores and visualizations (heatmaps and scatter plots). While statistical comparisons are implied by the evaluation of improvements, the text does not explicitly mention any statistical significance tests (such as Wilcoxon signed-rank test or paired t-test) being performed, nor does it report p-values or a significance level (alpha)."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on algorithmic optimization and benchmarking for the Traveling Salesperson Problem (TSP). It reports performance metrics such as average runtime and PAR10 scores across different instance sets and algorithm variants. The results are presented descriptively through heatmaps, line plots, and scatter plots to illustrate trends and improvements. There is no evidence of formal statistical hypothesis testing (e.g., t-tests, Wilcoxon rank-sum tests) being conducted to compare the algorithm variants, and consequently, no multiple testing corrections (such as Bonferroni or Holm) are applied or required in the context of the reported analysis."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

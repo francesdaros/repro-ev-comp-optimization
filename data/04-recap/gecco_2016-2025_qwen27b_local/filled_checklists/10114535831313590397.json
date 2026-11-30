@@ -1,0 +1,170 @@
+{
+  "Learning to Select Initialisation Heuristic for Vehicle Routing Problems": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Victoria University of Wellington"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Learning to Select Initialisation Heuristic for Vehicle Routing Problems' was not found in the GECCO 2023 Best Paper Nominations list provided."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Learning to Select Initialisation Heuristic for Vehicle Routing Problems' was not found in the GECCO 2023 Best Paper Awards list. The list includes winners for tracks such as CS, ECOM, EML, EMO, GECH + Theory, ENUM, GA, GP, NE + SBSE, RWA, and ACO-SI, but the specific title and authors of the queried paper do not match any of the listed award recipients."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper proposes and utilizes algorithms (specifically, a workflow combining four construction heuristics and ten machine learning classifiers to select the best initialization for a local search method). However, the text does not contain any formatted pseudocode blocks, algorithm environments (e.g., 'Algorithm 1'), or step-by-step code listings describing the specific implementation of the ML training/testing procedure or the feature extraction logic. The methodology is described purely through text and flowcharts (Figure 2), without formal pseudocode."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly deals with the Vehicle Routing Problem (VRP), which is a combinatorial optimization problem. In Section 2.1 ('Vehicle Routing Problems') and the Introduction, the paper provides a clear natural language description of the problem: defining the graph structure, the depot, customers with demands, vehicle capacity constraints, and the objective to find routes that visit every customer while minimizing total distance travelled."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper contains a mathematical formulation of the Vehicle Routing Problem (VRP) in Section 2.1. It defines the problem using a graph G = (V, E), where V represents the set of vertices (customers and depot) and E represents the set of edges. It formally defines the constraints regarding customer demands q_i and vehicle capacity Q, and states the objective to minimize the total distance travelled."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes extensive computational experiments (running KGLS for 15 minutes on 100+ instances, training ML models) in Section 5 and Section 6. However, upon reviewing the 'Experiments' section and the rest of the text, there is no mention of the specific hardware (CPU, GPU, RAM) or operating system used to perform these experiments."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4 (Learning to Initialise) that 'We perform a random split on the data. We use 70% of the data for training, and the remaining 30% for testing.' Additionally, Section 5 (Experiments) confirms that 'The dataset is randomly split into 70%/30% for training and testing, respectively' and that they performed this on 30 independent random splits. This indicates a clear separation between the training (tuning) dataset and the testing dataset."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5 (Experiments) that the dataset of 100 'X' instances was randomly split into 70% for training and 30% for testing. Additionally, Section 6.1 describes 'Further testing' using external datasets (Li [22] and Golden [16]) that are distinct from the training data, serving as an external benchmark to verify generalizability."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper presents a machine learning methodology for selecting initialization heuristics for Vehicle Routing Problems and includes detailed experimental results using standard datasets (X, Li, Golden). However, there are no links to code repositories (GitHub, GitLab, etc.), supplementary materials, or data files provided in the text, abstract, or conclusion. While the method is reproducible given the description of features and the use of standard libraries (Scikit-learn), no artifacts are explicitly shared."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares the proposed machine learning-based selection method against baseline approaches. Specifically, in Section 6 (Results and Discussions), the authors state: 'When comparing to the baseline (i.e. when utilising the default approach of only using one fixed initialisation heuristic, the CW100)...'. Furthermore, Table 5 and Figure 3 include columns/labels for the 'default mode' (CW100) and other fixed heuristics (CW, NN, SWEEP) which serve as baselines for comparison regarding both accuracy and solution cost."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states that the authors used 'all default implementations and default parameters of the Scikit python library' for the machine learning classifiers (Random Forest, SVM, etc.). There is no mention of using any automated hyperparameter tuning tool (such as Optuna, SMAC, or irace) or conducting manual hyperparameter search. The KGLS metaheuristic was also used with its standard configuration without described tuning."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states in Section 4 that the authors 'utilise all default implementations and default parameters of the Scikit python library' for the machine learning models (Random Forest, SVM, etc.). Since no hyperparameter tuning was performed on the ML classifiers and the local search method (KGLS) is used with its established configuration, there are no tuned parameters whose ranges need to be documented."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states that it uses 'default implementations and default parameters of the Scikit python library' for the machine learning models (Random Forest, SVM, Decision Tree, etc.) and that 'it is not in the scope of this work to find the most suitable classification algorithm'. Consequently, no hyperparameter tuning was performed, and thus no tuning budget is documented."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 4 that the authors utilized 'all default implementations and default parameters of the Scikit python library' for the machine learning models (Random Forest, SVM, Decision Tree, etc.). It further clarifies that 'it is not in the scope of this work to find the most suitable classification algorithm'. Consequently, no hyperparameter tuning was performed, and specific tuned values are not reported because the default library parameters were used."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states that 'all default implementations and default parameters of the Scikit python library' were used for the machine learning models (Random Forest, SVM, etc.). The authors further clarify in Section 4 that 'it is not in the scope of this work to find the most suitable classification algorithm for this task,' indicating that no hyperparameter tuning was performed. Consequently, there is no tuning seed to report."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments involving random data splits (30 independent random splits of the dataset) and notes that the KGLS algorithm is deterministic. While the randomness of the data splitting is implied by the '30 independent random data splits' mentioned in Section 5, the paper does not specify the random seeds used to generate these splits or any other random parameters in the experimental setup."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly specifies the number of experimental repetitions in two places. In Section 3 (Table 2 description), the authors state they performed '10 runs' of the KGLS algorithm to account for performance oscillations. Additionally, in Section 5 (Experiments), they state that they 'perform the training and test on 30 independent random data splits' to measure robustness."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states in Section 4 that the authors 'utilise all default implementations and default parameters of the Scikit python library' for the machine learning algorithms (Random Forest, SVM, etc.). This indicates that the hyperparameters were not tuned via an automated search process (like Bayesian optimization or grid search) but were left at their standard library defaults, which falls under manual setting."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the evaluation metrics used in the experiments. Specifically, in Section 4 (Learning to Initialise), the text explicitly states: 'The ML output will be matched to the generated label (as specified above) and we can calculate the accuracy.' This defines the classification metric. Additionally, the results are reported using 'Average Cost' and 'Difference to Default' (percentage gap), which are standard and clearly described in the context of the Vehicle Routing Problem (minimizing total distance/cost) as outlined in the Introduction and methodology."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in multiple forms. Table 1 and Table 2 provide 'Average' values calculated over 100 instances for both initial heuristic costs and final KGLS solution costs. Table 3 summarizes statistics such as the count of 'Total Best' instances and 'Avg. GAP' (Average Gap) to the baseline. Furthermore, the experimental section describes running the machine learning models over 30 independent random splits, and Figures 3 and 4 present violin plots summarizing the distribution of accuracy and performance (GAP) across these 30 runs, which constitutes aggregated statistical reporting."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "Experiments were conducted to evaluate the performance of the machine learning methods and the KGLS algorithm (reporting solution costs, accuracy, and gap to optimal). The paper specifies a time limit for the KGLS runs (15 minutes) to ensure fair comparison, but it does not report the actual computational runtime (e.g., seconds or minutes taken) of the ML models or the algorithms as a statistical metric."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper conducts experiments comparing the performance of different initialisation heuristics and machine learning methods, presenting results in tables and violin plots. However, it explicitly states in a footnote (Section 3) that 'there is no need for statistical analysis on these runs' because the KGLS algorithm and the heuristics are deterministic. No p-values, t-tests, ANOVA, or other statistical significance tests are reported to validate the observed differences between methods."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states in a footnote on page 5 that the KGLS algorithm and the selected heuristics are deterministic. Consequently, the authors note that 'there is no need for statistical analysis on these runs.' The experimental results are presented as averages over 30 random splits to demonstrate robustness, but no statistical significance tests (such as t-tests or ANOVA) were performed, and thus no significance level (alpha) was reported."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on applying machine learning techniques to select initialisation heuristics for Vehicle Routing Problems. The evaluation is based on classification accuracy and cost improvements (GAP) of the solutions, not on hypothesis testing or statistical significance tests that would require multiple comparison corrections. The authors explicitly state in a footnote (Page 5, footnote 2) that there is 'no need for statistical analysis' because the algorithm is deterministic. Consequently, there are no multiple statistical tests performed, making multiple testing correction not applicable."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

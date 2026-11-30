@@ -1,0 +1,170 @@
+{
+  "Real-like MAX-SAT instances and the landscape structure across the phase transition": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "University of Malaga, University of Stirling, University of Lausanne"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Real-like MAX-SAT instances and the landscape structure across the phase transition' was not found in the list of GECCO 2021 Best Paper Nominations provided on the official website. The nominations include papers in tracks such as ECOM, CS, EML, RW A, GP, ENUM, NE, GA, GECH, ACO-SI, Theory, EMO, and EC, but the specific title and authors associated with this query are absent from the table."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Real-like MAX-SAT instances and the landscape structure across the phase transition' was not found in the list of Best Paper Awards for GECCO 2021. The awarded papers are: 'Self-Adjusting Population Sizes for Non-Elitist Evolutionary Algorithms...' (ACO-SI + ENUM + THEORY), 'Biodiversity in Evolved Voxel-based Soft Robots' (CS), 'Genetic Algorithm Niching by (Quasi-)Infinite Memory' (ECOM), 'Policy Gradient Assisted MAP-Elites' (EML + GECH + NE), 'Greedy Approximated Hypervolume Subset Selection for Many-objective Optimization' (EMO), 'A Novel Surrogate-assisted Evolutionary Algorithm Applied to Partition-based Ensemble Learning' (GA), 'A Generalizability Measure for Program Synthesis with Genetic Programming' (GP), and 'Evolutionary Minimization of Traffic Congestion' (RWA)."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains 'Algorithm 1: Iterated Local Search' on Page 5, which presents the pseudocode for the sampling method used to build the local optima networks."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly addresses the MAX-3SAT problem, which is a combinatorial optimization problem. In Section 1 (Introduction) and Section 2, the authors provide a clear natural language description of the problem: 'MAX-kSAT is the optimization version of k-SAT, where the goal is to find an assignment of variables to maximize the number of satisfied clauses.' They also describe the structure of the instances (clauses, variables, power-law distribution) and the search space, fulfilling the requirement for a natural language description of the problem being treated."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper contains formal mathematical formulations of the MAX-SAT problem and related combinatorial structures. Specifically, Section 3.1 defines the fitness landscape as a triplet $(S, N, f)$, explicitly defines the search space as $\\{0, 1\\}^n$, and provides the formal definition of a local optimum using quantifiers ($\\forall s \\in N(l), f(l) \\geq f(s)$). Furthermore, Theorem 5.1 in Section 5.1 provides a rigorous mathematical derivation and formula for the expected number of satisfying assignments in random k-SAT instances: $E[\\#SAT(I)] = 2^n(1 - 2^{-k})^m$. These constitute mathematical formulations of the problem's structure and optimization criteria."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments involving the generation of 19,200 MAX-SAT instances and the execution of various solvers (ILS, MaxHS2, MiniSat, WalkSAT) to compute local optima networks and performance metrics. However, the methodology section does not specify the hardware (CPU, GPU, RAM) or operating system on which these experiments were conducted."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on analyzing the landscape structure of MAX-SAT instances using a Local Optima Network (LON) model. The experimental process involves generating specific benchmark instances and using local search algorithms (Iterated Local Search, WalkSAT) to sample the search space (nodes and edges of the LON). There is no machine learning component, no model tuning, and no distinct training phase where parameters are learned from a separate dataset. The algorithms used (WalkSAT, ILS) are heuristics with fixed parameters (e.g., perturbation size) or are used as samplers to build the network, not as models being trained on a dataset to predict performance on unseen data in a supervised/semi-supervised sense. Therefore, the concept of a 'training dataset' does not apply to the methodology described."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper is a theoretical and empirical study of fitness landscapes for combinatorial optimization problems (MAX-SAT), not a machine learning study involving supervised learning with training and testing datasets. The 'instances' are generated from a distribution (power-law) with specific parameters (alpha and beta). The authors generate 19,200 instances and analyze them all to compute network metrics and performance measures. There is no concept of a 'training set' used to tune a model that is then validated on a separate 'testing set.' The entire set of generated instances serves as the experimental data for observing the phase transition behavior."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper provides links to code repositories and software tools in the footnotes of Section 4. Specifically, footnote 1 links to the GitHub repository for the 'Power-Law Random SAT Generator' used to create the benchmark instances (https://github.com/RalfRothenberger/Power-Law-Random-SAT-Generator). Additionally, footnotes 2, 3, and 4 provide links to the MaxHS, MiniSat, and WalkSAT solvers/evaluations used in the experiments."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly compares the performance of the proposed Local Optima Network (LON) analysis against two established baseline search algorithms: Iterated Local Search (ILS) and WalkSAT. These baselines are described in Section 4.4 ('ILS and WalkSAT performance'), with specific implementation details and versions provided. The results in Section 5 (Figure 2) present performance metrics (steps and success rates) for both ILS and WalkSAT, which are used to correlate with the network metrics derived from the landscape analysis. Additionally, the study validates its generated instances by comparing the observed phase transition behavior with previous findings by Bl\u00e4sius et al. [4] and the standard uniform random 3-SAT model."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not mention any automated hyperparameter tuning tools (such as irace, SMAC, or Optuna). The hyperparameters for the algorithms (ILS and WalkSAT) were set manually based on preliminary experiments or standard configurations. Specifically, for ILS, the perturbation strength (10% of variables) was chosen because 'in some preliminary experiments it gave good performance results compared to other values'. Stopping conditions were fixed at specific iteration counts. The focus of the paper is on analyzing the fitness landscape structure of MAX-SAT instances, not on optimizing the solvers' parameters."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper studies the landscape structure of MAX-SAT instances using a specific sampling algorithm (Iterated Local Search) and standard benchmarks. The authors explicitly state that the perturbation parameter (10% bit flips) was selected based on preliminary experiments but do not present a formal hyperparameter tuning process, grid search, or optimization of algorithm parameters to improve performance metrics (like convergence time) across the instances. The primary variables varied (\u03b1 and \u03b2) are instance generation parameters (problem settings), not algorithmic hyperparameters subject to tuning."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper describes hyperparameter tuning for the Iterated Local Search (ILS) algorithm's perturbation size, stating it was chosen based on 'preliminary experiments' comparing it to other values. However, the paper does not specify the computational budget or details of this tuning process, such as the number of configurations evaluated, the range of values tested, or the time/instance limits used for the preliminary comparisons. Therefore, while tuning was performed, the budget is not documented."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "The paper is a study of the fitness landscape structure of MAX-SAT instances using Local Optima Networks (LONs). It does not propose a new algorithm requiring hyperparameter tuning. The methods used (Iterated Local Search, WalkSAT, MaxHS, MiniSat) are established baselines or sampling tools. The parameters for the instance generation (alpha, beta, n) are independent variables of the study, not hyperparameters to be tuned for performance. While a perturbation size (10%) is mentioned for the ILS sampler, it is stated to have been chosen based on preliminary performance, but this is part of the sampling methodology to build the network, not a 'final tuned parameter' for a proposed optimization algorithm. Thus, no hyperparameter tuning in the context of algorithm design is performed."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper involves stochastic algorithms (Iterated Local Search, WalkSAT) and instance generation where random seeds are relevant. In Section 4.1, the authors state that for each parameter combination, they generated instances with 'random seeds from 1 to 100'. This specifies the seeds for instance generation. However, the paper does not explicitly report the random seeds used for the stochastic execution of the search algorithms (ILS and WalkSAT), which are also stochastic processes requiring seeds for reproducibility. Since tuning was performed (selecting perturbation size 10% based on preliminary experiments) and stochastic runs were aggregated, but the specific seeds for the algorithm runs are not listed, the value is N."
+      },
+      "final_run_seeds": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.1 (Benchmark Instances) that 'For each combination of \u03b1 and \u03b2 we generated 100 different instances with random seeds from 1 to 100.' This range of seeds corresponds to the 100 instances used for the final experimental runs and performance evaluations."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper specifies the number of experimental repetitions in multiple sections. Section 4.1 states that 'For each combination of \u03b1 and \u03b2 we generated 100 different instances'. Section 4.3 states that the sampling procedure consists of aggregating data from '100 runs of the Iterated Local Search'. Section 4.4 confirms that 'We ran ILS 100 times for each of the 19 200 instances' and 'we did 100 restarts (runs) per instance' for WalkSAT. The results section also mentions computing medians across '100 instances'."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The parameters were set manually. The authors specify that the power-law exponent \u0001\u0002\u0003 was chosen between 2.5 and 8.0 in steps of 0.5, and the clause density \u0001\u0002\u0003 between 2.0 and 5.0 in steps of 0.2, citing prior work (Bl\u0001\u0002\u0003\u0004ius et al.) to justify the range to capture the phase transition. Additionally, the perturbation strength for the Iterated Local Search (10% of variables) was chosen based on preliminary experiments that showed good performance compared to other values."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the metrics used in Table 1 ('Description of Metrics') on Page 5. This table provides clear definitions for the hardness metric (prop-sat), performance metrics (walksat-steps, walksat-success, ils-steps, ils-success), and network metrics (lon-nodes, clon-nodes, sinks, strength). Additionally, the text in Section 5.1 provides further descriptive definitions for specific network concepts like 'sinks' and 'strength'."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics in its results. Section 4.4 states that for both ILS and WalkSAT, the 'median' of the number of iterations/steps was computed as a measure of difficulty. Section 5, specifically the description for Figure 2 and Figure 3, mentions that the plots depict 'median values' of the performance and network metrics, aggregated across the 100 generated instances for each parameter combination. Additionally, 'proportion of satisfiable formulas' is a summary statistic (mean of the binary satisfiability indicator) across the 100 instances."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper conducts extensive experiments (19,200 instances, multiple algorithms: ILS, WalkSAT, MaxHS, MiniSat) and reports performance metrics in terms of the number of iterations, steps, or bit flips (e.g., 'walksat-steps', 'ils-steps'). However, these are counts of algorithmic operations, not time measurements. No runtime statistics in seconds, minutes, or hours are reported for the aggregated results."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper conducts extensive experiments generating 19,200 instances and measuring performance metrics (iterations, steps, success rates) and network metrics (nodes, sinks, strength) across various parameter settings (alpha and beta). The results are presented as medians and visualized in plots to show trends and phase transitions. However, the text does not mention any formal statistical hypothesis tests (such as t-tests, Mann-Whitney U, ANOVA, or Wilcoxon signed-rank tests) used to determine if the observed differences in performance or metric values between different parameter settings are statistically significant. The comparisons are qualitative or based on descriptive statistics (medians) rather than inferential statistical testing."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on the structural analysis of fitness landscapes (Local Optima Networks) for MAX-SAT instances. The methodology involves generating instances, running heuristic algorithms (ILS, WalkSAT) to sample the landscape, and computing network metrics (nodes, edges, sinks, strength). The results are presented as median values and qualitative observations regarding phase transitions and correlations between network metrics and solver performance. There are no formal statistical hypothesis tests (e.g., t-tests, chi-square, ANOVA) reported, and consequently, no significance levels (alpha) or confidence intervals for statistical inferences are specified."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on computational complexity, fitness landscape analysis, and network topology metrics (Local Optima Networks) for MAX-SAT instances. It does not perform statistical hypothesis testing (e.g., t-tests, ANOVA) to compare groups, nor does it perform multiple pairwise comparisons of statistical significance that would require corrections like Bonferroni or Holm. The analysis is descriptive and based on deterministic algorithm performance and graph metrics."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/RalfRothenberger/Power-Law-Random-SAT-Generator', 'https://gitlab.com/HenryKautz/Walksat/-/tree/master/Walksat_v56']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The paper provides links to GitHub and GitLab repositories. The GitHub link points to a repository root (which can change based on the default branch), and the GitLab link explicitly points to the 'master' branch tree. Neither link uses a DOI, a specific commit hash, or an archival service like Zenodo that guarantees persistence. Therefore, the URLs are not considered persistent."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The paper proposes a methodology involving Iterated Local Search (ILS) for sampling local optima and constructing Local Optima Networks (LONs). However, the provided repository links do not contain the authors' algorithm code. The first link (https://github.com/RalfRothenberger/Power-Law-Random-SAT-Generator) is a third-party instance generator used to create the SAT instances, not the ILS or LON construction code. The second link is to WalkSAT, a third-party solver. The paper does not provide a link to the authors' own implementation of the ILS sampling and network analysis procedures."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "The paper does not require traditional data preprocessing or postprocessing of raw experimental datasets, as the instances are synthetic and generated algorithmically. The provided repository contains the code for the SAT instance generator (Power-Law Random SAT Generator) used to create the input data, but it does not contain the code for the sampling procedure, Local Optima Network (LON) construction, metric calculation, or analysis described in the methodology section of the paper. Since 'pre/post-processing code' typically refers to the handling of collected data (cleaning, transformation, analysis pipelines) and the repository only provides the data *generator* (not the analysis pipeline), and no other code artifacts are provided for the processing steps, the appropriate classification is NA for available processing code in the context of the analysis workflow."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper contains multiple figures (Figure 1: variable interaction graphs, Figure 2: performance metrics plots, Figure 3: network metrics plots, Figure 4: CLON network visualizations) and Table 1. The provided repository URL (`https://github.com/RalfRothenberger/Power-Law-Random-SAT-Generator`) is an external tool referenced in the paper (Section 4.1) for generating the SAT instances (the input data), not for performing the analysis. The repository contains C++ code for generating random SAT formulas but does not include any scripts (e.g., Python, R, Matlab) for running the experiments (ILS, WalkSAT), computing the LON/CLON metrics, or generating the specific plots and visualizations presented in the paper. No code for the analysis or visualization steps is available in the provided artifacts."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper presents aggregated experimental results, specifically medians of performance metrics (WalkSAT steps, ILS steps) and network metrics (nodes, sinks, strength) averaged over 100 instances for each parameter combination. The repositories provided (Power-Law-Random-SAT-Generator) contain only the code for generating the SAT instances, not the results of the experiments (such as the specific number of satisfied clauses found by the solvers for each run or instance). Therefore, raw per-run or per-instance objective function values are not provided."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper reports objective values (number of satisfied clauses), network metrics, and performance metrics (steps/success rates) for 19,200 generated instances, but it does not provide the raw solution assignments (binary strings) or the Local Optima Network (LON/CLON) graph files (nodes/edges) themselves in any repository or supplementary material. The repositories linked are for the instance generator and the WalkSAT solver tool, not the experimental results data. While the generator allows reproducing the instances, the solutions and landscape structures computed by the authors are not stored or provided as raw data."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated performance metrics (median number of iterations/steps) for ILS and WalkSAT across multiple runs (100 runs per instance). However, no repository containing the raw per-run timing or step-count data files is provided or linked for the authors' own experiments. The linked repository is only an instance generator tool, not a data archive."
+      },
+      "functional_documentation": {
+        "value": "Y",
+        "disambiguation": "The repository contains a README.md with clear installation instructions (simply 'make'), usage examples, and a detailed list of command-line options. It is a standalone C++ tool with a makefile provided for compilation, making it fully reproducible without external dependencies."
+      },
+      "functional_consistency": {
+        "value": "N",
+        "disambiguation": "The paper describes a complex methodology involving instance generation, global optima computation using three specific tools (ILS, MaxHS, MiniSat), LON/CLON construction via sampling with ILS, and performance evaluation using ILS and WalkSAT. The provided repository artifacts only contain the source code for the SAT instance generator (Power-Law-Random-SAT-Generator). They are missing the core experimental code required to verify the paper's claims and methodology, specifically: 1) The implementation of the Iterated Local Search (Algorithm 1) described in Section 4.3; 2) The logic to build Local Optima Networks (LONs) and Compressed LONs (CLONs) as described in Section 3; 3) The scripts or code to orchestrate the runs with MaxHS and MiniSat as described in Section 4.2; and 4) The analysis code to compute the network metrics (sinks, strength, etc.) presented in the results. Therefore, the artifacts are incomplete and do not fully match the paper's described methodology."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The repository contains the instance generator (Power-Law Random SAT Generator) which is one component needed for reproduction. However, the paper's primary contribution involves the implementation of the Iterated Local Search (ILS) algorithm specifically for building Local Optima Networks (LONs) and Compressed LONs (CLONs), the calculation of specific network metrics (sinks, strength, etc.), and the performance evaluation scripts for WalkSAT and ILS. None of this code, nor the data files containing the results or the generated instances, are present in the provided repository. The WalkSAT repository is a generic third-party solver, not the analysis code. Therefore, the artifacts are insufficient to reproduce the specific landscape analysis and results presented in the paper."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "The repository contains only the Power-Law Random SAT Generator (CreateSAT.cpp, Formula.cpp, Clause.hpp, Formula.hpp, SATGeneration.hpp, makefile, README.md). This is a referenced third-party generator cited in the paper (https://github.com/RalfRothenberger/Power-Law-Random-SAT-Generator), not the authors' code. The paper's actual methodology \u2014 Iterated Local Search sampling, WalkSAT runs, LON/CLON construction, network metrics computation (lon-nodes, clon-nodes, sinks, strength), MaxHS and MiniSat invocations, and the R/igraph visualization code \u2014 is not present in the repository. No main entry point for the paper's experiments is provided. Additionally, the sandbox at /workspace/cloned_repo does not exist (only /workspace/data and /workspace/uploads are present), and no requirements or data files are included. While the standalone SAT generator itself could compile via make, it is merely a utility referenced in the paper, not the executable artifact reproducing the paper's results. Hence NA \u2014 no executable artifacts of the paper's own contribution are provided."
+      },
+      "reusable": {
+        "value": "Y",
+        "disambiguation": "The provided repository is a well-structured, documented, and reusable C++ library for generating power-law distributed SAT instances. It features a modular design separating the core generation logic (SATGeneration) from the data structures (Formula, Clause) and the command-line interface (CreateSAT). The code includes a standard Makefile for easy compilation, a comprehensive README with installation and usage instructions, and a clear MIT license. The command-line interface is robust, supporting various parameters for customization, which makes it suitable for independent reuse in other research or projects."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper relies on a complex experimental pipeline involving instance generation, running multiple solvers (ILS, WalkSAT, MaxHS, MiniSat) on 19,200 instances, sampling local optima networks (LONs), computing network metrics, and generating visualizations. While the repository provides the code for the instance generator (referenced in the paper), it is missing several critical components required for reproduction: 1) The custom Iterated Local Search (ILS) implementation used for LON sampling is not provided. 2) The code to process the solver outputs, aggregate the local optima into networks, compute the specific network metrics (sinks, strength, node counts), and generate the plots/visualizations is missing. 3) The pre-generated instances or the data resulting from the 19,200 solver runs are not provided, and regenerating this data requires the missing ILS and aggregation code. Without these specific analysis and sampling codes, the results cannot be independently reproduced."
+      }
+    }
+  }
+}

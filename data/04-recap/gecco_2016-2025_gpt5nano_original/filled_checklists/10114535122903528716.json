@@ -1,0 +1,170 @@
+{
+  "Iterated local search with perturbation based on variables interaction for pseudo-boolean optimization": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "University of S\u00e3o Paulo (Brazil); Wroc\u0142aw University of Science and Technology (Poland); Colorado State University (USA)"
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Nominated in ECOM track \u2013 Iterated Local Search with Perturbation based on Variables Interaction for Pseudo-Boolean Optimization (Renato Tin\u00f3s et al.) appears in the GECCO 2022 Best Paper Nominations list."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2022 Best Paper Awards list. The official Best Paper Awards page lists winners for each track (CS Track: Hierarchical Quality-Diversity for Online Damage Recovery; ECOM Track: Local Ranking Explanation for Genetic Programming Evolved Routing Policies for Uncertain Capacitated Arc Routing Problems; EML Track: Absumption based on Overgenerality and Condition-Clustering based Specialization for XCS with Continuous-Valued Inputs; EMO Track: The (1+( , )) Global SEMO Algorithm; ENUM + Theory Tracks: Crossover for Cardinality Constrained Optimization; GA Track: Simple Genetic Operators are Universal Approximators of Probability Distributions (and other Advantages of Expressive Encodings); GECH Track: Theory-inspired Parameter Control Benchmarks for Dynamic Algorithm Configuration; GP Track: Evolvability Degeneration in Multi-Objective Genetic Programming for Symbolic Regression; NE + SBSE Tracks: Evolutionary Neural Cascade Search across Supernetworks; RWA Track: Learning the Characteristics of Engineering Optimization Problems with Applications in Automotive Crash). The queried paper title does not appear among these winners."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit pseudocode blocks: Algorithm 1 (VIG-based perturbation VIGbP) and Algorithm 2 (LS with linkage learning LSwLL), plus a reference to Algorithm S1 in the supplementary material. These provide step-by-step procedural descriptions for the perturbation strategy and the local search, indicating clear pseudocode usage."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper provides a natural-language description of the combinatorial optimization problem: it discusses maximizing pseudo-Boolean functions with binary decision variables, introduces the setting f: B^N -> R and related concepts (e.g., Walsh decomposition, variable interaction graph, NK landscapes), and describes how perturbation and local search operate on these binary variables. This NL narrative appears in the abstract, introduction, and background sections."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper presents a formal mathematical formulation of a combinatorial optimization problem (pseudo-Boolean optimization). It defines the objective function f: B^N -> R, introduces one- and two-bit flip fitness differences f(x,i) and f(x,i,j) (Eq. 1\u20132), provides a Walsh decomposition of f (Eq. 3) and uses Walsh coefficients to discuss variable interactions via a variable interaction graph (VIG) (Definitions 2.2\u20132.3). It also discusses NK-landscape models (Eq. 6) and derives theorems/corollaries about perturbations, neighborhoods, and VIG-based strategies (e.g., Theorem 4.2, Theorems 5.2, 5.4, 5.5, Corollaries 5.6\u20135.8). These constitute explicit mathematical formulations of the problem, its representations, and the perturbation-based algorithmic framework for solving it."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper states the experimental hardware: a server with two Intel Xeon E5-2620 v2 CPUs (15 MB cache, 2.10 GHz) and 32 GB of RAM used to run the C++ code. The operating system is not specified in the provided text."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "No separate training (or tuning) dataset is documented. The paper reports experiments on NK-landscape instances (adjacent and random NK) with fixed iteration/time settings and comparisons across perturbation strategies, but there is no train/test split or dedicated tuning/validation dataset described."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper evaluates on NK-landscape benchmark instances (random and adjacent) with multiple generated instances per configuration, but there is no explicit separation of training vs. testing data or a held-out test set."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper provides a direct GitHub link to the code: https://github.com/rtinos for VIGbP and LSwLL (artifact). It also references supplementary material tables (S1\u2013S10) but does not provide explicit URLs for those in the provided text."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares multiple baseline/permutation strategies: SRP (standard random perturbation with fixed strengths \u03b1), RPN (random perturbation with strength dependent on dimension N), RPR (random perturbation with random strength), and the proposed VIGbP (VIG-based perturbation). Results tables (e.g., Tables 1\u20132) compare these baselines against the proposed method, with explicit naming and description of each method, and statistical comparisons reported. The work also discusses gray-box (true VIG) vs. black-box (empirical VIG) baselines and provides code availability for related components."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper performs experiments across predefined parameter settings (e.g., perturbation strength alpha values, VIG-based perturbation parameters) and compares strategies, but it does not report using any automated hyperparameter optimization tool (such as irace, SMAC, Optuna) for tuning hyperparameters."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents explicit hyperparameter ranges/rules used for perturbation strength \u03b1 across several strategies: SRP uses a discrete set {5, 10, 20, 40}; RPN uses \u03b1 = 0.1 \u00b7 N (i.e., strength scales with problem size); RPR uses a random \u03b1 in the interval [2, 50]; VIGbP uses \u03b1 = 0.5 \u00b7 N \u2212 1. It also specifies stopping criteria (fixed iterations = 5000; fixed-time with TIME = N^k/40 seconds) and reports results across different N and k values. Therefore, the parameter search spaces are documented."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper documents tuning budgets in the experimental setup: (i) fixed-iteration runs with 5,000 iterations per run; (ii) fixed-time runs with a time budget described as TIME = 40 seconds per run; (iii) experiments conducted over 10 instances per model with 10 runs per instance; (iv) multiple perturbation strategy configurations (e.g., SRP with \u03b1 = 5, 10, 20, 40; RPN/RPR; VIGbP with \u03b1 = 0.5N\u22121) that define the tested budgeted configurations."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper reports results across multiple hyperparameter settings (e.g., SRP with alpha values 5, 10, 20, 40; RPN, RPR, and VIGbP with alpha often tied to N), and discusses which strategy performs best in various scenarios. However, it does not list a single final tuned configuration or provide explicit final parameter values as a named, chosen set."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper performs experiments with multiple hyperparameter settings (e.g., \u03b1 values for SRP, RPN, RPR, and VIGbP) but does not report any random seed used for tuning or experimentation. Seeds for random instance generation or runs are not specified in the text (they mention ten instances and ten runs, but no seed values). A code repository is provided, but it does not include a tuning seed in the paper text."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports multiple runs (ten per instance) but does not provide the actual random seeds used for the final evaluation runs, either in the main text or in the supplementary material (Tables S1\u2013S10) or via the linked GitHub code."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper states: 'Ten instances were generated for each model and combination of N and k. The number of runs for each instance was also ten. Thus, there were 100 runs generated for each model and combination of N and k.' This clearly specifies the number of repetitions (10 runs per instance, 10 instances, total 100 runs)."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper uses pre-specified, fixed perturbation strengths (e.g., SRP with alpha = 5, 10, 20, 40; RPN/RPR variants; VIGbP with alpha = 0.5N\u22121) and compares results across these manually chosen values. There is no mention of automated hyperparameter tuning tools (grid search, random search, Bayesian optimization, irace/SMAC, etc.) being used to select these parameters. This indicates manual (or literature-based) parameter setting rather than automated tuning. "
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The authors explicitly list and describe the experimental metrics used to compare perturbation strategies: FIT (fitness of the best solution found by ILS), TIME (runtime in seconds), NILS (number of local-search iterations), PELO (percentage of escapes from local optima), HDLO (Hamming distance between consecutive local optima), HDP (Hamming distance between solutions before and after perturbation), FP (number of subfunctions changed by perturbation), and FHRP (ratio FP/HDP). They provide definitions or descriptions for these metrics in the Experiments section, and also introduce related quantities (e.g., \u03b4f, Walsh coefficients, VIG) used to analyze behavior. Therefore, metric definitions are present."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results, including medians in Tables 1 and 2 and mean values in Figure 2, and states results are averaged over multiple runs (e.g., 10 instances with 10 runs each, totaling 100 runs per model). It also uses a Wilcoxon signed-rank test to compare results, indicating summary statistics across experiments."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports runtime statistics with explicit units (seconds) under the TIME measure and provides aggregated statistics (medians) across multiple runs. For example, experiments present TIME values in seconds in tables (e.g., Table 1 and Table 2) comparing perturbation strategies, and discuss runtime differences between gray-box and black-box setups."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper reports statistical comparisons using the Wilcoxon signed-rank test with a significance level of 0.01 to compare results across perturbation strategies. It also notes that results were statistically different in 1 out of 8 instances, indicating explicit hypothesis testing and p-value-based significance decisions."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports a statistical test (Wilcoxon signed rank test) and specifies the significance level as 0.01 (alpha)."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper reports using the Wilcoxon signed-rank test with a fixed significance level of 0.01 to compare results (proposed vs. others) across tables and metrics. However, there is no mention of applying any multiple testing correction (e.g., Bonferroni, Holm, BH) for the numerous pairwise comparisons performed across different tables, models, and metrics. Therefore, multiple testing corrections are not applied according to the text."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/rtinos']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The artifact URL provided (https://github.com/rtinos) is a GitHub user/organization homepage, not a DOI or a link to a specific repository/commit. It is not a persistent archival artifact. A persistent alternative would be a DOI (e.g., Zenodo/Crossref) or a URL to a specific commit (\u2026/commit/...) or an archived snapshot."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "The paper states that the source code for VIGbP and LSwLL is freely available on GitHub (https://github.com/rtinos). The repository URL provided (https://github.com/rtinos) is publicly accessible, indicating that the algorithm implementation described in the paper is publicly available."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No explicit data preprocessing or post-processing scripts are described or provided for the data in this paper. The work uses synthetic NK landscapes and focuses on algorithmic perturbation strategies; the linked GitHub reference (rtinos) contains code for the optimization methods (VIG-based perturbation and linkage learning), not data cleaning/transformation/preparation utilities."
+      },
+      "analysis_code": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that the source code for VIGbP and LSwLL is freely available on GitHub (https://github.com/rtinos). This indicates that code to generate figures/tables related to the experiments is provided alongside the paper."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated results (medians, etc.) for experiments (NK landscapes) and does not provide per-run or per-instance raw objective values in the text. The referenced repository (GitHub rtinos) as provided contains no data artifacts (file_count 0), so no raw objective values are available in the supplied artifacts. Supplementary materials may exist but are not included here."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper presents aggregated objective metrics (e.g., FIT, TIME, NILS, PEL0, etc.) per NK landscape instance, but does not provide raw solution data (no per-instance solution vectors or best-found solutions) within the paper text. The accompanying repository listing shows no files (file_count: 0), so no raw solution artifacts are provided here."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper reports TIME as aggregated runtime metrics (medians) over multiple runs (e.g., Table 1/2). There is no per-run timing data shown in the main text, and the provided content does not include raw per-run timings. Supplementary material might contain more detailed data, but no raw timing artifacts are present in the given repository snapshot."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The paper references a GitHub repository (https://github.com/rtinos) for the VIGbP and LSwLL implementations, but the provided input contains no files or documentation evidence (no README, setup instructions, usage examples, or dependency notes). Therefore, there is insufficient information to confirm runnable or well-documented code from the repository based on the paper."
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No artifacts were provided from the repository to verify consistency with the paper. The paper describes VIG-based perturbation (VIGbP) and linkage-learning (LSwLL) for NK landscapes, with an implementation available on GitHub. However, the repository contents show only the URL (https://github.com/rtinos) and indicate zero files or file count, so we cannot inspect code or datasets to assess alignment with the described methodology."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "Artifacts are not sufficient for reproduction. The paper describes algorithms (VIGbP, LS, LSwLL) and references a GitHub repository (https://github.com/rtinos) as the source of the implementation, but the provided artifacts contain no code, data, or configuration files. The repository contents shown are inaccessible/no files, so essential components (source code for VIGbP and LSwLL, data generation scripts or NK-landscape instances, and configuration/parameter files for experiments) are missing. Without these artifacts, reproduction of results is not feasible from the supplied materials. Providing the complete codebase, dataset generators or pre-generated instances, and explicit configuration files would be necessary to enable full reproducibility."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "The repository path provided does not exist in the sandbox (/workspace/cloned_repo). The provided paper text references code artifacts, but there is no accessible executable code in the sandbox to verify. If you can provide the repository contents at /workspace/cloned_repo or correct path, I can re-run and assess executability."
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "The prompt provides only the paper text and a repository URL (https://github.com/rtinos) but does not supply any artifacts (e.g., source code, 1000-token previews of repository files, or a packaged repository) for evaluation. Therefore, reusability cannot be assessed. The paper describes reusable concepts (VIG-based perturbation, linkage learning) and notes that code exists on GitHub, but without the actual artifacts here, the assessment must be NA."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper claims public code for VIGbP and LSwLL at https://github.com/rtinos, and provides detailed algorithm descriptions and NK-landscape experiments. However, the provided artifacts in this session show an inaccessible/empty repository (file_count: 0, no code or data available). Critical artifacts needed for full reproduction are missing or not accessible: the actual source code for VIGbP and LSwLL, the NK-landscape data/generator scripts, dependencies/build instructions, and the supplementary materials referenced (tables S1\u2013S10). Without these artifacts, a full rerun of the results cannot be performed purely from the materials provided."
+      }
+    }
+  }
+}

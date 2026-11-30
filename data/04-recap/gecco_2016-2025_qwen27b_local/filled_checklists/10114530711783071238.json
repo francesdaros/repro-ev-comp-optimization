@@ -1,0 +1,122 @@
+{
+  "Configuring irace using surrogate configuration benchmarks": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "KU Leuven, Universit\u00e9 Libre de Bruxelles"
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Nominated in ECOM track. The paper 'Configuring irace using surrogate configuration benchmarks' by Nguyen Dang et al. appears in the 'Best Paper Award Nominations' list under the ECOM track. Additionally, it is listed as one of the 'Best Paper Award Winners' for the ECOM track."
+      },
+      "best_paper": {
+        "value": "Y",
+        "source": "Won best paper in ECOM track"
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper proposes and utilizes algorithms (specifically the 'irace' configurator and the 'meta-tuning' process using surrogate benchmarks) and provides a detailed description of the irace procedure (Section 3) and the experimental setup. However, the paper does not contain any formatted pseudocode blocks, algorithm environments (e.g., 'Algorithm 1'), or step-by-step code listings for these processes. The algorithms are described textually and through references to existing tools."
+      },
+      "cop_natural_language_description": {
+        "value": "NA",
+        "disambiguation": "The paper does not propose or solve a specific combinatorial optimization problem (such as TSP, SAT, or MILP instances) as its primary research contribution. Instead, the paper addresses the meta-optimization problem of configuring the parameters of the 'irace' automated algorithm configurator. While the experiments utilize benchmark instances from combinatorial optimization problems (SAT, Mixed Integer Linear Programming, and TSP) to evaluate the configurator, the paper's focus and methodology description revolve around the design, validation, and application of the 'irace' tool itself (using surrogate models for parameter tuning), rather than describing the combinatorial optimization problems being solved. Therefore, it does not contain a natural language description of a combinatorial optimization problem as the subject of the methodology."
+      },
+      "cop_mathematical_formulation": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on the automated configuration (meta-tuning) of the parameter settings for the 'irace' configurator itself, using surrogate benchmarks. While the underlying target problems (e.g., SAT, TSP, MIP) are combinatorial optimization problems, the paper does not provide mathematical formulations (objective functions, constraints, or variable definitions) for these combinatorial problems. Instead, it treats them as black-box evaluation functions to be optimized via parameter tuning, and the primary subject of the paper is the tuning process and the analysis of the configurator's parameters, not the mathematical structure of the combinatorial optimization problems themselves."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper contains extensive experimental results (Sections 5 and 7) involving the meta-tuning of the irace configurator and testing on real benchmarks. The text mentions computation times (e.g., '11 CPU years', '7 CPU days') and references the VSC (Flemish Supercomputer Center) in the acknowledgments for providing computational resources. However, it does not specify the concrete hardware (CPU model, RAM, GPU) or the operating system used to run the experiments."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly uses separate datasets for training (tuning) and testing in the context of the 'meta-tuning' of irace. Section 5 ('Experimental Results') states: 'The training instances for meta-irace correspond to random seeds that are used to execute target-irace.' It further explains that the performance of candidate configurations is evaluated on these training instances (via surrogate predictions). Subsequently, Section 5.1 and 5.2 describe evaluating the resulting 'elite' settings on 'test performance' using '50 executions of irace'. This distinct separation between the seeds/instances used for the meta-irace search (training) and the seeds used for final evaluation (testing) confirms the use of a separate training dataset."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly uses a separate testing dataset (real configuration benchmarks) distinct from the training/tuning data (surrogate configuration benchmarks). In Section 7 ('Results on Real Benchmarks'), the authors state, 'We now compare the performance of the default and the best irace settings... on available, real configuration benchmarks.' They test the tuned configurations on real benchmarks (CPLEX-CORLAT, SPEAR-SWV, ACOTSP, Regions100, Regions200, Lingeling) to validate the improvements observed on the surrogate benchmarks. Furthermore, they distinguish between testing on benchmarks used to build the surrogates and 'real benchmarks that were not used to build the surrogates,' confirming a clear separation between the tuning (surrogate) and testing (real) phases."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides a link to supplementary data in the Conclusion section (Section 8): 'Supplementary data of this work is available at http://iridia.ulb.ac.be/supp/IridiaSupp2017-05'. Additionally, it references publicly available source code and datasets for the surrogate models at 'http://www.cs.ubc.ca/labs/beta/Projects/EPMs/' in Section 4.1."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares against a baseline method, which is the 'default configuration' of the irace configurator. The experiments consistently compare the performance of 'tuned' or 'elite' irace settings (obtained via meta-tuning on surrogate benchmarks) against the 'default' settings of irace. This comparison is presented in multiple tables (e.g., Table 6 lists best settings vs default settings) and figures (e.g., Figure 2 and Figure 5 compare the cost/performance of tuned vs default settings, often with statistical significance tests like the Wilcoxon signed rank test). Additionally, Section 7 validates these results on real benchmarks by comparing the tuned settings against the default settings."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly uses the automated tuning tool **irace** to perform meta-tuning of irace's own hyperparameters. The abstract states: \"we use irace to configure irace on those surrogates.\" Section 5 is titled \"Experimental Results\" and describes running \"Meta-irace\" (an instance of irace) to optimize the parameters of \"target-irace\". Table 6 lists the specific optimized parameter settings found by irace."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the parameter search ranges used for the hyperparameter tuning (meta-tuning) of irace in Table 1 on page 4 (labeled PAGE 4 in the text, though physically page 3 of the PDF content provided). The table lists specific domains for each parameter, such as N_iter in [1, 50], mu in [1, 20], T_first in [4, 20], N_min in [1, 20], confidence_level in [0.5, 0.99], and elitist_instances in [1, 10]. The text confirms these are the ranges set for the meta-tuning experiments."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the computational budget for the hyperparameter tuning (meta-tuning) of irace. In Section 5, it states: 'Meta-irace had a budget of 5000 target-irace executions' for the single-benchmark experiments and 'The budget for the meta-tuning is increased to 10000 target-irace evaluations' for the multiple-benchmark experiments. Additionally, the configuration budgets for the inner runs (target-irace) are specified as 10,000 evaluations for CPLEX/SPEAR and 5,000 for ACOTSP."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the final tuned hyperparameter values for the irace configurator in Table 6 on page 7. This table lists the 'Best irace's parameter settings given by meta-irace' for various benchmarks (e.g., ACOTSP, SPEAR-IBM, CPLEX-BIGMIX, etc.), providing specific numeric and categorical values for parameters such as N_iter, N_min, confidence_level, test_type, and enable_elitist. These values represent the optimal configurations found during the tuning process."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly describes performing hyperparameter tuning (meta-tuning) of the irace configurator using surrogate benchmarks. However, while the methodology details budgets, instance counts, and evaluation methods (e.g., 50 executions for evaluation), it does not specify a fixed random seed used to initialize the tuning process (meta-irace) or the internal stochastic components of the runs. The authors report average performance over multiple runs to account for stochasticity but do not list a specific seed for reproducibility of the tuning runs themselves."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper conducts extensive experiments involving multiple stochastic runs of the irace configurator (e.g., '50 executions of irace', '20 irace executions' for test sets). While it reports statistical results (p-values, means) from these runs, it does not specify the random seeds used to initialize these executions in the main text. Although supplementary data is mentioned at http://iridia.ulb.ac.be/supp/IridiaSupp2017-05, the seeds themselves are not explicitly listed in the provided paper text."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly specifies the number of experimental repetitions in Section 5 and Section 7. Specifically, Section 5 states that 'the performance of a parameter setting (default or tuned) is evaluated as the performance of the best configurations found by 50 executions of irace using those parameter settings.' Additionally, Section 7 mentions 'Figure 5 shows the real test performance of 20 irace executions for each setting'."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper explicitly describes using the 'irace' configurator to automatically determine the parameter settings for the 'irace' algorithm itself (a process the authors term 'meta-tuning'). Section 5 states, 'We therefore now use irace to configure the parameters of irace on the configuration scenarios defined by these surrogate benchmarks.' The results in Table 6 list the specific parameter values found by this automated process (referred to as 'elite' settings), which are compared against the default settings. Thus, the parameters of interest were determined through an automated tuning tool."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines and describes the evaluation metrics used for its analysis. Specifically, Section 4.2 defines 'prediction accuracy' as the concordance between real and predicted performance values, utilizing Pearson's correlation coefficient (CC) and 10-fold cross-validation. Section 4.3 defines 'homogeneity' as the similarity of instance hardness regarding different configurations, measured using the Kendall concordance coefficient (W), and explains its calculation on specific datasets. Section 4.4 describes the 'algorithm parameter importance' analysis using the fANOVA toolbox, explaining that it decomposes performance variance into components associated with parameter subsets to determine importance. Additionally, the paper references the use of the Wilcoxon signed rank test for statistical significance in the experimental results sections."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics extensively. For example, Table 3 reports the mean values of Pearson's correlation coefficient across 10-fold cross validation. Table 4 reports mean and standard deviation of Kendall W values over multiple sets of configurations. The experimental results in Section 5 and Section 7 are based on multiple executions (e.g., 50 executions of irace, 20 executions for real benchmarks) and report statistical significance using p-values from Wilcoxon signed rank tests, which implies the use of aggregated performance metrics (like mean or median) to compare the configurations."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports specific timing estimates for the computational cost of the experiments in the Introduction (Section 1). It states that 'One configuration process for SPEAR is often associated with about two days of CPU time' and that using the surrogate benchmarks, 'an execution of irace on SPEAR-IBM only takes about 5 CPU minutes' and the full meta-tuning 'can be finished within about 7 CPU days'. These are aggregated timing statistics with units (CPU minutes, CPU days) provided to justify the use of surrogate benchmarks."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly uses the Wilcoxon signed rank test to compare the performance of the default irace configuration against the tuned (elite) configurations. Specific p-values are reported in Figure 2 (e.g., p = 1.2 \u00d7 10\u22123, p = 5.5 \u00d7 10\u22129), Figure 3 (p = 5.5 \u00d7 10\u221225), and Figure 5 (e.g., p = 5.7 \u00d7 10\u22126). The text also mentions using this test at a 99% confidence level to determine statistical significance."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the significance level (confidence level) used for statistical tests. Specifically, in Section 5.2 and the caption of Figure 2, the authors state that the pairwise Wilcoxon signed rank test was conducted at a 'confidence level 99%' (corresponding to an alpha of 0.01). Additionally, in Section 6.2 and 6.3, they mention a 'confidence level of 95%' for other statistical comparisons."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple pairwise statistical comparisons (Wilcoxon signed rank tests) to compare the performance of irace's default configuration against five 'elite' configurations across multiple benchmarks (7 in Figure 2, 4 in Figure 3, and several in Figure 5). While the text mentions using a 99% confidence level, it does not report applying any multiple testing corrections (such as Bonferroni, Holm, or Benjamini-Hochberg) to account for the family of comparisons performed. The p-values reported are for individual pairwise tests."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['http://www.cs.ubc.ca/labs/beta/Projects/EPMs/']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL points to a specific project directory on a personal or institutional website (http://www.cs.ubc.ca/labs/beta/Projects/EPMs/). It is not a DOI, nor is it a persistent archive identifier or a fixed commit hash from a version control system. Such web links are subject to maintenance changes, renaming, or deprecation without notice, making them non-persistent."
+      }
+    }
+  }
+}

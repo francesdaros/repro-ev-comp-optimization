@@ -1,0 +1,170 @@
+{
+  "Randomized greedy algorithms for covering problems": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Wanru Gao \u2014 The University of Adelaide; Tobias Friedrich \u2014 Hasso Plattner Institute for Digital Engineering gGmbH; Frank Neumann \u2014 The University of Adelaide; Christian Hercher \u2014 European University of Flensburg. Unique affiliations: The University of Adelaide; Hasso Plattner Institute for Digital Engineering gGmbH; European University of Flensburg. All authors are affiliated with academic/research institutions (no industry)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2018 Best Paper Nominations list. The nominations page lists papers nominated for each track (RW, EMO, ENUM, CSS, ECOM, CSE, GA, GP, EML) and the title 'Randomized greedy algorithms for covering problems' does not appear among the nominees."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2018 Best Paper Awards list. The official page lists the Best Paper Winners (CS, DETA+THEORY+GECH, ECOM, EML, EMO, ENUM, GA, GP, RWA) but does not include 'Randomized greedy algorithms for covering problems'."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit pseudocode blocks for multiple algorithms: Algorithm 1 (Greedy algorithm for Vertex Cover), Algorithm 2 (Randomized greedy algorithm for Vertex Cover), Algorithm 3 (Randomized greedy algorithm for Dominating Set), and Algorithm 4 (Randomized greedy algorithm for Dominating Set). These are labeled, with step-by-step procedures and probability formulas, i.e., standard pseudocode form."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides explicit natural-language descriptions of the combinatorial optimization problems analyzed (Vertex Cover and Dominating Set). It includes prose definitions and objectives (e.g., Vertex Cover: given G=(V,E), find a minimum V' such that every edge is incident to V'; Dominating Set: given G=(V,E), find a set D\u2286V such that every vertex is either in D or adjacent to a vertex in D)."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper formalizes two combinatorial optimization problems: the minimum vertex cover (MVC) and the minimum dominating set (MDS) on graphs G=(V,E). It provides precise problem definitions and objective considerations (e.g., a vertex cover S\u2286V such that every edge is incident to S; a dominating set D\u2286V such that every vertex is either in D or adjacent to D). It uses formal notations such as G[S], E\u2032, deg(v,G[S]), and W(v), w(v), and introduces a randomized greedy scheme with probability p(u) \u221d deg(v,G[S])^\u03b3 (Equation (1)) and related definitions (e.g., p(u) = r(Ci)^\u03b3 / \u2211 r(Cj)^\u03b3). It presents Theorems (e.g., 3.1, 3.2) with approximation guarantees and provides Algorithm 2\u20134 pseudocode for the approaches. These constitute explicit mathematical formulations of the optimization problems."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents hardware used: a machine with a 48-core AMD 2.80 GHz CPU and 128 GB RAM; algorithms are implemented in Java and compiled with JDK 8. The operating system is not specified in the text."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "No separate training/tuning dataset is documented. The paper's experiments use standard benchmark graphs (DIMACS, BHOSLIB, real-world networks) and compare randomized vs. deterministic greedy algorithms. There is no explicit train/test split or cross-validation described. The hyperparameter gamma is explored across runs on the same data rather than tuned on a separate training set."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper evaluates algorithms on standard benchmark instances (DIMACS, BHOSLIB, real-world graphs) with multiple independent runs. There is no explicit training/validation split or held-out test set; evaluation is performed on existing benchmark instances rather than a separate testing dataset."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No repository links (e.g., GitHub, GitLab, Zenodo) or supplementary materials are provided in the paper. The article describes and provides pseudo-code for the randomized greedy algorithms and notes that the authors implemented the algorithms in Java, but it does not include any link or repository hosting the code or datasets."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper defines and uses deterministic greedy baselines for both problems (e.g., deterministic vertex-cover greedy, DGA) and directly compares the randomized greedy variants against these baselines in the experiments (Table 1 for vertex cover; Tables 2\u20133 for dominating set). The baselines are explicitly named and described, and comparative results are reported."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper studies a randomized greedy algorithm with a tunable gamma parameter and reports results for various manually chosen gamma values; there is no mention of an automated hyperparameter tuning tool (e.g., Optuna, SMAC, irace)."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents hyperparameter ranges for the randomness control parameter \u03b3. In the Vertex Cover study, \u03b3 values are chosen in the range [1, 500]. In the Dominating Set study, \u03b3 takes values {1, 10, 20, 30, 50, 100, 200, 500, 1000}. The text also discusses \u03b3 = 0 (uniform random) and \u03b3 \u2192 \u221e (deterministic greedy) as limiting cases, indicating explicit exploration of \u03b3 values. Thus, tuning parameter ranges are clearly specified.)"
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly tunes a hyperparameter gamma (\u03b3) and specifies finite candidate values used in experiments (e.g., \u03b3 \u2208 {1,5,10,20,30,50,100,200,500} for vertex cover; \u03b3 \u2208 {1,10,20,30,50,100,200,500,1000} for dominating set) and reports results over multiple independent repeats (e.g., 10 or 20 runs per setting). This provides a documented tuning budget (configurations tried). An explicit time budget is not provided."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper explores a randomized greedy algorithm with a tunable parameter \u03b3 that controls randomness. They evaluate many \u03b3 values (e.g., \u03b3 in {1,5,10,...,500} for vertex cover and \u03b3 in {1,10,20,...,1000} for dominating set) and report results across these settings in tables, highlighting improvements over the deterministic baseline. However, they do not specify a single final tuned configuration to be used overall; there is no declared final parameter value or fixed hyperparameter setting for all experiments."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper performs randomized experiments and reports multiple runs (e.g., 10 independent repeats) and a tunable \u03b3 parameter, but it does not disclose any random seed values or seed-based reproducibility statements. There is no indication of a code repository or supplementary material providing seeds. Therefore, tuning seed is not reported."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports multiple independent repeated runs (e.g., 20 runs per case, 10 runs for some graphs) and hardware details, but it does not provide the random seed values or a seed list used for the final evaluation runs, nor is there a dedicated reproducibility section listing seeds."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the number of experimental repetitions for its experiments: e.g., 10 independent repeated runs for the worst-case vertex-cover example (Figure 2), 20 independent repeated runs per case for the DIMACS/BHOSLIB benchmarks (Table 1), and 10 repeated runs for the dominating-set experiments (Tables 2\u20133). Therefore the repetition count is specified (Y)."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper introduces a randomness parameter \u03b3 controlling the greediness of the randomized greedy algorithms and explicitly explores a predefined set of \u03b3 values (e.g., for vertex cover: \u03b3 in [1, 500], and for dominating set: \u03b3 \u2208 {1, 10, 20, 30, 50, 100, 200, 500, 1000}) across multiple runs. There is no mention of automated hyperparameter tuning tools (grid search, random search, Bayesian optimization, irace, SMAC). Therefore, \u03b3 was chosen manually through exploratory experiments."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines and uses evaluation metrics in detail. It defines the (worst-case) approximation ratio and the expected (worst-case) approximation ratio (Section 3) and provides problem-specific objectives (size of the vertex cover S and size of the dominating set D) as the optimization goals, including definitions of the problems (Definitions 4.1 and 4.2) and the randomization mechanism (probabilities p(u)). It reports experimental results using these metrics (minimum and average solution sizes across runs), and discusses theoretical guarantees (e.g., 2-approximation for MVC). Therefore metrics are defined and properly described."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports experimental results with 20 independent repeated runs and provides aggregated statistics, specifically the mean (average) and minimum solution sizes across runs (e.g., Table 1 reports minimum and mean, Table 2/3 report min and mean). This constitutes aggregation over multiple trials."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper presents experimental results (e.g., minimum and mean solution sizes over repeated runs) and provides hardware details, but it does not report runtime measurements in any time unit. It explicitly states that running times were not reported because the two algorithms had comparable runtimes."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper includes theoretical analysis and reports empirical results from repeated randomized runs (means/min values across runs), but it does not perform formal statistical significance tests (no p-values or standard statistical tests such as t-tests, Wilcoxon, or ANOVA reported)."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No significance level (alpha) is reported. The paper studies randomized greedy algorithms and presents theoretical approximation results and experimental results based on repeated runs, but does not perform statistical hypothesis testing or report p-values or confidence levels. The parameter alpha in the algorithms refers to approximation factors, not statistical significance."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "No multiple testing scenario or statistical hypotheses/tests are described in the paper. The work is algorithmic/theoretical with proofs and experimental comparisons, but it does not involve multiple hypothesis testing or p-values that would require corrections (e.g., Bonferroni, Holm, FDR)."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "Repository URLs found but not accessible: [{'url': 'http://networkrepository.com', 'error': 'Not accessible'}]"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

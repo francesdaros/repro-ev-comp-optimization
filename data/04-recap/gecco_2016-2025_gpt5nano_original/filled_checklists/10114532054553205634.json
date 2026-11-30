@@ -1,0 +1,170 @@
+{
+  "A multi-objective formulation of the team formation problem in social networks: preliminary results": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Ensenada Scientific Research and Higher Education Center (CICESE Research Center), Ensenada, Baja California, M\u00e9xico. Both authors, Julio Ju\u00e1rez and Carlos A. Brizuela, are listed with this affiliation (Department of Computer Science, CICESE Research Center)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2018 Best Paper Nominations list. Searched the Best Paper Nominations page; tracks include RW, EMO, ENUM, CSS, ECOM, CSE, GA, GP, L (various), EML, etc., but the paper 'A multi-objective formulation of the team formation problem in social networks: preliminary results' does not appear among the nominees."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in the GECCO 2018 Best Paper Awards page on the official GECCO site; the page lists nine Best Paper Award winners: CS, DETA+THEORY+GECH, ECOM, EML, EMO, ENUM, GA, GP, RWA. The given paper title does not appear among them."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit algorithm blocks: Algorithm 1 (Initialization), Algorithm 2 (Recombination), and Algorithm 3 (Mutation) in Section 3, presented with step-by-step pseudocode style."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper includes a natural-language description of the combinatorial optimization problem: it introduces the Team Formation Problem in Social Networks (TFP-SN) in prose (e.g., finding a team of experts that meets required skills and minimizes communication cost) and discusses goals and constraints in sentences, before presenting formal mathematical definitions and objectives (density and expertise) for the optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper presents a formal combinatorial optimization formulation for the Team Formation Problem in Social Networks (TFP-SN). It defines the candidate pool X, skills A, skill sets Xi, and skill support S(aj). A task T is a set of skill requirements (aj, kaj). A feasible team X\u2032 \u2286 X must satisfy |X\u2032 \u2229 S(aj)| \u2265 kaj for all skills in T. The objective is a bi-criteria (multi-objective) optimization maximizing the pair (D(X\u2032), Z(X\u2032)) where D(X\u2032) is the weighted density of the induced subgraph G[X\u2032] (Eq. 1) and Z(X\u2032) is the total level of expertise (Eq. 2), with the feasibility constraint as in Eq. 3. The problem is thus explicitly formulated with variables, objectives, and constraints, including the induced subgraph G[X\u2032] and the team size bound."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The Experiments section reports hardware/OS details: implemented in Java 1.8 and run on a Dell Precision T3610 with an Intel Xeon CPU (64-bit) on Windows 10 with 16 GB of memory."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper uses a single DBLP-derived social network as the data source and randomly generated task benchmarks for experiments. There is no separate training/tuning dataset distinct from a testing/validation dataset. Hyperparameters for NSGA-II are fixed a priori (no tuning on a separate dataset), and results are reported over multiple runs to assess robustness rather than via train/validation splits."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper uses a fixed DBLP-derived graph and generates 15 random test task instances as benchmarks (Section 4.2). There is no separate training or tuning dataset described, and the experiments are evaluation of an optimization method rather than learning from data. Hence, no distinct training/test split is documented. The 15 test instances serve as benchmark tasks rather than a train/validation split."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to supplementary materials, code repositories, or external artifacts are provided in the paper. It describes the MO-NSGA-II approach and experimental setup using publicly available data (DBLP) but does not offer downloadable artifacts, code, or supplementary files via links."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents baseline methods and reports comparisons against two established baselines for the TFP-SN: RarestFirst (generalized version) and m-DensestAlk. It describes these baselines, cites their sources [17][11], and presents Tables 2\u20134 comparing MOGA-TFP-SN to these baselines on multiple criteria (density, expertise, graph metrics, etc.). Therefore baselines are documented and used for comparison."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper uses NSGA-II with fixed, manually chosen parameters (e.g., population size 100, generations 200, recombination and mutation probabilities) and states that no special effort was spent on optimizing input parameter values. There is no mention of automated hyperparameter tuning tools (e.g., IRACE, SMAC, Optuna)."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper reports fixed NSGA-II parameters (population size = 100, tournament size = 2, generations = 200, recombination probability = 0.95, mutation probability = 0.08) and explicitly states that no effort was spent on optimizing input parameter values. There is no description of a hyperparameter search space, min/max ranges, or discrete option sets for tuning."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform hyperparameter tuning. It explicitly uses fixed NSGA-II parameters (e.g., population size 100, generations 200, crossover/mutation rates) and states that no effort was spent optimizing input parameter values. Therefore no tuning budget is documented. The paper does report experimental budget (multiple runs, fixed iteration counts) but this is for evaluation, not hyperparameter tuning."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "The paper states that no hyperparameter tuning was performed. It lists NSGA-II running parameters (population size=100, tournament size=2, generations=200, recombination probability=0.95, mutation probability=0.08) and explicitly notes, 'No special effort is spent in optimizing the input parameter values,' indicating final tuned hyperparameter values were not reported."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper uses fixed NSGA-II parameters and states that no special effort was spent on optimizing input parameter values; there is no mention of random seeds for tuning or reproducibility, nor is there a seed provided in supplementary materials or code."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports running the MOGA-TFP-SN 10 times and provides algorithm parameters (population size, generations, mutation/recombination probabilities) but does not list or mention the random seeds used for the final evaluation runs."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that the experiments were repeated 10 times per test case: \"We run the MOGA-TFP-SN 10 times, for each test (task).\" The results from each independent run are stored and then consolidated, indicating that the number of repetitions is specified."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper reports fixed NSGA-II parameters (population size=100, tournament size=2, generations=200, recombination probability=0.95, mutation probability=0.08) and explicitly states that no effort was spent on optimizing input parameter values, implying manual setting rather than automated tuning (no grid search, SMAC, etc.)."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines multiple metrics and provides explicit formulas/descriptions for them: D(X\u2032) (collaborative density) in Eq. (1); Z(X\u2032) (total level of expertise) in Eq. (2); sD(X\u2032) (subgraph density) in Eq. (4); and additional criteria such as Cc-mst(X\u2032) (MST cost with c(e) defined), Cc-R(X\u2032) (diameter cost), \u03ba(X\u2032) (number of components), and |X\u2032| (team size). These are used as the objective pair (D(X\u2032), Z(X\u2032)) and are discussed throughout the methodology and results. Therefore, metrics are defined in detail."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics of results. For example, it provides the average number of non-dominated solutions in consolidated fronts (8.6) and the average team sizes per task size (3.57 for k=4, 5.06 for k=8, and 7.7 for k=12). These figures are summary metrics computed across multiple runs/test instances, in addition to per-test results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental setup and results (algorithm parameters, fronts, and comparative criteria) but does not provide aggregated runtime statistics (no mean/median execution times or timing units reported)."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments and comparisons across multiple test instances and methods, but does not perform any statistical hypothesis testing (no p-values, t-tests, Wilcoxon, ANOVA, etc.). Results are presented via averages and non-dominated fronts rather than significance testing."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No statistical hypothesis testing is described in the paper; there is no mention of alpha, confidence levels, or significance tests. The results are based on multi-run NSGA-II experiments and comparisons of objective values, not inferential statistics."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results comparing multi-objective optimization methods and discusses non-dominated fronts, averages, and counts over multiple runs (e.g., 10 runs per test). There is no mention of statistical hypothesis testing, p-values, or multiple testing correction methods (e.g., Bonferroni, Holm, FDR). Therefore, there is no applied multiple-testing correction in this study."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['http://dblp.uni-trier.de/', 'http://dblp.uni-trier.de/xml/']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The checked URLs point to DBLP (http://dblp.uni-trier.de/ and http://dblp.uni-trier.de/xml/), which are bibliographic indexing pages and not DOIs or commits to a persistent archival artifact repository (e.g., GitHub commits, Zenodo/Figshare DOIs). They do not host archived artifacts or provide persistent identifiers for the paper's artifacts. Therefore, the artifact links are not persistent per the stated criterion."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The paper introduces a multi-objective genetic algorithm (MOGA-TFP-SN) implemented in Java and describes the operators, but there is no publicly linked repository or code artifacts provided in the paper or in the supplied repository (which contains DBLP data, not code). Therefore, no author-created algorithm code is publicly available based on the given material."
+      },
+      "pre_post_processing_code": {
+        "value": "N",
+        "disambiguation": "The paper discusses data preprocessing steps (e.g., constructing a social graph from DBLP data, defining skills and tasks) and mentions a Java 1.8 implementation for the MOEA with NSGA-II, but the provided repository artifacts contain no preprocessing/postprocessing code or datasets\u2014only DBLP-related web resources and the paper itself. Therefore, no extractable code artifacts for data pre/post-processing are available."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper includes figures and tables, but the provided repository artifacts do not contain any code/scripts for generating those visualizations. The repo only includes DBLP XML/data placeholders (and some PDFs), with no figure/table generation code. Hence, generation code is not available in the artifacts."
+      },
+      "raw_results_objective": {
+        "value": "Y",
+        "disambiguation": "The paper reports per-solution objective values for D(X\u2032), Z(X\u2032), sD(X\u2032), Cc-mst(X\u2032), Cc-R(X\u2032), \u00af\u03ba(X\u2032), and |X\u2032|, including per-solution results in tables (Tables 2\u20134) and an explicit example with raw objective values (I1, I2, I3). It also runs multiple independent runs (10 per test) and stores consolidated fronts, indicating raw data rather than only aggregated summaries."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper describes multi-objective results (non-dominated fronts) and compares against other algorithms, but the artifacts provided in the repository do not include raw solution data (e.g., actual solution vectors or team compositions). Only tables of objective values and methodological descriptions are present. Therefore raw solution data are not provided."
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "The paper describes experimental setup and results but does not report raw timing data, per-run timings, or any artifacts containing raw runtimes. It mentions hardware used but no time measurements; thus no timing data is provided."
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "The provided repository contents do not contain a codebase for the paper. The listed URLs point to the dblp bibliography site, and the files included are PDF/XML data and license/readme texts about dblp, not source code, installation instructions, usage tutorials, or dependency declarations. Therefore, there is no code repository with runnable documentation; no setup instructions or examples are available."
+      },
+      "functional_consistency": {
+        "value": "N",
+        "disambiguation": "The paper describes a multi-objective TFP-SN solved with NSGA-II, including specific representations, initialization (Algorithm 1), recombination (Algorithm 2) and mutation (Algorithm 3) operators, and experiments on a DBLP-derived graph with generated benchmark tasks. The provided repository artifacts include DBLP-related data/files and papers/license notes but do not contain an implementation of the NSGA-II-based MOEA, the exact operators, or the benchmark generation/results described in the paper. While DBLP data files align with the dataset used in the methodology, the lack of executable code and experimental artifacts prevents full verification/reproduction of the paper's methodology, leading to inconsistencies between artifacts and the described approach."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "Artifacts are insufficient for reproduction. The paper describes a Java 1.8 NSGA-II based MOEA with custom representations and two variation operators, plus data generation for benchmark tasks from a DBLP-derived social graph. However, the repository only contains DBLP data dumps (XML, gz, PDFs) and minimal documentation; there is no source code, runnable scripts, or configuration files implementing the algorithm, generating or loading the datasets, or reproducing the experiment setup (seeds, parameter sweeps, task generation). While DBLP data is present, essential components such as the MOEA implementation, data-preprocessing steps to form X and E, task generation scripts (k in {4,8,12}, 15 tasks per size), and run-management scripts are missing, making full replication infeasible from these artifacts alone."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No executable code/artifacts were found in the provided repository clone. The available files include the paper PDF and DBLP data files (XML/GZ) and related documentation, but there is no runnable source code (e.g., main.py, train.py, Java .jar/.class files) or a requirements.txt to install dependencies. Therefore the code cannot be executed in this environment. If the authors intended to share runnable artifacts, please provide the codebase and a brief run guide."
+      },
+      "reusable": {
+        "value": "N",
+        "disambiguation": "Artifacts provided are largely descriptive (the paper text) and dataset-like items (DBLP XML dumps, OpenSearch description, license docs) but there is no source code, modular components, or reproducible pipelines. Documentation beyond high-level method descriptions is minimal, and there is no clear software structure to enable reuse or extension of the approach. While the DBLP data could be repurposed, without code, instructions, or a modular framework, the artifacts do not meet reusable software artifact criteria."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper presents an empirical MOEA-based study (NSGA-II) with a DBLP-derived social graph and generated task benchmarks. However, the available repository artifacts do not include the actual implementation code (MDGA-TFP-SN), experiment scripts, or a complete, readily runnable data-processing pipeline. The provided files (DBLP-related data fragments and metadata) are insufficient to reproduce the results end-to-end without re-implementing the method from scratch based on the paper\u2019s descriptions. Therefore, reproducibility purely from the artifacts provided is not feasible."
+      }
+    }
+  }
+}

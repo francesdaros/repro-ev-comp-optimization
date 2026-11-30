@@ -1,0 +1,170 @@
+{
+  "Improving an exact solver for the traveling salesman problem using partition crossover": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Federal Technological University of Paran\u00e1 (Paran\u00c1), Curitiba, Brazil; Colorado State University, Fort Collins, USA; University of S\u00e3o Paulo, Ribeir\u00e3o Preto, Brazil."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in the GECCO 2017 Best Paper Nominations list. Searched the Best Paper Award Nominations across all tracks (ECOM, EM L, EMO, ACO-SI, GA, RWA, GECH, CS, ENUM, GP, SBSE, DET, THEORY); no entry matches the title \u201cImproving an exact solver for the traveling salesman problem using partition crossover.\u201d"
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2017 Best Paper Award Winners or Nominations. The Winners list includes: ACO-SI + SBSE, CS, DETA + GECH, ECOM, EML, EMO, ENUM + THEORY, GA, GP, RWA. The Best Paper Award Nominations section does not include the title \"Improving an exact solver for the traveling salesman problem using partition crossover\", thus the paper did not win a Best Paper Award."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit pseudocode blocks: Algorithm 1 GPX2 (detailing the GPX2 recombination steps) and Algorithm 2 Proposed Approach (the experimental procedure for capturing local optima, applying GPX2, and running Concorde). These are formatted as procedure-like pseudocode with numbered steps, indicating clear pseudocode descriptions."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper contains a natural language description of the combinatorial optimization problem. It defines the Traveling Salesman Problem (TSP) in natural language (a complete weighted graph with Hamiltonian circuits and an objective to minimize total tour weight) and provides accompanying mathematical formulation. This shows explicit treatment of a combinatorial optimization problem (the TSP) in plain language."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides explicit mathematical formulations for the TSP: (i) a graph-based definition with vertices V and weighted edges w_{i,j}, (ii) a Hamiltonian circuit encoding as a binary vector x of length n(n\u22121)/2 with exactly n ones, (iii) the objective function f(x) = w_{x_n x_1} + sum_{i=1}^{n\u22121} w_{x_i x_{i+1}} to minimize, and (iv) a linear programming relaxation min c^T x subject to Ax \u2264 b, describing the transition from the combinatorial problem (x \u2208 S) to a relaxable LP form. These constitute formal constraints, an objective, and variable definitions consistent with a combinatorial optimization formulation."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents experimental hardware and OS: dedicated machines (8 HP xw6600 workstations with quad-core 3.0 GHz Intel Xeon E5450 and 32 GB RAM) and shared machines (HP xw6600 with 16 GB RAM) running Fedora Linux 24; it also notes the compiler (gcc 6.2.1). This provides explicit hardware and OS details used for the experiments."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments evaluating GPX2-based improvements to Concorde on a set of TSP benchmark instances. There is no mention of a separate training (or tuning) dataset or a train/validation split; instead, fixed experimental settings (e.g., time limit T, seeds, and computer configurations) are used to assess performance across multiple instances. Therefore, no separate training dataset is documented."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper evaluates algorithm improvements on a set of benchmark TSP instances (e.g., u1432.tsp, dcb2086.tsp, E1k.0, C3k.0) and reports performance across seeds and instance types. There is no separate training/validation split; there is no explicitly documented hold-out testing dataset distinct from the data used for tuning or experimentation."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper does not provide links to supplementary materials or code repositories in the text provided. It includes algorithm descriptions and pseudocode but no downloadable artifacts (no GitHub/Zenodo links or other repository references are shown)."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper documents explicit baselines and comparison methods. It compares the proposed GPX2-enhanced approach against the standard Concorde configuration that uses Chained LK (Concorde baseline) and shows results in Table 1 (CLK vs CLK+GPX2). It also evaluates with LKH-2 and LKH-2+GPX2 (and IPT-based references) on shared machines, with results in Table 2 and accompanying statistical tests. The baselines are clearly named and described, and the paper discusses how the proposed method performs relative to these baselines."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "No automated hyperparameter tuning tool is mentioned or used. The paper manual introduces and uses GPX2 to improve initial solutions and sets a runtime limit T for Chained LK, plus fixed experimental settings (number of seeds, runs, etc.) without employing automated hyperparameter optimization tools (e.g., irace, SMAC, Optuna)."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents tuning of the inner solver via a time budget T for the Chained LK step, with discrete options T = 5 seconds (for datasets where Concorde runs under ~20k seconds) and T = 30 seconds (for harder instances). It also uses 30 random seeds for experiments, indicating repeated trials. This constitutes a documented tuning range (even though not a full grid search), rather than no tuning or no ranges."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper specifies a tuning budget for the experiments: it fixes a time budget T for the Iterated LK (Chained LK or LKH-2) run inside Concorde (T = 5 seconds for smaller problems, T = 30 seconds for larger ones) and executes 30 experiments per setting (S = 30, seeds 1..30). This documents both the amount of configurations evaluated (via seeds/restages) and explicit time budget limits for tuning the initial solution before running the exact solver."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports final tuning settings used in the experiments. Specifically, it sets a runtime limit T for the Iterated LK (Chained LK) procedure (T = 5 seconds for datasets where Concorde normally spends <20,000 seconds, otherwise T = 30 seconds) and uses S = 30 random seeds for the 30 experiments. It also notes Concorde\u2019s parameters are set to their default settings. These concrete values constitute the final tuned hyperparameters used in the study."
+      },
+      "tuning_seed": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports seeds used in tuning/evaluation: experiments were run with 30 random seeds (seed values 1\u201330) for the Iterated LK/LKH processes and Concorde, with separate mentions in dedicated and shared-machine experiments (and explicit references to running Concorde with -s seed). This supports reproducibility of the tuning experiments."
+      },
+      "final_run_seeds": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports final run seeds used for evaluation. In Section 4.1, Algorithm 2 sets S = 30 and runs for seed = 1 to 30, executing Concorde with -s seed on Best.Tour and Improved.Tour. Section 4.2 also notes that experiments were executed 30 times, each with a different random seed for CLK, LKH-2 and Concorde. Therefore, the final run seeds (1\u201330) are reported."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the number of experimental repetitions: 30 runs per configuration (random seeds 1\u201330) in the dedicated-machine experiments (Algorithm 2), and 30 runs in the shared-machine experiments (section 4.3). Hence the repetition count is specified."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper specifies explicit, hand-chosen experimental parameters (e.g., S = 30 random seeds, time budget T for the Iterated LK routine set to 5 or 30 seconds depending on instance, use of Concorde\u2019s default settings, and GPX2-based recombination described but not tuned via an automated hyperparameter tuner). There is no mention of automated tuning tools (irace, SMAC, grid/random search, Bayesian optimization). Therefore, parameter settings were manual."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines evaluation metrics: it uses the TSP objective f(x) (Equation 1) as the problem definition; it reports runtime-based metrics including CPU time (mean and standard deviation), and derived metrics such as speedup ratios. It also discusses statistical significance using t-tests and Wilcoxon tests with reported p-values. While the speedup is a straightforward ratio (implied), the paper provides descriptions and values for these metrics, so metrics are defined (no custom metric definitions beyond standard runtime and statistical tests)."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results, including mean and standard deviation (Table 1 and Table 2 show Mean and Std. Dev. across multiple trials/datasets; experiments are repeated 30 times with different seeds). It also provides significance testing (t-tests and Wilcoxon) and discusses average runtimes and variability, indicating aggregated statistics across runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper reports aggregated timing statistics with units (seconds). It provides mean and standard deviation of runtimes across experiments (e.g., Table 1 shows Runtime Mean and Std. Dev.; Table 2 lists average running times with mean and std). It also discusses statistical significance (t-tests, p-values) for runtime comparisons, and notes timings as CPU times reported by Concorde."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper reports formal statistical comparisons of runtimes between configurations (e.g., standard Concorde vs. GPX2-enhanced versions). It uses t-tests and the Mann\u2013Whitney\u2013Wilcoxon test, providing p-values and significance indications (e.g., p<0.05 in several cases; table 1 shows t-test results with P-values; table 2 references Wilcoxon and t-test). This constitutes explicit statistical testing of results."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports statistical tests and states a significance threshold of p < 0.05 (i.e., alpha = 0.05) for the two-tailed t-tests in the dedicated-machines experiments, indicating a reported significance level."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper reports multiple statistical tests (t-tests and Wilcoxon tests) across many datasets and seeds to compare runtime performance, and provides p-values (e.g., p<0.05 for several cases). There is no description of applying any multiple testing correction (e.g., Bonferroni, Holm, or FDR). Therefore, multiple testing corrections were not applied."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['http://www.math.uwaterloo.ca/tsp/data/index.html']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The repository URL http://www.math.uwaterloo.ca/tsp/data/index.html is an institutional webpage hosting TSP data. It is not a DOI and not an archival repository (e.g., Zenodo, Figshare) with a persistent DOI. Therefore, it is not guaranteed to be a persistent archival artifact."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The repository contents provided contain only TSPLIB data (http://www.math.uwaterloo.ca/tsp/data/index.html) and an inaccessible link to TSPLIB95; there is no public code implementing GPX2/Partition Crossover or Concorde as described in the paper. No algorithm artifacts are present in the given repository."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No data preprocessing or postprocessing code artifacts are provided in the repository. The paper discusses initial solution improvement and partition crossover techniques (GPX2) used with Concorde, but there are no code files or runnable preprocessing/postprocessing artifacts included in the supplied repository (the only URL points to a data library, TSPLIB)."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper describes tables/figures and experimental results, but the provided repository artifacts contain no code/scripts to generate those figures or tables. The only artifact is a TSPLIB data URL; no software artifacts or runnable code are provided to reproduce the visuals or analysis."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated runtime statistics (means and standard deviations) and occasional statistical tests comparing runtimes, but does not provide per-run or per-instance raw objective values (tour lengths). The repository contents show only a link to TSPLIB data and an inaccessible TSPLIB95 source, with no artifacts containing raw objective values."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated runtime results and describes generating (and using) Best.Tour and Improved.Tour during experiments, but it does not publish or provide raw solution data or per-instance best tours. The repository contents contain no solution artifacts or raw data files (only a link to TSPLIB data), so raw solutions are not provided."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated runtimes (means and standard deviations) for each dataset and experimental setup (Tables 1 and 2) and discusses variability, but it does not publish per-run timing files or per-instance runtimes. The repository listing only points to TSPLIB data and contains no timing artifacts or raw timing logs. Therefore, raw per-run timing data is not provided."
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No code repository is provided in the paper. The only linked resources are data libraries (e.g., TSPLIB) and an inaccessible TSPLIB95 page; there is no README, setup instructions, usage examples, or dependency information to run any code. Therefore the documentation suffices to determine NA (no code repository provided)."
+      },
+      "functional_consistency": {
+        "value": "N",
+        "disambiguation": "Artifacts provided are insufficient to verify the paper's methodology. The repo only includes a link to TSPLIB data (http://www.math.uwaterloo.ca/tsp/data/index.html) and an inaccessible TSPLIB95 URL, with no code, datasets, or scripts implementing GPX2, Partition Crossover, Chained LK/LKH-2, or the Concorde-based experiments described in the paper. While TSPLIB is indeed the dataset source referenced in the work, the repository does not contain the required artifacts (algorithm implementations, complete datasets such as E1k.0, E3k.0, C3k.0, National/VLSI instances, or DIMACS data) to reproduce or validate the claimed methodology. This constitutes a mismatch between the paper\u2019s described artifacts and what is provided."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "Artifacts provided are insufficient for reproduction. The submission includes only the paper text and a repository listing of two external data sources, with no code, data files, or configuration artifacts. Reproducing the results would require: (1) the GPX2 partition crossover implementation and its integration with Concorde (or an equivalent exact TSP solver) including the exact version and build used; (2) any modified solver code to handle extraction of local optima from Iterated LK and the GPX2 recombination workflow; (3) the specific TSP instance data (TSPLIB/DIMACS) used in the experiments, with exact versions; (4) parameter/configuration files or scripts controlling timings, seeds, and experiment setup; and (5) environment details (hardware, OS, compiler, and library versions). Without these artifacts, the results cannot be independently reproduced from the provided materials."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No executable artifacts are present in the provided repository clone. The repository contents listed show an empty file structure (files: {}, file_count: 0) and only external references (e.g., a TSPLIB/CONCORDE-related paper) rather than runnable code, scripts, or notebooks. Therefore, there is nothing to execute in the sandbox to verify functionality. If the authors intended to include code, please provide the codebase (e.g., main.py, run.sh, requirements.txt) or point to a packaged artifact that can be installed and run. The paper text discusses methods and components (Concorde, GPX2, LK variants) but does not supply runnable artifacts in the clone."
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No artifacts (code, data, or runnable scripts) are provided in the repository. The repository contents show only a link to TSPLIB data and an inaccessible link to TSPLIB95; there are no code files, datasets, or documentation to assess for reuse. Therefore, reusability cannot be evaluated from artifacts; the field is NA."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The repository provided with the paper contains no code, data, or runnable artifacts. There are only external links to data sources (e.g., TSPLIB) and no actual files or first-1000-token content from any repository file. Reproducing the results would require obtaining and building Concorde (and its Chained LK/LKH variants), the GPX2 partition crossover implementation, and the TSPLIB instances used (plus exact environment and parameters). Since these artifacts are not supplied in the provided repo and some data sources are inaccessible/timeout, the results cannot be reproduced purely from the author-provided artifacts."
+      }
+    }
+  }
+}

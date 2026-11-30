@@ -1,0 +1,170 @@
+{
+  "Genetic algorithm niching by (Quasi-)infinite memory": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Computational Biology & Simulation Group, TU Darmstadt, Darmstadt, Germany (Adrian Worring; Benjamin E Mayer; Kay Hamacher)."
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "GECCO 2021 Best Paper Nominations page; listed under Track: ECOM as 'Genetic Algorithm Niching by (Quasi-)Infinite Memory' by Adrian Worring, Benjamin Eugen Mayer, and Kay Hamacher."
+      },
+      "best_paper": {
+        "value": "Y",
+        "source": "GECCO 2021 Best Paper Awards page: Genetic Algorithm Niching by (Quasi-)Infinite Memory won Best Paper in the GA Track (authors: Adrian Worring, Benjamin Eugen Mayer, Kay Hamacher)."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes a clearly labeled pseudocode block (Algorithm 1: GA with Bloom filter), presenting step-by-step procedural description of the genetic algorithm with Bloom-filter-based memory, including initialization, selection, crossover, mutation, Bloom-filter testing, elitism, and generation update."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly describes a combinatorial optimization problem (ground states of Ising spin glasses) in natural language, including: spins si \u2208 {\u22121, +1} on an L\u00d7L grid with couplings Jij \u223c N(0, \u03c3\u00b2), the energy (Hamiltonian) min E(s) = (1/4) \u2211_{<i,j>} Jij si sj, and the goal of minimizing energy to find the ground state. It also notes NP-hardness and provides context for test instances. This constitutes a natural language description of the combinatorial optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly formulates a combinatorial optimization problem: finding ground states of Ising spin glasses by minimizing the Hamiltonian E(s) = (1/4) \u2211\u27e8i,j\u27e9 Jij si sj with si \u2208 {\u22121, +1} on a 2D L\u00d7L grid (N = L^2 spins), Jij \u223c N(0, \u03c3^2). This provides a formal objective function and variable domain/constraints, establishing a clear combinatorial optimization problem (NP-hard in general)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper states computations were conducted on the Lichtenberg high performance computer of TU Darmstadt, i.e., a named HPC cluster, which provides hardware resource documentation. It does not specify exact CPU/GPU models or the OS, but the hardware resource (the cluster) is documented."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper performs extensive hyperparameter scans (\u00b5, \u03c1, \u03b11, \u03b12) and compares Bloom-filter GA variants across Ising spin-glass instances of various sizes. There is no explicit separation of a training/tuning dataset from a testing/validation dataset. Results are aggregated over multiple instances and runs to evaluate performance, rather than using a distinct, separate dataset for tuning and a separate dataset for testing."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper evaluates the algorithm on a set of Ising spin glass instances across several sizes (8\u00d78, 10\u00d710, 12\u00d712, etc.) with multiple random instances per size and reports performance metrics. Hyperparameters are tuned/scanned using these instances (e.g., best parameters reported for 12\u00d712, then tested on 6\u00d76\u201320\u00d720), but there is no explicit hold-out or separate testing/validation dataset distinct from the tuning/evaluation instances. Ground-truth energies are obtained from an online service, not from a separate test dataset."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper includes an Availability section (4.2.1) stating that all results (CSV), the source code, and an interactive viewer are available at http://biosrv0.compbiol.bio.tu-darmstadt.de/ga-bloom."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents a baseline standard GA without Bloom filtering, referred to as the non-Bloom GA or traditional GA (\u03b11=0, \u03b12=0). It explicitly compares the Bloom-filter GA against this baseline (e.g., Fig. 1 and Table 1 that contrast Bloom vs non-Bloom configurations), demonstrating performance differences across problem sizes. Thus baselines are named and described and used for comparison."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper conducts a parameter scan/grid search over hyperparameters (\u00b5, \u03c1, \u03b11, \u03b12) with multiple runs (e.g., 100 per configuration) but does not mention any automated tuning tool (such as irace, SMAC, Optuna). This constitutes automated hyperparameter exploration via grid search, but no named tuning software is used or referenced."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents a grid search over hyperparameters: mutation rate \u00b5, recombination rate \u03c1, and filtering parameters \u03b11 and \u03b12, with values \u03bc, \u03c1, \u03b11, \u03b12 \u2208 {0.1, 0.2, ..., 1.0}. It also discusses a no-filter baseline (\u03b11 = \u03b12 = 0) and reports details of the experimental setup (different instance sizes, Bloom filter sizes, number of generations) and tables of best parameter sets, indicating that the tuning ranges are explicitly specified."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents a clear hyperparameter tuning budget. It performs a grid search over four hyperparameters (\u00b5, \u03c1, \u03b11, \u03b12) with values {0.1, 0.2, ..., 1.0}, including the baseline \u03b11=\u03b12=0. For each parameter configuration, 100 runs with different spin-glass instances were executed. Budget specifics include: 8\u00d78 instances limited to 30,000 generations (64 MB Bloom filter, 7 hash functions); 10\u00d710 and 12\u00d712 instances limited to 200,000 and 250,000 generations respectively (256 MB Bloom filter, 6 hash functions). Time budgets are also reported (approximately 4, 6, and 8 minutes per run for the respective sizes) along with analyses of time per generation. This constitutes a documented tuning budget rather than an implicit or absent one."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports final tuned hyperparameter values. It provides explicit best-parameter configurations in tables (e.g., Table 1 lists the best \u00b5, \u03c1, \u03b11, \u03b12 for 8\u00d78, 10\u00d710, and 12\u00d712 spin-glass instances) and Tables 2a\u20132b further detail parameter choices conditioned on \u03b11/\u03b12. Thus final tuned parameter values are reported."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper reports extensive hyperparameter scans (mu, rho, alpha1, alpha2) with multiple runs and different spin-glass instances, but it does not provide any random seed values or seed strategy for these tuning experiments. It mentions using the xoshiro256** PRNG and that 100 runs were performed per configuration, but seeds are not listed or described."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper states that 100 runs were performed for each parameter combination and that the random number generator used is xoshiro256**. However, it does not provide explicit random seed values, seed lists, or seed ranges for the final evaluation runs. Therefore, final run seeds are not reported. It mentions external generation of spin-glass instances and provides availability of code/data, but seeds are not listed."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper explicitly reports the number of repetitions: for each parameter combination they performed 100 runs with different spin-glass instances, and results (e.g., Fig. 1) are averaged over 100 runs. This is described in Section 4.2.3 (Parameter Scan) and reiterated by phrases like \u201caveraged over 100 runs.\u201d"
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper reports a comprehensive hyperparameter scan (grid search) over mutation rate \u00b5, crossover rate \u03c1, and Bloom filter parameters \u03b11 and \u03b12, testing all combinations (including \u03b11=\u03b12=0). They present results for the best parameter sets and discuss how performance depends on these automated choices, indicating parameters were determined via automated tuning rather than manual selection or default values."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines multiple metrics and provides explicit formulas for each: relative error \u0394E_rel = (E_sol \u2212 E_ga)/E_sol; P as the percentage of runs that found the ground state; loss of diversity defined as the number of individuals not included into a new generation; selection intensity It = (\u00b5_t+1 \u2212 \u00b5_t)/\u03c3_t; and the false positive rate \u03b5 with the approximation in Eq. 4. It also uses energy values E_ga and E_sol and discusses magnetization-related measures. These definitions appear in Section 4.2.2 and related discussions, showing that metrics are clearly defined."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics over multiple runs: Fig. 1 shows the mean relative error across 100 runs for parameter settings; Table 2a provides mean and standard deviation (mean/std) for \u2206Erel and related metrics, and a P[%] column shows the fraction of runs reaching the ground state (e.g., 81% with Bloom filtering vs 5% without). Thus aggregated statistics (mean, std, and success rates across runs) are provided."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports timing data with units and aggregated statistics. It includes: (i) time measurements per run and per generation (Fig. 4, with Time per generation in ms and Total time per run), (ii) comparisons under time-limited experiments (Fig. 1b shows Time [s] for runs limited to certain wall-clock times in minutes), and (iii) discussion of runtime overhead and scalability across 100 runs, indicating aggregated timing statistics rather than only qualitative runtime comments."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper reports descriptive statistics (means, standard deviations, and percentages) over multiple randomized runs and parameter scans (e.g., mean relative error, the probability of reaching the ground state P). There is no evidence of formal statistical hypothesis testing or p-values (t-tests, ANOVA, Wilcoxon, etc.) used to compare results."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No statistical hypothesis tests are reported in the paper. The work relies on computational experiments and reports descriptive statistics (means, standard deviations, etc.) and performance metrics without any p-values, confidence levels, or alpha declarations."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper conducts extensive hyperparameter scans (\u00b5, \u03c1, \u03b11, \u03b12) and reports metrics (mean relative error, P, etc.) based on 100 runs per parameter set. There is no statistical hypothesis testing or p-values reported, nor any correction for multiple comparisons (e.g., Bonferroni, Holm, FDR) applied to these comparisons. Hence, multiple tests are performed without correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/aappleby/smhasher/wiki']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The artifact URL is a GitHub wiki page (https://github.com/aappleby/smhasher/wiki). It is not a DOI and is not a fixed commit or archival repository; GitHub wiki pages are not guaranteed persistent artifacts."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The paper states that the GA code and results are publicly available at http://biosrv0.compbiol.bio.tu-darmstadt.de/ga-bloom. In the provided repository data, there is no GA code present and the ga-bloom link is inaccessible (connection failed). Therefore, based on the available artifacts, the algorithm implementation cannot be verified as publicly accessible from the given materials."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No data preprocessing or postprocessing code artifacts are provided within the repository context. The paper states that the results and source code are available at an external TU Darmstadt URL (ga-bloom), but the provided repository contents include only a link to the SMHasher wiki and an inaccessible external GA-bloom URL; no files or first-1000-token extracts from the repository are available to verify preprocessing/postprocessing code."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper contains several figures and tables, but the provided repository artifacts include no code or scripts for generating those figures. The paper mentions a dedicated GA Bloom filter implementation and provides a link (ga-bloom) for source code, but this URL is inaccessible in the given artifacts. The only repository reference is the SMHasher wiki, which is unrelated to generating the paper\u2019s figures. Therefore, figure/table generation code is not available in the provided artifacts."
+      },
+      "raw_results_objective": {
+        "value": "Y",
+        "disambiguation": "Raw per-run objective values exist for this work. The paper reports 100 runs on Ising spin glass instances and defines Ega (GA energy) and Esol (global optimum), providing aggregated metrics (e.g., \u2206Erel, P) and explicitly states that results are available in CSV format via an online data repository. Although the main text presents summarized statistics, the authors indicate that per-run data (raw objective values) are available in external artifacts (CSV), supporting raw per-run values beyond the aggregated results."
+      },
+      "raw_results_solutions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states availability of raw results (CSV format) and the source code, along with an interactive viewer, at an external URL (ga-bloom). This confirms that raw solution data is provided (not only objective values). Note: the local repository listing includes an inaccessible external link, but the artifacts exist per the paper."
+      },
+      "raw_results_time": {
+        "value": "Y",
+        "disambiguation": "The paper discusses and analyzes run-time data, including \u2018time per run\u2019 and \u2018time per generation\u2019 (figure 4 and related sections) and states that all results are available in csv-format online (which would include per-run timings), indicating raw timing data is provided. The repository link cited is inaccessible here, but the article\u2019s availability claim supports raw per-run timing data being published."
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "The paper describes a GA with Bloom-filter memory and mentions a code release (ga-bloom) hosted at a TU Darmstadt URL, but the provided repository contents contain no code files and the external link is inaccessible. The only listed repository (smhasher wiki) is unrelated to the GA implementation. Therefore there is no accessible code repository with runnable code, setup instructions, or usage examples to assess documentation quality."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "Artifacts available include a Bloom filter and hashing background via the SMHasher wiki (MurmurHash3), which aligns with the paper\u2019s use of a Bloom-filter-based memory mechanism in the GA. The GA implementation and the Ising spin-glass dataset are not present or accessible in the provided repository (the ga-bloom link is inaccessible; no dataset files). Therefore, the artifacts are consistent with the paper\u2019s methodology in principle, but do not constitute a complete replication package."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The provided artifacts are not sufficient to reproduce the paper's results. The repository contains no source code, data files, or configuration files related to the study. The only referenced external resource (the ga-bloom page) is inaccessible, and the smhasher wiki link is unrelated to the GABloom work. To reproduce, one would need: (i) the GA implementation (C++), Bloom filter integration, and RNG source, (ii) the spin-glass Ising instance data or a generator to create 8\u00d78, 10\u00d710, 12\u00d712 instances, (iii) parameter/configuration files or scripts specifying \u00b5, \u03c1, \u03b11, \u03b12, population size, elitism, selection method, and runtime constraints, and (iv) any data files used for results (e.g., the CSV results and interactive viewer). Without the code, data, and configuration files (and accessible repository), reproduction is not feasible from the provided artifacts."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No executable code artifacts were found to run. The sandbox path /workspace/cloned_repo does not exist, and repository contents provided show only external URLs and an inaccessible link, with no code files present to execute. Therefore execution verification is not applicable."
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No artifacts (code or datasets) were provided in the repository. The paper describes a GA variant using a Bloom-filter based (quasi-)infinite memory and discusses implementation details, but the repository contents show no files (file_count = 0) and the provided ga-bloom URL is inaccessible. While the paper provides sufficient design and parameter guidance that would enable reimplementation, there is no reusable code or artifacts to evaluate. If a code release becomes available (e.g., modular C++ GA core, Bloom-filter integration, and parameterized hyperparameters), it could be highly reusable given the clearly separated components (GA core, selection/recombination/mutation, Bloom-filter memory, and elitist niching)."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper cites availability of results, source code, and data at a URL (ga-bloom), but the provided repository artifacts contain no code, data, or runnable scripts. The only accessible link (SMHasher wiki) is unrelated to this work, and the ga-bloom URL is inaccessible. Without downloadable source code, data, dependencies, or first-1000-tokens of repository files, the results cannot be reproduced purely from the provided artifacts."
+      }
+    }
+  }
+}

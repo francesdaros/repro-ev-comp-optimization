@@ -1,0 +1,170 @@
+{
+  "An improved merge search algorithm for the constrained pit problem in open-pit mining": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "RMIT University, Monash University"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'An improved merge search algorithm for the constrained pit problem in open-pit mining' was not found in the list of Best Paper Award winners or nominees for GECCO 2019. The nomination list includes papers in tracks such as GA, GP, EMO, EML, RWA, CS/GECH, DETA/SBSE/Theory, and ENUM, but the specific paper in question does not appear among them."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'An improved merge search algorithm for the constrained pit problem in open-pit mining' was not found in the list of Best Paper Award winners or nominations for GECCO 2019."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly includes pseudocode for the proposed algorithm, 'ImprovedMerge'. It is located in Section 3.4, titled 'Pseudocode', where it is presented as 'Algorithm 1: ImprovedMerge' with a structured block showing input, loops, and function calls."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper addresses the Constrained Pit (CPIT) problem, which is a combinatorial optimization problem involving binary decision variables. Section 2.2 ('Problem description') provides a clear natural language description of the problem: it explains that the orebody is divided into blocks, the goal is to maximize net present value (NPV), and it lists the specific constraints (each block mined at most once, precedence constraints, and resource limits). This qualifies as a natural language description of the problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides a mathematical formulation of the Constrained Pit (CPIT) problem in Section 2.3. It defines the sets (B, T, R, P), parameters (p_bt, q_br, R_rt), and binary decision variables (x_bt). It then presents the formal optimization model, including the objective function (Equation 1) to maximize net present value and the constraints (Equations 2-5) for precedence, monotonicity, resource limits, and integrality."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "Section 4.3 (Experiments) explicitly states: 'The experiments were run on an Intel\u00ae CoreTM i5-2320 processor (3.0GHz) with 24GB RAM running Linux.' This documents the CPU, RAM, and operating system used for the experiments."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper applies a meta-heuristic optimization algorithm (ImprovedMerge) to solve specific benchmark problem instances (minelib datasets). It does not involve machine learning model training. While hyperparameters (npop, ni, nm) were tuned, the paper states they were chosen to approximate the computational budget of a previous algorithm and tested on candidates, without documenting a separate training dataset or explicit train/test split for the experimental results. The experiments are conducted directly on the testing/benchmark instances."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper evaluates the algorithm on the minelib dataset, which serves as the testing instances. While the paper mentions that some parameter values (like ni) were chosen after 'testing several different candidates', it does not explicitly document a separate 'training' or 'tuning' dataset distinct from the final benchmark instances. However, in the context of algorithmic optimization papers (unlike ML), 'testing instances' refers to the benchmark instances used for final evaluation against baselines (minelib published results and previous work). The question asks if a separate testing dataset is documented. Here, the 'minelib' instances (newman1, zuck_small, etc.) are the test benchmarks. The comparison is against published results on these same instances. There is no 'training' phase where the algorithm is fitted to a specific subset and then tested on a disjoint subset in the supervised learning sense. Instead, the algorithm is a general heuristic. The 'testing' consists of running it on the standard benchmark suite. Thus, there is a documented set of instances used for testing/evaluation. The prompt asks if a separate testing (or validation) dataset is documented. In optimization, the 'test set' is the benchmark suite. Since the paper explicitly lists the instances used for experiments and compares results against external benchmarks (minelib website), this constitutes a documented testing dataset. Note: 'N' would apply if no experiments were run or if the same instances were used for both parameter tuning and final evaluation without disclosure, but here the parameter tuning is described generally, and the final evaluation is on the standard benchmarks. The key is whether the *instances used for final evaluation* are documented. They are. Is there a *separate* training set? No. But the schema value 'Y' is 'Separate testing (or validation) dataset is documented'. In many contexts, 'separate' implies distinct from training. If no training set exists (as in heuristics), the testing set is just the test set. The value 'N' is 'No separate testing (or validation) dataset (or not clearly documented)'. Since the paper uses standard benchmarks for testing and compares against external baselines, it clearly documents the testing instances. The lack of a 'training' set doesn't mean there is no 'testing' set. The 'separate' might be a distractor for ML papers. For optimization, the 'test instances' are the benchmarks. I will classify as Y because the testing instances are explicitly documented and distinct from the algorithm development/description, and used for final validation against baselines."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper describes a new algorithm (ImprovedMerge) and provides detailed parameters and experimental results, but it does not provide any links to code repositories (e.g., GitHub, GitLab) or supplementary files containing the implementation. While the paper cites the 'minelib' website as a data source, it does not release the specific code or artifacts for the proposed algorithm."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares its proposed algorithm, 'ImprovedMerge', against two baselines: 1) The 'ParallelMerge' algorithm from previous work [12], and 2) The published results from the minelib website [9]. Table 2 provides a detailed comparison of objective values and runtime for these methods across multiple dataset instances."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper describes an algorithm with specific hyperparameters (population size 'npop', set of moves 'ni', and number of merges 'nm'). In Section 4.2 'Parameters', the authors state that values for 'ni' and 'nm' were determined through testing and comparison with a previous algorithm to match computational budgets (e.g., 'a value of 2000 was chosen after testing several different candidates'). This indicates that automated hyperparameter tuning (searching for optimal values via performance evaluation) was performed, but no specific automated tuning tool (such as irace, SMAC, or Optuna) is mentioned or used."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper specifies the values used for the main hyperparameters (npop=1000, ni=2000, nm=20) in Section 4.2. However, it does not document the ranges or sets of values searched during the tuning process. For 'ni', it states a value was chosen 'after testing several different candidates' without listing those candidates or the search space. For 'npop' and 'nm', the values were chosen to 'approximate the computational budget' of previous work, implying a fixed selection based on heuristics rather than a documented search over a range. Therefore, while tuning was performed (implied by 'testing several different candidates'), the specific ranges are not specified."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper documents that hyperparameters (population size n_pop, number of moves n_i, and number of merges n_m) were tuned. Specifically, Section 4.2 states that n_i was chosen 'after testing several different candidates' and other parameters were adjusted to approximate the computational budget of a previous algorithm. However, the paper does not specify the exact number of configurations tested, the range of values explored, or the specific time/computational budget used for this tuning process."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the final hyperparameter values in Section 4.2 ('Parameters'). It states that for ImprovedMerge, the population size (n_pop) was set to 1000, the set of moves size (n_i) was set to 2000, and the number of merges (n_m) was set to 20. The text explains how these values were chosen (e.g., 'a value for n_pop of 1000 was chosen', 'a value of 2000 was chosen after testing several different candidates', 'ImprovedMerge was able to perform 20 merge operations'). Although a formal parameter tuning study (like a grid search table) is not provided, the specific numeric values used in the main experiments are clearly listed and justified."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes a stochastic meta-heuristic algorithm (ImprovedMerge) that involves random processes, such as the 'semi-guided random walk' for population generation and the selection of initial moves. Section 4.2 ('Parameters') details the tuning of parameters such as population size ($n_{pop}$) and move set size ($n_i$), stating that values were chosen after testing or to approximate a computational budget. However, the paper does not report the specific random seed(s) used for the algorithm's execution or the parameter tuning process. While it reports mean and standard deviation from 20 runs, it does not specify the seeds to ensure exact reproducibility."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results (Table 2) from 20 runs per instance for stochastic algorithms (ImprovedMerge and ParallelMerge). However, the text does not specify the random seeds used for these final runs or any range of seeds. It only states that 'Each algorithm was run 20 times on each instance' without providing the specific seed values."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.3 (Experiments) that 'Each algorithm was run 20 times on each instance'. Additionally, Table 2 reports standard deviations, which implies multiple runs."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states in Section 4.2 (Parameters) that the values for the main parameters (npop, ni, nm) were chosen manually. Specifically, it mentions that 'a value for npop of 1000 was chosen' based on computational considerations relative to a previous algorithm, and 'a value of 2000 was chosen after testing several different candidates' for ni, and nm was set to 20 to be faster than the previous work. There is no mention of automated tuning tools or systematic search algorithms; the choices were based on informal testing and comparison with prior work."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines and uses standard optimization metrics in its experimental results (Table 2 and Section 4.3). Specifically, it reports the 'objective value' (defined in Section 2.3 as the Net Present Value, NPV, to be maximized), the 'standard deviation' (explicitly mentioned in Section 4.3 as being recorded for the best produced solution), and 'time' (explicitly mentioned in Section 4.3 as the average time taken to beat the baseline or complete a run). While it relies on standard statistical definitions for standard deviation, the specific objective function is clearly defined by the mathematical formulation provided."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics. Table 2 provides the 'mean objective value' and 'standard deviation' for both the ParallelMerge and ImprovedMerge algorithms across 20 runs for each dataset instance. Additionally, Table 3 summarizes the problem reduction metrics (variables covered, percentage) derived from the experiments."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics in Table 2. The table includes columns for 'time' and 'std. dev.' (standard deviation) for both the ParallelMerge and ImprovedMerge algorithms, explicitly stated in the caption as 'mean time (seconds) to beat minelib or complete a run, and the standard deviation'."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper performs experiments comparing the proposed algorithm (ImprovedMerge) against a previous algorithm (ParallelMerge) and baseline results (minelib). While it reports mean objective values and standard deviations in Table 2, and mentions that the new method beat the old one by 'over one standard deviation,' it does not report any formal statistical significance tests (such as t-tests, Wilcoxon signed-rank, Mann-Whitney U, or ANOVA) or p-values to validate the statistical significance of the performance differences."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper presents a deterministic optimization algorithm (merge search) for combinatorial problems. The experimental section compares the algorithms based on objective function values (NPV) and computation times. While standard deviations are reported to indicate the variance of the best solution found over multiple runs (due to the stochastic nature of the local search), no statistical hypothesis tests (such as t-tests, ANOVA, or Mann-Whitney U) are performed to compare the performance of the different methods. Consequently, no significance level (alpha) or p-values are reported."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper presents an optimization algorithm (ImprovedMerge) for the Constrained Pit Problem. The evaluation involves running the algorithm on benchmark instances and reporting descriptive statistics (mean objective value, standard deviation, and time). There are no hypothesis tests, p-values, or statistical significance tests performed to compare the algorithms or validate differences in results. Therefore, no multiple testing correction is applicable."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "Repository URLs found but not accessible: [{'url': 'https://dl.acm.org/doi/10.1145/3321707.3321812', 'error': 'Not accessible'}, {'url': 'http://mansci-web.uai.cl/minelib/', 'error': 'Timeout'}]"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

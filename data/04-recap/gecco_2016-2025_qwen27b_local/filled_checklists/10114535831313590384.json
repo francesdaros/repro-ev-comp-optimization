@@ -1,0 +1,170 @@
+{
+  "On the Impact of Basic Mutation Operators and Populations within Evolutionary Algorithms for the Dynamic Weighted Traveling Salesperson Problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "RWTH Aachen University, The University of Adelaide"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'On the Impact of Basic Mutation Operators and Populations within Evolutionary Algorithms for the Dynamic Weighted Traveling Salesperson Problem' was not found in the list of GECCO 2023 Best Paper Nominations provided. The list includes papers from tracks such as GA, Theory, RW, CS, GA, GEC, ACO-SI, ECOM, SBS, ENUM, GP, ENUM, RW, ACO-SI, EML, ECOM, NE, EML, GP, CMAP, EML, EMO, and EMO, but does not contain the specified title or authors."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'On the Impact of Basic Mutation Operators and Populations within Evolutionary Algorithms for the Dynamic Weighted Traveling Salesperson Problem' was not found in the list of GECCO 2023 Best Paper Awards provided. The winning papers are listed under tracks such as CS, ECOM, EML, EMO, GECH + Theory, ENUM, GA, GP, NE + SBSE, RWA, and ACO-SI, but the title in question does not appear in any of them."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains a formal algorithm block labeled 'Algorithm 1: (\u00b5 + 1)-EA' on Page 4, which presents the pseudocode for the evolutionary algorithm used in the study."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper treats the Dynamic Weighted Traveling Salesperson Problem, which is a combinatorial optimization problem. In Section 2 ('THE DYNAMIC NODE-WEIGHTED TRAVELING SALESPERSON PROBLEM'), there is a clear natural language description of the problem: it defines the input as a set of cities, a weight function, and a distance function, and states the goal to 'find a permutation \u03c0 of V that minimizes the node weighted traveling cost'. It further describes the dynamic aspect where the set of items to be collected changes over time, altering node weights."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical formulation of the Node Weighted Traveling Salesperson Problem (W-TSP) in Section 2. It defines the objective function C(\u03c0) which calculates the node-weighted traveling cost, including the summation of distances multiplied by cumulative weights (Equation 1). It also defines the weight function w(i) and the dynamic weight function wt(i) using mathematical notation involving sums and variables for items and bitstrings."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents the hardware and software environment in Section 6 (Experimental Comparison of Baseline Evolutionary Algorithms). It states: 'All experiments were conducted in the statistical programming language R [29] with critical components written in C++. The package batchtools [18] was used to manage parallel jobs on a HPC cluster with Intel X86-64 Haswell CPUs.' This provides specific CPU architecture details and software stack."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper studies the performance of evolutionary algorithms on a specific optimization problem (Dynamic Weighted Traveling Salesperson Problem). It does not involve machine learning models that require a separate training set. The experimental setup uses benchmark instances (eil101, a280) to generate dynamic packing plans, and the algorithms are evaluated based on their ability to re-optimize tours under these dynamic conditions. There is no mention of a training phase, tuning dataset, or split between training and testing data in the machine learning sense."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper investigates evolutionary algorithms on a dynamic optimization problem (Dynamic W-TSP). It uses standard benchmark instances (eil101 and a280 from the TTP-benchmark set) for all experiments. There is no mention of a training/tuning dataset separate from a testing dataset. The experimental setup involves running algorithms on these benchmarks under various dynamic conditions and comparing performance against a computed offline baseline for the same instances. This is a standard benchmarking approach in evolutionary computation for combinatorial optimization, not a machine learning setup with train/test splits."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper provides links to code and data repositories in footnote 3 of Section 6 (Page 6): 'For reproducibility we provide the implementations and experimental scripts of our algorithms in the R package TTP4. x' with the URL https://github.com/jakobbossek/GECCO2023-Dynamic-WTSP. Footnote 4 also provides a link to the TTP package: https://github.com/jakobbossek/TTP."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents baseline methods for comparison. Section 6, titled 'EXPERIMENTAL COMPARISON OF BASELINE EVOLUTIONARY ALGORITHMS', describes the use of the (1+1)-EA and (20+1)-EA (with various mutation operators: inversion, swap, jump) as the baseline algorithms under investigation. Furthermore, an offline baseline is established by running a (20+1)-EA with inversion mutation for 1,000,000 evaluations to determine a reference tour length (denoted as \u03c0*) against which the relative performance of the dynamic algorithms is measured. Table 1 and Figure 3 present the results comparing these different algorithm configurations."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper investigates the performance of specific baseline evolutionary algorithms ((1+1)-EA and (20+1)-EA) with fixed configurations (specific mutation operators and population size \u0001=20). The parameters of the dynamic setup (magnitude of change c, frequency \u0003, and bounds [L, U]) are varied systematically to study their impact, but there is no mention of using automated tools (such as irace, SMAC, or Optuna) or any automated search strategy to tune the algorithm's hyperparameters. The experimental design is a manual grid search over problem-specific parameters rather than hyperparameter optimization of the algorithm itself."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper investigates the performance of evolutionary algorithms by varying specific parameters such as population size (\u00b5), mutation operators, dynamic change frequency (\u03c4), and magnitude of change (c). While the paper explicitly lists the discrete values tested for some parameters (e.g., \u03c4 \u2208 {100, 1000, ..., 750000}, c \u2208 {2, 5, 10}), it does not document the search ranges or tuning process for the internal algorithmic parameters of the evolutionary algorithms themselves (such as mutation probabilities or specific stopping criteria beyond the fixed number of evaluations per epoch). The values for \u03c4 and c are presented as a grid of test cases rather than a documented optimization/tuning search space with defined min/max bounds for finding an optimal configuration. Furthermore, the mutation operators are categorical choices, not numerical ranges. Since the core focus is a comparative study of fixed operator variants and problem settings rather than hyperparameter optimization where search boundaries are defined, the specific 'ranges searched' for tuning purposes are not specified."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper is a theoretical and empirical study comparing specific variants of evolutionary algorithms (based on fixed mutation operators and population sizes) rather than an automated hyperparameter optimization study. The authors explicitly state in Section 1 that they 'restrict ourselves to simple variants of evolutionary algorithms that allow us to study systematically the impact of important operators and components'. They use fixed values for population size (\u00b5=1 or \u00b5=20) and fixed mutation operators (inversion, exchange, jump) without describing a process of tuning these parameters via a search budget (e.g., number of configurations evaluated or time spent on tuning). Instead, they define specific experimental setups with fixed budgets for the runs themselves (e.g., \u03c4 evaluations between changes), but no separate tuning phase or budget for hyperparameter selection is documented."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper conducts a systematic experimental comparison of different evolutionary algorithm configurations (specifically (1+1)-EA vs (20+1)-EA) and mutation operators (inversion, exchange, jump) across various dynamic parameters (tau, c, L, U). While it reports results for these specific settings and identifies which configurations perform best under certain conditions (e.g., (1+1)-EA with inversion is best for high frequency changes, (20+1)-EA with jump is best for low frequency), it does not present a single set of 'final tuned hyperparameters' or an 'optimal configuration' table. Instead, it provides a comparative analysis showing that the best operator/algorithm depends on the specific problem instance and dynamic setup parameters. The paper does not claim to have found one global best setting that is then used as the final tuned parameter set for the conclusion; rather, it maps the performance landscape."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results for evolutionary algorithms, which implies a stochastic process, but it does not specify the random seed used for the experiments or the tuning/generation of the dynamic benchmark sequences. It only mentions that code is available in a repository for reproducibility, but no specific seed value is listed in the text."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes extensive experimental runs involving 30 independent runs for each configuration to evaluate the performance of evolutionary algorithms. However, the text does not specify the random seeds used for these final experimental runs. While a code repository link is provided for reproducibility, the specific seed values or list of seeds are not reported in the paper itself."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 6 (Experimental Comparison of Baseline Evolutionary Algorithms) that 'in total 30 different packing plan sequences are generated' for each parameter combination. Additionally, in Section 6.1, it mentions reporting statistics for 'the final population of 30 runs'."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper does not mention any automated parameter tuning tools (such as SMAC, irace, or Bayesian optimization). The parameters for the dynamic setting (magnitude of change c, frequency \u03c4, and interval [L, U]) and algorithm settings (population size \u00b5=20, mutation operators) are explicitly chosen by the authors based on specific experimental design requirements to test hypotheses about dynamic changes and population effects. For instance, the text states 'we investigate our algorithms for various settings of c' and lists specific values tested (e.g., c \u2208 {2, 5, 10}), indicating a manual selection of parameters for the benchmark setup."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the primary evaluation metric, 'relative performance,' in Section 6. The formula provided is: perf(\u03c0) = (C(\u03c0)/C(\u03c0*) - 1) * 100, where C(\u03c0) is the tour cost of the algorithm's solution and C(\u03c0*) is the baseline tour cost. The paper also defines the underlying objective function, the node weighted traveling cost C(\u03c0), in Equation (1) in Section 2."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in Table 1, which lists the mean and standard deviation of the relative performance values for all algorithms and settings across 30 runs. Additionally, statistical significance is tested using Wilcoxon-Mann-Whitney tests."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper conducts extensive experiments on evolutionary algorithms for the Dynamic Weighted Traveling Salesperson Problem. The results are reported in terms of relative performance (deviation from a baseline in percent), fitness values (tour lengths), and statistical significance (Wilcoxon-Mann-Whitney tests). While Figure 4 plots incumbent values against 'Time (epoch)' where the x-axis represents the number of fitness evaluations or epochs (e.g., 10,000 to 750,000), this is a count of computational steps/iterations rather than wall-clock time. The paper does not report execution time in physical units such as seconds, minutes, or hours, nor does it compare computational costs in terms of runtime duration."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 6.1 that 'Pairwise Wilcoxon-Mann-Whitney tests (with Bonferroni p-value adjustment to account for multiple-testing issues) confirm significant superiority...'. Additionally, Table 1 includes a 'stat' column which reports the results of these statistical tests at a significance level of alpha = 0.05, comparing the performance of different evolutionary algorithm variants."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the significance level used for statistical testing. In the caption of Table 1, it states: 'results of Wilcoxon-Mann-Whitney tests at a significance level of \u03b1 = 0.05'. Additionally, in Section 6.1, the text confirms that 'The observations are statistically significant at a significance level of \u03b1 = 0.05.'"
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper performs multiple pairwise comparisons between six different algorithm variants (inversions, swaps, jumps for both (1+1)-EA and (20+1)-EA) across various instances and parameters. In Section 6.1, the authors explicitly state: 'Pairwise Wilcoxon-Mann-Whitney tests (with Bonferroni p-value adjustment to account for multiple-testing issues) confirm significant superiority...'. This indicates that a multiple testing correction (Bonferroni) was applied."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/jakobbossek/TTP']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL (https://github.com/jakobbossek/TTP) points to the root of a GitHub repository, likely the default branch. It is not a specific commit hash or a DOI, which means the content is mutable and not guaranteed to be persistent or archival in the strict sense required for long-term citation."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 6 that 'For reproducibility we provide the implementations and experimental scripts of our algorithms in the R package TTP' and provides the URL https://github.com/jakobbossek/TTP. The accessible repository contains the code for the (mu+1)-EA (see `R/runWTSPSolverR.R` and `src/interface.cpp`), including the specific mutation operators (inversion, exchange/swap, jump) and the dynamic setting wrapper (`R/runWTSPSolverInDynamicSetting.R`) described in the paper. Although the specific GECCO2023 repo link is inaccessible, the primary repository linked in the text contains the algorithm implementation."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "The paper describes experiments on the Dynamic Weighted Traveling Salesperson Problem (W-TSP) using synthetic benchmarks and standard TTP benchmark instances (eil101, a280). The provided code repository contains the implementation of the evolutionary algorithms (EA) and the dynamic setup logic (packing plan generation/application), but does not contain code for data preprocessing or postprocessing. The input data consists of static instance files which are loaded directly, and the output is the optimization trajectory/result, which is analyzed via statistical tests described in the text but not via a specific postprocessing script in the repo. Since this is an optimization study on mathematical problems rather than a data-driven empirical study on raw datasets, 'data preprocessing' in the traditional sense (cleaning, normalizing raw data) is not applicable or present."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper contains figures (Figure 1-4) and Table 1 presenting experimental results and statistical analyses. The paper explicitly states that code is available at `https://github.com/jakobbossek/GECCO2023-Dynamic-WTSP` for the specific study, and also provides the `TTP` package at `https://github.com/jakobbossek/TTP`. However, the specific repository `GECCO2023-Dynamic-WTSP` was marked as inaccessible during the check. The accessible `TTP` repository contains the core algorithm implementations (R/C++) for the evolutionary algorithms and the dynamic setup described in the paper, as well as general plotting utilities (`plotTrajectories`). However, it does not contain the specific scripts or notebooks required to reproduce the exact figures (such as the specific boxplots in Fig 3 or the tour visualizations in Fig 2) or the statistical tests for Table 1, which are typically located in the dedicated study repository. Since the specific analysis/visualization code for the paper's results is not in the accessible repository and the dedicated repository is inaccessible, the verdict is N."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper provides aggregated statistical results (mean and standard deviation of relative performance) in Table 1 and distribution plots (boxplots) in Figure 3. While a repository is provided containing the code to generate the experiments, the repository itself does not contain the raw data files (e.g., CSV or RDS files with per-run objective values) for the specific experiments reported in the paper. The 'packings' and 'instances' directories mentioned in the '.Rbuildignore' are not present in the provided repository snapshot. Therefore, only aggregated results are available."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper provides only objective function values (relative performance percentages) in Table 1 and visualizations of tour structures in Figures 2, 3, and 4. The repository contains the code to reproduce the experiments (algorithms and instance loaders), but does not contain raw solution files (e.g., specific permutation sequences/tours for each instance run) or a database of decision variable values. The code is capable of generating these tours, but the artifacts themselves are not provided as data files."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper reports only aggregated results (mean and standard deviation of relative performance) in Table 1 and box plots in Figure 3. The provided repository contains the code to run the algorithms (R package TTP) but does not include the raw per-run timing or result data files generated from the experiments described in the paper. The repository is primarily the implementation code, not an archive of experimental results."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The repository contains code for the algorithms described in the paper (TTP R package), but the README is minimal (just a title and 'Under construction'). While the DESCRIPTION file lists dependencies and the code has roxygen documentation, there are no clear setup instructions or usage examples in the README to guide a user on how to install the package (which requires compiling C++ code) or run the specific experiments from the paper. The test.R file provides some usage examples but is not part of the official documentation. Therefore, the documentation is lacking sufficient guidance to easily run the code."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "The repository provided (https://github.com/jakobbossek/TTP) corresponds to the R package 'TTP' mentioned in the paper's footnote 4 ('TTP: https://github.com/jakobbossek/TTP'). The code contains the specific algorithms and functionalities described in the paper: 1. **Algorithms**: The R file `runWTSPSolver.R` and `runWTSPSolverR.R` implement the (1+1)-EA and (\u03bc+1)-EA with parameters for population size (`mu`), mutation operators (`swap`, `inversion`, `jump`), and survival strategies (`parent` vs `classic`), matching the methodology in Section 3. 2. **Dynamic Setup**: The function `runWTSPSolverInDynamicSetting` in `R/runWTSPSolverInDynamicSetting.R` implements the dynamic environment wrapper described in Section 4, handling frequency `tau`, initial evaluations, and loading packing sequences. 3. **Objectives**: The `objectives.R` and C++ backend implement the Weighted TSP (W-TSP) fitness function defined in Equation (1). 4. **Instances**: The `loadProblem` function reads TTP instance files, and the test scripts reference `eil101` and `a280` instances, which are the datasets used in the paper. Although the second URL for the specific GECCO 2023 experiment scripts is inaccessible, the core library and algorithms described in the paper are fully present and consistent in the accessible repository."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The paper cites a specific repository for the experimental code (https://github.com/jakobbossek/GECCO2023-Dynamic-WTSP), which is listed as inaccessible. The available repository (https://github.com/jakobbossek/TTP) is a general library for TTP/WTSP problems. While it contains the core solvers and dynamic setting wrappers (`runWTSPSolverInDynamicSetting`), it lacks the specific experimental scripts required to reproduce the paper's results. Specifically, the code in the accessible repo uses `precalculatePackings` which generates random packings, whereas the paper describes a specific dynamic setup involving random walks on the number of items with parameters `L`, `U`, and `c`. The logic to generate these specific packing sequences (as described in Section 4 and visualized in Figure 1) and the batch execution scripts to run the 30 independent runs across all parameter combinations (Table 1) are not present in the accessible repository."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "The repository (jakobbossek/TTP, an R package) contains executable R + C++ (Rcpp) code implementing the W-TSP solver (runWTSPSolver, runWTSPSolverR, runWTSPSolverInDynamicSetting, wtsp, etc.) used in the paper. I attempted to run it. Problems found: (1) No data files are provided in the cloned repository \u2014 the test.R script references 'packings/BenchmarkTTP_n500_p0.5/...' and 'instances/eil101-ttp/eil101_n500_uncorr_01.ttp', but neither the 'instances/' nor 'packings/' directories exist in the repo (they are excluded via .Rbuildignore and were not committed). (2) The package depends on several R packages that are not installed in the sandbox (BBmisc, ecr, re, dplyr, ggplot2, reshape2, salesperson, devtools/testthat). I was able to install Rcpp/checkmate/BBmisc, but the critical dependency 'ecr' (from jakobbossek's GitHub, required for mutation operators mutSwap/mutInversion/mutJump) and 're', 'salesperson' are not installed. (3) The package requires compiling the C++ Rcpp code via install/load_all, which needs all LinkingTo/Imports dependencies in place; with ecr/re missing and no instance data, the code cannot be loaded or executed. (4) The dedicated code repo cited for this specific paper (https://github.com/jakobbossek/GECCO2023-Dynamic-WTSP) is listed as inaccessible. Given the missing required dependencies (ecr, re) that cannot easily be installed and the absence of any problem instance/packing data files, the code cannot be successfully executed to verify functionality."
+      },
+      "reusable": {
+        "value": "N",
+        "disambiguation": "The paper references two repositories. The primary one specific to the paper's experiments (`GECCO2023-Dynamic-WTSP`) is inaccessible. The secondary repository (`jakobbossek/TTP`) is accessible but is a general-purpose library for the Traveling Thief Problem (TTP) and Node-Weighted TSP, not specifically tailored to the dynamic setup described in this 2023 paper. While the `TTP` package is well-structured, documented (roxygen2), modular (C++ backend, R frontend), and reusable for general TSP/TTP problems, it lacks the specific dynamic change framework (dynamic packing plan generation, `runWTSPSolverInDynamicSetting` is present but may be from a previous version or generic, and the specific benchmark generation code described in Section 4 of the paper is not clearly the focus of this specific repo snapshot which seems to pre-date or be broader than the specific 2023 dynamic study). The specific scripts and data to reproduce the exact experiments in the paper are not provided in the accessible repository. Therefore, while the code is high quality, its reusability for this specific paper's dynamic W-TSP context is limited to the underlying solver, requiring significant effort to adapt for the dynamic aspect described."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper references a specific repository for the code and data related to this study (https://github.com/jakobbossek/GECCO2023-Dynamic-WTSP), but this repository is inaccessible (404/Not Found). While the authors provide a link to the 'TTP' package (https://github.com/jakobbossek/TTP), which contains the general solver code, it does not contain the specific experimental scripts, the dynamic packing generation logic described in Section 4 (which differs from the simple random packing in the TTP package), or the specific benchmark instances/packings used in the GECCO 2023 experiments (e.g., the 30 specific packing plan sequences generated for the experiments). Without the specific setup scripts and data generation code for the dynamic scenarios, the results cannot be reproduced."
+      }
+    }
+  }
+}

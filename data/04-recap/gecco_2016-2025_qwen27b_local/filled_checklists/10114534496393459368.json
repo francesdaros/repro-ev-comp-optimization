@@ -1,0 +1,170 @@
+{
+  "An efficient implementation of iterative partial transcription for the traveling salesman problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "University of Kalyani, Colorado State University, University of S\u00e3o Paulo"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'An efficient implementation of iterative partial transcription for the traveling salesman problem' was not found in the list of Best Paper Nominations for GECCO 2021 provided on the official website. The nominations include papers from tracks such as ECOM, CS, EML, RWA, GP, ENUM, NE, GA, GEC, ACO-SI, Theory, EMO, and EMO, but none match the title or topic of the given paper."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'An efficient implementation of iterative partial transcription for the traveling salesman problem' was not found in the GECCO 2021 Best Paper Awards list. The best papers listed are for tracks ACO-SI + ENUM + THEORY, CS, ECOM, EML + GECH + NE, EMO, GA, GP, and RWA, and none of them match the title of the submitted paper."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly includes 'Algorithm 1: Extended Edge Table-based IPT' on Page 7, which lists the step-by-step procedure for the proposed implementation."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the Traveling Salesman Problem (TSP), a classic combinatorial optimization problem. In the Introduction (Section 1), the authors provide a clear natural language description of the problem: 'A feasible solution in TSP is a permutation of all vertices, i.e., a Hamiltonian cycle in G... The objective of TSP is to find the optimal permutation x* in X such that f(x*) is minimum.'"
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly presents a mathematical formulation of the Traveling Salesman Problem (TSP) in Section 1. It defines the problem using a weighted complete graph G = (V, E) and provides Equation (1) for the objective function f(x), which calculates the total cost of a tour (Hamiltonian cycle) as the sum of edge weights. It also formally defines the search space X and the optimization goal to find the permutation x* that minimizes f(x)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the hardware and software environment in Section 5 (Experimental Results). It states: 'All the implementations are done in Matlab 2014b on an Intel Core i5 2.3 GHz machine (4 MB cache) with MacOS Big Sur.' This includes the specific CPU (Intel Core i5 2.3 GHz), cache size (4 MB), operating system (MacOS Big Sur), and software platform (Matlab 2014b)."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "The paper proposes an efficient implementation of a recombination operator (crossover) for the Traveling Salesman Problem and compares its execution time and equivalence to the original operator. There is no machine learning model training involved, nor is there a separate 'training' dataset used to tune the algorithm. The experiments consist of running the algorithm on random and benchmark TSP instances to measure performance metrics (time and solution quality)."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper proposes a specific implementation of a recombination operator (Iterative Partial Transcription) for the Traveling Salesman Problem. The experiments are conducted to compare the runtime and output equivalence of the new algorithm against the original implementation. The data used consists of randomly generated TSP instances and standard benchmark instances from TSPLIB. In these experiments, the 'input' to the operator is a pair of random tours (which are then locally optimized), and the 'test' is the resulting offspring and execution time. There is no machine learning model, nor is there a separation of data into training/tuning sets and a separate held-out testing set. The benchmark instances serve as the test cases for the algorithm's performance, but there is no distinct 'training dataset' from which a separate 'testing dataset' is carved out or held out. The term 'testing' in this context refers to running the algorithm on specific instances, not validating a model against unseen data after a training phase."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper describes an algorithm implementation ('All the implementations are done in Matlab 2014b') and presents experimental results, implying code artifacts exist. However, the text does not contain any links to GitHub, GitLab, Zenodo, or supplementary material repositories where this code can be accessed."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly compares the proposed efficient implementation of Iterative Partial Transcription (EET-based IPT) against the 'original iterative implementation of IPT' (referred to as 'Iterative IPT'). This original implementation serves as the baseline method. The comparison is detailed in Section 5 ('Experimental Results') and Table 2, which reports the cost of offspring and execution time for both the 'Iterative IPT' (baseline) and 'EET-based' (proposed) methods on various random and benchmark TSP instances."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on comparing the efficiency and correctness of two specific implementations of the Iterative Partial Transcription (IPT) recombination operator for the Traveling Salesman Problem. The experiments involve running these deterministic algorithms on fixed benchmark and random instances using fixed settings (e.g., nf=100, 2-opt local search). There is no mention of hyperparameter tuning, automated search tools (like Optuna, SMAC, iRACE), or manual tuning of algorithm parameters to optimize performance; the goal is algorithmic efficiency and equivalence, not parameter optimization."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper describes an algorithmic improvement for a specific crossover operator (Iterative Partial Transcription) and compares its runtime and solution quality against the original implementation. It does not present a full evolutionary algorithm or heuristic requiring hyperparameter tuning (such as population size, mutation rate, etc.). The only parameter mentioned, 'nf' (maximum number of iterations for the merging step), is fixed to a constant value of 100 without a search or tuning process being described. Therefore, no hyperparameter tuning was performed."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper describes the implementation of a specific recombination operator (Iterative Partial Transcription, IPT) for the Traveling Salesman Problem. It does not present a complete metaheuristic algorithm (like a full Genetic Algorithm or LKH configuration) requiring hyperparameter tuning. The experimental section compares the runtime and correctness of two specific implementations of the crossover operator. While a parameter `nf` (maximum iterations for a step) is mentioned with a fixed value of 100, the paper explicitly states that in practice, the steps were only executed once, and no search over different values or configurations was performed to optimize performance or results. Therefore, no hyperparameter tuning budget is applicable."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper proposes an efficient implementation of the Iterative Partial Transcription (IPT) crossover operator. While the algorithm includes a parameter 'nf' (maximum number of merging iterations), which is set to 100 in the experiments (Section 5), the paper does not present a hyperparameter tuning process (e.g., grid search, random search) to find an 'optimal' or 'best' configuration. The value of nf is reported as a fixed setting used in the experiments, but the context is the validation of the algorithm's correctness and efficiency rather than tuning it for peak performance on a specific benchmark. Therefore, there is no list of 'final tuned parameters' resulting from a tuning study."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on proposing and comparing two deterministic algorithmic implementations (original IPT vs. EET-based IPT) of a crossover operator. The experiments involve running these specific algorithms on fixed inputs to measure time complexity and verify that the outputs are equivalent. There is no hyperparameter tuning process described (such as optimizing genetic algorithm parameters, population size, or mutation rates); therefore, no random seed for tuning is applicable or reported."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results (Section 5) involving random TSP instances and benchmark instances, where random tours were generated and improved. However, the experimental methodology does not specify the random seeds used to generate these tours or initialize the algorithms. The paper mentions generating 'random pairs of tours' but does not list the specific seed values or ranges used for reproducibility."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper specifies the number of experimental repetitions in Section 5. For the random TSP instances, it states: 'For each instance, we generated ten pairs of random tours... We then computed the average time required for ten recombination events.' For the benchmark TSP instances in Section 5.2, it states: 'For each data set, we generated five pairs of random tours... In Table 2, we have reported the results for these five recombinations for each instance.' Table 2 explicitly lists 5 trials per instance."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper states that the parameter 'nf' (maximum number of merging iterations) was set to 100: 'The value of nf is taken as 100.' This value was chosen manually as a constant for the algorithm implementation, and the authors note that in practice, the steps involving this parameter were executed only once, suggesting it was a fixed upper bound set by the researchers rather than tuned via an automated search process. No mention is made of using grid search, random search, or other automated tuning methods for this or other parameters."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the primary metric used to evaluate solution quality, which is the tour cost. In Section 1 (Introduction), Equation (1) explicitly defines the objective function f(x) as the sum of edge weights for a given permutation x. Additionally, the paper uses 'execution time' (measured in seconds) to evaluate algorithm efficiency, which is a standard metric clearly reported in Table 2 and Figure 3 with sufficient context (average time and standard deviation)."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in Section 5 (Experimental Results). Specifically, Table 2 includes a column for 'Mean time \u00b1 s.d. (sec.)' for both the Iterative IPT and EET-based IPT algorithms across the benchmark instances. Additionally, the text in Section 5.1 mentions that the 'average time' was computed for the random instances."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics in Section 5.2. Table 2 lists the 'Required time (sec.)' for individual trials and explicitly provides the 'Mean time \u00b1 s.d. (sec.)' for both the Iterative IPT and EET-based IPT algorithms across several benchmark TSP instances. Additionally, Figure 3 compares the execution times for random instances."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper compares the performance (execution time and solution cost) of the original IPT algorithm and the proposed EET-based IPT algorithm on multiple random and benchmark TSP instances. While the results in Table 2 include 'Mean time \u00b1 s.d.' (standard deviation), which describes the variability of the data, the paper does not report any statistical significance tests (such as t-tests, Wilcoxon signed-rank tests, or Mann-Whitney U tests) or p-values to statistically validate the difference between the two methods. The conclusions are drawn based on the observed values and theoretical complexity proofs."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper does not use inferential statistical tests (such as t-tests, ANOVA, or Wilcoxon rank-sum tests) to determine significance. While it reports standard deviations in Table 2 to describe the variability of execution times, it does not perform hypothesis testing to compare the means of the two algorithms statistically. Therefore, no significance level (alpha) is reported or required."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "This paper presents an algorithmic improvement for the Traveling Salesman Problem (comparing execution time and solution quality of two IPT implementations). It does not perform statistical hypothesis testing (such as t-tests or ANOVA) to determine the significance of differences between groups. While it compares results on multiple instances, it reports descriptive statistics (mean, standard deviation) and deterministic equivalence rather than conducting inferential statistics that would require multiple testing corrections."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

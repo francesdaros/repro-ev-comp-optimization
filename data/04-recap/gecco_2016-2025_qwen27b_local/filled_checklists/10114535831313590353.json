@@ -1,0 +1,170 @@
+{
+  "Finding Near-Optimal Weight Independent Sets at Scale": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Heidelberg University, Karlsruhe Institute of Technology, Hamilton College"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Finding Near-Optimal Weight Independent Sets at Scale' was not found in the list of GECCO 2023 Best Paper Nominations provided."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Finding Near-Optimal Weight Independent Sets at Scale' was not found in the list of GECCO 2023 Best Paper Awards. The awarded papers across all tracks (CS, ECOM, EML, EMO, GECH + Theory, ENUM, GA, GP, NE + SBSE, RWA, ACO-SI) do not include this title."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains two explicit pseudocode blocks formatted as algorithm environments. Algorithm 1 on page 4 outlines the 'High Level Structure of m2wis', and Algorithm 2 on page 6 details the 'High Level Structure of Evolve(G, P)'. These listings use procedural syntax (input, procedure, while, if, return) characteristic of pseudocode."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the Maximum Weight Independent Set (MWIS) problem, which is a combinatorial optimization problem. In the 'Introduction' and 'Preliminaries' sections, the authors provide a clear natural language description of the problem. For example, they state: 'For a weighted graph G = (V, E, \u03c9) with non-negative vertex weights given by a function \u03c9: V \u2192 R\u22650, the maximum weight independent set (MWIS) problem is to find an independent set I with maximum weight \u03c9(I) = \u2211 v\u2208I \u03c9(v).' They also define independent sets and related concepts in plain language."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the Maximum Weight Independent Set (MWIS) problem using mathematical notation. It specifies the graph structure G=(V, E), the weight function w: V -> R>=0, and the objective function as maximizing w(I) = sum_{v in I} w(v). Additionally, the paper provides formal mathematical definitions for constraints (independent set property) and detailed formulations for various reduction rules (e.g., Reduction 1: 'If w(v) >= w(N(v)) then v is in some MWIS...'), which constitute a mathematical formulation of the optimization problem and its sub-problems."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the hardware and operating system used for the experiments in Section 5 (Experimental Evaluation). It states: 'We used a machine equipped with a AMD EPYC 7702P (64 cores) processor and 1 TB RAM running Ubuntu 20.04.1.'"
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "The paper presents a memetic algorithm (m2wis) for solving the Maximum Weight Independent Set (MWIS) problem. This is a combinatorial optimization task, not a machine learning classification or regression task. The algorithm is configured via parameter tuning (e.g., population size, selection strategies) but does not undergo a 'training' phase on labeled data instances in the traditional sense. The experiments evaluate the algorithm's performance on a set of graph instances by comparing solution quality and runtime against other solvers. There is no distinction between a 'training set' and a 'testing set' of graphs for learning model weights; the algorithm is applied directly to the test instances."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper describes an experimental evaluation where the proposed algorithm (m2wis) is tested against state-of-the-art algorithms on a set of 207 benchmark instances (from sources like SNAP, OSM, SuiteSparse, etc.). In optimization research, particularly for NP-hard problems like Maximum Weight Independent Set, it is standard practice to use these external or specific benchmark datasets as the 'test' set. There is no separate 'training' or 'tuning' dataset mentioned; parameter tuning is done via analysis of reduction orderings and general heuristics, but the primary experimental validation is conducted on the full set of benchmark instances to compare solution quality and runtime against competitors. Thus, a distinct testing dataset (the benchmarks) is used and documented."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper states in the Conclusion section (Section 6): 'We will release the code of our work in https://github.com/KarlsruheMIS.' This indicates that the code artifacts are provided via a link to a GitHub repository."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares its proposed algorithm (m2wis) against several baseline methods in Section 5 (Experimental Evaluation). Specifically, Table 2 presents results comparing m2wis against 'branch reduce' (Lamm et al.), 'HILS' (Nogueira et al.), 'HtWIS' (Gu et al.), and 'struction' (Gellner et al.). The text also details a comparison against 'METAMIS' (Dong et al.) in Section 5.2.1. These baselines are named, described in the Related Work section, and their performance is quantitatively compared in the results tables."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper describes the manual selection of hyperparameters in the 'Parameter Configuration' section (Page 8). The authors state they performed experiments to 'figure out the optimal choice' and set specific values (e.g., population size 250, mutation rate 10%, separator pool 10) based on these observations or by following settings from previous work (Lamm et al. [29]). No automated hyperparameter tuning tools (such as irace, SMAC, or Optuna) are mentioned or used."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper describes hyperparameter tuning experiments (e.g., testing different vertex selection strategies and amounts of vertices added in the HeuristicReduce routine) but does not explicitly document the search ranges or discrete options tested for these parameters. Specific values chosen for the final configuration are stated (e.g., population size 250, mutation rate 10%), but the ranges searched during the tuning process are not provided."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper describes performing parameter experiments to determine optimal settings (e.g., 'We performed different experiments to figure out the optimal choice for our parameters', comparing vertex selection strategies in Table 1, and testing reduction orderings). However, it does not explicitly document the computational budget for this tuning process (e.g., the total number of configurations evaluated, the specific time limits used during the tuning phase, or the total number of runs performed to select these parameters). It only specifies the final parameters used (population size 250, etc.) and the time limit for the final evaluation runs (10 hours)."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the final tuned hyperparameter values in Section 5 (Experimental Evaluation) under the subsection 'Parameter Configuration'. It lists specific values: population size |P| = 250, partition and separator pool size = 10, mutation rate = 10%, local search iterations limited to 15,000, and number of blocks for multi-way combine operations bounded by 64. It also specifies that one vertex is added per round in the HeuristicReduce routine."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper reports that hyperparameter tuning was performed (e.g., 'We performed different experiments to figure out the optimal choice for our parameters' and determining optimal settings for population size, mutation rate, etc.). It also states that 'We generally run each configuration with four different seeds... and report the mean results.' However, it does not explicitly list the specific random seed values used during the tuning experiments or the final evaluation runs."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper states in Section 5 (Experimental Evaluation) that 'We generally run each configuration with four different seeds... and report the mean results.' However, it does not specify which random seeds were used for these runs. While the paper mentions that code will be released, the specific seed values are not listed in the text or methodology provided."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper specifies in the 'Methodology' section of the Experimental Evaluation (Page 8) that 'We generally run each configuration with four different seeds... and report the mean results.'"
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper states in Section 5.2 (under Parameter Configuration) that parameters were set based on preliminary experiments and prior literature. Specifically, the authors 'concluded that only adding one vertex per round in general results in the best solution quality' from their own experiments, and they explicitly state: 'Similar to Lamm et al. [29], we set the population size |P| to 250, the size of the partition and separator pool to 10 and the mutation rate to 10%.' There is no mention of using automated tuning tools like irace, SMAC, or Bayesian optimization."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the primary metric of interest, solution quality, as the weight of the independent set, denoted by \u0007(\\I) = \\sum_{v \\in \\I} \\omega(v), in the Preliminaries section (Section 2) and Introduction. The evaluation section (Section 5.2) reports results based on this 'solution weight' and 'time'. While 'time' is a standard metric, the specific objective function (weight) is explicitly defined mathematically."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in the Methodology section that they 'report the mean results' for the configurations tested with four different seeds. Furthermore, Table 2 presents 'Average solution weight' and 'time', and the summary row in Table 2 lists 'mean time' for the algorithms. Table 1 also reports 'mean time'. These are clear examples of aggregated statistics."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports runtime measurements in seconds. Specifically, Table 1 lists the 'mean time' for different vertex selection strategies, and Table 2 provides the time 't (in seconds)' required to compute solutions for various graph instances and algorithms. Additionally, the text mentions a time limit of ten hours (36,000 seconds) used for experiments."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper performs extensive experimental comparisons between the proposed algorithm (m2wis) and state-of-the-art algorithms (HtWIS, struction, HILS, etc.) across 207 instances. The results are presented in tables showing solution quality (weight) and runtime. While the authors report the number of 'best' solutions found by each algorithm (e.g., '205 out of 207 instances'), they do not apply any statistical hypothesis tests (such as t-tests, Wilcoxon signed-rank tests, or Mann-Whitney U tests) to assess the statistical significance of the differences in performance. The evaluation relies on direct comparison of means or best values without statistical validation of variance or significance."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper presents an algorithmic contribution (a memetic algorithm) and evaluates it based on optimization metrics such as solution weight (quality) and running time. The experimental section compares the number of instances solved optimally or with best quality and reports mean/geometric mean times. It does not employ statistical hypothesis testing (e.g., t-tests, Wilcoxon signed-rank tests) to compare algorithms, nor does it specify a significance level (alpha) or p-values."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper describes an optimization algorithm (memetic algorithm for Maximum Weight Independent Set) and evaluates its performance on benchmark datasets. The experimental results are presented as solution weights (objective function values) and running times, typically reporting the mean over a few runs or the best result. There are no statistical hypothesis tests (e.g., t-tests, Mann-Whitney U tests) performed to determine the significance of the differences between algorithms. Therefore, there is no multiple testing scenario requiring correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/KarlsruheMIS']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL 'https://github.com/KarlsruheMIS' is a link to a GitHub organization or repository main page, not a specific commit, DOI, or archival snapshot. GitHub main branch links are mutable and not considered persistent for academic archiving."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The paper proposes a new algorithm named m2wis. The conclusion states that the code will be released at 'https://github.com/KarlsruheMIS'. However, the provided repository analysis indicates that the repository is empty (0 files found). Therefore, the algorithm code is not publicly available in the provided repository."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "The repository https://github.com/KarlsruheMIS is listed in the paper, but no files were found or analyzed in the provided context (file_count is 0). Furthermore, the data used (graphs from SNAP, OSM, etc.) is standard benchmark data that typically does not require complex preprocessing code within a solver repository, as preprocessing is usually handled by the input format or external tools. Without access to the actual code files to verify if input parsing/preprocessing scripts are included, and given the nature of the artifact being a solver algorithm rather than a data processing pipeline, this is classified as NA (No artifacts provided/needed in the context of the check)."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper contains multiple tables (Table 1, Table 2) and figures (Figure 1, Figure 2) generated from experimental data. The authors state in the conclusion that they will release the code at 'https://github.com/KarlsruheMIS'. However, the provided repository metadata indicates that the file count is 0 and the files object is empty, meaning no code artifacts are currently available in the specified repository to generate these figures or tables."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper presents experimental results in Table 2, which lists the solution weights (objective function values) for a representative sample of instances. However, these are aggregated results (averages over 4 runs as stated in the methodology: 'report the mean results'). The paper states that 'Detailed per-instance results are in [20]' (the arXiv preprint) and notes that the code will be released at 'https://github.com/KarlsruheMIS'. However, the provided repository content is empty ('file_count': 0), and no raw data files or per-run logs are available in the provided artifacts to verify individual objective values for each seed."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper provides tables (Table 1 and Table 2) containing the objective values (solution weights) and runtime for various instances, along with the number of best solutions found. However, the actual raw solution data (the specific vertex sets forming the independent sets) are not included in the paper text or the repository (which is empty). Therefore, only objective values are provided."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper provides detailed experimental results in Table 2, which lists the runtime (time t) and solution weight (w) for individual instances for each algorithm. However, the methodology section states that 'each configuration [is run] with four different seeds... and report the mean results.' The reported values are therefore aggregated averages (or geometric means as noted in the summary), not the raw per-run data for each of the four seeds. Additionally, the repository link provided is a placeholder ('We will release the code...') and contains no files, so no separate raw timing logs are available."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The paper provides a repository URL (https://github.com/KarlsruheMIS) and explicitly states that the code will be released there. However, the provided repository file list is empty (file_count: 0), meaning no source code, README, or documentation files are present in the analyzed repository snapshot. While the code is intended to be available, the lack of any files precludes verifying documentation quality, setup instructions, or dependencies. Since the repository exists but contains no content to assess, and strictly lacks the necessary files to run the code or provide documentation, it is classified as lacking sufficient documentation in the context of this artifact analysis. Note: If the repository was confirmed to be empty or nonexistent despite the URL, 'NA' might be considered, but given the explicit URL and intent to release, 'N' is the most accurate reflection of the current state of missing documentation/code files."
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "The paper mentions a code release at https://github.com/KarlsruheMIS, but the provided repository contents indicate that 0 files were accessible or parsed. Therefore, no artifacts could be verified against the paper's methodology, algorithms, or datasets."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The paper states that the code will be released at 'https://github.com/KarlsruheMIS', but the repository is currently inaccessible or does not contain the necessary files (file_count: 0). Therefore, the artifacts are not available for reproduction."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "The paper's code artifact URL is https://github.com/KarlsruheMIS (a GitHub organization, not a repository). The provided repository contents show file_count=0 and empty files, meaning no code was actually accessible. The sandbox did not contain a cloned repo at /workspace/cloned_repo (directory did not exist). I attempted to clone the organization's presumed repositories (KarlsruheMIS/KarlsruheMIS, m2wis, M2WIS, m2wis-repo, memetic-mwis) but all failed with 'fatal: could not read Username for https://github.com' (i.e., the org/repo does not exist or is not publicly accessible). The paper says the code 'will be released' in that GitHub org, but no concrete repository or executable code is provided in the artifact. With no source files available, no entry point, and no buildable/runnable code, the artifact cannot be executed."
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "Although the paper mentions the code repository URL (https://github.com/KarlsruheMIS) in the conclusion, no files or code artifacts were provided for analysis in the repository contents section. Therefore, the reusability of the artifacts cannot be assessed."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper describes an empirical study involving the implementation of a new algorithm (m2wis) and comparisons with state-of-the-art solvers. The authors state in the conclusion: 'We will release the code of our work in https://github.com/KarlsruheMIS.' However, the provided repository link (https://github.com/KarlsruheMIS) is an organization page, not a specific repository containing the source code for the m2wis algorithm. Furthermore, the 'Repository contents' provided in the prompt indicate that no files were found or accessible in the specified URL structure, resulting in 0 files. Without the specific source code for the proposed algorithm, the configurations, and the experimental setup, the results cannot be independently reproduced. While the data sets are mentioned (snap, osm, etc.), the lack of the core implementation code makes reproduction impossible from the provided artifacts."
+      }
+    }
+  }
+}

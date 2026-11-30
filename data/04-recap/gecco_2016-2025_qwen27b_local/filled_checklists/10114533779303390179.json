@@ -1,0 +1,170 @@
+{
+  "Multi-layer local optima networks for the analysis of advanced local search-based algorithms": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Federal University of Technology Paran\u00e1 (UTFPR), Aalborg University"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Multi-layer local optima networks for the analysis of advanced local search-based algorithms' was not found in the provided list of best paper nominations for GECCO 2020. I searched all tracks (ACO-SI, CS, ECOM, EML, EMO, ENUM, GA, GECH, GP, RWA, SBSE, THEORY) and the specific title and authors do not match any of the nominated papers."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Multi-layer local optima networks for the analysis of advanced local search-based algorithms' was not found in the GECCO 2020 Best Paper Awards list."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains a specific pseudocode block labeled 'Algorithm 1' in Section 3.2. This algorithm, titled 'Algorithm based on Best-improvement - HC for constructing the Basins of attraction', uses standard pseudocode formatting (Input, Output, numbered steps with repeat/until and if/then logic) to describe the process of finding local optima."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the NK-landscape model, which is a combinatorial optimization problem. Section 2.2 ('NK-landscape Models') provides a clear natural language description of the problem, defining it as having 'N refers to the number of (binary) variables... and K to the strength of interaction', and explaining that 'By increasing the value of K from 0 to N \u22121, the landscapes can be tuned from smooth to rugged.' This constitutes a natural language description of the combinatorial optimization problem being analyzed."
+      },
+      "cop_mathematical_formulation": {
+        "value": "N",
+        "disambiguation": "The paper treats the NK-landscape model, which is a framework for combinatorial optimization, and uses local search heuristics on binary strings. However, it does not provide a standard mathematical formulation of a specific combinatorial optimization problem (i.e., an explicit set of decision variables, an objective function equation to be minimized/maximized, and constraints defining the feasible region). Instead, it provides mathematical definitions for the construction of the Local Optima Network (LON) and Multi-layer LON (MLLON), such as transition probabilities between basins of attraction and definitions of neighborhood operators (bit-flip, swap). The focus is on analyzing the structure of the fitness landscape via graph theory metrics rather than formulating the underlying optimization problem itself."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper includes a section titled 'Experiments and Results' (Section 4) describing the experimental setup, parameters (N=18, K values), and implementation tools (Py3Plex, NetworkX in Python). However, the paper does not specify the hardware (CPU, RAM, GPU) or the operating system used to run these experiments."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "The paper does not involve a machine learning model that requires training on a dataset. Instead, it proposes a structural analysis method (Multi-layer Local Optima Networks) for combinatorial optimization problems (NK-landscapes). The 'experiments' consist of generating problem instances (defined by parameters N and K), constructing the graph networks via exhaustive enumeration or specific algorithms (Hill Climbing), and calculating static graph metrics (like node count, edge count, clustering coefficients). There is no phase of learning parameters from a 'training' set to predict outcomes on a 'testing' set, nor is there a separate tuning dataset. The data is generated and analyzed in a single experimental setup without a train/test split."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not use a separate testing or validation dataset. The experiments involve generating and analyzing Local Optima Networks (LONs) for synthetic NK-landscape instances. The data used for constructing the networks and extracting metrics (descriptive, global, local) is the full set of enumerated solutions for the given problem parameters (N=18, varying K). There is no machine learning component requiring a split into training and test sets, nor is there a distinct external benchmark held out for evaluation separate from the instances analyzed in the results."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments using the NK-landscape model and Python libraries (Py3Plex, NetworkX) but does not provide any links to code repositories (e.g., GitHub, GitLab) or supplementary data files. The methodology is sufficiently detailed to be reproducible (parameters N=18, K values, specific operators, and algorithm descriptions are provided), but no artifacts are directly shared via links."
+      },
+      "baselines_documented": {
+        "value": "NA",
+        "disambiguation": "The paper proposes a new analytical model (Multi-layer Local Optima Networks) for fitness landscape analysis. The experiments involve generating instances of NK-landscapes and extracting structural metrics (degree distribution, clustering coefficient, path length, etc.) for three network types: bit-flip LON, swap LON, and the proposed multi-layer LON. The results are presented as descriptive statistics of these networks to characterize the landscape structure. There is no performance evaluation of search algorithms, and the 'multi-layer' network is not compared against 'baseline' optimization algorithms in terms of fitness or convergence. The comparison is between different structural configurations of the landscape model itself, not a comparison of competing solution methods against baselines."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on the theoretical proposal and analysis of Multi-layer Local Optima Networks (MLLONs) for fitness landscape analysis. The experiments use the NK-landscape model where parameters N and K are systematically varied (fixed values) to generate instances, rather than optimized for algorithm performance. The search algorithm used (Hill Climbing) is a standard local search heuristic without tunable hyperparameters mentioned in the context of optimization. No automated hyperparameter tuning tools (such as SMAC, Optuna, etc.) or automated search methods are employed; the study is about analyzing the structure of the landscape, not tuning an optimization algorithm's parameters."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper investigates the performance of local search heuristics (Bit-flip and Swap) on NK-landscape models to analyze their properties via Local Optima Networks. While it is a theoretical/analysis paper, the experimental setup in Section 4 specifies the parameters used for the NK landscapes (N=18, K in {2, 4, ..., 16}). However, the paper does not describe hyperparameter tuning for a metaheuristic algorithm (e.g., population size, mutation rate for an EA, or specific parameters for a VNS implementation) as the goal is to analyze the landscape structure of the underlying local search moves, not to optimize the parameters of a complex metaheuristic. The 'tuning' aspect is limited to varying the problem difficulty (K) to observe effects, which is an experimental design choice rather than hyperparameter optimization with search ranges. Since no metaheuristic hyperparameters were tuned or specified with ranges for optimization purposes, and the focus is on fixed local search operators, this falls under N (or potentially NA if strictly no algorithm tuning is considered). Given the context of 'advanced local search-based algorithms' in the title, one might expect tuning, but the method uses standard Hill Climbing (Algorithm 1) without tunable parameters (other than the neighborhood operator type, which is fixed per layer). Therefore, no hyperparameter tuning with ranges is documented."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper does not involve hyperparameter tuning for a learning algorithm or search heuristic. It proposes a theoretical framework (Multi-layer Local Optima Networks) and applies a fixed, deterministic local search algorithm (Best-improvement Hill Climbing) to enumerate local optima on NK-landscapes. The parameters used (N=18, K values) are problem instance parameters for generating the test landscapes, not algorithmic hyperparameters that were tuned or searched over. Therefore, no tuning budget is applicable."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform hyperparameter tuning for a machine learning model or optimization algorithm. Instead, it analyzes the structural properties of Local Optima Networks (LONs) generated by fixed local search heuristics (Best-improvement Hill Climbing) on NK-landscapes. The parameters mentioned (N=18, K in {2..16}) are problem instance parameters used to generate the test landscapes, not tunable hyperparameters of a model being optimized. The probability parameters for the multi-layer network (P_co, etc.) are fixed by definition in the experiments (e.g., set to 1 for mirrors) rather than tuned to maximize performance. Therefore, no hyperparameter tuning was performed."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper does not describe a hyperparameter tuning process for an optimization algorithm. It proposes a theoretical model (Multi-layer Local Optima Networks) and analyzes pre-generated instances of NK-landscapes using fixed parameters (N=18, K ranging from 2 to 16) and deterministic local search heuristics (Best-improvement Hill Climbing) to construct the networks. There are no learning models or stochastic search algorithms with tunable hyperparameters that were optimized in the reported experiments, hence no tuning seed is applicable."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments involving the generation of NK-landscape instances and the construction of Local Optima Networks. However, the methodology section and the paper at large do not specify the random seeds used to generate the 'uniformly distributed sub-functions' or any other stochastic components of the NK-landscape instances. While the results are presented, the specific seeds required to reproduce the exact instances are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "N",
+        "disambiguation": "Experiments were conducted using the NK-landscape model with specific parameters (N=18, K ranging from 2 to 16) to generate and analyze Local Optima Networks (LONs). The paper reports results in tables (e.g., Table 2 and Table 3) and figures, indicating that experiments were run. However, the methodology section does not specify the number of independent runs, repetitions, or trials for each parameter setting. The results appear to be deterministic or single-run exhaustive enumerations for the defined instances, but no explicit repetition count is provided."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states that parameters were set based on design choices and computational constraints rather than an automated tuning process. Specifically, the NK-landscape parameters (N=18, K ranging from 2 to 16) were chosen because 'This combination of parameters allows computing optimal solutions by exhaustively enumerating the solution space using reasonable computational resources.' Additionally, the probability parameter for operator switching in the multi-layer model was manually set to a specific value: 'edges inter-connecting two layers whose basins have the same local optima have weight values set as ... Pm_co = 1.' This assumption was made to 'impose no difficulty to jump from one layer to another' for the sake of the experiment, and P,co was implicitly set to 0. No automated tools like grid search, Bayesian optimization, or irace were mentioned for determining these settings."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines and describes the metrics used in Section 3.3 ('Exploring MLLONs by means of graph theory metrics') and within the results sections (4.1-4.3). It categorizes them into descriptive statistics (e.g., number of nodes $n_v$, number of edges $n_e$, assortativity $k_{nn}$, fitness-fitness correlation $f_{nn}$), local metrics (e.g., cumulative degree distribution, correlations between strength/basin size/fitness), and global metrics (e.g., average weighted clustering coefficient $wcc$, shortest path length $l$, strength $st$, disparity $y_2$, out-degree $z_{out}$, and the novel metric $l_{GO}$). The text provides clear descriptions and mathematical context for how these are calculated or interpreted in the context of the Multi-layer LONs."
+      },
+      "aggregated_statistics": {
+        "value": "N",
+        "disambiguation": "The paper reports deterministic results from exhaustive enumeration of NK-landscape instances (N=18). The tables (Table 2 and Table 3) list specific metric values (e.g., number of nodes, edges, clustering coefficients, path lengths) for each value of K (ruggedness parameter). Since the landscapes are fully enumerated, these are exact structural properties of the specific instances, not statistical aggregates (like mean/standard deviation) across multiple stochastic runs. Although Table 3's caption mentions 'averaged for one landscape', the values shown are specific calculations for the single instance generated for that K value, without any indication of variance or multiple independent trials."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper presents experiments where Local Optima Networks (LONs) and Multi-layer LONs are constructed and analyzed for various parameters (N=18, K=2 to 16). However, the reported statistics are topological and fitness-related metrics (number of nodes/edges, clustering coefficients, path lengths, strength, disparity) rather than runtime measurements. There are no reported execution times, computational costs in seconds/minutes, or wall-clock timings for the experiments."
+      },
+      "statistical_test_used": {
+        "value": "NA",
+        "disambiguation": "The paper presents a fitness landscape analysis (FLA) and a new model (Multi-layer LON) based on deterministic enumeration of NK landscapes. The 'experiments' involve calculating graph metrics (such as number of nodes, edges, clustering coefficients, shortest paths) for specific instances and comparing these structural properties across different neighborhood operators (bit-flip, swap, multi-layer). There are no stochastic search algorithm comparisons (e.g., comparing the success rate or convergence speed of two different heuristic algorithms), and consequently, no statistical tests (t-tests, Wilcoxon, etc.) or p-values are reported to validate significance of performance differences."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper presents a theoretical model (Multi-layer Local Optima Networks) and uses experimental data to illustrate properties of fitness landscapes. The results are reported as descriptive statistics (mean values, correlations, network metrics) for specific problem instances (NK-landscapes). The analysis involves enumerating solutions and calculating metrics on the resulting networks. There are no statistical hypothesis tests (e.g., t-tests, Wilcoxon signed-rank tests) performed to compare algorithm performance or determine statistical significance of differences. Consequently, no significance level (alpha) is reported."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper presents a theoretical framework (Multi-layer Local Optima Networks) and applies it to analyze deterministic combinatorial instances (NK-landscapes). The results are presented as descriptive statistics and network metrics (e.g., node counts, clustering coefficients, shortest path lengths) in tables and figures. There are no hypothesis tests, p-values, or statistical comparisons between groups reported in the paper; the analysis is based on exact enumeration and structural properties of the networks rather than inferential statistics requiring multiple testing corrections."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

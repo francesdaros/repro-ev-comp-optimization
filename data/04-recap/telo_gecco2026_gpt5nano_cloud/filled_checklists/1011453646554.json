@@ -1,0 +1,122 @@
+{
+  "Generating Cheap Representative Functions for Expensive Automotive Crashworthiness Optimization": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Mixed",
+        "notes": "Affiliations found on page 1: BMW Group (industry); LIACS, Leiden University (academic); divis intelligent solutions GmbH (industry); University of Applied Sciences Munich (academic). Authors and affiliations: Fu Xing Long (BMW Group); Bas van Stein (LIACS/Leiden University); Moritz Frenzel (BMW Group); Peter Krause (divis intelligent solutions GmbH); Markus Gitterle (University of Applied Sciences Munich); Thomas B\u00e4ck (LIACS/Leiden University)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The GECCO 2024 Best Paper Nominations page lists nominees by track; a search of the page shows no paper titled \"Generating Cheap Representative Functions for Expensive Automotive Crashworthiness Optimization\" among the nominations."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in the GECCO 2024 Best Paper Awards list. The provided page enumerates winning papers across tracks (CS + L4EC Tracks, ECOM, EML, EMO, ENUM + SI Tracks, GA + THEORY, GECH + NE, GP, RWA) and the title \u201cGenerating Cheap Representative Functions for Expensive Automotive Crashworthiness Optimization\u201d does not appear among them."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "No pseudocode blocks or algorithmic listings are present in the paper. The work describes its methodology and pipeline at a high level in prose (with references to CMA-ES and Bayesian Optimization as algorithms) and includes equations and figures, but no explicit pseudocode or algorithmic code blocks."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides a natural-language description of the optimization problem: automotive crashworthiness optimization as a black-box optimization task with design variables (vehicle component thicknesses), a set of objectives (mass, peak force, intrusion, energy absorption, rotation), and the use of finite element simulations to evaluate designs. This description appears in the Introduction and Methodology sections, outlining the problem context, objectives, decision variables, and the real-world setting (expensive FE evaluations) used to motivate the study."
+      },
+      "cop_mathematical_formulation": {
+        "value": "NA",
+        "disambiguation": "The paper analyzes continuous, single-objective optimization problems (crashworthiness design variables) and uses exploratory landscape analysis to identify representative functions; there is no explicit combinatorial optimization problem formulation with discrete variables or combinatorial constraints. It does include a formal continuous objective structure and a rescaling equation (Equation 1), but these do not constitute a combinatorial optimization formulation."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes experimental setup and software (LS-DYNA, HyperStudy, CMA-ES, BO, ELA features) and problem instances, but it does not disclose hardware specifications (CPU/GPU, RAM), operating system, or machine/cluster details used to run the experiments."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "No explicit separate training (or tuning) dataset is documented. The paper uses a single DoE (e.g., 400 Sobol samples) to compute ELA features and build models (e.g., GP for BO) and performs hyperparameter tuning for CMA-ES and BO via grid search on the same data and problem instances (BBOB functions), with no reported hold-out or separate tuning dataset."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "No explicit separate testing (or validation) dataset is described. The study analyzes 20 automotive crash problem instances and 24 BBOB functions, using bootstrapping for ELA features and evaluating algorithm configurations directly on these problem sets without a train/validation/test split."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper includes a Reproducibility Statement stating that experimental data (ELA features, subset of features, etc.) are available at a Zenodo repository: https://doi.org/10.5281/zenodo.10397153. This provides supplementary materials/data artifacts for replication."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents baseline optimization methods CMA-ES and Bayesian Optimization (BO) and uses them as comparators in the experiments. They provide explicit hyperparameter configurations (Table 3) and compare algorithm performance on BBOB functions and on representative functions derived from automotive crashworthiness problems, with references to the BBOB benchmark as a baseline context. Baselines are clearly named, described, and used for comparison."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper performs automated hyperparameter search (exhaustive grid search over CMA-ES and BO configurations; 972 configurations evaluated) but does not mention using a named hyperparameter tuning tool (e.g., SMAC, irace, Optuna). SMAC is cited only as future work."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents hyperparameter search spaces used for the optimization experiments. For CMA-ES, the tuning parameters and their discrete options are: lambda (\u03bb) \u2208 {10, 20}; mu (\u03bc) \u2208 {3, 5}; initial sigma (\u03c30) \u2208 {0.1, 0.3, 0.5}; C\u03c3 \u2208 {0.1, 0.5, 1.0}; Cc \u2208 {0.1, 0.5, 1.0}; C\u03bc \u2208 {0.1, 0.5, 1.0}; C1 \u2208 {0.1, 0.5, 1.0}. For Bayesian Optimization (BO), the tuning options are: DoE sample size \u2208 {50, 150, 250}; acquisition function \u2208 {EI, PI, UCB}. They also state that an exhaustive grid search over 972 configurations was used with budgets of 2,000 evaluations for CMA-ES and 300 for BO. This confirms that the tuning parameter search ranges are fully documented."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents hyperparameter tuning budgets: an exhaustive evaluation of 972 configurations, with a fixed evaluation budget per configuration of 2,000 evaluations for CMA-ES and 300 evaluations for BO. Additional details include the DoE size (e.g., 400 samples) and repetitions (30), but the key tuning budget information is clearly stated (per-configuration budgets and total configurations)."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper performs HPO by evaluating a grid of 972 configurations for CMA-ES and BO (Table 3 lists the hyperparameters and candidate values) and discusses top configurations, but it does not report a final fixed set of tuned hyperparameters to use in practice. The authors explicitly state that finding the best configuration is not the focus of the work."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper uses multiple random seeds for repeated runs and bootstrapping (e.g., 30 repetitions for CMA-ES/BO evaluations and bootstrapping of ELA features), but it does not report the actual seed values or provide a seed list in the text or supplementary materials. Therefore the tuning seed is not specified."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper states that 30 repetitions were performed with different random seeds to compute median performance, but it does not list the actual seed values or provide a seed list in the main text or supplementary materials. Therefore final-run seeds are not explicitly reported in the article (though reproducibility materials may exist in the cited Zenodo repository)."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper reports explicit repetition counts: ELA feature computation is repeated 20 times via bootstrapping and then averaged, and the optimization experiments (CMA-ES and BO on BBOB functions) use 30 repetitions (median performance over 30 seeds) for each configuration. These explicit repetition numbers satisfy the criterion for a 'Y' designation."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper uses an automated hyperparameter search: an exhaustive grid search over predefined CMA-ES and BO hyperparameters (Table 3) is performed, evaluating 972 configurations. This indicates automated tuning rather than manual per-instance adjustment (they also note that while HPO could improve results, it is not the focus)."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper uses and discusses several evaluation metrics: AUC (area under the optimization run curve) to assess convergence speed, Spearman\u2019s rank correlation for comparing configuration performance rankings, and normalized discounted cumulative gain (nDCG) to evaluate ranking quality. It also mentions a \u201cquality of optimization solution\u201d and uses standard crashworthiness objectives (mass, Fmax, Intrusion, energy absorption, rotation) as problem definitions. While explicit mathematical formulas are not provided for AUC or Spearman correlation in the text, these metrics are referenced and described at a high level, and nDCG is defined in context. Hence the metrics are defined/referenced in the paper."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for its results. Examples include: (1) median performance over 30 repetitions for each algorithm/configuration, (2) AUC (area under the optimization run curves) as an aggregated performance metric, (3) Spearman correlation and nDCG scores averaged across multiple BBOB functions, (4) mean ELA feature values computed via bootstrap repetitions to reduce sampling variability, and (5) mean values across subsets (e.g., mean ELA features across the first 20 BBOB instances or across crash problems). These constitute summary statistics rather than only raw runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper discusses experimental budgets (e.g., 2,000 evaluations for CMA-ES, 300 for BO, 400-sample DoE, etc.) and mentions that FE simulations are time-consuming, but it does not report aggregated timing statistics (no mean/median runtimes or timing in seconds/minutes/hours)."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports using the two-sample Kolmogorov-Smirnov (KS) test to compare distributions of ELA features between automotive crash problems and BBOB functions, including p-values (e.g., rejection of the null hypothesis at 95% confidence). This constitutes a statistical test used to validate results."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states a significance level for KS-tests: a 95% confidence level (p<0.05) when comparing distributions of ELA features between crash and BBOB functions."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper uses Kolmogorov\u2013Smirnov tests to compare distributions of 49 ELA features between crash problems and BBOB functions and reports feature-wise p-values with a 95% confidence level (i.e., p<0.05 for some features). There is no explicit mention of correcting for multiple comparisons (e.g., Bonferroni, Holm, or FDR). Therefore, the work does not apply a multiple testing correction.}"
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://doi.org/10.5281/zenodo.10397153', 'https://github.com/kerschke/flacco', 'https://github.com/Reiyan/pflacco', 'https://github.com/BIMK/Algorithm-Recommendation', 'https://github.com/fmfn/BayesianOptimization']"
+      },
+      "availability_persistent": {
+        "value": "Y",
+        "disambiguation": "A DOI URL to Zenodo (https://doi.org/10.5281/zenodo.10397153) provides a persistent archival record. The remaining repository links (GitHub repos) point to main branches without a specific commit (not archival or DOI), hence not individually persistent. Because a persistent artifact exists (the Zenodo DOI), the overall availability_persistent is Y."
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "The tiebreaking space of constructive heuristics for the permutation flowshop minimizing makespan": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Federal University of Rio Grande do Sul, National University of San Agustin de Arequipa"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'The tiebreaking space of constructive heuristics for the permutation flowshop minimizing makespan' was not found in the provided list of GECCO 2021 Best Paper Nominations. The list includes nominations for tracks such as ECOM, CS, EML, RWA, GP, EN, NE, GA, GECH, ACO-SI, EMO, Theory, and EM, but the specific title or authors associated with the flowshop makespan paper do not appear in any of the entries."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper titled 'The tiebreaking space of constructive heuristics for the permutation flowshop minimizing makespan' was not found in the list of Best Paper Awards for GECCO 2021. The listed awards are: 'Self-Adjusting Population Sizes...' (ACO-SI + ENUM + THEORY), 'Biodiversity in Evolved Voxel-based Soft Robots' (CS), 'Genetic Algorithm Niching...' (ECOM), 'Policy Gradient Assisted MAP-Elites' (EML + GECH + NE), 'Greedy Approximated Hypervolume Subset Selection...' (EMO), 'A Novel Surrogate-assisted Evolutionary Algorithm...' (GA), 'A Generalizability Measure for Program Synthesis...' (GP), and 'Evolutionary Minimization of Traffic Congestion' (RWA)."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly presents pseudocode in the form of 'Algorithm 1' (General outline of a construction procedure for the PFSSP) on page 3 and 'Algorithm 2' (A cyclic best-first search for all constructive solutions with ties during insertion) on page 4. These blocks use standard algorithmic notation (Input/Output, for loops, while loops, if/then, return) to describe the procedures."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly deals with the permutation flowshop scheduling problem (PFSSP) to minimize makespan, which is a combinatorial optimization problem. In the 'Introduction' section (Section 1), the authors provide a detailed natural language description of the problem setup: they explain that n jobs must be processed on m machines in a specific order without interruption, that each machine can process only one job at a time, and that in a permutation flowshop, all machines must process jobs in the same order. They further define the objective as finding the permutation \u03c0 that minimizes the makespan Cmax."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical formulation of the permutation flowshop scheduling problem. Specifically, Equation (1) defines the recurrence relation for completion times $C_{kj}$, which is fundamental to calculating the makespan. The objective is explicitly stated as minimizing $C_{max} = C_{nm}$. Additionally, the paper defines variables such as processing times $p_{ij}$ and permutation $\\pi$, and provides mathematical definitions for specific heuristics and tie-breaking rules (Equations 2, 3, 4, and 5)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the hardware and operating system in Section 4 (Computational Experiments). It states: 'All experiments have been run on a PC with an AMD Ryzen 9 3900X processor, 32 GB of RAM, running Ubuntu Linux 20.04.' It also mentions the implementation language (C++) and compiler (gcc 9.3.0)."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper focuses on deterministic constructive heuristics and search algorithms for the Permutation Flowshop Scheduling Problem (PFSP). There is no machine learning or data-driven model training involved. The 'experiments' consist of running algorithms on a set of 669 standard benchmark instances to evaluate solution quality (makespan) and computational time. There is no mention of a separate training set, tuning set, or parameter optimization phase distinct from the evaluation dataset."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper applies constructive heuristics to a combinatorial optimization problem (permutation flowshop), which does not involve a machine learning model with separate training and testing datasets. The experiments are conducted on a fixed set of 669 benchmark instances, and all instances are used in the main comparative experiments (specifically Experiment 3) to evaluate the heuristics. There is no mention of splitting these instances into training/tuning sets and separate validation/testing sets."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 4 that 'The detailed results and reference values used will be made available in an online supplement to this paper.' However, the provided text does not contain the actual link to this supplement or any code repository (e.g., GitHub, Zenodo). The algorithm is described in detail within the text (Algorithm 2), but no direct artifacts are provided in the document itself."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares the proposed method (cyclic best-first search in tiebreaking space) against several established baseline methods. Specifically, in Section 4.3 and Table 3/Table 4, the authors compare their results against various constructive heuristics and tie-breakers, including NEH (SD), KK1, KK2, AD, ADS, and the FF (Fernandez-Viagas) tie-breaker. Furthermore, Figure 3 explicitly compares the performance of the proposed method against the state-of-the-art iterated greedy algorithm (IGA_RSLSpFFq). These baselines are named, described in Section 2, and used for quantitative comparison in the experimental results."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on analyzing the space of tie-breaking rules for constructive heuristics and proposing a search method to explore this space. While parameters for a comparative iterated greedy algorithm (IGA) are used (d=8, alpha=0.2353, s=3), the text explicitly states these are 'according to the calibration by [2]', implying they were taken from previous literature rather than tuned using an automated tool in this study. The proposed method (cyclic best-first search) is evaluated with specific limits (100K nodes) but does not involve the use of an automated hyperparameter optimization tool like irace, SMAC, or Optuna to tune the algorithm itself."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform hyperparameter tuning for the proposed heuristic. The parameters mentioned (such as the node limit or queue size in Algorithm 2) are set to specific fixed values or limits based on experimental design (e.g., 'limit of 100K explored partial solutions', 'limit the queue size to Qmax solutions') rather than being optimized via a search over ranges. For the comparative method (IGA), the parameters (d=8, alpha=0.2353, s=3) are stated to be taken 'according to the calibration by [2]', implying they were tuned in a previous study, not in this paper. Therefore, no tuning parameter ranges are documented for the work presented in this paper."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper evaluates multiple configurations of constructive heuristics (5 job orders: SD, AD, ADS, KK1, KK2; and 5 tie breakers: FS, LS, FF, TBKK2, TBKK3) to analyze their efficacy. However, it does not document a tuning budget in the sense of a search process (e.g., number of random restarts, time limits for calibration, or grid search iterations) used to select these parameters. The parameters are selected based on prior literature or are part of the fixed algorithmic design being compared, rather than the result of a tuned search process with a defined budget."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports the specific parameter values used for the baseline Iterated Greedy algorithm (IGA) in Section 4.3 (Experiment 3). The text explicitly states: 'We use parameters d = 8, \u03b1 = 0.2353, and s = 3 according to the calibration by [2].' These constitute the final tuned hyperparameters for the comparative heuristic. Additionally, the proposed method's operational parameters (such as node limits or queue sizes) are discussed in context, but the IGA parameters are the clear instance of reported tuned values."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper proposes a deterministic constructive heuristic based on a truncated cyclic best-first search to explore the space of tie-breaking rules. The method does not involve stochastic hyperparameter tuning; the parameters mentioned (such as node limits or queue sizes) are structural constraints for the search algorithm, not hyperparameters calibrated via a tuning process with random seeds. The stochastic component of the comparison method (IGA) uses parameters fixed from prior calibration, but no random seed is reported for the main proposed method, which is deterministic."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper conducts extensive computational experiments (Section 4) using deterministic constructive heuristics and an iterated greedy algorithm (IGA). The IGA is a stochastic method that typically requires random seeds for reproducibility. However, the 'Computational Experiments' section (Section 4) and the rest of the paper do not report any specific random seed values, ranges, or counts for the stochastic runs. The paper only provides hardware details, instance sources, and parameter settings (e.g., for IGA: d=8, alpha=0.2353, s=3), but omits the random seeds used."
+      },
+      "number_of_repetitions": {
+        "value": "N",
+        "disambiguation": "The paper describes computational experiments (Section 4) involving the execution of heuristics on a set of 669 deterministic benchmark instances. The results are reported using statistical aggregates such as 'average', 'mean', and 'shifted geometric mean' across the instances (e.g., Table 3 and Table 4). However, the paper does not specify that the experiments were repeated multiple times for each instance to calculate standard deviations or to account for stochastic variability. The heuristics tested (NEH, Cyclic Best-First Search) are deterministic given the input and tie-breaking rules (or the random components of IGA are not subjected to multiple independent runs with reported variance in the main results tables, rather single-run trajectories or averages over instances are shown). Crucially, there is no mention of a number of 'runs', 'trials', or 'replications' per instance (e.g., 'each instance was solved 30 times'). Therefore, experiments were run, but the number of repetitions is not specified."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states that the parameters for the comparison algorithm (Iterated Greedy heuristic IG_RSLSpFFq) were set according to prior literature: \"We use parameters d = 8, \u03b1 = 0.2353, and s = 3 according to the calibration by [2].\" The proposed cyclic best-first search algorithm's optional pruning parameters (node limits, queue limits) are described as techniques to reduce search space and were used in specific configurations (e.g., 100K nodes limit) for the experiments without mentioning an automated tuning process. The choice of job orders and tiebreakers was based on selecting the most effective ones from the literature (Section 2, Table 1). Therefore, parameters were set manually or based on prior work."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the primary objective metric, 'makespan' (Cmax), with a specific formula in Equation (1) and a text description in the Introduction. Additionally, in Section 4, the paper explicitly defines the metric used to report results, 'relative deviation', as Cmax/B - 1. The paper also defines the 'shifted geometric mean' used to aggregate results in the tables. Thus, the metrics are defined."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in Tables 3 and 4. These tables summarize the results across multiple instances (184 or 669) by providing the minimum, mean, and maximum relative deviations, as well as the shifted geometric mean of the number of solutions and mean time. Additionally, Figures 2 and 3 plot the mean relative deviation over time."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics in seconds. Specifically, Table 3 and Table 4 include a column labeled 't (s)' which lists the mean time in seconds for the experiments. Additionally, the text in Section 4.2 and 4.3 discusses execution times, such as 'after 0.003 seconds' and 'average time of about 36s', and Figure 2 and Figure 3 plot relative deviations against time in seconds."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper performs extensive computational experiments comparing multiple constructive heuristics (based on different job orders and tie-breakers) and an iterated greedy heuristic across 669 instances. The results are reported using deterministic metrics such as 'relative deviation from best known value', 'average relative deviation', and 'shifted geometric mean'. There are no mentions of statistical significance tests (e.g., t-tests, Wilcoxon, ANOVA), p-values, or confidence intervals to validate the differences between the methods."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on the design and evaluation of constructive heuristics and search algorithms for a deterministic combinatorial optimization problem (permutation flowshop scheduling). The results are reported using average relative deviations from best-known values over a benchmark set. No statistical hypothesis tests (such as t-tests, Mann-Whitney U tests, or ANOVA) are performed to compare the significance of differences between algorithms, and consequently, no significance level (alpha) is specified."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper is a study in combinatorial optimization (permutation flowshop scheduling) that evaluates heuristic algorithms. The analysis is based on deterministic performance metrics such as relative deviation from best known values, computational time, and solution quality across benchmark instances. No statistical hypothesis testing (e.g., t-tests, ANOVA) was performed on the results, and therefore no multiple testing corrections were applied or needed."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

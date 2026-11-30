@@ -1,0 +1,170 @@
+{
+  "Combining two local searches with crossover: an efficient hybrid algorithm for the traveling salesman problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "University of Science and Technology of China, Hefei University"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Combining two local searches with crossover: an efficient hybrid algorithm for the traveling salesman problem' was not found in the Best Paper Award Winners or Nominations list for GECCO 2017 provided in the website content."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Combining two local searches with crossover: an efficient hybrid algorithm for the traveling salesman problem' was not found in the list of Best Paper Award Winners or Nominations for GECCO 2017."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains a clear pseudocode block labeled 'Algorithm 1: LS-LS-X Hybrid Algorithm' on page 4 (Section 2.7). This block uses standard pseudocode formatting with numbered lines (1: set best current tour..., 2: while no stopping criterion..., etc.) to describe the steps of the proposed hybrid algorithm."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the Traveling Salesman Problem (TSP), which is a combinatorial optimization problem. In Section 1 (Introduction), the paper provides a clear natural language description of the problem: 'Given a collection of n cities and the travel distance between them, solving a TSP means to find the shortest round-trip tour through all cities and back to the starting point.' It also formally defines the cost matrix and the objective function to minimize."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides a mathematical formulation for the Traveling Salesman Problem in Section 1 (Introduction). It defines the cost matrix $D = (D_{i,j})$ and the objective function to minimize the sum $D_{t[1],t[2]} + D_{t[2],t[3]} + \\dots + D_{t[n],t[1]}$ for a permutation $t$."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes a large-scale experimental study using the TSP Suite framework to run 36 algorithm setups on 110 TSPLib instances. It specifies the software environment (TSP Suite) and the benchmark data, but it does not document the specific hardware (e.g., CPU model, RAM, GPU) or the operating system used to conduct these experiments."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "The paper addresses the Traveling Salesman Problem (TSP) using metaheuristic optimization algorithms (Local Search, Evolutionary Algorithms). This is a combinatorial optimization task where algorithms are benchmarked against standard test instances (TSPLib). There is no concept of a 'training' set versus a 'testing' set in this context; the algorithms are not trained on data in the machine learning sense. The experiments evaluate the performance of the algorithm configurations on a suite of benchmark instances to measure solution quality and runtime."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "This paper addresses the Traveling Salesman Problem (TSP) using heuristic and metaheuristic optimization algorithms. In this domain, there is no concept of 'training' data; algorithms are evaluated on benchmark instances (TSPLib). The paper states that experiments were conducted on 'all 110 symmetric instances of the TSPLib benchmark set.' There is no partitioning of these instances into separate training and testing sets, nor is there a distinct validation dataset. The entire set of 110 instances serves as the testbed for evaluating the performance of the proposed algorithms."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper describes algorithmic contributions (LS-LS-X hybrids) and references existing public resources like the TSPLib benchmark set and the TSP Suite for experimentation. However, the text does not provide any links to supplementary materials, code repositories (e.g., GitHub, GitLab), or datasets for the specific new algorithms implemented in this study."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares against multiple baseline methods. Section 3.1 compares the new LS-LS-X hybrids against pure Local Search algorithms (LK10, FSM**, MNS) and standard LS-LS hybrids (LK10-MNS, FSM**-LK10). Section 3.2 compares the new EC-LS-LS-X hybrids against EC-LS and EC-LS-LS hybrids. Figure 4 provides a comprehensive ranking of 36 algorithm setups, including these baseline components, confirming that baselines are named, described, and experimentally evaluated against the proposed methods."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper describes a large-scale experimental study involving 36 algorithm setups and 110 benchmark instances. However, it does not mention the use of any automated hyperparameter tuning tools (such as irace, SMAC, or Optuna) or automated parameter search methods. The parameters used, such as population sizes (e.g., MA(2+4), MA(16+64)) and candidate set sizes (LK10), appear to be selected manually or based on previous literature (e.g., citing [41] for LK10), rather than being optimized by an automated tool within this study."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper evaluates multiple algorithm configurations (e.g., different combinations of local search methods like LK10, FSM**, MNS and crossover operators like HX, OX2, as well as different population sizes for the Memetic Algorithms such as MA(2+4), MA(2+8), and MA(16+64)). This constitutes a form of hyperparameter or configuration tuning/search. While the specific discrete values used for these parameters (e.g., population sizes, choice of operator) are listed in the experimental setup and results (e.g., Figure 4 ranking), the paper does not explicitly document the general search ranges or spaces from which these values were selected (e.g., 'population size was tested in the range [2, 32]' or 'candidate set size was tuned between 5 and 20'). Instead, it presents a comparative study of pre-defined setups. Therefore, tuning/comparison was performed, but the specific search ranges were not specified."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper describes an experimental study comparing 36 different algorithm setups (including various Memetic Algorithms with different population sizes \u0007\b and crossover operators) on 110 benchmark instances with a fixed runtime budget of 1 hour per run. This setup involves evaluating pre-defined configurations (manual selection of parameters like population size and operator types) rather than an automated hyperparameter tuning process. While the 'budget' for the experiments is defined (1 hour/run), there is no documentation of a tuning budget (e.g., number of iterations of an optimizer like irace, SMAC, or a grid search space size) because no automated hyperparameter tuning method was reported. The parameters were chosen based on previous studies or small-scale manual trials (e.g., testing \u0007\b=2, 16 and \u000b\b=4, 8, 64), but the computational cost of selecting these specific settings is not documented as a tuning budget."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports the specific parameter settings for the algorithms evaluated. For the Lin-Kernighan heuristic, it explicitly states the use of a 'candidate set of size 10' (LK10). For the Evolutionary/Memetic Algorithms, it lists the specific population parameters used: MA(2+4), MA(2+8), and MA(16+64), as well as setting the crossover rate to 1. It also specifies parameters for the FSM** algorithm (root change after 0.45n steps, soft restart after 0.15n nodes). These are the final configurations used in the experiments."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper reports conducting a large-scale experimental study with 30 independent runs for 36 different algorithm setups on 110 benchmark instances. However, the text does not specify the random seed(s) used to initialize these stochastic runs (e.g., for the random initial tours or the random choices within the local search/restart mechanisms)."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper states in Section 3 (Experiments and Results) that they performed '30 independent runs' for 36 different algorithm setups on 110 benchmark instances. This confirms that experiments were run. However, the text does not specify the random seeds used for these runs, nor does it provide a list or range of seeds in the methodology, results, or any supplementary sections provided."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "In Section 3 (EXPERIMENTS AND RESULTS), the paper explicitly states: 'We conduct a large-scale experimental study in which we perform 30 independent runs for 36 diferent algorithm setups on all 110 symmetric TSPLib [31] benchmark cases.'"
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states that parameter values and algorithm configurations were taken from prior literature to establish the experimental setup. For instance, the LK heuristic uses a candidate set size of 10 because it was found to be most suitable for hybridization in reference [41]. The specific MA setups (e.g., MA(2+4), MA(16+64)) were selected manually as 'representative setups' or specific combinations to test the new concept, rather than being tuned via an automated search tool like irace or Bayesian optimization. The choice of crossover operators (HX vs OX2) was made manually to test different variations."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the specific metrics used for evaluation in Section 3. It explicitly defines 'Fb' as the 'relative excess length of the tour length compared to the global optimum' (where Fb = 0.01 corresponds to a tour 1% longer than the optimal). It also describes the runtime measures used, such as normalized CPU time (NT) and the number of objective function evaluations (FEs), referencing the TSP Suite framework [35] for their precise calculation and usage in generating ECDFs and rankings."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in the form of Empirical Cumulative Distribution Functions (ECDFs). These curves represent the fraction of runs (out of 30 independent runs per setup) that achieved a specific goal error within a certain runtime, aggregated across all 110 benchmark instances. Additionally, the paper mentions using 'statistical comparisons' and provides an algorithm ranking based on 'various performance measures and statistics' including areas under ECDFs and ERT curves."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments on the TSP with a specific computational budget (1 hour per run) and presents performance analysis using Empirical Cumulative Distribution Functions (ECDFs). However, the runtime axis in these figures is measured in 'Normalized Time' (NT) or 'Number of Function Evaluations' (FEs), not in physical time units (seconds, minutes, hours). The text explicitly states that CPU time is machine-dependent and that the TSP Suite uses normalized time to ensure comparability. Consequently, aggregated statistics for timing in standard time units (e.g., mean runtime in seconds) are not reported; the analysis relies on relative performance and evaluation counts."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 1 (Contribution 4) that they conduct an 'in-depth statistically comparison'. In Section 3.3, it is mentioned that the algorithm ranking obtained from the TSP Suite combines various measures, including 'statistical tests comparing end results and expected runtimes to reach certain goal tour lengths'."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper presents a comparative study of heuristic and metaheuristic algorithms for the Traveling Salesman Problem using performance metrics such as tour length, runtime, and Empirical Cumulative Distribution Functions (ECDFs). It relies on performance rankings and visual comparisons of runtime behavior rather than inferential statistical tests (e.g., t-tests, ANOVA) to determine the significance of differences between algorithms. Consequently, no significance level (alpha) is reported or applicable."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper is a study in combinatorial optimization (specifically the Traveling Salesman Problem) focused on benchmarking heuristic and metaheuristic algorithms (Local Search, Evolutionary Algorithms). The 'statistical comparisons' mentioned in the text refer to performance ranking metrics provided by the TSP Suite software (such as ECDFs, ERT, and area under curves) to compare algorithm efficiency and robustness, rather than hypothesis testing (e.g., t-tests, ANOVA) on biological or medical data where the Multiple Comparisons Problem (controlling Family-Wise Error Rate or False Discovery Rate) is the standard concern. There is no application of Bonferroni, Holm, or Benjamini-Hochberg corrections to a set of p-values."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

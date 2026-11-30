@@ -1,0 +1,170 @@
+{
+  "Automated heuristic design using genetic programming hyper-heuristic for uncertain capacitated arc routing problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Southwest University, College of Computer & Information Science, Chongqing, China; Victoria University of Wellington, School of Engineering and Computer Science, Wellington, New Zealand; Deakin University, School of Information Technology, Geelong, Australia"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in the GECCO 2017 Best Paper Award Nominations list. The nominations page lists tracks (ECOM, EML, EMO, ACO-SI, GA, RWA, GECH, CS, ENUM, GP, SBSE, DET, THEORY) with specific paper titles, and the given title does not appear among them."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The GECCO 2017 Best Paper Awards page lists the winners and the nominations; the provided paper title \"Automated heuristic design using genetic programming hyper-heuristic for uncertain capacitated arc routing problem\" does not appear among the Best Paper Award Winners or the Best Paper Award Nominations. Therefore, the paper was not a Best Paper Award recipient in GECCO 2017."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit pseudocode blocks: Algorithm 1 (the meta-algorithm for evaluating GP heuristics), Algorithm 2 (Filter), Algorithm 3 (GoTo), and Algorithm 4 (Refill). These are step-by-step procedural descriptions with loops, conditionals, and function calls, i.e., genuine pseudocode embedded in the text."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper presents UCARP as a combinatorial optimization problem and provides a natural language description (in the abstract/introduction) of the problem variant, including stochastic demands and deadheading costs, the objective (minimize routing costs across environments), and constraints, complemented by a formal problem definition in Section 2.1."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical formulation of UCARP. It gives a graph-based problem definition G=(V,E) with edge attributes (d(e), sc(e), dc(e)), a depot v0, vehicle capacity Q, and a solution representation S=(X,Y). It states constraints (1)\u2013(7) (start/end at depot, serve each task once, capacity limits, etc.) and defines objective functions F1 and F2 (average and worst-case performance over stochastic environments \u039e). This constitutes a complete mathematical formulation of the combinatorial optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper provides experimental setup details (UCARP instance generation, GP parameters, population size, generations, tree depth, etc.) but does not list the hardware/operating system used to run the experiments (no CPU type, RAM, OS, or machine specs are given)."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper generates 90 UCARP training instances and 30 test instances per static instance using the UCARP instance generator. GP is trained on the 90 training instances (in a mini-batch process) and evaluated on the separate 30 test instances (Ugdb/Uval test sets), indicating a clearly separated training/tuning dataset from the testing dataset."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper explicitly generates separate UCARP instances for training and testing. They use the UCARP instance generator to create 90 training instances and 30 test instances based on static gdb and val datasets, and report evaluation results on the test set separate from the training data."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to external artifacts (e.g., GitHub, Zenodo, supplementary materials) are provided in the paper. It includes detailed algorithms and parameter settings enabling reproducibility, but no hosted code or data repositories are shared."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit baseline methods: W-GPHH (Weise et al.'s GPHH) and five manually designed heuristics H1\u2013H5. It compares GPHH(1,0) against these baselines in Tables 5\u20136 and discusses their performance, with clear naming and description of each baseline. This constitutes documented baselines for comparison."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "No automated hyperparameter tuning tool is used or mentioned. The paper uses GP-based hyper-heuristic evolution with manually configured GP parameters (population size, generations, tree depths) and reports sensitivity analyses for \u03b1 and \u03b2, but does not employ tools such as irace, SMAC, or Optuna for automatic hyperparameter optimization."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper documents hyperparameter tuning ranges for two meta-parameters of the GPHH via sensitivity analysis: (1) \u03b2 in the filter function, tested values \u03b2 \u2208 {0, 0.02, 0.05, 0.10}; and (2) \u03b1 tied to the demand slack, tested as \u03b1 = 1 + \u03bb/\u221a20 with \u03bb \u2208 {0, 0.25, 0.50, 0.75} (i.e., \u03b1 \u2208 {1.00, 1.06, 1.11, 1.17}). They report results and conclude with \u03b1 = 1 and \u03b2 = 0 for the main experiments (GPHH(1,0)). Other GP settings (population size, generations, tree depths, rates) are fixed rather than tuned."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper documents hyperparameter tuning budget and configurations: GP settings include population size 1024, 50 generations, max/min tree depths 6/2, and crossover/mutation/reproduction rates 2:5:2. It uses mini-batch training on 90 UCARP training instances (18 batches of 5). It also reports parameter sensitivity experiments over \u03b2 (0, 0.02, 0.05, 0.10) with 30 independent runs, and \u03b1 variations (\u03b1 values tied to \u03bb values, e.g., around 1.0 and 1.06). This provides explicit budget details (number of configurations evaluated and iteration budget) for tuning."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports final tuned hyper-parameter values: \u03b1 = 1 and \u03b2 = 0, denoted as GPHH(1,0). Section 4.2 shows a sensitivity analysis for \u03b1 and \u03b2, concluding \u03b2 = 0 is optimal and \u03b1 = 1 (with minor variants) performs best, leading to the final chosen configuration GPHH(1,0) used in subsequent experiments. Additional GP settings (population size, generations, depths, etc.) are listed as experimental defaults, but the explicitly tuned parameters are \u03b1 and \u03b2."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes stochastic GP processes (random population initialization, mini-batch sampling, and multiple independent runs) and provides GP/tuning parameters, but there is no explicit random seed value reported for the hyperparameter tuning or GP runs. No seeds are listed in the main text (and no seed information appears to be in the provided supplementary material). Hence, tuning seeds are not specified."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "Experiments were performed with multiple random replications (e.g., 90 UCARP training instances split into 18 mini-batches, 30 test instances, and 30 independent runs for parameter sensitivity), but the paper does not list the random seeds or provide a seed range for these final evaluation runs in the methodology or supplementary materials."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper states that for the \u03b2 parameter sensitivity study, 30 independent runs were conducted for each compared \u03b2 value (Section 4.2). This provides an explicit repetition count for the experiments. (The paper also mentions generating 90 training and 30 test UCARP instances per static instance, but the explicit repetition count is 30 per \u03b2 value.)"
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper specifies parameter choices manually, following standard GP settings and Weise\u2019s suggestions (population 1024, generations 50, min/max tree depths 2/6, crossover/mutation/reproduction 2:5:2). It also performs a manual parameter sensitivity analysis to set the filter parameters \u03b1 and \u03b2, concluding \u03b1=1 and \u03b2=0 (denoted GPHH(1,0)). There is no mention of using automated hyperparameter tuning tools (e.g., irace, SMAC, grid/random search, Bayesian optimization); parameter choices were determined through pilot experiments and literature guidance."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines evaluation metrics with explicit formulas. It introduces C(S, \u03be) as the cost of a solution S in environment \u03be, and defines F1 = (sum over \u03be\u2208\u039e C(S,\u03be)) / |\u039e| (average cost) and F2 = max_{\u03be\u2208\u039e} C(S,\u03be) (worst-case cost). These are the metrics used to evaluate UCARP solutions, along with notes on normalization and reporting of average total costs and win/draw/lose comparisons in the results."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results, including means and standard deviations of performance metrics (e.g., average total cost with std across multiple runs) and uses multiple independent runs (e.g., 30 trials). Tables present mean(Std) values and statistical comparisons (Wilcoxon tests) across datasets, indicating aggregation of results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results in terms of solution quality metrics (cost, Win-Draw-Lose) and describes the GP training settings (population size, generations, etc.), but it does not provide any timing measurements (seconds/minutes/hours) or aggregated runtime statistics. No mean/median execution times or runtime comparisons are reported."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper performs experiments and uses a Wilcoxon rank-sum test (pairwise, with a 0.05 significance level) to compare results (e.g., different \u03b2 values and different \u03b1 values) and reports the outcomes in Win-Draw-Lose tables, indicating statistical testing of results."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper uses the Wilcoxon rank-sum test for statistical comparisons and explicitly states a significance level of 0.05 (e.g., in 4.2 with Table 1 and in 4.3), indicating \u03b1 = 0.05 is reported."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The study conducts multiple Wilcoxon rank-sum tests for various parameter settings and method comparisons (e.g., \u03b2 values, \u03b1 values, Ugdb/Uval instances, H1\u2013H5 vs GPHH(1,0)), but there is no report of any multiple testing correction (Bonferroni, Holm, FDR, etc.). Therefore, multiple tests were performed without correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

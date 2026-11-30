@@ -1,0 +1,170 @@
+{
+  "A multi-objective formulation of the team formation problem in social networks: preliminary results": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "CICESE Research Center (Ensenada Scientific Research and Higher Education Center)"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'A multi-objective formulation of the team formation problem in social networks: preliminary results' was not found in the list of Best Paper winners or nominees for GECCO 2018."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'A multi-objective formulation of the team formation problem in social networks: preliminary results' was not found in the GECCO 2018 Best Paper Awards list provided on the official website. The list includes papers in tracks CS, DETA+THEORY+GECH, ECOM, EML, EMO, ENUM, GA, GP, and RWA, but this specific title is not among them."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains three distinct pseudocode blocks formatted as 'Algorithm 1', 'Algorithm 2', and 'Algorithm 3' in Section 3. Specifically, Algorithm 1 describes the initialization procedure, Algorithm 2 details the recombination operator, and Algorithm 3 explains the mutation operator for the proposed multi-objective genetic algorithm."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the Team Formation Problem in Social Networks (TFP-SN) in Section 1 (Introduction) and Section 2 (Problem Definition). It provides a natural language description stating that the problem consists of finding a team of experts from a social network that meets a required skill set while optimizing communication costs (or in this specific work, maximizing collaborative density and expertise ratio). The text describes the constraints (skills required) and objectives in natural language before providing the mathematical formalization."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides a mathematical formulation of the combinatorial optimization problem. In Section 2.3, it formally defines the multi-objective Team Formation Problem in Social Networks (TFP-SN) with an objective function to maximize the pair (Density, Expertise) and a constraint ensuring skill coverage. Equations (1), (2), and (3) define the objective functions (Density and Expertise ratio) and the formal optimization problem statement, respectively."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the hardware and operating system in Section 4.3 ('Experimental setup and results'). It states that the tests were performed on a 'Dell Precision T3610, Intel Xeon CPU (64 bits), Windows 10 machine with 16 GB of memory.' This satisfies the requirement for documenting hardware (CPU, RAM, machine model) and OS."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "The paper addresses a combinatorial optimization problem (Team Formation Problem) using a genetic algorithm (NSGA-II) rather than a machine learning model. There is no supervised learning process involved where a model is trained on one dataset and tested on another. The 'training' of the algorithm is the optimization process itself (evolution over generations) applied to specific problem instances, not the learning of parameters from labeled data. The experiments run on a specific DBLP-derived graph and generated tasks to evaluate the quality of the solutions found, not to generalize a predictive model from a training set to a test set."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not use a separate testing or validation dataset distinct from the training/tuning data. The experiments are conducted on a set of 15 randomly generated benchmark tasks (test instances) defined in Table 1. The algorithm (NSGA-II) is run on these instances to produce solutions, and the results are analyzed and compared with other heuristics on the same instances. There is no mention of a hold-out set or a separate validation set used to tune parameters or evaluate performance before the final testing. The 'test instances' serve as both the problem inputs for the optimization and the basis for the performance evaluation against baselines."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper mentions that the algorithm was implemented in Java (Section 4.3) and uses the DBLP dataset which is openly available via web links (Section 4.1), and provides descriptions of generated benchmark instances. However, it does not provide a link to the authors' own code repository (e.g., GitHub, Zenodo) or supplementary files containing the specific benchmark instances or code, stating only that they 'provide a detailed description' in the text."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares its proposed method (MOGA-TFP-SN) against two well-known baseline heuristics: the 'RarestFirst' algorithm (generalized version from Lappas et al. [17]) and the 'm-DensestAlk' algorithm (from Gajewar and Sarma [11]). Section 4.4 describes the implementation of these baselines, and Tables 2, 3, and 4 present a detailed comparison of the performance metrics (such as density, expertise, MST cost, and diameter) of the proposed method versus these two baselines across multiple test instances."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states in Section 4.3 (Experimental setup and results) that 'No special effort is spent in optimizing the input parameter values.' The authors manually set fixed values for the NSGA-II parameters (population size, tournament size, generations, recombination probability, and mutation probability). There is no mention of any automated hyperparameter tuning tools or methods being used."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper performs optimization using the NSGA-II algorithm, which requires hyperparameters. Section 4.3 explicitly states the parameter values used: 'population size = 100, tournament size = 2, generations = 200, recombination probability = 0.95, mutation probability = 0.08'. However, the authors explicitly state that 'No special effort is spent in optimizing the input parameter values.' Since no hyperparameter tuning (searching over ranges) was performed, only fixed values were reported, the ranges searched were not documented because no search was conducted. In the context of documentation checks, if the algorithm is tuned or configured but the search space (ranges) is not provided (either because it was fixed or not explored), it is typically marked as N if one expects ranges for a tuning procedure, or NA if no tuning occurred. Given the explicit statement that no effort was spent optimizing, no tuning was performed. However, standard practice for this specific metric often distinguishes between 'tuning performed but ranges hidden' (N) and 'no tuning' (NA). Let's re-read the definitions. 'NA: No hyperparameter tuning was performed'. The paper says 'No special effort is spent in optimizing...'. This implies no tuning was done. Therefore, NA is the most accurate choice."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper uses a genetic algorithm (NSGA-II) which typically involves hyperparameter tuning. The authors state in Section 4.3: 'No special effort is spent in optimizing the input parameter values.' They list the specific parameters used (population size, generations, etc.) but explicitly acknowledge that they did not tune them, meaning no tuning budget (search space, number of configurations evaluated for tuning, or time spent on tuning) is documented or applicable."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the specific parameter values used for the NSGA-II algorithm in Section 4.3 (Experimental setup and results). It states: 'The running parameters for the NSGA-II are set to the following values, population size = 100, tournament size = 2, generations = 200, recombination probability = 0.95, mutation probability = 0.08.' Although the authors note that 'No special effort is spent in optimizing the input parameter values,' these are the final parameter settings applied during the experiments."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper utilizes the NSGA-II algorithm for optimization and reports specific parameter settings (population size, generations, probabilities) in Section 4.3. However, the text explicitly states, 'No special effort is spent in optimizing the input parameter values,' indicating that hyperparameter tuning (searching for optimal parameters) was not performed. Even if one considers the selection of these values as a form of configuration, no random seed is specified for the initialization or the algorithm's stochastic operations in the experimental setup section."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results from running the NSGA-II algorithm 10 times for each of the 15 test instances (Section 4.3). However, the text does not specify the random seeds used for these runs, nor does it provide a list of seeds or a range in the methodology, results, or supplementary sections."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.3 ('Experimental setup and results') that 'We run the MOGA-TFP-SN 10 times, for each test (task).' Additionally, Section 4.5 mentions running the algorithm 'ten times' for specific tests (11 and 14). Therefore, the number of repetitions is specified."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states in Section 4.3: 'The running parameters for the NSGA-II are set to the following values, population size = 100, tournament size = 2, generations = 200, recombination probability = 0.95, mutation probability = 0.08. No special effort is spent in optimizing the input parameter values.' This indicates that the hyperparameters were chosen manually (likely based on standard defaults or preliminary trials) rather than through an automated tuning process like grid search or Bayesian optimization."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the evaluation metrics used in its experiments. In Section 2.1 (Equation 1), the 'collaborative density' (D) is defined with a formula. In Section 2.2 (Equation 2), the 'team's ratio of expertise' (Z) is defined with a formula. In Section 4.4, additional criteria used for comparison (subgraph density, MST cost, diameter cost, number of disconnected components, and team size) are listed with descriptions and formulas (e.g., Equation 4 for subgraph density). The comparison tables (Tables 2-4) report values for these defined metrics."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics from multiple runs. Specifically, in Section 4.3, it states that the algorithm was run 10 times for each test case and reports the 'average number of non-dominated solutions in the consolidated fronts is 8.6'. Additionally, in Section 4.5, it compares results from 10 runs for specific tests, reporting 'average team size' values (e.g., 8.481, 8.603, 13.582, 12.026) and total counts of connected solutions (e.g., 446, 332) derived from these multiple runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "Experiments were conducted to evaluate the proposed MOGA-TFP-SN algorithm against heuristics (RarestFirst and m-DensestAlk) on 15 test instances. The paper reports performance metrics such as density, expertise level, MST cost, diameter, and team size (Tables 2-4). However, there is no mention of computational cost, execution time, or runtime statistics (e.g., seconds, minutes) in the experimental setup or results sections."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper performs extensive experiments comparing the proposed MOGA-TFP-SN algorithm against two heuristics (RarestFirst and m-DensestAlk) across 15 test instances using multiple criteria (Tables 2, 3, and 4). However, the results are presented solely as point estimates (specific values for each criterion in each test) without any statistical analysis. There are no mentions of statistical tests (such as t-tests, Wilcoxon, or ANOVA), no p-values, and no confidence intervals to validate the significance of the observed differences or improvements."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper presents a multi-objective optimization approach (NSGA-II) for the Team Formation Problem in Social Networks. The evaluation is based on comparing solution quality metrics (e.g., density, expertise, team size) between the proposed method and baseline heuristics across specific test instances. The paper does not employ hypothesis testing, p-values, or confidence intervals to assess the statistical significance of the differences in performance; therefore, no significance level (alpha) is reported or applicable."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper presents a multi-objective optimization algorithm (NSGA-II) for team formation and evaluates its performance using descriptive statistics (e.g., average team size, number of connected solutions) and direct comparisons of objective function values (e.g., density, expertise) across algorithms. It does not employ statistical hypothesis testing (such as t-tests, Wilcoxon tests, etc.) to determine statistical significance between the methods. Therefore, there is no multiple testing scenario requiring corrections like Bonferroni or FDR."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

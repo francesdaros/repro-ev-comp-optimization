@@ -1,0 +1,170 @@
+{
+  "On the Use of Second Order Neighbors to Escape from Local Optima": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Vicomtech Foundation (BRTA) \u2013 San Sebastian, Spain; University of the Basque Country UPV/EHU \u2013 Leioa/San Sebastian, Spain; Basque Center for Applied Mathematics (BCAM) \u2013 Bilbao, Spain."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2023 Best Paper Nominations page. I scanned the Best Paper Nominations list across tracks (e.g., GA, Theory, RW, CS, GP, ENUME, EMO, ECOM, SBSE, MO, etc.). The title 'On the Use of Second Order Neighbors to Escape from Local Optima' did not appear among the nominated papers."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in the GECCO 2023 Best Paper Awards list. The official Best Paper Awards page enumerates one winner per track (CS, ECOM, EML, EMO, GECH + Theory, ENUM, GA, GP, NE + SBSE, RWA, ACO-SI); the title \"On the Use of Second Order Neighbors to Escape from Local Optima\" does not appear among these awarded papers."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit pseudocode blocks for several algorithms: Algorithm 1 (Extended Reach), Algorithm 2 (BILS Extended Reach), Algorithm 3 (LOP Insert Neighborhood Difference Matrix), and Algorithm 4 (MS-ER). These are presented as structured algorithm listings with numbered steps, indicating clear pseudocode usage."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit natural-language problem descriptions in Section 4.1 (Problem Definitions) for three permutation-based combinatorial optimization problems: Linear Ordering Problem (LOP), symmetric Traveling Salesman Problem (TSP), and Quadratic Assignment Problem (QAP). For each problem it provides a textual task description (e.g., LOP: \"The task in the LOP is to find a simultaneous permutation \u03c3\u2026 which maximizes the following cost\"; TSP: \"The symmetric TSP \u2026 consists of finding the shortest path that visits each vertex once\"; QAP: \"Given a distance matrix A and a flow matrix B, the goal of the QAP is to find the minimum cost allocation between the n facilities and locations.\") alongside the corresponding objective functions, demonstrating a natural language description of the COPs under study."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper includes formal mathematical formulations of combinatorial optimization problems. It defines permutation-based spaces and provides objective functions for the Linear Ordering Problem (LOP), the Traveling Salesperson Problem (TSP), and the Quadratic Assignment Problem (QAP): flop(\u03c3) = \u2211_{i=1}^{n\u22121} \u2211_{j=i+1}^{n} a_{\u03c3_i \u03c3_j}, f_tsp(\u03c3) = \u2211_{i=1}^{n\u22121} a_{\u03c3_i \u03c3_{i+1}} + a_{\u03c3_n \u03c3_1}, f_qap(\u03c3) = \u2211_{i=1}^{n} \u2211_{j=1}^{n} b_{ij} a_{\u03c3_i \u03c3_j}. It also defines neighborhoods (insert, 2-opt, 2-exchange), second-order neighbors, and cost-difference formulas for evaluating neighbors, along with complexity analyses. This constitutes a formal mathematical formulation of the COPs under study."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The Experiments section states: 'The experiments were executed in a node equipped with an AMD Ryzen 7 2700X CPU and 16 GB of RAM under Debian 11.' This documents the hardware (CPU and RAM) and the operating system (Debian 11) used for the experiments."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper reports a preliminary tuning study to set the ER parameter k and neighbor-visit order. They generated 10 instances per problem with size n=50 to compare best-to-worst, worst-to-best, and random neighbor orders, and to choose k values (k = n/2 for LOP, k = n for TSP, k = n/4 for QAP). These tuning experiments used data separate from the main evaluation sets (150 instances per size plus benchmark libraries), indicating a separate training/tuning dataset."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper evaluates the Extended Reach strategy on randomly generated instances and standard benchmarks (LOP, TSP, QAP) but does not report a separate testing or validation dataset distinct from the training/tuning data. There is no train/test split; hyperparameters (e.g., k) are tuned within the same experimental setup."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to supplementary materials, code repositories, or other artifacts are provided in the paper. The article includes algorithms and pseudocode but does not supply downloadable data, software, or supplemental files (only the publisher link/DOI and the PDF are available)."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents a baseline method and performs a direct comparison: Multi-Start Best Improvement Local Search (MS). Section 5 describes the comparison, and Table 4 reports results comparing MS-ER against MS across random and benchmark instances, indicating explicit documentation and use of a baseline for evaluation."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper uses Extended Reach with a parameter k, which is chosen manually based on empirical analysis (e.g., k = n/2 for LOP, k = n for TSP, k = n/4 for QAP) and after a preliminary study on jumps. There is no mention of automated hyperparameter optimization tools (e.g., IRACE, SMAC, Optuna) being used to tune these parameters."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper discusses choosing the tuning parameter k by analyzing jump statistics and reports the final rule/values used: k = n/2 for LOP, k = n for TSP, and k = n/4 for QAP. It does not present a documented hyperparameter search space, grid of tested values, or explicit min/max ranges for k; only the chosen values/rules. Therefore, tuning parameter ranges are not documented (N)."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper documents tuning budget details for hyperparameter exploration. It reports explicit evaluation budgets used during tuning: (i) in the neighbor-order experiments, 10 random instances per COP with n=50 and each instance run 10 times with a budget of 50,002 evaluations per execution; (ii) in the main experiments, a maximum budget of 1000\u00b7n^2 evaluations per run with 20 independent executions per instance. It also describes how the tuning parameter k is chosen (k = n/2 for LOP, k = n for TSP, k = n/4 for QAP) based on jump statistics, indicating concrete budgeted tuning and stopping conditions for hyperparameters."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports final tuned hyperparameters. It specifies: (i) Extended Reach parameter k is set per COP as k = n/2 for the Linear Ordering Problem (LOP), k = n for the Traveling Salesperson Problem (TSP), and k = n/4 for the Quadratic Assignment Problem (QAP); (ii) a neighborhood evaluation budget is set to 1000\u00b7n^2 evaluations per run with 20 independent executions per instance; (iii) the neighbor search order used is best-to-worst (with comparisons to other orders in a preliminary study). These values are presented in the sections describing the tuning and experimental setup (e.g., Section 4.5 and Section 5), indicating final tuned parameter values."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes a tuning step where the parameter k is chosen for each problem (LOP, TSP, QAP) to guide the Extended Reach strategy, but it does not report any random seed used for that tuning, nor is there a reproducibility statement or code/repository seed information provided in the text."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports conducting 20 independent executions per instance and describes random instance generation but does not list or provide random seed values, seed lists, or seed ranges for the final runs in the text or supplementary materials."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper specifies the number of experimental repetitions. In the ER evaluation, each instance is run 10 times (10 repetitions per instance). In the MS-ER experiments, the authors state 20 independent executions per instance. Therefore, repetition counts are explicitly reported (10 and 20, depending on the experiment)."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper reports a preliminary study to determine how many second-order neighbors to inspect (parameter k). They then set k proportional to instance size (k = n/2 for LOP, k = n for TSP, k = n/4 for QAP) based on observed jumps, and do not mention using any automated tuning tool (e.g., grid search, SMAC, irace). Therefore, parameters were chosen manually from preliminary experiments rather than via automated tuning."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines its evaluation metrics in the experiments section: the average solution cost, the number of local optima encountered, and the number of jumps performed at each execution (the number of times a second-order neighbor yields a better LO). It also uses a relative percentage error with respect to the best-known solution in the MS-ER comparison. These metrics are described and used in the results (e.g., Section 4.4 and 5), and the cost functions for the problems are defined in Section 4.1."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results: e.g., average solution cost, number of local optima encountered, and jumps per execution, as tables (e.g., Table 2, Table 4) and summaries across multiple runs (MS-ER experiments with 20 executions per instance) and multiple instances (150 random/benchmark instances for LOP, TSP, QAP). It also provides aggregated metrics such as percentages of consecutive local optima and cumulative jump densities."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments with budgets in terms of the number of evaluations and other statistics (average solution cost, number of local optima encountered, jumps, etc.), but it does not provide runtime measurements in time units (seconds/minutes/hours) or aggregated timing statistics. It mentions hardware and evaluation budgets, but no time-based results."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results comparing MS-ER to MS, using descriptive statistics (averages, counts, percentages) over multiple runs and instances. There is no mention of statistical significance testing (no p-values, t-tests, Wilcoxon, ANOVA, etc.). Therefore, no statistical tests are used to validate the results."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No significance level (alpha) is reported, and there are no mentions of p-values or confidence levels. The paper presents experimental results using averages, jumps, and comparative performance across runs, but does not perform or report statistical hypothesis testing."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper conducts multiple experiments and reports aggregated metrics (average costs, local optima, jumps) but does not perform statistical hypothesis testing, report p-values, or apply any multiple testing corrections (e.g., Bonferroni, Holm, FDR). Hence, there is no explicit multiple-testing correction in a formal sense."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

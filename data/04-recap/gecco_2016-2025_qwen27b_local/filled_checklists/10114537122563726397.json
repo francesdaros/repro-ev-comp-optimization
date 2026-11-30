@@ -1,0 +1,170 @@
+{
+  "A Learning-assisted Discrete Differential Evolution for Resource Constrained Project Scheduling": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Northeastern University"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'A Learning-assisted Discrete Differential Evolution for Resource Constrained Project Scheduling' was not found in the list of Best Paper Nominations for GECCO 2025. I reviewed all tracks (BBSR, CS, ECOM, EML, EMO, ENUM, GA, GECH, GP, L4EC, NE, RWA, SI, THEORY) and the specific title does not appear in any of them."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'A Learning-assisted Discrete Differential Evolution for Resource Constrained Project Scheduling' was not found in the list of GECCO 2025 Best Paper Awards provided. The award list includes papers from tracks BBSR + ENUM, CS + NE, ECOM, EML, EMO, GA + SI, GECH + THEORY, GP, L4EC, and RWA, but the title in question does not appear in any of these categories."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly contains pseudocode listings in the format of Algorithm blocks. Specifically, 'Algorithm 1: APDE', 'Algorithm 2: SP-ALNS', 'Algorithm 3: PDS', and 'Algorithm 4: HkNN' are presented in Section 3, providing step-by-step procedural code for the proposed methods."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the Resource-Constrained Project Scheduling Problem (RCPSP), which is a classic combinatorial optimization problem (specifically NP-hard). In Section 1 ('Instruction'), the authors provide a clear natural language description of the problem: 'The resource-constrained project scheduling problem (RCPSP) is a fundamental optimization problem that schedules project activities under precedence and resource constraints to minimize the project's completion time, known as the makespan.' They further detail the constraints (precedence and resource availability) and the objective in natural language."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly formulates the Resource Constrained Project Scheduling Problem (RCPSP) with mathematical notation. In Section 1 (Instruction), it defines the problem parameters (D activities, K resources, T time periods), decision variables (start times s_j), constraints (precedence P_j, resource availability R_k), and the objective function (minimizes the project makespan). Additionally, the paper provides formal mathematical definitions for the algorithmic operators, such as the discrete mutation and crossover formulas (Equations 1-5) and the fitness evaluation formulas (Equation 11)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents the hardware specifications in Section 4.1 (Experiment Design). It states: 'We coded the RL-PDE in Python 3.9 and ran it on a laptop with a Core(TM) i7-13700H 2.40 GHz CPU and 32 GB RAM.'"
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not document a separate training (tuning) dataset distinct from the testing dataset. The experiments are conducted on standard PSPLIB benchmark datasets (J30, J60, J120) to evaluate the algorithm's performance. While the algorithm uses a surrogate model (kNN) that is built dynamically using the current population and a history archive of previously evaluated individuals during the run, there is no mention of a pre-defined training set used to train parameters or models offline before testing on a separate validation set. The 'learning' aspect is online and part of the optimization process on the test instances."
+      },
+      "testing_instances": {
+        "value": "NA",
+        "disambiguation": "The paper proposes a metaheuristic optimization algorithm (RL-PDE) for the Resource Constrained Project Scheduling Problem (RCPSP). The 'machine learning' component mentioned is a k-Nearest Neighbors (kNN) surrogate model used to approximate fitness values during the evolutionary search process, not a predictive model trained on a labeled dataset for generalization purposes. Therefore, the experimental design does not involve a supervised learning setup with separate training and testing datasets. The experiments evaluate the algorithm's performance on standard benchmark instances (PSPLIB J30, J60, J120) by comparing solution quality (makespan) against other algorithms, which is the standard evaluation method for combinatorial optimization algorithms, not a train/test split protocol."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper mentions that the complete pseudocode and flowchart are provided in the 'supplementary material' (Section 3, end of paragraph before Section 4). However, no direct URL, DOI, or link to this supplementary material or a code repository (e.g., GitHub, Zenodo) is provided within the text of the paper. The paper describes a reproducible algorithm (RL-PDE) implemented in Python, but the artifacts are not directly accessible via links in the document."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares the proposed algorithm (RL-PDE) against 11 state-of-the-art baseline algorithms. Section 4.3 ('Comprehensive Comparison') details this comparison, and Tables II, III, and IV present numerical results for these baselines (COA, PRSS, MA+LSENINSERT, D-GA-MBX, PSO-HH, MAOA, ELDRA*(GA), MJPSO, DS-DJ, PSA, and P-ALNP) across three benchmark datasets (J30, J60, J120). Additionally, an ablation study in Section 4.2 compares the proposed method against its own variants (PDE0-PDE3) to validate component contributions."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not use an automated hyperparameter tuning tool (such as Optuna, SMAC, or irace) nor does it describe an automated search process for hyperparameters. Instead, the algorithm employs internal self-adaptive strategies (e.g., adaptive selection of mutation operators based on success rates, and adaptive probability parameters updated via a learning rule). The specific parameter values or initial settings (like population sizes and stopping criteria) are set manually based on standard practices or simple rules described in the 'Experiment Design' section, without an external tuning phase."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 4.1 that 'a sensitivity analysis identifies the promising parameter combinations.' This indicates that hyperparameter tuning was performed. However, the paper does not list the specific ranges, search spaces, or discrete options used for this sensitivity analysis. It only reports the final fixed values used in the experiments (e.g., NPmax, NPmin, FEsmax), but lacks the documentation of the parameter ranges searched to arrive at these values."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper describes hyperparameter tuning (specifically a 'sensitivity analysis identifies the promising parameter combinations' in Section 4.1), but it does not document the computational budget used for this tuning process (e.g., number of configurations tried, total FEs spent on tuning, or time limits for the tuning phase). It only lists the budget for the final experiments (50,000 FEs per instance, 20 runs)."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper mentions in Section 4 that a 'sensitivity analysis identifies the promising parameter combinations' was performed. However, the full text provided does not contain the table or text listing the specific final tuned hyperparameter values (e.g., specific values for min_spt, p, q0, or initial parameters). It only reports the initial conditions for some parameters (e.g., NP_max/min, F/CR means) and describes the adaptive mechanisms, but the final optimal settings derived from the sensitivity analysis are not explicitly listed in the provided pages."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes the use of stochastic algorithms (discrete differential evolution, random initializations, adaptive parameters) and mentions running each algorithm 20 times for each instance. However, Section 4 (Experimental Results) and the rest of the text do not specify the random seed used for these experiments or for any hyperparameter tuning process. While the algorithm uses adaptive strategies (like LPSR and adaptive mutation probabilities) that may reduce the need for extensive manual hyperparameter tuning, the random number generator seed is not reported."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes experimental runs where the algorithm is executed '20 times independently' to obtain mean and variance, which implies the use of randomization inherent in evolutionary algorithms (random initialization, mutation, crossover). However, the text does not specify the random seeds used for these runs, nor does it provide a range or list of seeds to ensure reproducibility."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.1 (Experiment Design) that 'For each instance, RL-PDE and its variants independently run 20 times to obtain the corresponding mean and variance.' Additionally, Section 4.2 reiterates that 'Each algorithm run independently 20 times'."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper states in Section 4.1 (Experiment Design) that specific parameter values were set manually based on the problem scale: 'For the J30 and J60 test sets, the NPmax and NPmin of RL-PDE are set to 100 and 10, respectively. For the J120 set, they are set to 200 and 20, respectively.' The text mentions that 'a sensitivity analysis identifies the promising parameter combinations' but does not describe an automated tuning tool (like irace or grid search) being used; instead, it implies these values were selected based on such analysis or convention. Other parameters like stopping criteria (50,000 FEs) and the number of runs (20) are also explicitly stated as fixed settings. There is no mention of an automated hyperparameter optimization process."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the evaluation metrics in Section 4.1 (Experiment Design). It states that 'average percentage deviation from the optimal makespan (Devo)' is used for the J30 set and 'average percentage deviation from the lower bound (Devl)' is used for the other sets, referencing [16] for the specific calculation. Additionally, the fitness function used during the optimization process is described in Section 3.4 as the sum of finish times for a sub-schedule."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics in Section 4.1 ('For each instance, RL-PDE and its variants independently run 20 times to obtain the corresponding mean and variance') and Section 4.2. The results are presented using average percentage deviations (Devo/Devl), average ranks, and box plots (Figure 5) which display median and variance. Additionally, a Wilcoxon rank-sum test is performed to assess statistical significance."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper conducts extensive experiments (ablation and comparative analysis) and reports performance metrics such as makespan deviation (Devo/Devl) and computational complexity (Big-O notation, e.g., O(NP*D^2)). However, it does not report aggregated statistical timing data such as mean or median execution times in specific time units (seconds, minutes, etc.) for the algorithms."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.2 (Ablation Experiment) that 'a Wilcoxon rank-sum test with a significance level of 5% is conducted to analyze the difference between RL-PDE and each variant.' Table I also includes a row for 'Significant difference' showing the count of instances where the proposed algorithm performed significantly better, worse, or equally, confirming the use of statistical testing."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.2 (Ablation Experiment) that 'a Wilcoxon rank-sum test with a significance level of 5% is conducted to analyze the difference between RL-PDE and each variant.'"
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple statistical tests. Specifically, in Section 4.2 (Ablation Experiment), it states that a 'Wilcoxon rank-sum test with a significance level of 5% is conducted to analyze the difference between RL-PDE and each variant.' This involves 4 separate pairwise comparisons (RL-PDE vs PDE0, PDE1, PDE2, PDE3) across three different datasets (J30, J60, J120). The results are reported as counts of instances with significant difference (+/-/=), implying individual tests per instance or aggregate tests per dataset without mentioning any adjustment for multiple comparisons (such as Bonferroni, Holm, or FDR) to control the family-wise error rate."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

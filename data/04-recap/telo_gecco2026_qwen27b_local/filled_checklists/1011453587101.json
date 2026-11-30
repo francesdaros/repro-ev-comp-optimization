@@ -1,0 +1,170 @@
+{
+  "Factors Impacting Diversity and Effectiveness of Evolved Modular Robots": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "All authors (Federico Pigozzi, Eric Medvet, Alberto Bartoli, and Marco Rochelli) are affiliated with the University of Trieste."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Factors Impacting Diversity and Effectiveness of Evolved Modular Robots' was not found in the GECCO 2023 Best Paper Nominations list. I reviewed all nominated titles across all tracks (GA, Theory, RWA, CS, GP, EMO, SBE, NUM, ENUM, ACO-SI, EML, ECOM, NE, GP, CS) and the specific title does not appear."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Factors Impacting Diversity and Effectiveness of Evolved Modular Robots' was not found in the list of Best Paper Award receivers for GECCO 2023. The award list includes papers from tracks such as CS, ECOM, EML, EMO, GECH + Theory, ENUM, GA, GP, NE + SBSE, RWA, and ACO-SI, but none match the title or authors of the given paper."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains a formatted pseudocode block labeled 'ALGORITHM 1: The algorithm of SE' on page 15. This block presents the steps for the Speciated Evolver (SE), a novel evolutionary algorithm proposed in the paper, using standard pseudocode syntax (function, while, foreach, if/else)."
+      },
+      "cop_natural_language_description": {
+        "value": "NA",
+        "disambiguation": "The paper does not deal with a combinatorial optimization problem. Instead, it focuses on continuous optimization (specifically, the evolution of numerical parameters for robot morphology and controllers) using Evolutionary Algorithms. The search space is a numerical vector space ($\\mathbb{R}^p$), not a discrete combinatorial structure where the optimization problem is typically defined in terms of combinatorial constraints or discrete choices (like TSP, Knapsack, etc.). While evolutionary algorithms are a meta-heuristic often applied to combinatorial problems, in this specific context, they are used for continuous design optimization in evolutionary robotics, which is distinct from solving a formal combinatorial optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on evolutionary computation and evolutionary robotics to optimize the morphology and controller of Voxel-based Soft Robots (VSRs) for locomotion, with a specific focus on preserving diversity. While the process involves optimization, it is addressed via stochastic evolutionary algorithms (GA, ES, MAP-Elites) rather than a formalized Combinatorial Optimization Problem (COP) with a defined set of discrete variables, combinatorial constraints, and a specific combinatorial objective function (e.g., TSP, Knapsack, Graph Coloring). The 'optimization' here is open-ended and continuous/mixed (neural weights, voxel presence), not a discrete combinatorial search with a fixed structure typical of COPs."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents the computational resources used for the experiments in the footnote on Page 1. It states: 'The experimental evaluation of this work was done on an HPC cluster within the CINECA-University of Trieste agreement.' While specific hardware models (e.g., GPU/CPU type) and the operating system are not detailed, the specification of the High-Performance Computing (HPC) cluster platform satisfies the criterion for documenting the computational resources/hardware environment."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the creation of a separate training dataset for the machine learning classifiers used to categorize robot morphology and behavior. In Section 3.3.2, the authors describe the process of manually annotating a specific subset of 1,555 VSRs to form a 'training set.' This set is distinct from the large populations of evolved robots (hundreds of thousands) that are subsequently classified and analyzed for diversity in the experiments (Section 4). The authors also perform a 5-fold cross-validation on this specific labeled training set to estimate classifier accuracy (Section 3.4.3), further confirming its existence as a separate entity from the experimental test data."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper uses a supervised machine learning component to classify robots into species, for which it explicitly defines a training set of 1555 manually labeled VSRs. However, for the accuracy assessment of these classifiers, the authors performed a 5-fold cross-validation on this same training set (Section 3.4.3). There is no mention of a separate, held-out test or validation dataset distinct from the data used for training and cross-validation. The main evolutionary experiments evaluate the algorithms based on fitness and diversity metrics within the simulation environment, not against a separate benchmark testing dataset."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4 ('Experiments and Discussion') that 'The code of the experiments is publicly available at https://github.com/pigozzif/VSRBiodiversity.' Additionally, supplementary videos are provided via YouTube links in Sections 3.3.1 and 4."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares multiple baseline methods to evaluate the impact of different factors on robot evolution. Specifically, the authors compare their novel Speciated Evolver (SE) against several established baselines: Canonical-ES (ES), a standard Genetic Algorithm (GA), and MAP-Elites (ME). Additionally, they compare different representations (Homogeneous vs Heterogeneous controllers, Direct vs GMM morphology) and environments. The results of these comparisons are presented in figures (e.g., Figure 12, Figure 13, Figure 17) comparing effectiveness and diversity metrics across these different algorithms and settings."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not employ automated hyperparameter tuning tools (such as Optuna, SMAC, or irace). The hyperparameters for the evolutionary algorithms (e.g., population size, mutation rate, number of evaluations) are manually set by the authors based on preliminary experiments and findings from related literature (e.g., 'After some preliminary experiments and by taking into account the findings of Medvet et al. [2020a], we use ncomm = 1...'). The ML classifiers (Random Forest) are configured using default values or simple manual selection without automated search. The focus of the paper is on comparing different factors (representation, EA, environment) using fixed parameter settings rather than optimizing the parameters of the tools themselves."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper provides a dedicated table (Table 2: 'Summary of the Experimental Parameters') that lists specific values for all hyperparameters used in the evolutionary algorithms (e.g., population size `npop`, mutation probability `pmut`, mutation standard deviation `sigma_mut`, number of evaluations `nevals`, specific algorithm parameters like `alpha`, `nelite`, `k` for k-means, and `nbins` for MAP-Elites). Although these are presented as fixed values rather than ranges of a tuning search, the documentation of the exact parameter configuration used in the experiments is provided, which satisfies the requirement for documenting parameter settings in the context of EA experiments where grid searches are less common than fixed configurations."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the tuning/evolutionary budget in Table 2 ('Summary of the Experimental Parameters') and Section 3.6.2. It states that for all evolutionary algorithms (ES, GA, SE, ME), the process iterates until 'nevals = 30,000' fitness evaluations have occurred. Additionally, Section 4 specifies that 10 evolutionary runs were performed for each experimental configuration."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the final parameter values used in the experiments in Table 2 ('Summary of the Experimental Parameters'). This table lists specific numeric values for all evolutionary algorithms tested (e.g., for SE: alpha=0.75, n_elite=5, k=10; for GA/ES: sigma_mut=0.35, p_mut=0.2, n_pop=100) as well as simulation and representation parameters (e.g., n_size=10, n_GMM=5). Although the paper is an experimental study comparing different configurations rather than a study on hyperparameter tuning optimization for a single model, the specific configuration values that were chosen and used to run the final experiments are clearly documented."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 4 ('Experiments and Discussion') that 'For each experiment... we performed 10 evolutionary runs by varying the random seed of the EA.' This indicates that the tuning/evolution process involved stochastic elements controlled by random seeds. However, the specific values of these seeds (e.g., seed 42, or a range of seeds like 1-10) are not listed in the text, Table 2, or Table 3. While the code is available in a GitHub repository, the paper itself does not report the specific seed values used."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 4 that 'For each experiment... we performed 10 evolutionary runs by varying the random seed of the EA.' However, the specific numerical values of these random seeds are not listed in the methodology, results, or supplementary information provided. While the code is made publicly available, the seeds themselves are not reported in the text."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4 (Experiments and Discussion) that 'For each experiment, i.e., a combination of representation, EA, and environment, we performed 10 evolutionary runs by varying the random seed of the EA.' This number is consistently referenced in the captions of the results figures (e.g., Figure 5, 7, 13), which describe '10 evolutionary runs for each combination' or 'median values across 10 evolutionary runs'."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states that several parameters were determined manually or through informal processes. For the controller architecture, the authors state: 'After some preliminary experiments and by taking into account the findings of Medvet et al. [2020a], we use ncomm = 1, no hidden layers, and tanh as activation function'. For feature engineering in the behavior classification, they state: 'After preliminary experiments and leveraging our expertise, we set fmax = 10 Hz and nfreq = 100' and 'we set \u0394tfootprint = 0.5 s after some preliminary experiments'. Additionally, for the Random Forest classifier, they explicitly note: 'We used the default values for the main parameters'. The evolutionary algorithm hyperparameters (such as population sizes, mutation rates, and number of evaluations) are listed in Table 2 as fixed values used for the experiments, with no mention of automated tuning tools like grid search, random search, or Bayesian optimization."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the evaluation metrics used. In Section 3.5, the authors define the Inverse Simpson Index (ISI) as a measure of biodiversity, providing the formula for the Simpson index ($\\lambda = \\sum p_i^2$) and explaining that ISI is $\\lambda^{-1}$. In Section 4 (Experiments and Discussion), the paper defines the measure of effectiveness as the average velocity of the best individual ($v^*_x$) and provides the formula for calculating velocity based on the center of mass position over time. Additionally, morphology descriptors such as number of voxels, elongation, and compactness are defined in Section 3.3.2."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics extensively. It conducts 10 evolutionary runs for each experimental configuration and presents the results using boxplots (which display medians, quartiles, and outliers) in Figures 5, 7, 13, 16, and 17. Additionally, the text explicitly mentions calculating 'median values (across evolutionary runs)' for metrics like velocity and the Inverse Simpson Index (ISI). Statistical significance is also reported using p-values from Mann-Whitney U tests."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports extensive experimental results regarding the effectiveness (velocity) and diversity (Inverse Simpson Index) of evolved robots across various configurations (representations, EAs, environments). However, it does not report aggregated timing statistics (such as mean or median execution time, wall-clock time, or computational cost comparisons in seconds/minutes/hours) for the evolutionary algorithms or simulations. While simulation time steps (delta t) and total simulation duration (t_final) are defined as parameters for the fitness function, the runtime of the experiments themselves is not reported."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4 (Experiments and Discussion): 'We carried out all statistical tests with the two-sided Mann\u2013Whitney U rank test for independent samples, using, unless otherwise specified, 0.05 as the confidence level.' Additionally, several figures (e.g., Figure 5, Figure 7, Figure 16, Figure 17) display p-values above boxplots comparing different experimental conditions (e.g., controller representations, morphology representations, EAs, and environments)."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the significance level used for statistical tests in Section 4 (Experiments and Discussion). It reads: 'We carried out all statistical tests with the two-sided Mann\u2013Whitney U rank test for independent samples, using, unless otherwise specified, 0.05 as the confidence level.'"
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple pairwise statistical tests (Mann-Whitney U rank tests) to compare effectiveness and diversity across different experimental conditions (e.g., comparing controller representations, morphology representations, evolutionary algorithms, and environments). While the authors report p-values for these comparisons in the figures (e.g., Figure 5, 7, 16, 17), they do not state that any multiple testing correction (such as Bonferroni, Holm, or Benjamini-Hochberg) was applied to adjust for the family-wise error rate or false discovery rate resulting from conducting numerous independent tests."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/pigozzif/VSRBiodiversity']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL is a link to the main repository page on GitHub (https://github.com/pigozzif/VSRBiodiversity). It is not a DOI, nor does it point to a specific immutable commit hash or a persistent archival release (such as a Zenodo DOI associated with the code). Therefore, it is considered not persistent."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that 'The code of the experiments is publicly available at https://github.com/pigozzif/VSRBiodiversity'. The repository contains Java source code (Main.java, DoubleMapper.java, etc.) that implements the evolutionary algorithms (ES, GA, Speciated Evolver, MAP-Elites via JGEA) and the robot representations (morphology and controller) described in the paper. Although the JAR dependencies are binary, the core algorithmic logic provided by the authors is present in the `src` directory."
+      },
+      "pre_post_processing_code": {
+        "value": "Y",
+        "disambiguation": "The repository contains a Jupyter Notebook (`Data_Analysis_Notebook.ipynb`) that explicitly includes code for data preprocessing and postprocessing. Specifically, the notebook contains functions to parse and transform raw simulation output data (e.g., `process_static_posture`, `process_dynamic_posture`, `parse_compressed_spectrum`) and utilizes libraries like Pandas, NumPy, and Scikit-learn to clean, transform, and analyze the data (e.g., PCA, classification). This code is necessary to prepare the raw evolutionary simulation results for the statistical analysis and visualization described in the paper."
+      },
+      "analysis_code": {
+        "value": "Y",
+        "disambiguation": "The repository 'https://github.com/pigozzif/VSRBiodiversity' contains a Jupyter notebook named 'Data_Analysis_Notebook.ipynb' which includes Python code using libraries such as matplotlib, seaborn, and scikit-learn for data analysis and visualization. The README explicitly states this notebook contains 'routines and starter code to perform analysis on the evolution output files,' and the code cells show imports for plotting (matplotlib/seaborn) and statistical/ML analysis (sklearn), which correspond to the figures and tables in the paper."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The repository contains the code to reproduce the experiments and a Jupyter notebook for analyzing the output, but it does not contain the raw data files (CSVs or logs) resulting from the experiments described in the 2023 paper (or the 2021 GECCO paper it extends). The `Data_Analysis_Notebook.ipynb` is designed to process files generated by running the `Main.java` program, but no pre-computed results or raw objective function values (fitness scores) for the specific experimental runs are included in the repository. Therefore, while the methodology is reproducible, the raw results themselves are not provided."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The repository contains the source code to reproduce the experiments (evolutionary algorithms, simulation wrappers, and data analysis notebooks) but does not include the raw solution data (e.g., genotype files, serialized robot morphologies/controllers, or CSV files containing the specific decision variable values for the evolved robots). The paper reports objective values (fitness/velocity) and diversity metrics (ISI), and while the code saves these statistics, the actual artifacts representing the solutions (the robots themselves) are not provided in the repository."
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on the diversity and effectiveness (fitness/velocity) of evolved robots, and the provided repository contains the source code to replicate the evolutionary runs along with a data analysis notebook. However, neither the paper nor the repository artifacts contain raw timing data (e.g., CPU time, wall-clock time per run or per fitness evaluation). The 'time' mentioned in the paper refers to simulation time (seconds of robot movement), not computational runtime."
+      },
+      "functional_documentation": {
+        "value": "Y",
+        "disambiguation": "The repository contains a comprehensive README.md file that provides clear setup and usage instructions. It specifies the Java version required (14), lists the dependencies (JGEA, 2D-VSR-Sim) noting that the necessary JAR files are included in the `libs` directory, and provides the exact command-line syntax to run the evolutionary optimization experiments. It also includes a table detailing all required and optional arguments (evolver, representation, seed, threads) and references a Jupyter Notebook for data analysis, making it sufficient for a researcher to replicate the code."
+      },
+      "functional_consistency": {
+        "value": "N",
+        "disambiguation": "The repository corresponds to the 2021 GECCO paper 'Biodiversity in Evolved Voxel-based Soft Robots', while the provided text is the 2023 extended version 'Factors Impacting Diversity and Effectiveness of Evolved Modular Robots'. The artifacts are inconsistent with the 2023 paper's scope and methodology in several ways: (1) The 2023 paper increases the morphology grid size to 10x10 (n_size=10), whereas the code in the repository uses a 5x5 grid (e.g., `String size = \"5x5\"` in Main.java). (2) The 2023 paper investigates the impact of the environment (flat, downhill, uphill), but the repository's command-line arguments do not include an environment parameter, and the Main class does not appear to implement the terrain variations described in Section 4.3 of the 2023 paper. (3) The 2023 paper uses specific morphology and behavior classes (Blob, Limbed, Elongated, Other; Jumping, Walking, Rolling, Other), but the repository's analysis notebook uses a different set of classes (e.g., 'block', 'legged', 'idle', 'gallop'), reflecting the earlier 2021 work's taxonomy."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The repository is missing the code for the Gaussian Mixture Model (GMM) morphology representation. While the paper investigates both 'Direct' and 'GMM' morphology representations and the repository includes `DoubleMapper.java` (which implements the direct encoding where genotype genes map directly to grid voxels) and `Main.java` which only accepts 'homogeneous' or 'heterogeneous' controller representations as the 'representation' argument, there is no Java class or logic in the provided source files that implements the GMM generative encoding described in Section 3.6.1. Additionally, the repository README and code structure appear to be from the earlier GECCO 2021 version of the work (as noted in the README), whereas the 2023 paper expands on this by adding the GMM representation and the environment factor (downhill/uphill terrains), neither of which are fully supported or selectable in the provided code artifacts."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "The repository contains a Java/Maven project for evolving Voxel-based Soft Robots. The README documents the run command: `java -cp libs:JGEA.jar:libs/TwoDimHighlyModularSoftRobots.jar:target/VSRBiodiversity.jar Main {args}` with args evolver, representation, seed, threads. A pre-built jar (target/VSRBiodiversity.jar) and dependency jars (libs/JGEA.jar, libs/TwoDimHighlyModularSoftRobots.jar) are present.\n\nI attempted to run: `java -cp libs/JGEA.jar:libs/TwoDimHighlyModularSoftRobots.jar:target/VSRBiodiversity.jar Main -evolver ga -representation homogeneous -seed 0`. This failed with `java.lang.NumberFormatException: Cannot parse null string` at `it.units.malelab.jgea.core.util.Args.i(Args.java:46)` called from `Main.run` line 76 (`seed = Args.i(this.a(\"seed\", null))`). \n\nInvestigating the JGEA library's `Args` class reveals the argument-parsing conventions differ from the README's documented format. The library uses `PIECES_SEP`, `OPTIONS_SEP`, `RANGE_SEP`, and `KEYVAL_SEP` separators \u2014 i.e., arguments are passed as a single comma/pipe-separated string like `Main \"evolver:ga,representation:homogeneous,seed:0\"`, NOT as discrete `-key value` CLI flags as the README shows. The README's documented invocation format does not match the actual JGEA argument-parsing implementation, so the documented command fails out-of-the-box. I tried the documented `-flag value` format and it crashes immediately with the documented exact args. Since the documented execution instructions in the README are incorrect relative to the actual JGEA argument parser, the artifacts cannot be executed successfully as documented. I did not get the code to start its evolution loop with any of my attempts within the retry budget."
+      },
+      "reusable": {
+        "value": "N",
+        "disambiguation": "The repository provides functional code to replicate the experiments, with a clear directory structure and a README explaining usage. However, the code exhibits signs of being a research prototype rather than a reusable library: it relies on local .jar files instead of standard dependency management, uses a single main class with hardcoded parameters (contradicting the paper's claim of a 10x10 grid, where the code shows '5x5'), and contains commented-out debug code. While the provided Jupyter notebook helps with analysis, the overall modular design and documentation are insufficient for broad reusability beyond the specific paper's experiments."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The repository does not contain all the artifacts required to reproduce the specific results reported in the 2023 paper. The paper explicitly states it is an extended version of the 2021 GECCO paper with major additions: (1) an increased morphology grid size from 5x5 to 10x10, and (2) the introduction of a third environmental factor (downhill/uphill terrains) and a different morphology representation (GMM vs Direct). \n\nHowever, the provided code (specifically `Main.java` and the README) reflects the setup of the 2021 paper:\n1. **Grid Size**: In `Main.java`, the grid size is hardcoded as `String size = \"5x5\";`, whereas the 2023 paper states `nsize = 10`.\n2. **Environment**: The code arguments and logic do not expose the terrain settings (flat/downhill/uphill) required for the environmental impact experiments (Section 4.3) described in the 2023 paper. The simulation library likely defaults to flat terrain, making it impossible to reproduce the uphill/downhill results without modifying the underlying simulation library (which is provided as a binary jar, not source code, though it is open source elsewhere, the specific configuration is missing here).\n3. **Representation**: The 2023 paper compares 'Direct' and 'GMM' morphology representations. The `RobotMapper` and related code in this repository appear to only implement the direct encoding (mapping genes directly to voxels based on threshold), lacking the GMM-based generative representation described in Section 3.6.1 of the 2023 paper.\n4. **Data**: The manual annotation dataset (1555 labeled VSRs) used to train the Random Forest classifiers for species identification is not included in the repository. While the analysis notebook is present, it expects input data that must be generated via the evolution runs, but the classifiers themselves (or the data to train/validate them exactly as described) are missing. \n\nThus, the code provided reproduces the 2021 study, not the full 2023 study with its new parameters and factors."
+      }
+    }
+  }
+}

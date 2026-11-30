@@ -1,0 +1,170 @@
+{
+  "A two-level diploid genetic based algorithm for solving the family traveling salesman problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Petric\u0103 Pop \u2014 Technical University of Cluj-Napoca, North University Center at Baia Mare, Baia Mare, Romania; Oliviu Matei \u2014 Technical University of Cluj-Napoca, North University Center at Baia Mare, Baia Mare, Romania; Camelia-M. Pintea \u2014 Technical University of Cluj-Napoca, North University Center at Baia Mare, Baia Mare, Romania. All authors are affiliated with an academic institution."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "GECCO 2018 Best Paper Nominations page: no entry matches 'A two-level diploid genetic based algorithm for solving the family traveling salesman problem' across all tracks (CS, DETA, ECOM, ENUM, CSS, GP, GA, RW, EMO, EML, etc.)."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "GECCO 2018 Best Paper Awards page: the winners list includes CS, DETA+THEORY+GECH, ECOM, EML, EMO, ENUM, GA, GP, RWA; no match for 'A two-level diploid genetic based algorithm for solving the family traveling salesman problem' among winners. The paper does not appear in the Best Paper Awards list."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper provides detailed textual descriptions of a macro GA and a diploid GA, including representations, fitness evaluation, selection, crossover, and mutation, but it does not present any formatted pseudocode blocks, algorithm environments, or explicit pseudocode listings (e.g., Algorithm 1)."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides a clear natural-language description of the combinatorial optimization problem (Family Traveling Salesman Problem, FTSP) in prose within the Introduction (e.g., problem description and relation to CTSP, GTSP, GCSP) and in Section 2 (formal definition of FTSP: nodes partitioned into families, contiguity constraint, visiting a specified number of nodes per family, depot at 0, objective to minimize total cost). These sections narratively and formally describe the problem, its constraints, and its relation to other problems."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical formulation of the combinatorial optimization problem FTSP. It defines the base graph G=(N,E) with N partitioned into families V0,...,Vk (V0 is the depot), parameters ni, nvi, NV, and costs on edges. It specifies the objective as a minimum-cost tour that starts/ends at the depot and visits a prescribed number of nodes from each family contiguously. It also introduces a global graph G' by contracting each family into a supernode, and a transformed cost matrix c' that adds a big M to inter-cluster edges, establishing a one-to-one correspondence between global Hamiltonian tours in G' and family tours in G and relating their costs via cost(tour in G') = cost(family tour in G) + (k+1)M (or equivalently cost(family tour) = cost(G') tour \u2212 (k+1)M). The formulation includes objective, constraints, and the transformation used to solve the micro-level subproblem, confirming the presence of a formal mathematical model of a combinatorial optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper reports experimental hardware: testing was performed on a Dell Inspiron 15 with an Intel i5 2.2GHz CPU and 8GB RAM, and the algorithm was implemented in Java. This provides explicit hardware details. The operating system is not specified, but hardware specifications are documented."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "No explicit separate training (or tuning) dataset is described. The experiments are conducted on 12 benchmark FTSP instances with 10 independent runs each. Hyperparameters (population size, mutation rate, max generations) were determined via preliminary computational experiments, but these tuning experiments appear to use the same benchmark set rather than a distinct training dataset or a separate train/validation split."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "No separate testing or validation dataset is described. The experiments use a fixed set of 12 benchmark instances from Moran-Mirabal et al. (generated from TSPLIB) and report best/average results over 10 independent runs. There is no explicit train/test split or held-out test set."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper does not provide links to artifacts (no GitHub/GitLab/Zenodo or supplementary materials). It describes the algorithm and provides detailed methodological parameters (GA settings, diploid GA, micro/macro subproblems, transformation to TSP with M, Concorde usage) enabling reproduction, but no downloadable code or data is supplied."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly mentions and compares against established baselines: BRKGA (biased random-key GA) and GRASP with evolutionary path-relinking (evPR) from Moran-Mirabal et al., as well as a classical GA baseline. Results are presented in Table 1, showing best and average solutions and statistical comparisons, indicating documented baselines and comparative evaluation."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "Manual tuning of GA hyperparameters is described (population size, mutation rate, generations) based on preliminary experiments. There is no mention of automated hyperparameter optimization tools (e.g., irace, SMAC, Optuna) being used."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper reports fixed GA hyperparameters (population size \u03bc=300, mutation probability 5%, maximum generations 5000) chosen after preliminary experiments, but provides no documented ranges or details of any parameter search or tuning process. Therefore, hyperparameter ranges are not documented."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper documents hyperparameters (population size, mutation rate, max generations) and states these were chosen after preliminary experiments, and reports 10 independent runs per instance. However, it does not provide a tuning budget (e.g., number of configurations tested or a time budget for tuning)."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states final GA hyperparameters in section 3.2.7: population size \u03bc = 300, mutation probability = 5%, and maximum generations = 5000, indicating final tuned parameter values were reported (no additional best-configuration table is provided beyond these stated values)."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper mentions running 10 independent runs and uses random initialization for the GA, but it does not report any random seed values or seeds for tuning/reproducibility. No seed is listed in the available text (nor in a stated supplementary material or code repository), so the tuning seed is not specified."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper notes that 10 independent runs were performed per instance and provides algorithmic parameters, but there is no mention of specific random seed values, seed lists, or seed ranges, nor is there a reproducibility/supplementary material that lists seeds for the final evaluation runs."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that they performed 10 independent runs for each instance in the Preliminary Computational Results section."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper states that genetic algorithm parameters were chosen based on preliminary computational experiments, with fixed values (population size 300, mutation probability 5%, maximum generations 5000). There is no reference to automated tuning tools (e.g., grid search, random search, Bayesian optimization, irace, SMAC) or to using default values from prior literature."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper provides explicit metric definitions and usages: (i) the objective/cost is the total tour length (fitness) used to compare global family tours, and a micro-level transformation ensures visiting required nodes within families; (ii) a Relative Percentage Difference (RPD) is defined as (Solution \u2212 Best) / Best for comparing algorithms, with Best being the best 2GA solution; (iii) a paired t-test is described with t-values and p-values and a significance cutoff of 0.1 to assess statistical significance; (iv) Best and Avg solutions are reported and used for comparison. These definitions appear in the methodology/results sections (fitness evaluation in 3.2, the micro-level transformation in 3.4, and the RPD and t-test discussion in Section 4)."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The study reports both best and average (mean) results across 10 independent runs per instance (Table 1) and includes statistical summaries (t-test values and p-values), indicating aggregated statistics rather than solely raw run data."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results focusing on solution quality (best and average objective values) over 12 benchmark instances with 10 runs, and statistical significance tests (t-tests, p-values). There are no reported runtime measurements (no execution times in seconds/minutes/hours), so aggregated timing statistics are not provided."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper includes a statistical analysis using a paired (dependent samples) t-test to compare results (best and average solutions) across methods (e.g., BRKGA vs 2GA, GRASP+evPR vs 2GA, GA vs 2GA) with reported t-values and p-values, using a significance threshold of p \u2264 0.10."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports statistical testing (paired t-tests) and explicitly states a significance cutoff of 0.10 (\u03b1 = 0.10, i.e., 10%), with p-values provided for the comparisons and conclusions that results are significant at p \u2264 0.10."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple pairwise t-tests (e.g., BRKGA vs 2GA, GRASP+evPR vs 2GA, GA vs 2GA) and also compares best vs average results, reporting p-values, but there is no indication of any multiple-testing correction (Bonferroni, Holm, FDR, etc.). Significance is evaluated at a fixed 0.10 level without correction for multiple comparisons."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

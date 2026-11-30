@@ -1,0 +1,122 @@
+{
+  "Greed Is Good: Exploration and Exploitation Trade-offs in Bayesian Optimisation": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: University of Exeter, United Kingdom (George De Ath; Richard M. Everson; Jonathan E. Fieldsend); Swansea University, United Kingdom (Alma A. M. Rahat)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in the GECCO 2021 Best Paper Nominations list. I scanned the Best Paper Nominations page for GECCO 2021; the listed tracks include Genetic Algorithm Niching by (Quasi-)Infinite Memory; Biodiversity in Evolved Voxel-based Soft Robots; Signal Propagation in a Gradient-Based and Evolutionary Learning System; Evolutionary Minimization of Traffic Congestion; Towards Effective GP Multi-Class Classification Based on Dynamic Targets; Matrix Adaptation Evolution Strategy for Optimization on General Quadratic Manifolds; Level Generation for Angry Birds with Sequential VAE and Latent Variable Evolution; Sparse Reward Exploration via Novelty Search and Emitters; Policy Gradient Assisted MAP-Elites; Generalizability Measure for Program Synthesis with Genetic Programming; The Second Program Synthesis Benchmark Suite; Novel Surrogate-assisted Evolutionary Algorithm Applied to Partition-based Ensemble Learning; Expressivity of Parameterized and Data-driven Representations in Quality Diversity Search; Rigorous Runtime Analysis of the 2-MMAS: Ant Colony Optimizer; Evolutionary Diversity Optimisation for Permutation Problems; Greedy Approximated Hypervolume Subset Selection for Many-objective Optimization; Self-Adjusting Population Sizes for Non-Elitist Evolutionary Algorithms; Landscape Features and Automated Algorithm Selection for Multi-objective Interpolated Continuous Optimisation Problems; Graph Coloring based Parallel Hill Climber for Large-scale NK-landscapes; Pareto Compliance from a Practical Point of View. The target title did not appear in this list."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "GECCO 2021 Best Paper Awards page lists winners by track (ACO-SI + ENUM + THEORY Tracks; CS Track; ECOM Track; EMO Track; GA Track; GP Track; RWA Track). The paper \"Greed Is Good: Exploration and Exploitation Trade-offs in Bayesian Optimisation\" does not appear among the Best Paper award recipients. For reference, listed winners include examples such as 'Self-Adjusting Population Sizes for Non-Elitist Evolutionary Algorithms: Why Success Rates Matter' (ACO-SI + ENUM + THEORY Tracks), 'Biodiversity in Evolved Voxel-based Soft Robots' (ECOM Track), and 'Greedy Approximated Hypervolume Subset Selection for Many-objective Optimization' (EMO Track)."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "Explicit pseudocode blocks are present: Algorithm 1 (Standard Bayesian optimisation) with numbered steps; Algorithm 2 (\u03f5-greedy acquisition functions) with subparts 2a and 2b, each containing step-by-step procedures. This includes line-by-line pseudocode-like descriptions (e.g., for initialization, GP training, selection, and evaluation) that clearly constitute pseudocode."
+      },
+      "cop_natural_language_description": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on Bayesian optimization for continuous, expensive black-box functions over a continuous domain X \u2282 R^d, using Gaussian processes and acquisition functions. It does not address a combinatorial optimization problem, nor provide a natural language description of such a problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "NA",
+        "disambiguation": "The paper provides mathematical formulations related to Bayesian optimization (Gaussian process posterior, acquisition functions, Pareto front concepts, etc.) and discusses multi-objective optimization of exploration vs. exploitation. However, it does not formulate a combinatorial optimization problem with discrete decision variables, explicit objective and combinatorial constraints. The optimization setting is continuous (X \u2282 R^d) and focuses on selecting points for expensive evaluations, not a discrete combinatorial problem. Therefore, no mathematical formulation of a combinatorial optimization problem is presented."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "Experiments are described (synthetic benchmarks, PitzDaily CFD, robot pushing) but the paper does not specify hardware/OS (CPU, GPU, RAM, OS, clusters). It mentions evaluation times (e.g., ~60 seconds for CFD) and software packages (NSGA-II, L-BFGS-B, GPy, GPyOpt) but no concrete hardware details."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper reports sequential Bayesian optimization experiments in which the GP model is trained on the data gathered so far (D = {(X, f)} from initial samples and subsequent evaluations) and uses this to select the next evaluation point. There is no explicit separate training (tuning) dataset versus a separate testing/validation dataset. Results are reported across multiple runs with different seeds, but no held-out test set is described."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "No separate testing/validation dataset is used. The experiments perform sequential Bayesian optimization on benchmark functions and real-world problems, using a training data set D built from all previously evaluated points. Performance is assessed over budgets and multiple runs, not on a held-out test set."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper provides artifacts via a code repository: https://github.com/georgedeath/egreedy/ containing the implementation of the \u03f5-greedy Bayesian optimization methods, and it also references supplementary material with full experimental details, indicating the availability of shareable artifacts."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares multiple baseline/comparator methods. It lists and names baselines such as LHS, Explore, Exploit, PFRandom, EI, UCB, and PI, and provides results comparing them across ten synthetic benchmarks and two real-world tasks (Tables and Figures). It also introduces two \u03f5-greedy methods and contrasts them with these baselines; reproducibility materials are provided."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that acquisition-function selection is performed using automated optimization tools: NSGA-II (a genetic multi-objective optimizer) to approximate the Pareto front of (\u03bc, \u03c3) for selecting the next evaluation point, and L-BFGS-B for PI optimization in some cases. This demonstrates automated hyperparameter/parameter search rather than manual tuning."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper does not document a hyperparameter search space. It uses fixed values for tuning parameters (e.g., \u03b5 = 0.1; NSGA-II and UCB-related settings) and does not report ranges that were explored during hyperparameter tuning. There is discussion of sensitivity to \u03b5 in supplementary material, but no explicit hyperparameter search ranges are provided in the main text."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents tuning budgets: (i) a total budget of 250 expensive evaluations per run (including M = 2d initial Latin hypercube samples), (ii) an optimization budget of 5,000d evaluations for the multi-objective optimizer (NSGA-II) used to generate the Pareto front, and (iii) mentions per-evaluation compute time for real-world CFD problems (e.g., ~60 seconds per evaluation). These clearly establish the hyperparameter tuning budget."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports explicit final hyperparameter settings used in the experiments. Examples include: \u03f5 = 0.1 for both \u03f5-PF and \u03f5-RS; the UCB schedule with \u03b2t chosen according to Srinivas et al. (2010) with a = 1, b = 1, \u03b4 = 0.01; NSGA-II parameters for Pareto-front optimisation (population size = 100d, generations = 50, crossover probability = 0.8, mutation probability = 1/d, distribution indices = 20); initial design size M = 2d; total budget T for expensive evaluations; and details of how infill criteria are optimised (PI via L-BFGS-B with multiple restarts, EI/UCB via NSGA-II, etc.). The GP hyperparameters \u03b8 are determined by maximum likelihood at each update and are not tabulated, but the final experimental configurations are clearly stated."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper includes multiple experimental runs (51 repetitions) and describes Gaussian Process hyperparameter tuning via maximum likelihood, but it does not report any random seed values used for tuning or replication. There is no seed mentioned in the main text or supplementary materials/code citations (beyond a public repository), so the tuning seed is not disclosed."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports that each experiment was repeated 51 times (e.g., Table 2 and discussions of repeated runs), but it does not list the specific random seed values used for these final evaluation runs in the main text or supplementary materials provided."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that each optimisation was repeated 51 times, indicating the number of experimental repetitions used for statistical evaluation."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper automatically sets key hyperparameters: GP hyperparameters \u03b8 are fixed by maximizing the log marginal likelihood at each data augmentation step (no manual tuning). Additionally, automated optimization is used to construct Pareto fronts and to optimize acquisition functions (e.g., NSGA-II for MOEA, L-BFGS-B for PI). While some choices (e.g., \u03b5 = 0.1) are justified by empirical studies, the overall parameter selection relies on automated procedures rather than hand-tuning per problem."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper provides explicit metric definitions for evaluating optimization performance. It defines/uses: (i) median regret \u2014 the median difference between the estimated optimum f\u22c6 and the true optimum, described in the text and Table 2; (ii) median absolute distance from the optimum (MAD) \u2014 reported in Table 2; (iii) distributions of the best-seen function values after a fixed budget (e.g., after 50, 150, 250 evaluations) to illustrate performance; and (iv) convergence plots based on regret over iterations. These constitute clear definitions or usage of evaluation metrics for the experiments."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics across 51 runs: Table 2 shows median regret and median absolute deviation (MAD) for multiple functions, and figures present convergence distributions with shading (interquartile ranges). It also discusses statistical comparisons using a one-sided paired Wilcoxon signed-rank test with Holm-Bonferroni correction, indicating use of aggregated statistics rather than only raw results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper runs experiments and discusses timing in a per-evaluation sense (e.g., CFD evaluation takes about 60 seconds) but does not report aggregated timing statistics (no mean/median runtimes or comparative timing across methods)."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper performs statistical hypothesis testing to compare methods, using a paired Wilcoxon signed-rank test with Holm-Bonferroni correction across 51 runs on multiple problems (benchmark functions, real-world CFD and robot pushing). They report p-values and statements like 'statistically equivalent to the best method (p \u2265 0.05)' and 'significantly better' for some methods."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports statistical comparisons (one-sided Wilcoxon signed-rank test with Holm-Bonferroni correction) and explicitly mentions a p-value threshold of p \u2265 0.05 for determining statistical equivalence, which implies a significance level of 0.05, though \u03b1 is not explicitly denoted."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper performs multiple pairwise method comparisons and uses a statistical test (one-sided paired Wilcoxon signed-rank test) with Holm-Bonferroni correction to adjust p-values for multiple comparisons, as described in Table 2 caption."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/georgedeath/egreedy', 'http://github.com/SheffieldML/GPy', 'http://github.com/SheffieldML/GPyOpt']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided artifact URLs point to GitHub repository main branches (georgedeath/egreedy, SheffieldML/GPy, SheffieldML/GPyOpt). They are not DOIs nor archival/DOI-linked repositories. Persistence per the guideline requires a DOI or an archival repository; main GitHub URLs without a DOI or archived release are not considered persistent."
+      }
+    }
+  }
+}

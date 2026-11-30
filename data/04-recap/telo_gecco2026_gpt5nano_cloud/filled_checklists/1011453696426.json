@@ -1,0 +1,122 @@
+{
+  "Synergizing Quality-Diversity with Descriptor-Conditioned Reinforcement Learning": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Mixed",
+        "notes": "Affiliations found: Imperial College London (academic) for Maxence Faldor, Manon Flageat, and Antoine Cully; InstaDeep (industry) for F\u00e9lix Chalumeau. Evidence: Page 1 author line lists 'Maxence Faldor, Imperial College London'; 'F\u00e9lix Chalumeau, InstaDeep'; 'Manon Flageat and Antoine Cully, Imperial College London'."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2025 Best Paper Nominations list. I scanned the Best Paper Nominations page across all tracks (BBSR, CS, ECOM, EMLE, ENUM, GA, GECH, GP, L4EC, NE, RWA, SIC, THEORY) and did not find a paper titled 'Synergizing Quality-Diversity with Descriptor-Conditioned Reinforcement Learning'."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Paper not found in GECCO 2025 Best Paper Awards list. I checked the official Best Paper Awards page; the winners are listed across tracks (BBSR + ENUM Tracks, CS + NE Tracks, ECOM Track, EML Track, EMO Track, GA + SI Tracks, GECH + THEORY Tracks, GP Track, L4EC Track, RWA Track) and the title \u201cSynergizing Quality-Diversity with Descriptor-Conditioned Reinforcement Learning\u201d does not appear among them."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit algorithm blocks and step-by-step pseudocode: Algorithm 1 (DCRL-MAP-Elites) on page 6, Algorithm 2 (Descriptor-Conditioned Actor-Critic Training) on page 8-9, Algorithm 3 (Descriptor-Conditioned PG Variation) on page 9-10, Algorithm 4 (Descriptor-Conditioned Actor Injection) on page 10, and a suite of Algorithms B1\u2013B12 in the Appendix (B.1\u2013B.12), which provide concrete procedural descriptions and steps."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides a natural-language description of the optimization problem. It explains Quality-Diversity (QD) as aiming to discover a diverse set of high-performing solutions and formalizes the objective as finding the highest fitness in each cell of a discretized descriptor space D (MAP-Elites). Section 2.1 (Problem Statement) and surrounding discussion describe the goal in words and notation (fitness F, descriptor D, archive X) and state that the objective is to maximize fitness while ensuring coverage of the descriptor space. This constitutes a natural-language description of the combinatorial optimization problem addressed."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper formulates aQuality-Diversity (QD) optimization problem with explicit mathematical definitions: a Markov Decision Process (state space S, action space A, transition dynamics p, reward r, discount \u03b3), a policy \u03c0\u03c6 \u2208 \u03a0, a fitness function F: \u03a0 \u2192 R (expected return over an episode), and a descriptor function D: \u03a0 \u2192 D mapping policies to descriptor vectors. The objective is to find high-fitness solutions for each descriptor cell in the grid X that discretizes D (MAP-Elites framework). It provides detailed equations for TD3-based updates and descriptor-conditioned variants, e.g., Q\u03b8(s,a|d), similarity S(d,d\u2032), and target y updates (Equations 1\u20137), as well as descriptor-conditioned critic and actor training (Equations 3\u20136) and policy-gradient updates (Equations 2, 7). These collectively constitute a formal mathematical treatment of the combinatorial optimization problem underlying quality-diversity search."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments across seven tasks and notes a containerized environment and use of Brax/QDax, but provides no explicit hardware/OS details (CPU/GPU/RAM, OS version, cloud/cluster specs)."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper uses online reinforcement learning with environment interactions. Training data are transitions collected into a replay buffer during evaluation/generation, not from a separate training dataset. They do not describe a distinct training vs. testing data split or a separate held-out dataset; evaluation is performed via separate evaluation runs, not a separate training dataset."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not report a separate testing or validation dataset. Evaluation uses the interaction environment during training and across multiple seeds, and reproducibility analyses reevaluate archives (not a separate test set). No held-out external benchmark or distinct test dataset is described."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper provides a GitHub repository link (github.com/adaptive-intelligent-robotics/DCRL-MAP-Elites) for code and a containerized environment to reproduce experiments; it also references supplementary material in Appendices (e.g., A. Supplementary Results) for reproducibility details."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents baseline algorithms and compares against them: MAP-Elites, MAP-Elites-ES, PGA-MAP-Elites, and QD-PG (and also references DCG-MAP-Elites as a comparative method). Results show these baselines in the main experiments (Section 4.2) and supporting tables/appendices, with descriptions and hyperparameters provided."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "No automated hyperparameter tuning tool is mentioned or used. The paper reports fixed hyperparameters in Tables C1\u2013C6 and describes manual selection of settings, with no described automated search (e.g., Optuna, SMAC, IRACE)."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper provides final hyperparameter values in Appendix C (Tables C1\u2013C6) but does not document the hyperparameter search spaces, min/max ranges, or the search procedure (grid/random/other) used to tune them. Therefore, tuning ranges are not documented."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper states that each experiment is replicated 20 times with random seeds over one million evaluations, providing a clear budget for how many evaluations were used. It also provides detailed hyperparameters (batch sizes, TD3 steps, etc.) used for tuning/evaluations, indicating documented tuning runs."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper includes a Hyperparameters section (Appendix C) with Tables C1\u2013C6 detailing final, algorithm-specific parameter values (e.g., total batch size, GA/PG/AI batch sizes, policy/actor/critic network architectures, learning rates, TD3-related settings, replay buffer size, discount factor, target update, etc.) used in the experiments. This indicates that final tuned hyperparameter values are reported for reproducing the results."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper reports fixed hyperparameters (Appendix C) and reproduces experiments with multiple random seeds, but it does not describe any hyperparameter tuning process or provide a tuning seed."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper states that each experiment is replicated 20 times with random seeds and mentions selecting a representative seed from multiple seeds (Appendix A), but it does not provide the actual seed values or a seed list for the final runs. Therefore, final run seeds are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the number of experimental repetitions: each experiment is replicated 20 times with random seeds (e.g., \u201cEach experiment is replicated 20 times with random seeds\u201d in the experiments sections and figure captions)."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper provides detailed hyperparameter tables (Tables C1\u2013C6) for multiple algorithms and tasks, and there is no description of using automated tuning tools (e.g., grid search, random search, Bayesian optimization, irace/SMAC) or explicit references to systematic hyperparameter tuning. Hyperparameters appear to be chosen manually by the authors and fixed across experiments, with code released but no autotuning workflow described."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the main evaluation metrics used in the experiments. In section 4.2.2, it states that the metrics are QD score (the sum of fitnesses of all solutions in the archive), coverage (the proportion of filled cells in the descriptor space), and max fitness (the best solution\u2019s fitness in the archive). It also describes reproducibility metrics in section 4.4.1\u20134.4.2: expected QD score, expected distance to descriptor (Euclidean distance between cell descriptor and observed descriptor), and expected max fitness, computed by reevaluating solutions (512 evaluations per solution) to approximate expectations. The fitness function F is defined earlier as the expected sum of rewards, and the descriptor D maps policies to a descriptor space. While some metrics are standard in the quality-diversity literature and cited to prior work, the paper provides explicit definitions/descriptions for each metric it uses, fulfilling the requirement."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics. It explicitly states experiments were replicated 20 times and presents results using medians with quartiles (Figure 3), along with statistical significance tests (p-values with Holm-Bonferroni correction). It evaluates aggregated metrics such as QD score, coverage, and max fitness, and also reports derived aggregated quantities like expected QD score and expected distance to descriptor based on multiple reevaluations (512 per archive entry). This indicates presence of aggregated statistics rather than only raw results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "Experiments are described with counts (e.g., one million evaluations, 20 seeds) and performance metrics (QD score, coverage, max fitness), but the paper does not report any aggregated timing or runtime statistics in time units (seconds/minutes/hours)."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper reports p-values and states that they used a statistical test to compare results. Specifically, it mentions Wilcoxon\u2013Mann\u2013Whitney U tests with Holm-Bonferroni correction to assess significance across baselines/tasks, e.g., p < 0.003, p < 0.05, etc."
+      },
+      "significance_level_reported": {
+        "value": "N",
+        "disambiguation": "The paper reports p-values (e.g., p < 0.003, p < 0.05, p < 10^-4) and mentions Holm\u2013Bonferroni corrections for multiple comparisons, but it does not state an explicit significance level alpha (e.g., \u03b1 = 0.05) used for the statistical tests."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper reports p-values computed via the Wilcoxon\u2013Mann\u2013Whitney U-test and explicitly states that Holm-Bonferroni correction was applied to adjust for multiple comparisons across baselines/tasks, indicating a multiple testing correction is used for multiple pairwise comparisons."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/google/brax', 'https://github.com/adaptive-intelligent-robotics/DCRL-MAP-Elites']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided artifact URLs are GitHub repository root links (https://github.com/google/brax and https://github.com/adaptive-intelligent-robotics/DCRL-MAP-Elites) and are not DOIs or URLs to a specific commit. They are not archival snapshots, so they do not meet the persistence criteria. If a DOI or a specific commit URL / archived snapshot (e.g., via Zenodo) were provided, the value could be Y."
+      }
+    }
+  }
+}

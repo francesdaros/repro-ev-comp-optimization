@@ -1,0 +1,170 @@
+{
+  "Local Optima Correlation Assisted Adaptive Operator Selection": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Jiyuan Pei - Southern University of Science and Technology (SUSTech), Shenzhen, China; Hao Tong - University of Birmingham, Birmingham, UK; Jialin Liu - Southern University of Science and Technology (SUSTech), Shenzhen, China; Yi Mei - Victoria University of Wellington, Wellington, New Zealand; Xin Yao - Southern University of Science and Technology (SUSTech), Shenzhen, China."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "GECCO 2023 Best Paper Nominations page search: the paper title 'Local Optima Correlation Assisted Adaptive Operator Selection' does not appear in the listed nominations across all tracks (GA, Theory, RW, CS, GAD, GECH, ACO-SI, ECOM, ENUME, GP, ENUM, MO, etc.). If you have alternate spellings or author names, I can re-check."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in the GECCO 2023 Best Paper Awards list; after checking all tracks (CS, ECOM, EML, EMO, GECH + Theory, ENUM, GA, GP, NE + SBSE, RWA, ACO-SI) there is no match for 'Local Optima Correlation Assisted Adaptive Operator Selection'."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes Algorithm 1 and Algorithm 2 blocks that present pseudocode-like steps for the LOC-assisted AOS framework and the general local search with adaptive operator selection, including explicit procedural steps and required inputs."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly discusses capacitated vehicle routing problem (CVRP) as the test problem and provides a natural language description of the problem: e.g., \u2018The objective is to find a routing plan that minimises the total travel cost of all vehicles, without violating the capacity constraint of any vehicle.\u2019 This shows a clear NL description of the combinatorial optimization problem, in addition to referencing CVRP and Euclidean CVRP throughout the experimental setup."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper presents explicit mathematical constructs related to the combinatorial optimization problem. It defines local optima correlation (LOC) with equations: Os is a local-optimum-trapped vector (\u00b11), O is the binary matrix of these indicators (Eq. 3), Ci and Cj as columns of O, and LOC_ij = corr(Ci, Cj) = (1/|S|) sum_{k in S} Os_k,i Os_k,j (Eq. 4) with LOC as a matrix (Eq. 5). It also describes an adaptive operator selection framework with probabilistic update equations for PM and AP (Eq. 1 and Eq. 2) and a general AOS loop (Algorithm 1) and LOC-assisted extension (Algorithm 2). Additionally, CVRP is stated as the problem class (objective: minimize total travel cost under capacity constraints). Thus, the paper contains formal mathematical formulations of the combinatorial optimization problem and related optimization processes."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes experimental setup details such as CVRP instances, operators used, iteration budgets, and statistical tests, but does not report any hardware or operating system specifications (e.g., CPU, RAM, GPU, OS, or compute cluster) used to run the experiments."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper uses a base adaptive operator selection method (L2I) that requires training data. It states that L2I is trained and tested on UniRand instances, with 2000 UniRand instances generated for testing, indicating a separate training dataset (UniRand) used for training distinct from the test instances used for evaluation of AOS-LOC. The LOC analysis itself does not involve a separate training dataset."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper uses a separate test dataset: 2000 UniRand CVRP instances generated specifically for testing, on which all AOS approaches (including LOC-assisted variants) are evaluated. It also notes that L2I requires training instances and is tested on UniRand instances, indicating a separation between training and testing data distribution."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No supplementary materials, code repositories, or other artifacts are linked or provided in the paper. The text includes experimental methodology, operator definitions, instance details, and pseudocode but does not offer downloadable artifacts (GitHub/Zenodo links, datasets, or supplementary files) for replication. The components described are reproducible in principle from the paper, but no artifacts are supplied."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and uses baseline comparison methods: PM (probability matching), AP (adaptive pursuit), and L2I (learning-based iterative method) as base AOS approaches. It then evaluates LOC-assisted AOS variants (PM-LOC, AP-LOC, L2I-LOC) against these baselines and provides results (Tables 4\u20136) with statistical significance. Baseline methods are named, described, and used for direct comparison this work."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper investigates Local Optima Correlation (LOC) and LOC-assisted Adaptive Operator Selection with fixed/manual parameter settings (e.g., P_min = 0.5/(K\u22121), alpha = 0.2, beta = 0.2) and compares base AOS methods. It does not mention or employ automated hyperparameter optimization tools (e.g., irace, SMAC, Optuna) to tune its parameters."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning ranges are documented. The paper fixes base AOS parameters (e.g., Pmin, \u03b1, \u03b2) to specific values (Pmin = 0.5/(K\u22121), \u03b1 = 0.2, \u03b2 = 0.2) and uses L2I with parameters suggested in prior work, rather than reporting or searching a hyperparameter space. Therefore, no tuning ranges are provided in the paper."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "Paper does not document any hyperparameter-tuning budget. It uses fixed parameter settings for PM (P_min=0.5/(K\u22121), alpha=0.2), AP (beta=0.2) and L2I with suggested values from source [10], and does not report any tuning runs or budget. Iteration budgets are reported for experiments (e.g., 40,000 iterations on UniRand, 2,000 iterations on Li/Loggi/ORTEC), but these are for problem-solving runs, not hyperparameter tuning."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform hyperparameter tuning. It uses fixed, arbitrarily chosen settings (e.g., Pmin=0.5, K\u22121, alpha=0.2, beta=0.2 for PM/AP; L2I parameters as suggested in the cited work) and does not report a final tuned configuration. Therefore, no final tuned hyperparameter values are listed."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform hyperparameter tuning. It uses fixed parameter settings for base AOS methods (e.g., P_min, alpha, beta) and does not report any tuning seed. While random sampling is used in experiments, seeds for tuning are not specified."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple experiment runs (e.g., 30 repeats per instance, 2000 UniRand instances, various CVRP benchmarks) and discusses sampling and repetition, but it does not provide explicit random seed values or seed lists used for the final evaluation runs."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper reports explicit repetition counts: LOC analysis uses ten independent solution-sampling trials to construct LOC matrices (Section 4.2), and the LOC-assisted AOS experiments evaluate each approach with 30 repeats on each instance (Section 4.3 / Table 6)."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper states that parameters for the base AOS approaches (PM and AP) are arbitrarily set to explicit values (P_min = 0.5/(K\u22121), \u03b1 = 0.2, \u03b2 = 0.2) and that L2I uses parameters as suggested in prior work. There is no reference to automated hyperparameter tuning tools (e.g., grid search, random search, Bayesian optimization, irace, SMAC). Hence, parameters were chosen manually."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the main metric LOC (local optima correlation) in Section 3.1: a binary matrix Os indicating whether a local optimum is reached for each operator on sampled solutions, and LOCi,j = corr(Ci, Cj) with Ci being column vectors of Os; Eq. (4) and the LOC matrix in Eq. (5) formalize this. It also uses Kendall correlation to compare LOC matrices and mentions Wilcoxon signed-rank tests for significance, both of which are standard metrics/methods referenced in the analysis. The evaluation of final performance is based on the CVRP objective (total travel cost), described in the problem setup, i.e., final distances. Thus the paper defines or references all metrics it uses."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper provides aggregated statistics (means/averages and variances) across multiple runs. Evidence includes: Table 3 reporting mean and variance of LOC similarity across sampling trials; Table 4 reporting the average number of trapped operators; Table 6 reporting averaged final distances over 30 repeats; and mention of Wilcoxon signed-rank tests with p-values. They also describe multiple trials (e.g., 10 independent LOC samples, 2000 UniRand instances, 30 repeats) indicating aggregation of results across experiments."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results in terms of iterations, convergence curves, final objective distances, and counts (e.g., number of times trapped operators) but does not provide aggregated timing statistics in time units (seconds/minutes/hours) or runtimes for the experiments."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper reports statistical tests to validate results. It uses Wilcoxon signed-rank tests to compare final solution distances between LOC-based AOS variants and base AOS, with p-values reported (p < 0.05). It also uses Kendall correlation coefficients to assess similarity of LOC matrices across samples/instances. Thus, statistical tests are explicitly employed to support conclusions."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports statistical testing using the Wilcoxon signed-rank test and states results with p<0.05 (e.g., \u201cwith p<0.05\u201d and \u201csignificant under Wilcoxon signed-rank test with p<0.05\u201d). This implies an alpha of 0.05 was used as the significance level. No explicit alternate alpha is given, but the threshold is clearly 0.05."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper reports statistical significance using Wilcoxon signed-rank tests for pairwise comparisons (e.g., PM vs PM-LOC, AP vs AP-LOC, L2I vs L2I-LOC) across many instances, but there is no mention of any multiple testing correction (such as Bonferroni, Holm, or FDR). They apply a p < 0.05 threshold without adjustment, so multiple testing corrections were not applied."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/rlopt/l2i', 'http://dimacs.rutgers.edu/programs/challenge/vrp/cvrp/']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "Both URLs are non-DOI, non-archival links. The first points to a GitHub repository root (https://github.com/rlopt/l2i) rather than a specific commit, and the second points to a DIMACS webpage (http://dimacs.rutgers.edu/programs/challenge/vrp/cvrp/), not a DOI or archived repository. Therefore, not persistent under the given criteria."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The provided repository contains code related to a learning-based VRP method (ml_opt.py, sequence_encoder.py) and references to the L2I repository, but there is no visible public implementation of the Local Optima Correlation Assisted Adaptive Operator Selection (LOC-AOS) framework as described in the GECCO \u201923 paper. The LOC metric and LOC-assisted AOS are not presented as open-source artifacts in the supplied repo; at best, there are base AOS approaches (e.g., L2I) and CVRP data sources referenced."
+      },
+      "pre_post_processing_code": {
+        "value": "N",
+        "disambiguation": "The GECCO \u201923 paper describes the LOC framework and how experiments were conducted (solution sampling, LOC computation, etc.), but it does not provide any data preprocessing or postprocessing code artifacts. The repository contents appear to include code for a different VRP/ML project (e.g., ml_opt.py, sequence_encoder.py) rather than LOC-specific preprocessing pipelines, and no explicit preprocessing scripts are shared in relation to the paper."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The repository contains general ML optimization scripts (e.g., ml_opt.py, sequence_encoder.py) and references to the L2I CVRP framework, but there is no visible code implementing local optima correlation (LOC), LOC-assisted AOS, or any plotting/visualization scripts to reproduce the figures and tables from the paper. Therefore, no analysis/visualization code for generating the paper's results is provided."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated results (e.g., average distances, average counts across trials) and statistical test outcomes (e.g., Wilcoxon tests) but does not provide raw per-run, per-instance objective values. The supplied repository contents include source code and references but no raw experimental data artifacts. Therefore, raw objective values are not provided."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated performance metrics (e.g., average final distances, counts of trapped operators, convergence curves) and the LOC matrix concept, but it does not publish raw per-solution data or a repository of stored solution artifacts. The provided repository contains code related to CVRP and LOC methodology but no explicit raw solution data files (per-instance, per-run solutions) are evident. Therefore, only objective/summary data is available, not raw solutions."
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No raw timing data or per-run timings are reported in the paper. Results are presented as iteration-based metrics (e.g., fixed iteration counts) and aggregated statistics, with convergence curves, rather than per-run time measurements. The provided artifacts/repository do not include raw timing data."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The repository provides a README with dependencies (Python>=3.6 and TensorFlow) and a quick-start example, plus some code files. However, it lacks explicit version details and environment setup crucial for reproducing results. Crucially, the code uses TensorFlow 1.x APIs (e.g., tf.contrib) which are not compatible with modern TensorFlow releases, and the README does not specify how to install a compatible TF version or how to run in a way that reproduces the paper\u2019s experiments. These gaps make it risky to run the code directly from the docs without additional guidance."
+      },
+      "functional_consistency": {
+        "value": "N",
+        "disambiguation": "The provided repository artifacts do not implement or encode the Local Optima Correlation (LOC) metric or the LOC-assisted Adaptive Operator Selection (AOS) framework described in the paper. Although CVRP is the problem domain and the repository lists CVRP-related URLs, the code present (e.g., ml_opt.py, sequence_encoder.py) appears to implement a separate learning-based VRP solver (as suggested by the README referencing an ICLR 2020 paper) rather than the LOC-based methodology. There is no visible implementation of: (i) operator neighborhoods and Os vectors, (ii) LOC computation (LOC_{i,j} from Eq. (4)) or the LOC matrix construction (Eq. (5)), (iii) the LO-set management and the LOC-adjusted AOS decision rule (Algorithm 2), or the detailed experimental setup (e.g., UniRand/Li/Loggi/ORTEC CVRP instances, Kendall correlation analysis across LOC matrices, Wilcoxon tests). While CVRP datasets and the L2I baseline are relevant to the paper\u2019s scope, the artifacts do not match the described LOC-based methodology, thus they are not consistent with the paper\u2019s approach."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The provided artifacts are not sufficient to reproduce the paper\u2019s results. The repository appears to host code related to a different VRP/learning project and references to the L2I framework, but it does not include: (i) LOC calculation code or the LOC-assisted AOS implementation described in the paper, (ii) the CVRP datasets/instances used (UniRand, Li, Loggi, ORTEC) or scripts to generate them, (iii) configuration/parameter files specific to the LOC experiments, and (iv) explicit run instructions or data files to reproduce the LOC measurements and AOS-LOC experiments. Consequently, essential components for replicating the study\u2019s results are missing."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "The repository artifact ml_opt.py cannot be executed in this sandbox. Attempting to run the script fails due to a missing TensorFlow installation (ModuleNotFoundError: tensorflow). There is no requirements.txt in /workspace/cloned_repo to install dependencies, and previous attempts to install failed due to the missing file. The code imports TensorFlow 1.x style APIs (tensorflow.contrib), which are not compatible with modern TF versions and would require a TF 1.x environment. Although other dependencies (numpy, pandas, matplotlib, scipy, torch) are present, the TensorFlow dependency prevents execution. Therefore, the artifacts are not executable in this environment."
+      },
+      "reusable": {
+        "value": "N",
+        "disambiguation": "Artifacts exist (CVRP solver code with ML components and a README with usage), but they are not highly reusable: the project structure is monolithic and under-documented, with heavy reliance on TensorFlow 1.x APIs and custom modules (e.g., sequence_encoder) lacking clear interfaces. There is limited modularization, no robust packaging or tests, and insufficient documentation to adapt to new problems or reuse components independently. While license is permissive (MIT), the practical reusability is low without substantial refactoring and modernization."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The provided repository and artifacts do not include a complete, ready-to-run reproduction package for the LOC-assisted adaptive operator selection (AOS) framework described in the paper. While the paper uses public CVRP instance sets (Li, Loggi, ORTEC, UniRand) available from the cited sources, the repo contents appear to contain code for a different learning-based VRP method (e.g., ml_opt.py, sequence_encoder.py) and an L2I repository link, but no implementation of LOC calculation, LOC matrix generation, or the LOC-assisted AOS pipeline. There is no script to compute LOC, store or reuse LOC matrices across instances, or to run the LOC-augmented AOS experiments with the specified CVRP benchmarks and settings. Without LOC computation code, data processing, exact experimental protocol, and environment details (dependencies like TensorFlow versions, seeds, etc.), the paper\u2019s results cannot be independently reproduced purely from the provided artifacts. Public CVRP data sources (Dimacs CVRP pages) are accessible, but that alone is insufficient for full replication. "
+      }
+    }
+  }
+}

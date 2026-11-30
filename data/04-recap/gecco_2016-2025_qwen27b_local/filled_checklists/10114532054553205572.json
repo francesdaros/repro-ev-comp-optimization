@@ -1,0 +1,170 @@
+{
+  "Dominance, epsilon, and hypervolume local optimal sets in multi-objective optimization, and how to tell the difference": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "University of Lille (Univ. Lille, CNRS, UMR 9189 \u2013 CRIStAL; Inria Lille \u2013 Nord Europe), The University of Manchester (Alliance Manchester Business School), University of Coimbra (DEI, CISUC), Coastal University of Opal Coast (Univ. Littoral C\u00f4te d\u2019Opale, LISIC)"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Dominance, epsilon, and hypervolume local optimal sets in multi-objective optimization, and how to tell the difference' does not appear in the list of Best Paper Winners or Nominations for GECCO 2018. I checked all listed titles in both the 'Won' and 'Nominated' sections, and this specific title is not present."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Dominance, epsilon, and hypervolume local optimal sets in multi-objective optimization, and how to tell the difference' was not found in the list of GECCO 2018 Best Paper Award recipients provided on the official website."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains a formatted algorithm block labeled 'Algorithm 1: Adaptive Walk' on Page 4, which lists step-by-step pseudocode for the proposed local search method."
+      },
+      "cop_natural_language_description": {
+        "value": "N",
+        "disambiguation": "The paper explicitly deals with a combinatorial optimization problem, specifically using 'multi-objective nk-landscapes' as a model for 'multi-objective combinatorial optimization problems' (see Abstract and Section 3). The solutions are defined as binary strings (discrete variables). However, the paper does not provide a natural language description of a specific application-level combinatorial optimization problem (such as the Traveling Salesman Problem, Knapsack Problem, etc.). Instead, it defines a theoretical, generic mathematical model (nk-landscapes) and analyzes the properties of local optima within this abstract search space. Therefore, while it treats a combinatorial optimization context, it lacks a natural language description of a specific problem instance or application."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper treats multi-objective combinatorial optimization (specifically on nk-landscapes with binary solutions). It provides explicit mathematical formulations for the problem components, including the decision space X, the objective function f: X -> R^m, the definition of the feasible set collection Sigma with cardinality and dominance constraints (|A| <= mu and non-dominance conditions), and the formal definitions of set preference relations (dominance, epsilon, hypervolume) and local optimality (Definitions 2.1 and 2.2)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper contains an extensive experimental analysis (Section 3 'Experimental Setup' and Section 4 'Experimental Analysis') involving adaptive walks on multi-objective nk-landscapes. However, the text does not specify the hardware (CPU, GPU, RAM) or the operating system used to run these experiments. It only describes the algorithmic parameters and problem settings."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "This is a theoretical and empirical study on the properties of local optimal sets in multi-objective optimization using synthetic nk-landscapes. The experiments involve running specific algorithms (adaptive walks) to analyze convergence, number of local optima, and quality indicators. There is no machine learning model training process, and thus no separate training or tuning dataset is used."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper conducts an experimental analysis using randomly generated multi-objective nk-landscapes (synthetic benchmarks) rather than supervised learning datasets. The experiments involve running local search algorithms on these generated instances to measure properties like the number of local optima sets, walk length, and solution quality. There is no concept of a 'training' or 'tuning' dataset separate from a 'testing' dataset in this context; the generated landscapes serve as the test environment for evaluating the theoretical properties of local search under different preference relations."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper presents an experimental study using an 'Adaptive Walk' algorithm (Algorithm 1) and specific experimental setups on multi-objective nk-landscapes. However, a scan of the full text reveals no links to code repositories (e.g., GitHub, GitLab) or supplementary materials (e.g., Zenodo, university repositories) containing the implementation or data. While the paper describes reproducible components via algorithmic details, no actual artifacts are provided via links."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares multiple baseline methods (specifically, local search walks based on different set preference relations: dominance, epsilon, and hypervolume, as well as neutral vs. non-neutral variations). These methods are explicitly named in the 'Experimental Setup' and results sections (e.g., 'walk (dom)', 'walk (eps)', 'walk (hv)') and are compared against each other in Figures 1-5 to analyze properties like the number of local optima sets, walk length, solution quality, and convergence profiles. While these are variants of the same general algorithm class (adaptive walk), they serve as distinct baselines for comparison within the experimental study."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper is a theoretical and empirical study on the properties of local optimal sets in multi-objective optimization using specific test instances (nk-landscapes). It does not involve the optimization of algorithm hyperparameters. The parameters mentioned (such as problem size n, number of objectives m, epistasis k, and archive size \u00b5) are experimental settings for the benchmark instances, not hyperparameters of a tuned optimizer. No automated tuning tools (like irace, SMAC, Optuna) or manual tuning processes for algorithm parameters are described."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "This paper is a theoretical and empirical study on the properties of local optimal sets in multi-objective optimization using nk-landscapes. It does not propose or evaluate a specific machine learning or optimization algorithm that requires hyperparameter tuning. The parameters mentioned (n, m, k, mu) are problem settings or design choices for the experimental landscape and archive size, not algorithm hyperparameters being tuned via search. Therefore, no hyperparameter tuning was performed."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents the computational budget for the experimental runs in Section 3 (Experimental Setup). Specifically, it states: 'we set a maximum budget of 10^7 evaluations and a cutoff of 30 consecutive iterations of the main loop without improvement.' This defines the limit on the number of evaluations (computational cost) for the adaptive walk algorithm."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "This paper is a theoretical and empirical analysis of local optimal sets in multi-objective optimization using a standardized problem model (nk-landscapes). It does not propose or apply a specific machine learning model or algorithm that requires hyperparameter tuning. The parameters mentioned (such as problem size n, number of objectives m, epistasis k, and archive size \u00b5) are fixed experimental conditions defined in the 'Parameter Settings' section of Section 3, not tuned hyperparameters resulting from an optimization process."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 3 (Experimental Setup) that 'We replicate each experiment 30 times with different random seeds.' While it confirms that random seeds were used for the experiments, it does not report the specific values of these seeds or a baseline seed for reproducibility."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports that experiments were conducted and states in Section 3 ('Parameter Settings'): 'We replicate each experiment 30 times with different random seeds.' However, the specific values of these random seeds are not listed in the experimental methodology, results sections, or any other part of the provided text."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 3 (Experimental Setup), under 'Parameter Settings': 'We replicate each experiment 30 times with different random seeds.'"
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states in Section 3 ('Experimental Setup') under the subheading 'Parameter Settings' that specific values were chosen for the problem size (n=16), number of objectives (m), non-linearity (k), and set cardinality bound (mu). It notes that the reference point for hypervolume is 'set to (0, ..., 0)' and a maximum budget and cutoff are 'set' to ensure reasonable runtime. There is no mention of automated tuning tools, grid searches for hyperparameters, or optimization of the algorithm's internal parameters; the settings are fixed manually for the experimental analysis."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the metrics and preference relations used in the experimental analysis in Section 2 ('Local Optimal Sets'). Specifically, it defines the additive epsilon indicator (Ieps) and the hypervolume indicator (Ihv), noting their order-preserving properties. It also defines the relative hypervolume deviation (Ihvr) in Section 4.3 with the formula: Ihvr(A) := (Ihv(R) - Ihv(A))/Ihv(R). Additionally, standard concepts like dominance are defined in Section 2."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports results based on 30 replications for each experimental setting (Section 3: 'We replicate each experiment 30 times with different random seeds'). In Figure 1, the y-axis is labeled '# lo' with a range of 0 to 30, which represents the count of Local Optimal Sets found out of the 30 runs, effectively reporting the mean/mean-count of the replications. Additionally, Figures 2, 3, and 4 show single data points for each configuration, which in the context of evolutionary computation papers with stated replications typically represent aggregated values (such as the mean or median) of the metrics (steps, quality, convergence) over those 30 runs, rather than a single raw run."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper conducts extensive experimental analysis using multi-objective nk-landscapes and an adaptive walk algorithm. It reports detailed statistics on the number of local optimal sets, the length of adaptive walks (measured in steps or function evaluations), quality indicators (hypervolume and epsilon), and distances between sets. However, it does not report any runtime measurements in standard time units (seconds, minutes, hours) for the computational cost of the experiments."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper presents an experimental analysis involving multiple comparisons of different local search walks (dominance, epsilon, hypervolume) across various problem settings. However, the text describes the results using qualitative and descriptive statistics (e.g., 'typically increases', 'consistently converges', 'observed differences') without mentioning any specific statistical tests (such as t-tests, Wilcoxon, or ANOVA) or reporting p-values to validate the significance of the observed differences."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper reports an experimental analysis of local optimal sets in multi-objective optimization using nk-landscapes. The results are presented as average trends and scatter plots (Figures 1-5) comparing different search algorithms and preference relations. There is no mention of statistical hypothesis tests (e.g., t-tests, Wilcoxon rank-sum tests) or p-values, and consequently no significance level (alpha) is reported."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper is a theoretical and empirical study in multi-objective optimization using nk-landscapes. The analysis consists of deterministic observations (counting local optimal sets, measuring walk lengths) and visual inspection of plots (Figures 1-5) derived from replicated runs. The text does not report any statistical hypothesis tests (such as t-tests or Wilcoxon rank-sum tests) comparing algorithmic performances, nor does it apply any multiple testing corrections (like Bonferroni or Holm) to p-values. Therefore, the concept of multiple testing correction is not applicable."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

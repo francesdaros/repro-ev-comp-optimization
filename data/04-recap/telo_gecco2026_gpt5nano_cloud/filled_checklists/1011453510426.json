@@ -1,0 +1,122 @@
+{
+  "IOHanalyzer: Detailed Performance Analyses for Iterative Optimization Heuristics": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Hao Wang, Diederick Vermetten, Furong Ye, and Thomas B\u00e4ck \u2013 LIACS, Leiden University, The Netherlands; Carola Doerr \u2013 Sorbonne Universit\u00e9, CNRS, LIP6, France."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'IOHanalyzer: Detailed Performance Analyses for Iterative Optimization Heuristics' does not appear in the GECCO 2022 Best Paper Nominations list provided. I scanned the listed nominations across tracks (SBSE, ECOM, EMO, EML, GA, GP, GECH, CSE, etc.) and found no matching entry."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "IOHanalyzer: Detailed Performance Analyses for Iterative Optimization Heuristics (2022 GECCO) does not appear in the GECCO 2022 Best Paper Awards list. I reviewed all listed tracks (CS, ECOM, EML, EMO, ENUM + Theory Tracks, GA, GECH, GP, NE + SBSE Tracks, RWA) and did not find the paper among the winners."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains a clearly formatted algorithm block labeled ALGORITHM 1: Blueprint of an iterative optimization heuristic (IOH), with explicit stepwise pseudocode (procedure ioh; initialization; loop with sampling, evaluation, and update; end)."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides a natural language description of the optimization problem class it analyzes. It discusses black-box/iterative optimization heuristics over generic search spaces, including discrete/ combinatorial spaces, and gives examples such as pseudo-Boolean optimization (PBO) and the LABS problem, as well as language describing optimization contexts (e.g., scheduling, design). This counts as a natural language description of a combinatorial optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper provides a formal mathematical framework for black-box iterative optimization, which includes a general problem definition f:S\u2192R with a (possibly discrete) search space S and dimension d, i.e., a combinatorial optimization context via pseudo-Boolean problems (S \u2286 {0,1}^n). It defines objective-based performance measures such as fixed-target T(A,f,d,B,v,i) and fixed-budget V(A,f,d,t,i), and aggregations like ECDF, PAR-c, and ERT. While it discusses general theory and benchmarks rather than a single concrete combinatorial problem, it contains explicit mathematical formulations of the problem class and evaluation metrics relevant to combinatorial optimization."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper reports the software environment used for experiments (R version 4.1.1, IOHanalyzer v0.1.6.1, Rcpp, shiny, plotly, gcc 10.3.0) but does not specify hardware details (CPU model, RAM) or the operating system used. Therefore hardware/OS specifications are not documented."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper presents IOHanalyzer as a tool to analyze benchmarking data (from COCO, Nevergrad, IOHdata, SOS) and uses a sample_data set for demonstration. There is no description of a separate training (tuning) dataset or a train/test split used for experiments; it analyzes performance traces from benchmarking runs rather than training a model on one dataset and testing on another."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper analyzes benchmarking data from IOHanalyzer, COCO, Nevergrad, and a sample dataset intended for demonstration. There is no explicit train/test (training vs. testing/validation) split, nor a held-out testing set described. Instead, results are reported over fixed-target and fixed-budget analyses across benchmark problem instances; external benchmarks are used as data sources, not as separate testing datasets."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states IOHanalyzer is fully open source and provides links to artifacts: CRAN page, GitHub repository IOHprofiler/IOHanalyzer, Zenodo entry with v0.1.6.1 and example datasets, the IOHdata data repository with sample_data, and the wiki/documentation pages."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents baseline algorithms used for comparison in an example dataset: Randomized Local Search (RLS) and the Genetic Algorithm variant (1, \u03bb) GA. These baselines are explicitly named and referenced (with a citation for their description), serving as comparison points for IOHanalyzer\u2019s analyses. The COCO/Nevergrad platforms are discussed as benchmarking environments, not baselines themselves."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform automated hyperparameter tuning. It discusses automated configuration tools (irace, SMAC, hyperband, MIP-EGO) as future work in the outlook, but the experiments use fixed or self-adjusting parameters within the tested algorithms and IOHanalyzer analyzes performance data rather than tuning hyperparameters automatically."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper describes IOHanalyzer as a tool for analyzing performance traces and internal algorithm parameters, but it does not perform hyperparameter tuning nor report hyperparameter search spaces or ranges. While it discusses logging internal parameters for analysis, no documented tuning ranges are provided."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "IOHanalyzer is presented as a benchmarking/analysis platform for iterative optimization heuristics. The paper does not report any hyperparameter tuning of solvers, nor does it document a tuning budget (no stated number of configurations tried, time budget, or iteration limits for tuning). It mentions future integration with automated configuration tools, but no tuning budget is described."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper describes the IOHanalyzer tool and discusses the logging and analysis of dynamic algorithm parameters, including a dedicated 'Algorithm Parameters' subsection. However, it does not report final tuned hyperparameter values for a best-performing configuration; final parameter values are not listed in the experiments or results."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning was reported in the paper. IOHanalyzer is presented as a benchmarking and analysis tool; the paper discusses logging dynamic algorithmic parameters but does not perform or report a hyperparameter-tuning process or its random seed. Therefore a tuning seed is not applicable."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes IOHanalyzer and its evaluation workflow, including data sources (COCO, Nevergrad, SOS, IOHdata) and computational setup, but it does not report the random seeds used for the final evaluation runs. There is no explicit seed list, range, or supplementary material listing seeds in the experimental methodology."
+      },
+      "number_of_repetitions": {
+        "value": "N",
+        "disambiguation": "The paper discusses multiple runs (r) and reports statistics across runs (e.g., total number of runs) but does not specify a fixed, explicit repetition count used in its own experiments. It treats repetition count as a variable, and the example dataset contains multiple runs without stating a single numeric value."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "IOHanalyzer is presented as a tool for analysis of benchmarking data. The paper states that during experimentation, the user selects which internal parameters are logged and IOHanalyzer detects/works with those logged parameters; there is no indication of automated hyperparameter tuning of the algorithms being analyzed. Automated configuration tools (e.g., irace, SMAC, hyperband) are mentioned as future work for integration, not as part of the experiments in this paper."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper provides explicit definitions and formulas for the metrics it uses. In particular, it defines fixed-target (T) and fixed-budget (V) performance measures, including the fixed-target T(A,f,d,B,v,i) and the fixed-budget V(A,f,d,t,i) (Section 2.2). It defines the Penalized Average Runtime PAR-c (Equation 1), the success probability ps (Equation 2), and the Expected Running Time ERT (Equation 3). It also details ECDFs and their aggregations (Equations 4\u20135), and discusses descriptive statistics (mean, median, quantiles, standard deviation) and related plots. Additional metrics include penalty-based and KS-test based statistics, quantiles, and KDE-based density estimates for distributions, as well as ranking approaches (e.g., Glicko2-based ranking). Thus, all metrics used are defined or clearly described with formulas."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics for results, including mean, median, standard deviation, and quantiles (e.g., Q2%, Q5%, ..., Q98%) for fixed-target and fixed-budget analyses, as well as aggregated measures like ERT and ECDFs across targets/functions. These statistics are presented in tables and figures and describe performance aggregated over multiple runs and problem instances."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "IOHanalyzer reports aggregated runtime statistics. In the fixed-target results it provides mean, median, standard deviation, and quantiles (Q2%..Q98%), as well as the expected runtime (ERT) for running times. It also includes runtime samples and ECDFs, with runtimes expressed as the number of function evaluations (i.e., timing in evaluations rather than seconds). See Section 3.2 (Runtime Statistics, Expected Runtime) and Table 1 in the paper."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "Statistical tests are used to compare algorithms. The paper describes a fixed-target comparison using a two-sample Kolmogorov\u2013Smirnov test on running times with Bonferroni correction, and also references per-function ranking and omnibus/post-hoc tests via DSCTool for multiple comparisons."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the significance threshold for the statistical tests: a two-sample Kolmogorov\u2013Smirnov test with Bonferroni correction, conducted across all algorithm pairs on function f1 and dimension 64, with a confidence level of 0.01 (i.e., alpha = 0.01)."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that for comparing fixed-target running times, it performs pairwise Kolmogorov-Smirnov tests between algorithms on a single function, and in addition applies the Bonferroni correction to p-values for multiple testing."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/IOHprofiler/IOHanalyzer', 'https://doi.org/10.5281/zenodo.5599719', 'https://github.com/IOHprofiler/IOHdata/blob/master/sample_data.rds', 'https://github.com/IOHprofiler/IOHdata/blob/master/iohprofiler/2019gecco-ins1-11run.rds', 'https://github.com/IOHprofiler/IOHdata/tree/master/SOS', 'https://github.com/FacebookResearch/Nevergrad']"
+      },
+      "availability_persistent": {
+        "value": "Y",
+        "disambiguation": "The paper includes a DOI (https://doi.org/10.5281/zenodo.5599719) pointing to Zenodo, an archival repository, indicating a persistent artifact. Other links are GitHub repo/blob URLs (non-DOI and not a specific commit), which do not meet persistence criteria."
+      }
+    }
+  }
+}

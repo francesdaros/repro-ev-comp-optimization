@@ -1,0 +1,170 @@
+{
+  "Multi-Objective Evolutionary Algorithms with Sliding Window Selection for the Dynamic Chance-Constrained Knapsack Problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "The University of Adelaide (Optimisation and Logistics, School of Computer and Mathematical Sciences)"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Multi-Objective Evolutionary Algorithms with Sliding Window Selection for the Dynamic Chance-Constrained Knapsack Problem' was not found in the list of Best Paper Nominations for GECCO 2024. The nominations list includes papers from tracks such as SI, ECOM, EML, EMO, ENUM, GA, GEC, GP, NE, RWA, L4EC, THEORY, and CS, but this specific title is not among them."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Multi-Objective Evolutionary Algorithms with Sliding Window Selection for the Dynamic Chance-Constrained Knapsack Problem' was not found in the list of GECCO 2024 Best Paper Award winners. The best paper in the EMO Track (which would be the most likely track for a multi-objective evolutionary algorithm paper) was 'Analysis of Real-World Constrained Multi-Objective Problems and Performance Comparison of Multi-Objective Algorithms' by Yang Nan et al."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains three distinct pseudocode blocks presented in algorithm environments: Algorithm 1 (GSEMO), Algorithm 2 (Sliding window selection), and Algorithm 3 (Modified GSEMO for dynamic weight bound). These are found on pages 5 and 6 of the document."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper treats a combinatorial optimization problem (the Knapsack Problem with stochastic profits and dynamic weight constraints). It provides a natural language description of this problem in Section 1 (Introduction) and Section 2.1 (Problem definition). Specifically, the text states: 'Given a set of elements with deterministic profits and weights, the knapsack problem aims to find a packing plan that maximises the total profit subject to a given weight bound.' and 'The goal of solving this problem is to identify a solution that gives the highest profit bound P with the confidence level \u03b1.'"
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides mathematical formulations for the combinatorial optimization problem (the Chance-Constrained Knapsack Problem). Specifically, Section 2.1 defines the problem with objective functions (max P) and constraints (Prob(p(x) < P) <= alpha, w(x) <= B) using equations (1)-(3). Section 2.2 and 3.2 further define multi-objective fitness functions (e.g., equations 6-8 and 11-13) involving expected value, variance, and weight, which are mathematical formulations of the optimization objectives and constraints."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper conducts extensive experiments on evolutionary algorithms for the knapsack problem (Sections 5 and 6). However, the 'Experimental Setup' section (Section 5) and the rest of the text do not specify the hardware (CPU, GPU, RAM) or operating system used to run these experiments. The Acknowledgements section mentions that the work was supported by the Phoenix HPC service at the University of Adelaide, but this is a general acknowledgment of resources and does not provide specific machine configurations or OS details for the specific experimental runs."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "The paper proposes and evaluates evolutionary algorithms for combinatorial optimization problems (specifically the Chance-Constrained Knapsack Problem). The experiments involve running the algorithms on specific benchmark instances (uncorr, strong instances with n=100, 300, 500) to compare performance metrics (profit, offline error). There is no machine learning model training process, and therefore no separation of data into training and testing sets. The benchmark instances serve directly as the test environment for the optimization algorithms."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper conducts experiments to evaluate the performance of evolutionary algorithms (GSEMO variants) on benchmark knapsack instances (uncorr and strong correlations with n=100, 300, 500). This is an algorithmic optimization study, not a machine learning classification or regression task involving model training. Therefore, there is no distinction between a 'training' dataset (for tuning hyperparameters or fitting a model) and a 'testing' dataset (for evaluating generalization). The instances are used to run the optimization algorithms and measure performance metrics (profit and offline error) directly. No separate holdout test set distinct from the experimental instances is documented or applicable in this context."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper presents experimental results for evolutionary algorithms (GSEMO variants) on knapsack problems. It describes the algorithms (Algorithms 1-3) and experimental setup in detail, making them reproducible. However, there are no links provided in the text to code repositories (GitHub, Zenodo, etc.) or supplementary materials containing the source code. The only links found are to the ACM Digital Library page and PDF download for the paper itself. Reference [26] provides a source for benchmark instances, but no code or data artifacts from this specific paper are linked."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly compares its proposed methods against baseline configurations. Specifically, it compares GSEMO with standard parent selection (abbreviated as GS-2D and GS-3D) against GSEMO with sliding window-based parent selection (abbreviated as SW-2D and SW-3D). The experimental results in Section 6 and Figures 2-6 present a direct comparison of the performance (profit values and offline errors) of these standard selection baselines versus the sliding window selection method to demonstrate the effectiveness of the proposed technique."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper describes manual selection of algorithm parameters based on preliminary experiments rather than using an automated hyperparameter tuning tool. Specifically, in Section 5 (Experimental Setup), the authors state: 'After preliminary experiments, we select the average weight of all elements len_sw.' This indicates a manual or heuristic-based parameter selection process for the sliding window length, and no automated tools (like iRACE, Optuna, SMAC, etc.) are mentioned or used."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents the specific values and ranges used for the algorithm's parameters and problem settings in Section 5 (Experimental Setup). Specifically, it lists the stochastic settings (\u03b4 = 25, 50), the dynamic time interval (\u03c4 = 1000, 2000), the magnitude of change (\u03b3 = 500, 1000), and defines the sliding window length (len_sw) as the average weight of all elements. These discrete options constitute the parameter ranges/search spaces used in the experiments."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper indicates that hyperparameter tuning was performed, specifically for the sliding window length ($len_{sw}$). Section 5 states: 'After preliminary experiments, we select the average weight of all elements $len_{sw}$.' However, the paper does not document the budget of this tuning process (e.g., the number of configurations evaluated, the search space size, or the time taken for these preliminary experiments)."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports the specific hyperparameter settings used in the experiments in Section 5 (Experimental Setup). It explicitly states the values for the dynamic parameters (tau = 1000, 2000; gamma = 500, 1000) and the stochastic parameter (delta = 25, 50). Additionally, it specifies the configuration for the sliding window selection, stating that 'we select the average weight of all elements len_sw' after preliminary experiments, which defines the final tuned parameter value for that specific algorithm variant."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes experimental investigations using evolutionary algorithms (GSEMO) and mentions using '30 algorithm runs' to calculate average offline errors. This implies a tuning or benchmarking process was conducted. However, the paper does not specify the random seed(s) used for these experiments in the methodology or experimental setup sections. While it acknowledges the use of supercomputing resources, no seed values are provided for reproducibility."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes extensive experimental investigations involving stochastic profits and dynamic weight bounds (e.g., '30 algorithm runs' mentioned in Section 6.1). However, the text does not specify the random seeds used for these runs or how the random instances/profits were generated (e.g., no seed list or range is provided in the experimental setup or results sections)."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper specifies the number of experimental runs in Section 6.1 (Results for the knapsack problem with stochastic profits and static weight constraint). The text states: 'To summarise the results from the 30 algorithm runs for all experiment settings, we use the average offline errors as given in Figure 4.'"
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper states that the sliding window length parameter ($len_{sw}$) was set manually based on preliminary experiments. Specifically, Section 5 notes: 'The original work that introduced sliding window selection for GSEMO [21] used the sliding window length 1, which did not give us good results for our problems in the initial investigations... After preliminary experiments, we select the average weight of all elements $len_{sw}$.' The other parameters, such as the dynamic change interval ($\\tau$) and magnitude ($\\gamma$), were set to specific fixed values for the experiments ($\\tau=1000, 2000$ and $\\gamma=500, 1000$) without mention of an automated tuning process."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the evaluation metrics used in the experiments in Section 5 (Experimental Setup) and Section 6. Specifically, it defines the profit estimates $P_{Cheb}$ and $P_{Hoe}$ (Equations 4 and 5) which are used to evaluate solution quality for different confidence levels $\u007f$. It also defines the 'offline error' metric, providing the formula for calculating the distance between the deterministic optimum ($P_{opt}$) and the best solution in the current population at time $t$ based on the chosen profit estimate."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics for its experimental results. In Section 6.1, the text states, 'To summarise the results from the 30 algorithm runs for all experiment settings, we use the average offline errors as given in Figure 4.' Additionally, Figures 5 and 6 in Section 6.2 present 'Average offline error values' for the dynamic settings. The use of averages over multiple runs (30 runs) constitutes aggregated statistics."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper conducts extensive experimental investigations using evolutionary algorithms (GSEMO) on knapsack problem instances (Section 5 and 6). However, the results presented in Section 6 focus exclusively on optimization performance metrics: profit values (Figure 2) and offline error metrics (Figures 3, 4, 5, 6). The paper does not report any computational runtime, execution time, or wall-clock time measurements (e.g., in seconds, minutes, or CPU cycles) for the algorithms tested. Therefore, experiments were run, but timing statistics were not reported."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper conducts extensive experiments comparing four different algorithmic configurations (GS-2D, GS-3D, SW-2D, SW-3D) across various problem instances and parameters. The results are presented using average offline errors and profit values (Figures 2, 4, 5, 6) and discussed qualitatively (e.g., 'three-objective approaches give much lower error values'). However, there is no mention of any statistical hypothesis tests (such as t-tests, Mann-Whitney, Wilcoxon, or ANOVA) or p-values to validate the significance of the observed differences between the compared methods."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper does not report a statistical significance level (alpha) for hypothesis testing. While the paper uses the symbol \u03b1 to denote the confidence level of the chance constraint in the problem definition (e.g., probability of constraint violation) and evaluates algorithm performance for various \u03b1 values (0.1 to 0.0001), it does not present statistical hypothesis tests (such as t-tests or Wilcoxon tests) with a specified significance threshold (e.g., p < 0.05) to claim statistical significance in the comparison of results."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper is a theoretical and experimental study on evolutionary algorithms for optimization problems. It evaluates algorithm performance using metrics like 'profit' and 'offline error' across multiple runs and problem instances. However, it does not employ statistical hypothesis testing (such as t-tests or ANOVA) to compare groups, nor does it apply multiple testing corrections (like Bonferroni or Holm) because no such statistical tests were performed. The results are presented via averages and visualizations (plots) without formal statistical significance testing."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

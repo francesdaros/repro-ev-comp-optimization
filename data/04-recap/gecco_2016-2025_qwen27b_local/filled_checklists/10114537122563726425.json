@@ -1,0 +1,170 @@
+{
+  "In the Search of Optimal Tree Networks: Hardness and Heuristics": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Mixed",
+        "notes": "Jane Street Europe Limited (Industry), Aberystwyth University (Academic), Institute of Science and Technology Austria (ISTA) (Academic), City St George's, University of London (Academic), ITMO University (Academic), Technical University of Berlin (Academic)"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper titled 'In the Search of Optimal Tree Networks: Hardness and Heuristics' was not found in the list of Best Paper Nominations provided for GECCO 2025."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'In the Search of Optimal Tree Networks: Hardness and Heuristics' was not found in the GECCO 2025 Best Paper Awards list provided."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper proposes and uses several algorithms and heuristics, including local search operators (edge switch, subtree swap, etc.), initialization methods (maximum spanning tree, optimal binary search tree), and crossover operators. However, these are described using prose, mathematical definitions, and illustrative figures (e.g., Figure 2) rather than formal pseudocode blocks or algorithm environments (e.g., 'Algorithm 1'). Therefore, no pseudocode is present."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with a combinatorial optimization problem (finding an optimal demand-aware binary tree network topology). In Section 2 ('Background'), specifically under the subsections 'Static Optimal Networks' and 'Our problem', the authors provide a clear natural language description of the problem: 'Finding a static optimal network amounts to minimizing the sum ... subject to chosen constraints.' They explicitly define the goal as minimizing the weighted sum of distances between nodes based on a demand matrix, constrained by the network topology (binary tree). Additionally, Section 3 formally states the 'Optimal Binary Tree Problem' (OBT) in text before providing the mathematical formulation."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides a mathematical formulation of the combinatorial optimization problem. In Section 2, it defines the objective function as minimizing the sum $\\sum_{1 \\le i,j \\le n} W_{ij} \\cdot D_{ij}$ (Equation 1), where $W$ is the demand matrix and $D$ is the distance matrix. Furthermore, in Section 3, it formally defines the decision version of the problem (Problem 1, OBT) with the constraint $\\sum_{i>j} w_{ij} \\cdot D_B(i, j) \\le C$ and the specific constraints of the binary tree topology, which is then proven to be NP-complete."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents the hardware specifications in Section 4.3 (Experiments). It states that the experiments were run on a computer with an 'Intel\u00ae Core\u2122 i7-8700 CPU clocked at 3.20 GHz, with 12 cores and 64 gigabytes of memory'. It also specifies the software environment: 'All algorithms were implemented in Java and ran using the OpenJDK VM version 17.0.13.' Although the specific operating system (e.g., Linux, Windows) is not explicitly named, the hardware specifications and runtime environment are clearly documented."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on combinatorial optimization and evolutionary heuristics for network topology design, not machine learning. There is no 'training' dataset or model tuning process. The algorithms are evaluated directly on specific test instances (synthetic and real-world demand matrices) to measure solution quality (cost) and performance. Therefore, the concept of a separate training dataset is not applicable."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not use a separate training and testing dataset. It is an optimization study where algorithms (heuristics) are evaluated on a set of fixed benchmark instances (synthetic and real-world workloads like Facebook, HPC, etc.). The 'test' instances serve as the problem inputs for evaluating the quality of the generated network topologies, rather than being held-out validation sets for a learned model. There is no mention of splitting data into training and testing partitions."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.3 (Experiments) that 'The code is available in a GitHub repository' and provides a direct link: https://github.com/mbuzdalov/tree-for-network/releases/tag/v1/."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares its proposed heuristics (various local search algorithms based on MST and BST initializers with different mutations) against baseline methods. Specifically, the 'BST/rand' and 'BST/next' algorithms, which use the algorithm from reference [39] (Schmid et al., 2016) to construct optimal binary search trees over permutations, serve as the primary baseline reference implementations. Table 1 explicitly presents the results of these baseline initializers alongside the proposed mutation-based algorithms, allowing for direct comparison of cost and query counts. The text also states that their generated networks 'outperform the binary search tree networks constructed over random permutations'."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper presents specific heuristics (local search operators, initializers, and crossovers) and evaluates their performance on specific instances. It does not describe the process of tuning the hyperparameters of an algorithm (such as population size, mutation rates, or restart frequencies) using an automated tool. The 'parameters' discussed in the context of the demand matrix are problem inputs, not algorithmic hyperparameters. Therefore, no hyperparameter tuning tool was used."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper does not document hyperparameter tuning ranges. The optimization framework described (local search with restarts) involves a fixed set of deterministic or randomized operators (mutation, crossover, initializers) applied sequentially or in a fixed compound manner. The experiments are defined by a fixed time limit (7200 seconds for local searches, 600 seconds for crossovers) and a fixed number of independent runs (10). There is no description of searching over or tuning algorithmic parameters such as population size, mutation rates, restart intervals, or temperature schedules, nor are any search spaces for such parameters specified."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the computational budget for the optimization runs. In Section 4.3, it states: 'For each algorithm and each test we conducted 10 independent runs with a time limit of two hours (7200 seconds).' Additionally, for the crossover experiments in Section 5, a time limit of 600 seconds is mentioned. Table 1 also reports the number of 'Queries' (evaluations) for each run."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "The paper does not involve hyperparameter tuning in the standard sense (e.g., learning rates, population sizes, or mutation rates that require calibration). Instead, the authors design and evaluate a set of specific, fixed heuristic algorithms (combinations of initializers like MST or BST and mutation operators like 'switch' or 'replaceO'). The experiments compare the performance of these distinct algorithmic strategies against each other, rather than tuning continuous or discrete hyperparameters of a single generic algorithm. Therefore, there are no 'final tuned parameters' to report; the 'settings' are the choice of the specific heuristic variant, which is explicitly named and described in the text."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes a comprehensive experimental setup involving randomized search heuristics (local searches with restarts, random permutations, and stochastic mutation/crossover operators) which constitute a form of tuning/optimization. While the paper mentions that the code is available in a GitHub repository, it does not explicitly report the specific random seed(s) used to generate the results presented in the tables. The experiments involved 10 independent runs, but the specific seed configuration for these runs is not detailed in the text."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results from stochastic heuristics (local search, random initialization, mutation operators) in Sections 4.3 and 5, stating that 10 independent runs were conducted for each algorithm and test. However, the text does not specify the random seeds used for these runs. It mentions that code is available in a GitHub repository, but the seeds themselves are not listed in the provided text or described as being fixed for reproducibility in the methodology section."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.3 (Experiments) that 'For each algorithm and each test we conducted 10 independent runs with a time limit of two hours'. This clearly specifies the number of repetitions for the main experimental results presented in Table 1. While the crossover experiments in Section 5 mention a 'single run', the primary empirical evaluation of the heuristics reports a specific repetition count."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper describes a set of specific optimization heuristics and local search algorithms (e.g., MST+replaceOB, BST+bstMut) where the components (initializers and mutation operators) are chosen and combined by the authors based on their design and theoretical properties, rather than through an automated hyperparameter tuning process. For the synthetic test, the parameter \u03b1 was set to 0.5 because 'preliminary experiments showed no difference in relative performance... for \u03b1 \u2208 [0; 0.9]', which is a manual selection based on informal validation. No automated tuning tools (like irace, SMAC, or Bayesian optimization) were used to determine the parameters or the specific algorithm configurations."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the primary evaluation metric, 'cost' (or fitness), in Section 2 under 'Static Optimal Networks'. It provides the formula C(D, W) = sum(Wij * Dij) (Equation 1) and explains that the goal is to minimize this sum. Additionally, the paper describes how fitness is evaluated using an LCA algorithm. While 'number of queries' is also reported in results tables, it is a standard computational complexity measure, but the core metric of network quality (cost) is formally defined with a formula."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics in Section 4.3. Table 1 presents the 'median costs' and 'numbers of queries' for each algorithm across all tests, derived from 10 independent runs. The text also mentions using the Wilcoxon rank sum test to determine statistical significance (p-values) for comparisons between algorithms, which relies on the distribution of results from multiple runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper conducts experiments with a time limit of two hours (7200 seconds) and reports metrics such as median costs and the number of queries (fitness evaluations) in Table 1. However, it does not report the actual execution time or wall-clock runtime statistics (mean/median seconds) for the algorithms, focusing instead on solution quality and the number of iterations/queries performed within the fixed time budget."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.3 that it uses the 'Wilcoxon rank sum non-parametric test' to compare the results of different algorithms. It reports specific p-values (e.g., p < 9.1 \u00b7 10\u22125, p = 5.41 \u00b7 10\u22126) and discusses statistical significance in the analysis of the experimental results."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports significance levels in Section 4.3 and the caption of Table 1. Specifically, Table 1's caption mentions comparing entries with 'statistical significance p\u22650.05'. Furthermore, the text in Section 4.3 states that comparisons were made 'at the significance level of p < 9.1 \u00b7 10\u22125' and 'at p = 5.41 \u00b7 10\u22126'. Although the alpha value (e.g., 0.05) is not explicitly defined as a pre-set threshold in a separate 'Methods' section, the paper reports the specific p-values used for significance testing and references the standard 0.05 threshold in the table caption, indicating the significance level used for determining statistical significance."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs numerous multiple comparisons (17 algorithms tested across 7 datasets, using the Wilcoxon rank-sum test) but reports p-values without applying any multiple testing correction (e.g., Bonferroni, Holm, or Benjamini-Hochberg). While it is standard practice in some fields (like GECCO) to report raw p-values, the strict criterion for 'multiple testing correction applied' is not met."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/mbuzdalov/tree-for-network/releases/tag/v1/']"
+      },
+      "availability_persistent": {
+        "value": "Y",
+        "disambiguation": "The URL provided is a link to a specific release tag (v1) on GitHub. Unlike links to main branches which can change over time, release tags are immutable snapshots of the code. This ensures the artifact remains consistent and accessible as a specific version, meeting the criteria for a persistent artifact link in this context."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that 'The code is available in a GitHub repository' and provides a link to a release (https://github.com/mbuzdalov/tree-for-network/releases/tag/v1/). However, the analysis of the provided repository content shows that there are 0 files accessible in the folder structure provided for checking, and the repository is listed as having no files to inspect in the input metadata (file_count: 0). Therefore, the algorithm code is not publicly available in a usable form via the provided link."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "The paper provides a link to a GitHub repository for the code implementation. However, no files or artifacts were successfully extracted or provided for analysis in the input context (file_count is 0). Additionally, the 'data processing' in this context refers to the algorithmic operations (heuristic optimization) on the demand matrices, which is the core contribution, but without the repository contents provided in the prompt, no code is available to verify or assess as 'pre/post-processing' in the traditional data cleaning sense. Given the empty repository input, it is not possible to confirm the availability of code."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper contains figures (Figures 1 and 2) and tables (Tables 1 and 2) generated from experimental data. The text explicitly states that 'The code is available in a GitHub repository' and provides the link https://github.com/mbuzdalov/tree-for-network/releases/tag/v1/. However, the provided repository metadata indicates that the file count is 0 and no files are accessible for inspection. Therefore, while the code is referenced, it is not available in the provided artifacts for verification."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper provides aggregated results in Table 1 (median costs and query counts) and Table 2 (best costs and statistics). While the paper mentions 10 independent runs for each algorithm and instance, and provides a link to a GitHub repository containing the code and potentially data, the provided repository file list is empty, and the paper text itself does not list the raw objective values for each individual run. Therefore, only aggregated results are available in the provided context."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper provides a link to a GitHub repository (https://github.com/mbuzdalov/tree-for-network/releases/tag/v1/), but the repository metadata indicates that no files are accessible or available for inspection (file_count: 0). Consequently, while the paper presents objective values (costs) in Table 1 and Table 2, the raw solution data (specific tree topologies/edges) is not provided in the accessible artifacts."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper provides aggregated timing-related statistics in Table 1, specifically the 'number of queries' (fitness evaluations) for median runs of each algorithm on various instances. It also mentions a 2-hour time limit and 10 independent runs. However, the repository is inaccessible or empty (0 files), and the paper does not provide raw per-run wall-clock time logs or individual instance runtime files. Therefore, only aggregated performance metrics are available."
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "The repository metadata provided indicates 0 files and an empty file list for the provided URL. Therefore, no documentation or code is accessible to verify."
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "The repository URL provided in the paper (https://github.com/mbuzdalov/tree-for-network/releases/tag/v1/) is a link to a specific release tag rather than the repository root, which prevented the automated retrieval of file contents for comparison. As no source code or data files were provided for inspection, a consistency check between the artifacts and the paper's methodology cannot be performed."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that the code is available in a GitHub repository (https://github.com/mbuzdalov/tree-for-network). However, the provided repository contents indicate that the URL points to a release page and, crucially, the 'files' list is empty (file_count: 0). Without the actual source code files (Java implementations of the MST, BST, and mutation operators) or the demand matrix data files, the artifacts are insufficient for reproduction."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "The provided repository URL (https://github.com/mbuzdalov/tree-for-network/releases/tag/v1/) is a GitHub Releases page for a pre-built jar artifact, not a source repository. The repository analysis showed zero files and zero file_count, so no source code was provided in the cloned repo (the /workspace/cloned_repo directory did not even exist). When I attempted to access the actual source GitHub repository (https://github.com/mbuzdalov/tree-for-network) instead, it is a Java 17 + Maven project (pom.xml, src/, data/ directory, README.md), and the README states: 'To build the jar file, run `mvn package`. The file will appear as `target/tree-for-network-1.0-SNAPSHOT.jar`' and 'The project uses some Java 17 features'. Entry point is com.github.mbuzdalov.tree4network.main.FindTree requiring 5 mandatory args. Since the provided artifact is a release tag URL with no files/cloned source code accessible in the sandbox, and the official build process requires Maven (mvn package) which is not present in the standard environment, the artifact as provided cannot be successfully executed. The repository metadata in the context explicitly reports file_count: 0 and an empty files object, meaning no executable source artifacts were available to test."
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository files were provided for analysis."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper states that the code is available in a GitHub repository (https://github.com/mbuzdalov/tree-for-network/releases/tag/v1/). However, the repository content provided for analysis contains 0 files (`file_count: 0`). Since the code, which is essential for reproducing the experiments involving local search, mutation operators, and crossover operators, is not present in the provided artifacts, the results cannot be reproduced. Additionally, while some datasets are from public sources, the specific synthetic workload generation and the precise experimental setup parameters (time limits, specific runs) rely on the missing code."
+      }
+    }
+  }
+}

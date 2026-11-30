@@ -1,0 +1,170 @@
+{
+  "Fourier Transform-based Surrogates for Permutation Problems": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Francisco Chicano \u2014 University of Malaga (UMA) / ITIS Software, Universidad de M\u00e1laga; Bilel Derbel \u2014 Inria Lille - Nord Europe; S\u00e9bastien Verel \u2014 Universit\u00e9 du Littoral C\u00f4te d\u2019Opale (Calais, France). All authors affiliated with academic institutions."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in the GECCO 2023 Best Paper Nominations list. I scanned across all listed tracks (GA, Theory, RWAAutomatic Hyper-Heuristic, CS, GAD, GECH, ACO-SI, ECOM, GP, EMO, ENUME, etc.) and did not see a paper titled 'Fourier Transform-based Surrogates for Permutation Problems'."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2023 Best Paper Awards list. I checked all tracks (CS, ECOM, EML, EMO, GECH + Theory, ENUM, GA, GP, NE + SBSE, RWA, ACO-SI). The winners listed are: CS: MAP-Elites with Descriptor-Conditioned Gradients and Archive Distillation into a Single Policy; ECOM: New Knowledge about the Elementary Landscape Decomposition for Solving the Quadratic Assignment Problem; EML: Covariance Matrix Adaptation MAP-Annealing; EMO: Pareto Local Optimal Solutions Networks with Compression, Enhanced Visualization and Expressiveness; GECH + Theory: Calculating lexicase selection probabilities is NP-Hard; ENUM: Using Affine Combinations of BBOB Problems for Performance Assessment; GA: First Improvement Hill Climber with Linkage Learning - on Introducing Dark Gray-Box Optimization into Statistical Linkage Learning Genetic Algorithms; GP: Grammar-guided Linear Genetic Programming for Dynamic Job Shop Scheduling; NE + SBSE: Learning by Viewing: Generating Test Inputs for Games by Integrating Human Gameplay Traces in Neuroevolution; RWA: Multi-Objective Multi-Gene Genetic Programming for the Prediction of Leakage in Water Distribution Networks; ACO-SI: The Impact of Morphological Diversity in Robot Swarms."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "No explicit pseudocode blocks or algorithm listings are present. The paper uses mathematical equations to define Fourier transforms on the permutation space and describes the surrogate learning approach (Eqs. 11\u201312) and experimental procedures, but does not include pseudocode-style algorithm blocks."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper includes natural-language descriptions of the combinatorial optimization problems studied (Single Machine Total Weighted Tardiness Problem and the Asteroid Routing Problem), including problem definitions, decision variables, objectives, and NP-hardness, described in the Experimental Setup/4.1 sections for SMTWTP and ARP."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper presents a formal mathematical treatment of permutation optimization. It introduces the Fourier transform over the permutation group S_n (definitions of \u02c6f(\u03c1), inverse transform, dimensions d_\u03bb, etc.), uses group representations and the Young orthogonal representation, and derives surrogate models (Eq. 11, 12, etc.) based on Fourier coefficients. It also explicitly defines two permutation problems with objective functions: the Single Machine Total Weighted Tardiness Problem (minimize sum w_j T_j with T_j based on completion times C_j) and the Asteroid Routing Problem (a permutation \u03c0 with a bilevel formulation and an objective combining velocity changes and time). Thus, there are explicit mathematical formulations of the combinatorial optimization problems, including objective functions and variables.} }) PMID: 2023 GECCO paper.  Continuous description and equations are present, fulfilling the criteria for a mathematical formulation of a combinatorial optimization problem.  This meets the 'Y' criterion. } } )  Correction: final JSON is a single object with value and disambiguation as above.  } } )  The final answer is the JSON object shown.  } })  (This message ends with the required JSON content.)  )"
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "Hardware is specified (Picasso facility, 126 SD530 servers, Intel Xeon Gold 6230R CPUs at 2.10 GHz, 26 cores each, 200 GB RAM, InfiniBand HDR100). The operating system is not stated in the paper."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper describes training surrogate models by learning Fourier coefficients from random samples (permutations and their fitness) drawn from the SMTWTP and ARP problem instances using regression (Lasso). There is no explicit separate training (or tuning) dataset distinct from a testing/validation dataset; evaluation of surrogates is performed across the full permutation space or via held-out samples within the same instances, not via a clearly defined separate train/test split."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The experiments train the Fourier surrogate coefficients from a set of sampled permutations for each instance and evaluate the surrogate by comparing to the true function over the entire permutation space Sn. There is no held-out separate testing (or validation) dataset distinct from the training samples; no explicit train/validation/test split is described. They use all permutations to compute metrics like NMAE and NPGO."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that the instances and code for the experiments are available in the replication package accompanying the paper, with a Zenodo DOI (https://doi.org/10.5281/zenodo.7850763). A GitHub link to the Snob2 library is also cited (https://github.com/risi-kondor/Snob2), indicating accessible artifacts (code and data) accompany the work."
+      },
+      "baselines_documented": {
+        "value": "N",
+        "disambiguation": "The paper evaluates various Fourier-based surrogate models (full, truncated by order, and learned) and compares them to the original objective function, but it does not document or report comparisons against external baseline methods or reference implementations (no baselines like CEGO, Walsh-based surrogates, or other standard baselines are described for direct comparison)."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper uses regression (Lasso) to estimate Fourier coefficients for the surrogate models and experiments with varying order p and sample sizes, but there is no mention of automated hyperparameter tuning tools (e.g., IRACE, SMAC, Optuna). The regularization parameter \u03b1 is fixed (\u03b1 = 1e-6) with default settings for other parameters, indicating no automated hyperparameter optimization tooling."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents hyperparameter search spaces for the learned Fourier surrogate. It reports the maximum order of irreps (p) with specified ranges: p in [0,4] for small problem sizes (n=5\u20137) and p in [0,2] for larger sizes (n=8\u201310), including min, max, and step values (Table 1). It also provides the range for the number of training samples used in regression (min, max, step). Additionally, it notes that the Lasso regularization parameter \u03b1 is fixed (\u03b1=1e-6) rather than tuned, so the documented ranges pertain to the tuning performed."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper details the budget used to train the surrogate: it specifies the maximum order of irreps and the number of training samples per instance (with explicit Min/Max/Step values, up to 6000 samples for some sizes) as shown in Table 1, the number of random seeds (ten runs per instance), and the total number of regression runs per instance. It also notes that this training budget is sufficient to learn the Fourier coefficients and reports the computational resources used, thereby documenting the tuning budget for the surrogate model."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper does not present a single final tuned hyperparameter configuration. It explores multiple surrogate configurations (varying the maximum order of irreps and the number of training samples) and reports results across these settings rather than a unique best configuration. It does specify a fixed regression regularization alpha (1e-6) used in experiments, but no final, canonical set of tuned hyperparameters is provided."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform hyperparameter tuning. It fixes hyperparameters (e.g., Lasso alpha = 1e-6) and reports that experiments were repeated with different random seeds to sample the search space, but no tuning seed is provided or listed. Seeds are mentioned for instance generation (ARP) and for repeat experiments, not for a tuning process."
+      },
+      "final_run_seeds": {
+        "value": "Y",
+        "disambiguation": "The paper lists the seeds used for the Asteroid Routing Problem experiments: 7, 11, 13, 17, 19, 23, 29, 31, 42, 73 (ten seeds, used to generate 60 ARP instances). Seeds for SMTWTP are not specified. Therefore, final-run seeds are reported (for at least one experiment), with ARP seeds explicitly provided and SMTWTP seeds not reported."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper states that for each instance the surrogate model learning was repeated ten times using ten different random seeds, i.e., 10 repetitions per instance."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper uses a fixed, manually selected regularization parameter for Lasso: alpha = 0.000001, and states that default values are used for the other scikit-learn parameters. There is no mention of automated hyperparameter tuning tools (e.g., grid search, random search, Bayesian optimization, irace/SMAC) to choose these settings. The experimental design choices (maximum irrep order, number of training samples, seeds) are part of the study design, not automated tuning of the surrogate model."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper defines two metrics in the Experimental Section (4.2): Normalized Mean Absolute Error (NMAE) and Normalized Preserved Global Optima (NPGO). NMAE is given as (1/n!) * sum_sigma |f(sigma) - s(sigma)| / (f_max - f_min) and NPGO as |GO(f) \u2229 GO(s)| / |GO(f)|, with clear explanations of f (original function), s (surrogate), f_max, f_min, and GO (global optima)."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results: it evaluates NMAE (normalized mean absolute error) and NPGO (normalized preserved global optima) across multiple runs and instances, using boxplots to summarize distributions and discussing convergence with respect to sample size and order. They repeat experiments with multiple random seeds (ten per instance) and aggregate results across problems (ARP and SMTWTP) and sizes, rather than only listing raw per-run values."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports on experiments and the computational resources used (e.g., supercomputer facilities, number of instances, training samples), but it does not provide aggregated timing statistics (no mean/median runtimes or timings in seconds/minutes/hours)."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper performs experiments comparing surrogate models (e.g., SMTWTP and ARP) and reports metrics such as NMAE and NPGO, including boxplots and convergence plots. However, it does not report statistical significance tests (no p-values, t-tests, ANOVA, etc.) and relies on descriptive/visual comparisons rather than inferential statistics."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No statistical hypothesis testing is reported in the paper, and no alpha (significance level) or confidence level is stated. The experiments rely on empirical metrics (e.g., NMAE, NPGO) and visualizations. Note: the paper mentions a regularization parameter alpha for Lasso, but this is a model parameter, not a statistical significance level."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper reports descriptive evaluation metrics (NMAE, NPGO) across problem instances and Fourier-order levels but does not perform statistical hypothesis testing with p-values or multiple p-value corrections. Therefore, there is no explicit multiple testing correction applied."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/risi-kondor/Snob2', 'https://doi.org/10.5281/zenodo.7850763']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The paper provides two artifact URLs: a GitHub repository (https://github.com/risi-kondor/Snob2) which is not a DOI and typically points to the current main branch rather than a fixed archival snapshot, thus non-persistent; and a Zenodo DOI (https://doi.org/10.5281/zenodo.7850763) which is persistent. Since not all artifact links are persistent, the overall availability_persistent is N."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "Public algorithm code is publicly available. The paper\u2019s Fourier-based surrogates for permutation problems are implemented in public repositories: (1) the Snob2 GitHub repository (https://github.com/risi-kondor/Snob2) containing the Fourier transform machinery for permutation groups (e.g., ClausenFFT, SnIrrep, SnVec, SnPart, etc.) used to build the surrogate model, and (2) the Zenodo replication package (doi:10.5281/zenodo.7850763) referenced in the paper, which includes the SMTWTP and ARP experiment code (e.g., smwtp-instances-to-solve.txt, arp-instances-to-solve.txt, fourier.py, learning-surrogate.py, surrogate.py). These artifacts together provide public access to the algorithm implementation described in the paper."
+      },
+      "pre_post_processing_code": {
+        "value": "Y",
+        "disambiguation": "The replication package accompanying the paper includes code for preprocessing and postprocessing. In the repository, the folder permutation-surrogates-zenodo contains Python scripts (e.g., smwtp.py, arp-instances-to-solve.txt, fft.py, learning-surrogate.py, surrogate.py, and code for reading SMTWTP/ARP instances, constructing permutation representations, computing Fourier transforms, training surrogate models, and evaluating metrics such as NMAE/NPGO). This indicates available data cleaning/transformation steps and postprocessing/analysis artifacts related to the experiments."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The available artifacts include a replication package (permutation-surrogates-zenodo) with code for running experiments (e.g., fft.py, smwtp.py, arp-instances-to-solve.txt, learning-surrogate.py) and data related to SMTWTP and ARP. This code can reproduce numerical results such as Fourier coefficients, learned/truncated surrogate models, and related metrics (NMAE, NPGO). However, there is no obvious script/notebook or set of scripts in the artifacts explicitly dedicated to generating the paper's figures and tables (plots, figure assembly, or table generation). Consequently, while the computational methods and data are provided, the explicit figure/table generation code is not present in the provided repository/files. If the figures were produced externally or via ad-hoc plotting outside the artifacts, that should be noted as well."
+      },
+      "raw_results_objective": {
+        "value": "Y",
+        "disambiguation": "Replication package accompanying the GECCO \u201923 paper includes raw per-instance results (e.g., unaggregated objective values or Fourier-coefficient data) for the two permutation problems (SMTWTP and ARP). The repository/files show 750 SMTWTP instances and 60 ARP instances, with lists smwtp-instances-to-solve.txt and arp-instances-to-solve.txt, plus archives arp-fft.tgz, arp-results-*.tgz, and smwtp-results-*.tgz that are consistent with raw per-run/per-permutation data rather than only aggregated metrics."
+      },
+      "raw_results_solutions": {
+        "value": "Y",
+        "disambiguation": "The replication package accompanying the paper is present in the repository (permutation-surrogates-zenodo) and includes raw data artifacts: instance lists (arp-instances-to-solve.txt, smwtp-instances-to-solve.txt) and result archives (arp-fft.tgz, arp-results-*.tgz, smwtp-results-*.tgz, etc.), along with the code to compute Fourier transforms (Snob2-based) and run experiments. This indicates raw solution data and artifacts are provided, not just aggregated objective values."
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "The paper reports only aggregated performance metrics (e.g., NMAE, NPGO) and provides details about the experimental setup (hardware) but does not present per-run timing data, nor are there timing artifacts in the replication package. Therefore, no raw timing measurements are provided."
+      },
+      "functional_documentation": {
+        "value": "Y",
+        "disambiguation": "The repository includes substantial documentation to run the code: a README.md describing the project and linking to the doc directory; extensive Python-facing documentation under python/doc (installation guide in installation.rst, SnFunctions.rst, SnFFT.rst, etc.), and Makefile/setup flow for building the Python module; a replication package (permutation-surrogates-zenodo) with a readme and example files describing how to reproduce the experiments. This combination provides setup instructions, usage examples, and dependency information sufficient to run the code."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "The repository artifacts are consistent with the paper's Fourier-transform Surrogates for Permutation Problems. Evidence:\n- Core methodology: The repo includes a Fourier-transform framework on permutation space (Sn) via SnIrrep, SnIrrepObj, SnFunction, SnOverSmFunction, and ClausenFFT components, which align with the paper\u2019s use of Fourier transforms over permutation groups and the use of low-order irreps for surrogate modeling.\n- Surrogate models: The code provides learned surrogate modeling using regression (e.g., Lasso in the Python components) to estimate Fourier coefficients \u02c6f(\u03c1\u03bb)ij, matching the paper\u2019s approach to learn coefficients from samples (RQ2).\n- Experimental problems: The repository explicitly documents two permutation problems used in the paper: the Single Machine Total Weighted Tardiness Problem (SMTWTP) and the Asteroid Routing Problem (ARP), including details on instances and evaluation metrics (NMAE, NPGO).\n- Datasets and replication data: replication assets are present, including ARP and SMTWTP instance lists (arp-instances-to-solve.txt, smwtp-instances-to-solve.txt) and Zenodo/ZIP datasets referenced in the paper, which support replication of the experiments.\n- Replication scripts: There are scripts and notebooks (e.g., fft.py, smwtp.py, 1-launch-experiments*.sh, learning-surrogate.py) that implement the two main experiments described (RQ1: truncated surrogate models; RQ2: learned surrogate via regression), and use Clausen FFT to perform forward/inverse transforms as described in the paper.\n- Consistency with claims: The presence of surrogate construction via truncating higher-order irreps and evaluating global optima preservation (NPGO) mirrors the paper\u2019s experimental design and conclusions about SMTWTP (low-order sufficiency) vs ARP (need for higher orders).\n\nNote: Some naming conventions differ slightly (SMTWTP vs SMWTP) but refer to the same SMTWTP problem, and the overall methodology and datasets align with the GECCO \u201923 paper."
+      },
+      "functional_completeness": {
+        "value": "Y",
+        "disambiguation": "The paper's replication package is provided and appears sufficient to reproduce the results. The Zenodo (permutation-surrogates-zenodo) artifacts include: - two problem instances (ARP and SMTWTP) and corresponding instance lists/data, plus data ZIPs for replication; - code to compute exact Fourier transforms on permutation space, learned surrogate models, and forward/inverse transforms (e.g., fft.py, surrogate.py, learning-surrogate.py); - a Slurm-based experimental setup and scripts for running experiments; - precomputed results archives (arp-fft.tgz, smwtp-ffts.tgz, and related tarballs); - a detailed README/readme.txt outlining reproduction steps and repository references; - a Snob2-based C++ library repository to provide the Fourier transform machinery required by the approach. The artifacts cover data generation, model fitting, evaluation metrics (NMAE, NPGO), and comparison of learned vs truncated surrogates, aligning with the paper. Caveats: reproducing on a local machine may require building the C++ Snob2 library and Python bindings and installing dependencies; some scripts assume HPC environment (Slurm) for large runs, and certain results may depend on seeds and hardware. Overall, sufficient for reproduction given appropriate environment setup."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "I attempted to run the artifacts in the sandbox, but the build could not start. From /workspace/cloned_repo/tests, running make fails with: \"Makefile:2: ../../../common.txt: No such file or directory\". The path ../../../common.txt resolves to /workspace/common.txt, but the repository contains common.txt at /workspace/cloned_repo/common.txt. There is no top-level Makefile to drive a full build, and the tests\u2019 Makefile appears to assume a different repository layout. Consequently, I could not execute any executable artifacts, and could not verify the paper\u2019s code running in this sandbox. The codebase is substantial (C++/Python with many components) and would require a corrected build configuration or adjusted paths to be runnable here. Given these constraints, the functional_exercisable result is N."
+      },
+      "reusable": {
+        "value": "Y",
+        "disambiguation": "The repository presents a substantial, modular codebase aligned with the paper on Fourier-transform surrogates for permutation problems. It includes the Snob2 C++ library (with core components for permutation groups, irreducibles, Fourier transforms, and Clausen FFT), Python bindings, tests, and documentation, plus a replication package with problem instances. The architecture shows clear modularization (Sn, SnIrrep, SnVec, Clau senFFT, etc.), enabling reuse and extension beyond the paper\u2019s scope. While some snippets in the prompt are truncated, the full repository demonstrates reusable components, APIs, and accompanying docs, making artifacts highly reusable."
+      },
+      "reproducibility": {
+        "value": "Y",
+        "disambiguation": "The paper provides a replication package containing both data instances and the code to reproduce the reported results. Evidence: (i) The paper states replication artifacts are available at the Zenodo DOI 10.5281/zenodo.7850763, and the repo includes permutation-surrogates-zenodo with SMTWTP and ARP instance lists, as well as code for the experiments (code/fourier.py, code/smwtp.py, surrogate.py, learning-surrogate.py, etc.). (ii) The artifacts include the two problems studied (SMTWTP and ARP), the data generators (ARP instance generator and SMTWTP instance details), and scripts to compute Fourier coefficients, truncated learned surrogates, and evaluation metrics (NMAE, NPGO). (iii) The repository also contains the Snob2 library code used by the experiments (Snob2 directory with SnObj, SnIrrep, ClausenFFT, etc.), which is required to compute the permutation Fourier transforms used in the surrogate models. (iv) The README/readme-like text provided in the package describes how to run the experiments and what is needed (e.g., Python scripts, the Snob2 library, and the datasets). While setting up may require a C++ toolchain and possible CUDA/CPU considerations, all necessary artifacts to reproduce the results appear present in the replication package. Potential caveat: some environment details (compiler versions, CUDA availability) may affect exact numerical reproducibility, but the artifacts themselves are in place to rerun the experiments."
+      }
+    }
+  }
+}

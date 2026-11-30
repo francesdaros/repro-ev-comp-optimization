@@ -1,0 +1,170 @@
+{
+  "Cellular Genetic Algorithm for Solving a Routing On-Demand Transit Problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Higher Institute Of Management Of Tunis, IHEC Carthage (Institute of Higher Commercial Studies of Carthage)"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Cellular Genetic Algorithm for Solving a Routing On-Demand Transit Problem' was not found in the list of best paper candidates for GECCO 2016 provided in the context. The list includes papers from tracks such as GP, GA, CS, EML, RWA, EMO, PES, CO, SBSE, ACO-SI, ECOM, DETAI, and THEORY, but none of the titles or author lists match the specified paper."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Cellular Genetic Algorithm for Solving a Routing On-Demand Transit Problem' was not found in the GECCO 2016 Best Paper Awards list."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly contains pseudocode for the proposed algorithms. Specifically, 'Algorithm 1 Multiple Crossover Cellular Genetic Algorithm' is presented on Page 4, 'Algorithm 2 Local search Procedure' on Page 6, and 'Algorithm 3 self recombination method' on Page 6. These blocks use standard algorithmic notation (e.g., 'while', 'for', 'if', numbered lines) to describe the procedure steps."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines a combinatorial optimization problem (the Personal Rapid Transit routing problem, assimilated to the Asymmetric Distance-Constrained Vehicle Routing Problem). Section 2 ('PRT PROBLEM DEFINITION') provides a detailed natural language description of the problem, including the system components (stations, depot, vehicles, trips), the constraints (battery capacity, no waiting time, route continuity), and the objective (minimize total energy consumption). This description is accompanied by a mathematical formulation, but the text clearly explains the problem in natural language."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper contains a formal mathematical formulation of the combinatorial optimization problem in Section 3.2 ('Initial population'). It defines binary decision variables $x_{ij}$, sets, and parameters ($c_{ij}$, $\bar{c}_{ij}$, $\\delta^+(i)$, etc.), and explicitly presents the objective function ($Min \\sum c_{ij}x_{ij}$) and constraints (flow conservation constraints $\\sum x_{ij}=1$ and binary restrictions) for the PRT problem modeled as an Asymmetric Distance-Constrained Vehicle Routing Problem (ADCVRP)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "Section 4 (Experimental Test) explicitly states: 'The experiments are performed on a laptop with Intel i5 2.3 GHZ processor, Windows 7, and 6 GB memory.' This documents the CPU, OS, and RAM."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly separates the parameter tuning phase from the final evaluation phase. Section 4.4 'Parameter Tuning' states that the parameter tuning was performed on a specific subset of instances ('the set of instances of size 200 trips') to determine parameters like population size and mutation rates. Subsequently, Section 4.5 'Computational Results' presents the performance of the algorithm on the full set of '1320 instances' (ranging from 10 to 400 trips). While the 200-trip instances are included in the final test set, the documentation confirms that a specific subset was used for tuning/setting parameters before the final evaluation, which qualifies as a documented separate training/tuning dataset in the context of parameter optimization."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper describes parameter tuning conducted on a specific subset of instances (size 200 trips), which are also included in the main computational results table (Table 1). The evaluation of the algorithm's performance (computing the GAP relative to a Linear Programming lower bound) is performed on the full set of 1320 instances, including the ones used for tuning. There is no mention of a completely separate, held-out test dataset that was not used for any form of parameter selection or tuning."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper describes an algorithm implemented in C++ and tested on 1320 instances, but it does not provide any links to code repositories (e.g., GitHub), datasets, or supplementary materials. While the artifacts (code and potentially the specific test instance generator) exist and are reproducible in principle, no direct links or files are provided within the text."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares the proposed Multiple Crossover Cellular Genetic Algorithm (MCCGA) against several baseline methods. In Section 4.6, it compares against a basic version of the CGA (using only one-point crossover). In Section 4.9, it compares against a simple Genetic Algorithm (GA) and the linear programming heuristic method proposed by Mrad et al. [16]. Statistical tests (Wilcoxon) and performance metrics (ARPD) are used to demonstrate that the proposed method outperforms these baselines."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper states in Section 4.4 that parameter tuning was performed using a method 'inspired from the work of Nguyen et al. [18]' on a specific set of instances to determine the best parameters (population size, max generations, etc.). However, no specific automated tuning tool (such as irace, SMAC, Optuna, etc.) is mentioned. The description implies a manual or ad-hoc search process based on literature inspiration rather than the use of a dedicated automated black-box optimizer software."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 4.4 (Parameter Tuning) that parameter tuning was performed using a method inspired by Nguyen et al. on instances of size 200. It lists the final obtained parameter values (population size: 16, max generations: 1000, etc.), but it does not document the search ranges or the specific ranges of values that were explored during the tuning process."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper states in Section 4.4 that parameter tuning was performed using a method inspired by Nguyen et al. on a set of instances of size 200 trips. It lists the resulting parameters (e.g., population size, crossover rate). However, it does not specify the computational budget of the tuning process itself, such as the number of configurations evaluated, the time spent on tuning, or the number of iterations performed during the parameter optimization phase."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "Section 4.4 'Parameter Tuning' explicitly lists the final parameter values obtained after the tuning process: population size: 16, max generations: 1000, max generations without improvement: 200, crossover rate: 0.9, and mutation rate: 0.3."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 4.4 that parameter tuning was performed using a method inspired by Nguyen et al. [18] on a set of instances. However, the text does not specify a random seed used for this tuning process, nor does it mention a seed in the context of the final experiments (though Section 4.8 mentions using a random seed for TTT plots, it does not provide the specific value)."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments (e.g., in Section 4.8, it mentions running each algorithm 50 times using a 'random seed'), but it does not specify which particular seed(s) or range of seeds were used for these final runs."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper specifies the number of repetitions in Section 4.8 (Run Time Analysis). It states: 'For that purpose, we run each algorithm 50 times on a fixed instance while using a random seed and record the time used to reach a fixed target solution.' This explicit mention of 50 runs for the Time-to-target analysis confirms that the number of experimental repetitions is reported."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper states in Section 4.4 that the parameter tuning was 'inspired from the work of Nguyen et al.' and performed on a specific set of instances (size 200 trips). The resulting parameters (population size, max generations, crossover rate, mutation rate) are listed directly as the final values. There is no mention of an automated tuning tool (such as irace or SMAC) being used to perform the search; instead, the authors describe using a method from prior literature to determine the values, which falls under manual setting based on preliminary experiments or literature guidelines."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the metrics used for evaluation in Section 4.3 'Quality Metrics' and Section 4.9. Specifically, it provides the formula for GAP (Gap Percentage) relative to the lower bound: GAP = ((SOLheuristic - LB) / LB) * 100. It also defines the Time metric as the time taken to reach results. In Section 4.9, it defines the ARPD (Average Relative Percentage Deviation) metric with the formula: ARPD = ((SOLheuristic - SOL*heuristic) / SOL*heuristic) * 100. These clear definitions and formulas meet the criteria for defined metrics."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for its results. Specifically, Table 1 provides the 'Average Gap %' and 'Average Time(sec)' for each instance size class (which are averages across 40 instances per class) and an overall average across all 1320 instances. Furthermore, the abstract and conclusion report the 'average percent deviations' (1.632%) and 'average running time' (26.3 seconds). Section 4.6 also discusses statistical analysis using the Wilcoxon test based on the distributions of results, confirming that aggregate metrics are central to the reporting."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated timing statistics. The abstract states the 'average running time is about 26.3 seconds'. Section 4.5 and Table 1 provide an 'Average Time(sec)' column with values for various problem sizes and an overall average of 26.437 seconds. Section 4.6 compares algorithms with average times of 26.437 seconds (MCCGA) and 24.287 seconds (Basic CGA). Section 4.8 includes a 'Run Time Analysis' with non-linear regression of running time in seconds."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.6 that it performs a statistical analysis of the results. It mentions using the Shapiro-Wilk, Kolmogorov-Smirnov, and D'Agostino-Pearson tests to check for normality, and subsequently applies the Wilcoxon matched-pairs signed-rank test to compare the proposed algorithm against a basic CGA. Additionally, a Spearman correlation test is mentioned in Section 4.8."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the significance level (alpha) in Section 4.6 'Statistical Analysis of The Results'. It states that the P-value for the different comparisons is 'less than 0.05', indicating that a significance level of 0.05 was used to determine statistical significance. Additionally, the normality tests are rejected with P-values < 0.0001."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on optimization algorithms for a routing problem (Personal Rapid Transit) and does not involve hypothesis testing on experimental data that would require correction for multiple comparisons. The 'multiple testing' context in this paper refers to evaluating the algorithm on multiple instances (1320) and comparing it to benchmarks, which is handled via standard comparative statistics (Wilcoxon signed-rank test for pairwise comparison) and descriptive metrics (GAP, ARPD), not via statistical corrections for multiple independent hypothesis tests (like Bonferroni or FDR) typically seen in fields like biology or psychology."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

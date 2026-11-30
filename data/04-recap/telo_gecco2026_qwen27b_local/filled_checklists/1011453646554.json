@@ -1,0 +1,170 @@
+{
+  "Generating Cheap Representative Functions for Expensive Automotive Crashworthiness Optimization": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Mixed",
+        "notes": "BMW Group, Leiden University (LIACS), divis intelligent solutions GmbH, University of Applied Sciences Munich"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Generating Cheap Representative Functions for Expensive Automotive Crashworthiness Optimization' was not found in the GECCO 2024 Best Paper Nominations list. I searched the full list of nominated papers across all tracks (SI, ECOM, EML, EMO, ENUM, GA, GECH, GP, NE, RWA, L4EC, THEORY, CS) and this specific title does not appear."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Generating Cheap Representative Functions for Expensive Automotive Crashworthiness Optimization' was not found in the list of Best Paper Award recipients for GECCO 2024 provided. The award list includes papers from tracks such as CS + L4EC, ECOM, EML, EMO, ENUM + SI, GA + THEORY, GECH + NE, GP, and RWA, but this specific title is not among them."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper describes a methodology for identifying representative functions using Exploratory Landscape Analysis (ELA), which is an algorithmic process involving steps like data pre-processing, feature computation, correlation filtering, and distance calculation. However, the paper presents this methodology as a descriptive narrative and a visual workflow (Figure 2) rather than as formal pseudocode or an algorithm block. While algorithms (CMA-ES and Bayesian Optimization) are used and compared, their specific implementations are not presented as pseudocode in this text; they are cited as standard tools. Thus, no pseudocode is present, but the paper does propose/use algorithmic procedures."
+      },
+      "cop_natural_language_description": {
+        "value": "NA",
+        "disambiguation": "The paper deals with continuous black-box optimization problems (specifically automotive crashworthiness), where the design variables (thicknesses of vehicle components) are continuous and the objective functions are evaluated via finite element simulations. The authors explicitly categorize their work under 'Continuous space search' and 'Continuous optimization' in the CCS Concepts. While they use discrete mathematical structures (tree-based functions) to *generate* representative benchmark functions, the underlying optimization problem being treated and characterized is continuous, not a combinatorial optimization problem (which involves discrete choices, permutations, or subsets)."
+      },
+      "cop_mathematical_formulation": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on continuous black-box optimization (BBO) for automotive crashworthiness, specifically dealing with continuous design variables such as component thicknesses. The optimization problems are treated as single-objective, unconstrained continuous optimization tasks (e.g., minimizing intrusion or mass). The paper does not address combinatorial optimization problems (which involve discrete, finite search spaces like scheduling, traveling salesman, or subset selection). While it uses algorithms applicable to various optimization types (CMA-ES, BO), the specific problem instances analyzed are continuous, not combinatorial."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes extensive experiments involving the computation of Exploratory Landscape Analysis (ELA) features on 20 automotive crash problems and the execution of optimization algorithms (CMA-ES and Bayesian Optimization) on BBOB functions and generated test functions. However, the text does not specify the hardware (CPU, GPU, RAM) or the operating system used to run these computational experiments. It mentions software tools (LS-DYNA, HyperStudy, Python, scipy, sklearn, pflacco) but lacks details on the underlying computational infrastructure."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly describes a separation between data used for model building (training) and data used for evaluation (testing) in the context of the Bayesian Optimization (BO) algorithm. In Section 4.2, the authors state: 'When using the BO algorithm, the same DoE samples for the ELA features computation are utilized to build the Gaussian process (GP) model.' This identifies the initial Design of Experiments (DoE) samples (sizes 50, 150, or 250) as the training data for the surrogate model. The optimization then proceeds with a fixed evaluation budget (300 evaluations for BO), during which new points are evaluated to test the algorithm's performance and refine the model. Thus, a distinct set of initial samples is used to train the GP surrogate before the optimization/testing phase begins."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not utilize a supervised machine learning framework with a separate training and testing dataset split. Instead, it proposes a deterministic workflow to identify 'representative functions' based on Exploratory Landscape Analysis (ELA) features. The process involves comparing the ELA features of real-world automotive crash problems against a pool of test functions (BBOB and Randomly Generated Functions) to find the closest match in feature space. The 'testing' aspect refers to evaluating the representativeness of these matched functions by running optimization algorithms on both the target problem (or its proxy BBOB instance) and the representative function, then comparing the algorithm performance rankings. There is no data splitting into training/validation/test sets for model learning."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper includes a 'Reproducibility Statement' section which explicitly states that experimental data, ELA feature values, and remaining results are made available in a repository via the link: https://doi.org/10.5281/zenodo.10397153."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares against baseline methods. Specifically, the authors compare the landscape characteristics of their automotive crashworthiness optimization problems against the standard Black-Box Optimization Benchmarking (BBOB) test suite functions. Additionally, they compare the performance of two optimization algorithms, CMA-ES and Bayesian Optimization (BO), with various hyperparameters, to validate the representativeness of the generated functions by analyzing the correlation of configuration rankings between the representative functions and the original BBOB problems."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states in Section 4.2 that 'finding the best hyperparameter setting is not the focus of this work' and that they use 'identical hyperparameter settings' to compare algorithms. Instead of performing automated hyperparameter optimization (HPO) using a tool, the authors manually defined a set of hyperparameters (Table 3) and used an exhaustive grid search to evaluate 972 configurations to compare algorithm performances. While SMAC is mentioned in the conclusion as a potential tool for future work, it was not used in this study. Therefore, no automated tuning tool was used for hyperparameter optimization."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the hyperparameter search spaces in Table 3. For the CMA-ES algorithm, it lists discrete sets of values for parameters such as number of offspring (\u03bb), number of parents (\u03bc), initial standard deviation (\u03c30), and learning rates (C\u03c3, Cc, C\u03bc, C1). For the Bayesian Optimization (BO) algorithm, it lists the DoE sample size and specific acquisition functions (EI, PI, UCB). The text also mentions using an 'exhaustive grid search approach' to evaluate these configurations."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the tuning budget in Section 4.2 (Page 9). It states that an exhaustive grid search was used to evaluate a total of 972 configurations. Additionally, it specifies the function evaluation budget allocated to each configuration: 'Each configuration is allocated a fixed evaluation budget of 2, 000 evaluations for CMA-ES and 300 for BO' and that the median performance over '30 repetitions' is reported."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that finding the best hyperparameter setting is not the focus of the work (Section 4.2). While Table 3 lists the hyperparameter space explored (e.g., specific values for CMA-ES and BO parameters), the results sections (Section 7) discuss the performance ranking of these configurations but do not report a single final 'best' or 'optimal' set of hyperparameter values to be used for future applications. Instead, the paper demonstrates that configurations performing well on representative functions tend to perform well on BBOB functions, without isolating a specific tuned configuration as the final output."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that hyperparameter optimization (HPO) or configuration testing was performed using an 'exhaustive grid search approach' for CMA-ES and Bayesian Optimization (see Section 4.2). It mentions that experiments were repeated with 'different random seeds' to compute medians, but it does not list the specific seed values used for these tuning runs. While the reproducibility statement points to a Zenodo repository for data, the paper text itself does not report the specific tuning seeds."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes experimental runs involving random processes, specifically stating that for the optimization algorithms (CMA-ES and BO), the 'median performance over 30 repetitions using different random seeds is reported' (Section 4.2). It also mentions using 'different random seeds' for bootstrapping in the ELA feature computation (Section 4.1). However, the specific values of these random seeds are not listed in the text, nor are they provided in the Reproducibility Statement, which only directs to a Zenodo repository for data without explicitly listing seed values in the document itself."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper specifies the number of repetitions in Section 4.2 (Performance of Optimization Algorithms). It states that for the optimization experiments using CMA-ES and BO, 'its median performance over 30 repetitions using different random seeds is reported.' Additionally, for the ELA feature computation on BBOB functions, it mentions 'bootstrapping with 30 repetitions,' and for the crash functions, it mentions ELA features were 'repeatedly computed for 20 times'."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states that the hyperparameters for the optimization algorithms (CMA-ES and Bayesian Optimization) were set manually. Table 3 summarizes a specific set of hyperparameter values (e.g., population sizes, learning rates, acquisition functions) that were defined by the authors for the experiments. While an 'exhaustive grid search' was used to evaluate the performance of these specific configurations (972 total), the search space itself (the discrete values chosen for each parameter) was manually selected based on standard practice or prior knowledge, rather than being determined by an automated hyperparameter optimization tool like SMAC or irACE. The paper notes that finding the 'best' hyperparameters was not the focus, but rather evaluating representative functions for performance prediction using these fixed manual settings."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper clearly defines and references the metrics used for evaluation. In Section 4.2, it explicitly lists two metrics: 'quality of optimization solution' and 'area under the curve (AUC)', providing a description of AUC as indicating optimization convergence speed and referencing Figure 12 for visualization. Additionally, Section 7.1 mentions using 'Spearman\u2019s correlation' for ranking comparison and Section 7.1/7.2 uses 'normalized discounted cumulative gain (nDCG)' for ranking quality, citing the relevant literature (J\u00e4rvelin and Kek\u00e4l\u00e4inen 2002) and explaining its purpose (measuring ranking quality where 1.0 is a perfect ranking). The ELA features themselves are described in Table 1."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics. Specifically, in Section 4.2 ('Performance of Optimization Algorithms'), the authors state that they evaluate 972 configurations and report 'its median performance over 30 repetitions using different random seeds'. Additionally, Section 4.1 mentions computing 'mean ELA feature values' based on a bootstrapping strategy (averaged over 20 or 30 repetitions). The use of medians and means to summarize results across multiple independent runs constitutes aggregated statistics."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports extensive experimental results, including optimization performance metrics (objective values, AUC), Spearman's correlation, and nDCG scores for 972 algorithm configurations. While the text mentions that the function evaluation (FE simulations) is 'computationally expensive' and that the chosen test functions are 'fast-to-evaluate' compared to the real-world problems, it does not provide any specific numerical timing statistics (e.g., seconds, minutes, or hours) for the execution time of the algorithms or the evaluation of the functions. The performance comparisons are based on solution quality and evaluation budget (number of function calls), not wall-clock time."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly uses the two-sample Kolmogorov-Smirnov (KS) test to compare the distributions of ELA features between the crash functions and BBOB functions. This is described in Section 5 ('Landscape Characteristics...') and visualized in Figures 5 and 6, where p-values from the KS-test are used to determine statistical significance (rejecting the null hypothesis at a 95% confidence level)."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the significance level used for the statistical tests. In Section 5, the authors describe using the two-sample Kolmogorov-Smirnov (KS) test and state: 'The fact that the null hypothesis is rejected for some ELA features with a confidence level of 95% indicates...'. Additionally, Figure 6 caption clarifies: 'Red color indicates that the null hypothesis is rejected with a confidence level of 95%, that is, p-value less than 0.05'."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple statistical tests without applying corrections for multiple comparisons. Specifically, in Section 5, the authors use the two-sample Kolmogorov-Smirnov (KS) test to compare the distributions of 49 Exploratory Landscape Analysis (ELA) features between crash and BBOB functions for 20 different crash problems. This results in hundreds of hypothesis tests (49 features \u00d7 20 problems). The results are reported based on individual p-values (e.g., rejecting the null hypothesis if p < 0.05, as shown in Figure 6), but there is no mention of Bonferroni, Holm, or Benjamini-Hochberg corrections to account for the family-wise error rate or false discovery rate arising from this large number of simultaneous tests."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/kerschke/flacco', 'https://github.com/Reiyan/pflacco', 'https://github.com/fmfn/BayesianOptimization', 'https://github.com/BIMK/Algorithm-Recommendation']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URLs are links to the main branches of GitHub repositories (e.g., https://github.com/kereschke/flacco). These are not persistent links because they point to the current state of the repository which can change over time, and they do not contain specific commit hashes or DOIs. Therefore, they are not considered persistent/archival."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The paper describes a methodology for identifying representative functions using Exploratory Landscape Analysis (ELA). The authors state in the 'Reproducibility Statement' that experimental data is available at `https://doi.org/10.5281/zenodo.10397153`, but the code itself is not provided there (only data). The repositories found in the paper (`flacco`, `pflacco`, `BayesianOptimization`, `Algorithm-Recommendation`) are either third-party libraries (ELA computation, BO algorithm) or unrelated projects. Specifically, the `Algorithm-Recommendation` repository contains a MATLAB implementation of a *different* method (LSTM-based classifier) from a different paper, and while the other repos contain the tools the authors *used* (like `pflacco`), they do not contain the authors' specific pipeline code, scripts for the automotive crashworthiness experiments, or the re-implementation of the tree-based function generator described in the paper. Therefore, the specific algorithm implementation/pipeline code for this paper is not publicly available in the provided repositories."
+      },
+      "pre_post_processing_code": {
+        "value": "N",
+        "disambiguation": "The paper explicitly describes data preprocessing steps in Section 3 ('Methodology'), including discarding duplicated/incomplete samples, rescaling the search space, normalizing objective values, and filtering highly correlated ELA features. However, the repositories provided in the paper (flacco, pflacco, BayesianOptimization, Algorithm-Recommendation) are general-purpose libraries for feature computation and optimization algorithms. They do not contain the specific experimental pipeline code, scripts, or notebooks that perform the data cleaning, rescaling, and feature selection described for the automotive crashworthiness data in this specific study."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper contains numerous figures (e.g., Figures 1-15) and tables (Tables 1-3) generated from experimental data and analysis (ELA features, clustering, optimization performance). However, the repositories provided in the paper (flacco, pflacco, BayesianOptimization, Algorithm-Recommendation) are libraries or tools used in the analysis, not the specific code that generated the figures and tables for this study. The paper mentions a Zenodo repository (https://doi.org/10.5281/zenodo.10397153) containing data and remaining results, but no code repository containing the plotting and analysis scripts for the paper's specific figures is provided among the accessible URLs."
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "The paper describes experiments on automotive crashworthiness optimization, but the FE simulation data and resulting objective function values are proprietary to BMW and are not publicly available. The authors explicitly state in the Reproducibility Statement that experimental data is available in a Zenodo repository (https://doi.org/10.5281/zenodo.10397153), but this repository is not among the URLs provided in the prompt, nor are the relevant data files present in the accessible repositories (which contain only library code for flacco, pflacco, BayesianOptimization, and Algorithm-Recommendation). Since the raw objective values from the crash simulations are not accessible in the provided artifacts, they are considered not provided."
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on Exploratory Landscape Analysis (ELA) for characterizing problem classes and identifying representative functions, rather than presenting a new optimization algorithm or solving specific benchmark instances to produce final solutions. The repositories provided (flacco, pflacco, BayesianOptimization, Algorithm-Recommendation) are third-party toolboxes and libraries used for feature computation and optimization, not the source code or data of the specific study. The paper mentions a Zenodo repository for experimental data (ELA feature values), but this constitutes intermediate feature data for analysis, not raw optimization solutions (decision variable values) for the instances analyzed. Therefore, raw solution storage is not applicable in the context of providing algorithm results."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated optimization performance metrics (median objective values and AUC over 30 runs, summarized in figures like Fig. 11 and Fig. 12) and the flacco/pflacco repositories contain a `measureTime` function that calculates runtime for feature computation. However, no raw per-run timing data files (e.g., wall-clock time logs for each optimization run or each feature computation instance) are provided in the repositories or linked as data artifacts for the specific experimental results presented in the paper."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The paper focuses on a novel methodology for identifying representative functions for automotive crashworthiness optimization, referencing a Zenodo repository for experimental data. However, no specific source code repository for the authors' implementation is provided or accessible in the context. The repositories identified in the paper (flacco, pflacco, BayesianOptimization, Algorithm-Recommendation) are third-party dependencies. While these tools have sufficient documentation (READMEs, tutorials, API docs) to run the individual libraries, they do not provide documentation or code for the specific pipeline, data preprocessing steps, or experimental setup described in the paper. Therefore, while the code for dependencies exists and is documented, the code for the paper's specific contribution lacks a corresponding repository and documentation."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "The repository contains the exact code artifacts referenced in the paper's methodology. The paper explicitly states in Section 3 that it integrates the `pflacco` package for ELA feature computation and re-implements the function generator from `Algorithm-Recommendation` (Tian et al. 2020b). The repository contains: (1) the full source code for `pflacco` (the Python implementation of `flacco`), including the specific ELA feature calculators mentioned in the paper (e.g., `ela_distr`, `ela_level`, `ela_meta`, `disp`, `nbc`, `pca`, `ic`); (2) the `Algorithm-Recommendation` MATLAB code (specifically `generate.m`, `generate_tree.m`), which implements the tree-based function generation logic described in Section 6 that the authors re-implemented in Python; and (3) the `BayesianOptimization` library, which is the BO tool used in the performance experiments (Section 4.2). Although the repository does not contain the authors' own scripts combining these tools or the proprietary automotive crash data, it provides the necessary functional components and algorithms described as the basis of their pipeline."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The artifacts are not sufficient for reproduction. The repositories provided (flacco, pflacco, BayesianOptimization, Algorithm-Recommendation) contain only the underlying tooling and libraries, not the experimental code required to reproduce the paper's results. Specifically, the paper relies on (1) a custom pipeline to compute ELA features on automotive crash data, (2) the automotive crash datasets (FE simulation results) which are proprietary and not included in the repos, and (3) scripts to run CMA-ES and Bayesian Optimization with the specific hyperparameters and evaluation protocols described. The 'Algorithm-Recommendation' repo contains the original MATLAB function generator, but the paper states the authors re-implemented it in Python with specific modifications; this Python implementation is not present in the provided repositories. Furthermore, the specific experimental scripts and the data referenced in the paper's Zenodo repository (https://doi.org/10.5281/zenodo.10397153) are not included in the repository URLs provided for analysis."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "The repository does not contain the authors' actual code for this paper (which is about using ELA features to find representative functions via Python packages like pflacco/BayesianOptimization/CMA-ES). Instead, the repo appears to be the MATLAB 'Algorithm-Recommendation' codebase (a recommender system using LSTM on tree-based functions). The repo contains only MATLAB files: main.m (entry point), AR_WB.m, CalACC.m, generate.m, generate_tree.m, generate_exp2fun.m, generate_tree2exp.m, NODE.m, an Optimizer/ folder (PSO, DE, GA, etc.), and Dataset.mat. The README.md describes 'Algorithm-Recommendation' (a Deep RNN recommender), not the paper's Python pipeline.\n\nThe code is written in MATLAB (uses .m files, tokenizedDocument/doc2sequence/trainNetwork which require MATLAB Deep Learning Toolbox - not available in Octave; the generate.m uses ranksum and Optimizer functions). There is no Python code, no requirements.txt for the paper's pipeline, no run script, and no pflacco/BayesianOptimization/CMA-ES pipeline. I attempted to run the entry point main.m but MATLAB is not available; Octave (installed as a fallback) cannot run the code because it relies on MATLAB-only Deep Learning Toolbox functions (trainNetwork, wordEncoding, tokenizedDocument, doc2sequence) and classdef/NODE with the Deep Learning API. The paper's reproducibility statement points to a Zenodo data archive, not to this repo's code. Therefore the provided artifacts cannot be successfully executed in this environment, and there is no executable Python implementation of the paper's pipeline present in the repository."
+      },
+      "reusable": {
+        "value": "N",
+        "disambiguation": "The paper does not provide its own repository; it only links to existing open-source tools (flacco, pflacco, BayesianOptimization, Algorithm-Recommendation). These tools are themselves highly reusable, well-documented, and modular. However, the paper's specific methodology\u2014the novel pipeline for identifying representative functions (including the specific data preprocessing, feature selection, and clustering logic described in Section 3)\u2014is not encapsulated in these external repositories. The paper mentions a Zenodo link for data, but code for the specific experimental pipeline is not made available as a reusable artifact. Therefore, the artifacts provided (the external tools) are not the primary deliverable of this work and do not contain the novel contributions, making them not easily reusable for replicating the specific study described in the paper."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper's main results rely on a specific pipeline involving Exploratory Landscape Analysis (ELA) on automotive crashworthiness data and a custom tree-based function generator. The provided repository artifacts are insufficient to reproduce these results for several reasons: 1. Missing Primary Code: The cloned repositories appear to be a hodgepodge of dependency libraries (the R package `flacco`, the Python package `pflacco`, the `BayesianOptimization` library) and the original MATLAB implementation of the function generator (`Algorithm-Recommendation`), but they do not contain the actual pipeline code written by the authors (presumably in Python) that integrates these tools, handles the crash data, and generates the specific figures/results in the paper. 2. Missing Data: The automotive crashworthiness data (DoE samples from FE simulations) is not included in the provided repositories. While a Zenodo DOI is mentioned in the text for data, the provided artifacts do not include this data or the code to process it. 3. Missing/Incomplete Implementation: The paper states they re-implemented the function generator in Python with specific modifications (filtering invalid functions, variance checks). The provided repository contains the original MATLAB code, but not the specific Python re-implementation or the integration logic required to run the experiments."
+      }
+    }
+  }
+}

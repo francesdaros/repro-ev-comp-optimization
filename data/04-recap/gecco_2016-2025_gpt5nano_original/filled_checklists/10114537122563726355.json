@@ -1,0 +1,170 @@
+{
+  "Large Neighborhood Search for Capacitated Facility Location with Customer Incompatibilities": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Ida Gjergji, Lucas Kletzander, Nysret Musliu \u2013 DBAI, TU Wien (Vienna University of Technology), Vienna, Austria; Andrea Schaerf \u2013 University of Udine, Udine, Italy. Unique affiliations: Vienna University of Technology (TU Wien)/DBAI, Vienna, Austria; University of Udine, Udine, Italy."
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Found in the Best Paper Nominations page for GECCO 2025 under the ECOM track: Large Neighborhood Search for Capacitated Facility Location with Customer Incompatibilities (authors Ida Gjergji, Lucas Kletzander, Nysret Musliu, Andrea Schaerf)."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2025 Best Paper Awards list. The page lists Best Paper winners across tracks (BBSR + ENUM Tracks, CS + NE Tracks, ECOM Track, EML Track, EMO Track, GA + SI Tracks, GECH + THEORY Tracks, GP Track, L4EC Track, RWA Track). The given paper title 'Large Neighborhood Search for Capacitated Facility Location with Customer Incompatibilities' is not among the listed winners."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit pseudocode in Algorithm 1 'LNS framework', with a step-by-step procedure (lines 1-12) detailing destroy/repair/acceptance and solution update."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides a natural language description of the combinatorial optimization problem (MS-CFLP-CI): it introduces the multi-source capacitated facility location problem with customer incompatibilities, explains the practical motivation (demands, facility capacities, incompatibilities), and states the objective as minimizing opening plus shipping costs. It also describes decision variables (y_j, x_ij, w_ij) and the constraints conceptually, and then presents the formal MILP model (equations (1)\u2013(9)). Hence there is both an informal NL description and a formal problem formulation."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical model for the MS-CFLP-CI problem, including an objective function that minimizes opening and shipping costs and a complete set of constraints (2)-(9) that enforce demand satisfaction, capacity, and customer incompatibilities. Variables are defined as y_j \u2208 {0,1}, x_ij \u2208 [0,1], w_ij \u2208 {0,1}, with x_ij representing shipped quantity fractions, w_ij encoding incompatibilities, and y_j indicating facility openings, yielding a full mathematical formulation of a combinatorial optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The Experimental Evaluation section reports the hardware and OS used: an AMD Ryzen Threadripper PRO 3975WX with 32 cores (3.50 GHz), 64 GB RAM, running Ubuntu Linux 22.4; LNS experiments run on the same machine (and a Gurobi MIP solver is used in the repair phase), indicating explicit hardware/OS documentation."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper reports a dedicated parameter tuning stage using a subset of instances (wlp01\u2013wlp20) with irace to configure the LNS method. This tuning dataset is separate from the evaluation datasets (wlp and cflp-ci) used to report results, indicating a distinct training/tuning phase."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments on public datasets wlp and cflp-ci and mentions a tuning phase using a subset of wlp (wlp01\u2013wlp20). However, it does not document a clearly separated testing/validation dataset that is distinct from the training/tuning data; results are reported on the same public datasets, with tuning performed on a subset rather than a separate held-out test set."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper cites two GitHub repositories hosting benchmark datasets: https://github.com/MESS-2020-1/Instances and https://github.com/iolab-uniud/ms-cflp-ci. These are linked artifacts (datasets) provided via links. No dedicated code repository is linked in the text, but the referenced datasets qualify as artifacts."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares against established baselines for MS-CFLP-CI, naming and using them for comparison: MR-MS-ILS, GRASP, PcEA, MG, and SA (from Maia et al. 2023/2020 and Ceschia & Schaerf 2024). It also includes comparisons to exact solvers (CPLEX, Gurobi) on smaller instances. Results and statistical analyses are presented in tables/figures, with explicit citations to the baseline methods, demonstrating performance improvements over these baselines."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The authors explicitly state they used the automatic parameter configuration tool irace to tune the LNS parameters (e.g., sub-problem size \u03bd, p_MC, p_CW, p_EC, and tg for Gurobi). They trained on 20 instances (wlp01\u2013wlp20) with a budget of 2000 experiments and 300 seconds per experiment, and then confirmed the values via irace."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper documents the tuning parameter search spaces and the tuning procedure. Table 3 reports the tuning domains: subproblem size \u03bd in [10, 200], p_MC in [0, 1], p_CW in [0, 1], and t_g in [10, 60]. They also note that t_g was fixed to 20 seconds after manual trials, while the other parameters were tuned with the automatic configurator irace using 20 training instances (wlp01\u2013wlp20) and a budget of 2000 experiments with a 300-second timeout per experiment. The final tuned values (\u03bd = 50, p_MC = 0.5, p_CW = 0.9, t_g = 20) are reported, confirming documented tuning ranges and procedure."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents hyperparameter tuning: they use the irace automatic configuration tool, tuning on a subset of 20 instances (wlp01\u2013wlp20) as used in Maia et al., with a tuning budget of 2000 experiments and a 300-second timeout per experiment. They also report the tuned parameter values in Table 3 and discuss the configuration process, confirming a defined tuning budget."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports final tuned hyperparameter values. In Section 5.3 and Table 3, it provides the LNS parameter values used after tuning (e.g., \u03bd = 50, p_MC = 0.5, p_CW = 0.9, t_g = 20 seconds) and describes the automatic configuration procedure (irace) with a defined tuning budget. This constitutes listing the final tuned parameter settings."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper uses irace for automatic parameter tuning and specifies tuning setup (instances used, budget of 2000 experiments, 300s timeout per experiment) but does not report a random seed for the tuning process. They do mention conducting 10 runs with different seeds for evaluation of the LNS, but those seeds pertain to runtime evaluation, not the tuning procedure. There is no explicit tuning seed reported in the text or supplementary materials."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper mentions that results come from 10 runs with different seeds to support reproducibility, but it does not provide the actual seed values or a seed list in the text provided (no explicit seed values are listed in the methodology or results excerpts). Therefore final run seeds are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that experiments were run for 10 runs with different seeds to ensure reproducibility (LNS is not deterministic)."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper uses an automated parameter configuration tool (irace) to tune most LNS parameters (e.g., \u03bd, pCW, pEC, etc.) with a defined budget and instance subset. The time limit for the repair stage tg was determined by manual trials. They state that values were defined manually and then confirmed by irace. Therefore, the overall parameter setting is largely automated, supplemented by manual calibration for at least one parameter."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the evaluation metric used to compare methods. The primary metric is GAPsol, defined in Equation (11) as GAPsol = (Zsol \u2212 BKS) / BKS \u00d7 100, where Zsol is the objective value of the solution and BKS is the best-known solution from the literature. They also describe reporting runtime (time in seconds) and present results in terms of minimum and average gaps over multiple runs, with BKS clearly explained. Therefore, metrics are explicitly defined beyond just usage."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics across multiple runs and provides mean values for key metrics. Specifically, it states results are based on 10 runs with different seeds for reproducibility; Table 1 reports average total cost and time for different parameter settings; Tables 4-5 compare SA and LNS using both minimum and average costs across groups of instances; the evaluation includes average (and sometimes minimum) gaps and statistical analyses (Friedman test and Nemenyi post-hoc tests). This demonstrates the use of aggregated statistics rather than only raw results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper provides aggregated timing statistics with units (seconds). Specifically, Table 1 reports average time in seconds for different destroy-parameter values, and the Evaluation section discusses runtimes and time budgets (also in seconds) on a specified hardware setup."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper reports multiple statistical tests to validate results: (i) ablation analysis uses scmamp to perform Friedman test (p-value < 2.2e-16) and Nemenyi post-hoc tests to rank destroy operators; (ii) Wilcoxon signed-rank tests are reported for dataset cflp-ci (p = 3.13e-10) comparing LNS against SA; (iii) references to critical-difference plots and claims of statistical significance accompany these tests. This shows explicit use of statistical tests to compare results."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports a significance level for statistical tests: in section 5.5 they state 'With a significance level \u03b1 = 0.05' for the Wilcoxon signed-rank test (p = 3.13 \u00d7 10^-10). Other tests (e.g., Friedman/Nemenyi) report p-values but do not always explicitly mention an alpha, though an explicit alpha is provided for at least one test."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The authors perform a Friedman test to compare multiple destroy/repair configurations and then apply the Nemenyi post-hoc test (a multiple-comparison correction) to rank configurations. This constitutes a correction for multiple comparisons. They also report Wilcoxon signed-rank tests for pairwise comparisons, but explicit correction is described for the Friedman\u2192Nemenyi step."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/MESS-2020-1/Instances', 'https://github.com/iolab-uniud/ms-cflp-ci']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided artifact links point to GitHub repository homepages (https://github.com/MESS-2020-1/Instances and https://github.com/iolab-uniud/ms-cflp-ci). They are not DOIs or pinned/archival snapshots (no specific commit, DOI, or archived version). Per the criterion, such links are considered non-persistent."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "No public implementation of the LNS algorithm for MS-CFLP-CI is present in the provided repositories. The two GitHub links point to datasets/instances (e.g., wlp*.dzn, toy files) used in related work, but there is no visible author-created code implementing the Large Neighborhood Search (destroy/repair operators) or integration with solvers (e.g., Gurobi) as described in the paper."
+      },
+      "pre_post_processing_code": {
+        "value": "N",
+        "disambiguation": "No data pre/post-processing code artifacts are provided. The repository contains instance data (dzn files) for MS-CFLP-CI and descriptions of a pre-processing step in related work and an exact repair phase using a MIP solver, but there is no downloadable or accessible preprocessing/postprocessing code accompanying the paper in the provided materials."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The provided repository contents (Public and Hidden folders with .dzn instance data and a readme) show no source code or scripts for generating figures or tables. Although the paper describes the LNS method and experiments, there is no visible code (e.g., Python/Julia/AMPL scripts) to reproduce figures or compute results. Therefore, code to generate figures/tables is not available."
+      },
+      "raw_results_objective": {
+        "value": "Y",
+        "disambiguation": "The paper presents per-instance objective values in Table 2 for exact solvers (CPLEX and Gurobi), including the reported objective values for each instance (and bold indicating optimal). It also discusses results over multiple runs (e.g., 10 runs for LNS) and provides min/avg figures in Tables 4\u20135, indicating availability of raw objective data per instance and per run in the paper. Hence raw objective values are provided."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper describes a Large Neighborhood Search method and reports objective values (and best-known solutions) for various instances, but there is no evidence of raw solution data or decision variable matrices being provided in the paper or in the repository artifacts. The repository contains instance data (.dzn files) and references to results, but not raw solution representations (e.g., x_ij, w_ij, y_j) or per-instance solution files."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper includes aggregated timing data (e.g., average time in Table 1 and solver runtimes in Table 2) and notes 10 runs for reproducibility, but it does not provide per-run timing files or per-instance raw timing measurements. The repository contents likewise contain no raw timing artifacts, only aggregated results."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The provided repositories contain datasets and references to implementations, but there is no clear runnable-code documentation. The Instances repo mainly includes MiniZinc-formatted instances with a minimal readme and no setup/run instructions. The ms-cflp-ci repository contents shown (many data files in .dzn format) lack a README or explicit dependency/setup guidance. Therefore, there is insufficient documentation to run the code associated with the paper."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "Artifacts are consistent with the paper's described methodology. The repository provides datasets used for MS-CFLP-CI evaluation, including public (wlp01\u2013wlp20) and hidden (wlp21\u2013wlp30) wlp instances in MiniZinc (.dzn) format, matching the paper\u2019s use of the wlp dataset. The repository also references the ms-cflp-ci dataset (via the provided URL https://github.com/iolab-uniud/ms-cflp-ci), which corresponds to the paper\u2019s second dataset. A toy instance is included for testing, which is common and not conflicting with the reported experiments. The two URLs listed in the paper (the Instances repo and the ms-cflp-ci repo) are present, aligning with the paper\u2019s stated data sources. While the repo does not include the LNS implementation itself (which uses three destroy operators CW, CC, EC and a repair stage with a MIP solver like Gurobi), there is no artifact evidence contradicting the paper\u2019s methodology; the artifacts support the claimed datasets and data formats used for evaluation."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "Artifacts include the datasets (MS-CFLP-CI instances) and some data files (e.g., wlp and cflp-ci-like .dzn files) as described in the paper, which is helpful for data availability. However, there is no verifiable runnable implementation of the Large Neighborhood Search (LNS) solver, no accompanying run scripts, and no explicit configuration/parameter files beyond what is described in the text. The paper\u2019s reproduction relies on: (i) an LNS framework with specific destroy/repair operators, (ii) an exact MIP subproblem solved by a solver like Gurobi, (iii) exact experimental protocol (seed settings, irace/tuning configuration, time budgets, and environment details). These components are not present or verificable in the provided artifacts (the repository contents primarily include instance data in MiniZinc-like format and not the solver code, configuration files, or runnable experiments). Therefore, the artifacts are not sufficient to reproduce the paper\u2019s results."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "The repository snapshot contains only data instances (e.g., .dzn and .zip files) for the MS-CFLP-CI problem under CFLP-CI datasets. There is no runnable code entry point (no main.py, train.py, or similar), no executables, and no explicit run instructions. Without a provided executable or a clearly defined workflow to run a solver against these data files, execution cannot be verified in this sandbox. Therefore, the artifacts are Not Applicable (NA) for direct executability."
+      },
+      "reusable": {
+        "value": "Y",
+        "disambiguation": "The repository provides a well-structured, modular collection of MS-CFLP-CI benchmark instances (Public/Hidden) in MiniZinc data format, with per-instance files and a README documenting organization and access. This enables straightforward reuse for benchmarking and experimentation by researchers using standard datasets. Note that solver code is not provided in the repo, so end-to-end reuse requires external tooling; licensing clarity is also not explicitly stated in the snippet."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "Reproducing the paper\u2019s results requires the authors\u2019 LNS implementation (destroy and repair operators, integration with a MIP solver like Gurobi, and the exact experimental workflow). The provided artifacts include only instance data (Public/wlp*, cflp-ci datasets) and some documentation/files, but no source code for the Large Neighborhood Search, no scripts to run the experiments, and no details on the solver environment (Gurobi version, licenses, or IRACE configuration results beyond referenced values). While the data are available and the paper specifies parameter settings and tuning procedure, without the actual code, reproducible runs and exact replication of reported results (including seeds, runtimes, and statistical analysis) are not possible from these artifacts alone. Therefore, reproducibility is N. "
+      }
+    }
+  }
+}

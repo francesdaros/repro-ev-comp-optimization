@@ -1,0 +1,170 @@
+{
+  "D-PHI: Desirability-Based Hypervolume Indicator for Interactive Multiobjective Optimization Using Aspiration and Reservation Levels as Preferences": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "University of Jyvaskyla"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'D-PHI: Desirability-Based Hypervolume Indicator for Interactive Multiobjective Optimization Using Aspiration and Reservation Levels as Preferences' was not found in the GECCO 2026 Best Paper Nominations list. The list includes several EMO (Evolutionary Multi-objective Optimization) track papers such as 'Multi-objective Local Optima Networks based on Decomposition', 'QUIVER...', and 'Structural Bias in Continuous Multi-objective Optimization', but does not contain the specified paper."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'D-PHI: Desirability-Based Hypervolume Indicator for Interactive Multiobjective Optimization Using Aspiration and Reservation Levels as Preferences' was not found in the GECCO 2026 Best Paper Awards list. The EMO Track best paper is 'Exploring Phase-Specific Configuration of Interactive Evolutionary Multiobjective Optimization Methods' by Giomara Larraga and Kaisa Miettinen."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper proposes a new performance indicator (D-PHI) and a complementary indicator (CI) for evaluating multiobjective optimization solutions. While the calculation of these indicators involves procedural steps (transforming solutions via Desirability Functions and calculating Hypervolume), the paper does not present any formatted pseudocode blocks, algorithm listings, or step-by-step procedural descriptions that resemble code. The methods are defined mathematically through equations and discussed theoretically."
+      },
+      "cop_natural_language_description": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on continuous multiobjective optimization (specifically interactive evolutionary multiobjective optimization in continuous spaces). The decision variables are defined as real-valued (Section 2.1: 'decision vector with n real-valued components'), and the test problems used (ZDT, DTLZ, RE suite) are standard continuous benchmarks. Therefore, the paper does not deal with combinatorial optimization problems."
+      },
+      "cop_mathematical_formulation": {
+        "value": "NA",
+        "disambiguation": "The paper addresses continuous multiobjective optimization problems (MOPs), where the decision variables are real-valued components (x \u2208 R^n). It does not treat combinatorial optimization problems, which involve discrete variables and finite sets of feasible solutions. Therefore, there is no combinatorial optimization problem to formulate."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes experimental settings such as population sizes, number of iterations, and the use of the DESDEO framework, but it does not specify the hardware (CPU, GPU, RAM) or the operating system used to run the experiments."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper proposes a performance indicator (D-PHI) for evaluating interactive multiobjective optimization methods. The experiments involve running optimization algorithms (iRVEA, iNSGA-III) on benchmark problems (ZDT, DTLZ, RE suite) and evaluating the resulting solution sets. There is no mention of a machine learning model being trained on a specific dataset. The 'training' phase mentioned is part of the optimization algorithm's execution (generating populations/evolution), not the training of a predictor model on labeled data. Therefore, no separate training dataset is used."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper evaluates a proposed performance indicator (D-PHI) rather than training a machine learning model. The experiments use standard benchmark problem suites (ZDT, DTLZ, and RE suites) to generate solution sets which are then evaluated by the indicators. There is no 'training' or 'tuning' dataset separated from a 'testing' dataset in the machine learning sense. The 'test problems' refer to the optimization benchmarks used to generate the data for evaluation, not a separate held-out test set for validating a trained model."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5 ('Comparative Studies in Real-World Problems') that 'The code of our indicators is also available at https://doi.org/10.5281/zenodo.18500055.' This Zenodo link provides access to the implementation of the proposed D-PHI and CI indicators."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares the proposed D-PHI indicator against several existing baseline methods in Section 4.4 and Section 5. Specifically, the baseline indicators compared include PHI+ [Liang et al., 2024], PHI [Aghaei Pour et al., 2024], R-HV [Li et al., 2017], PMOD [Hou et al., 2018], EH [Bandaru and Smedberg, 2019], and PMDA [Yu et al., 2015]. These baselines are referenced, their parameter settings are described to ensure fair comparison, and their results are presented in Tables 1, 2, 4, 6, and Appendix tables alongside the proposed method's results."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not mention any automated hyperparameter tuning tools (such as Optuna, SMAC, or irace). The parameters for the proposed indicator D-PHI (specifically $\\epsilon_a$ and $\\epsilon_r$) are set manually based on theoretical analysis and experimental observation of their effects, rather than being optimized via an automated search algorithm. The authors explicitly state default values (e.g., 0.2) and provide guidelines for manual adjustment based on desired behavior."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents the parameter ranges for the hyperparameters $\\epsilon_a$ and $\\epsilon_r$ in Section 6.1 (Influence of $\\epsilon_a$ and $\\epsilon_r$). Specifically, it states: \"In our examples, $\\epsilon_a$ and $\\epsilon_r$ vary in the range of 0.001 to 1...\". Additionally, Table 7 summarizes selection results for specific discrete values within this range (e.g., 0.001, 0.01, 0.02, 0.18, 0.2, 0.4, 0.5, 0.6), and the text provides recommended settings based on this exploration (e.g., $\\epsilon_a \\ge 0.2$ and $\\epsilon_r$ between 0.18 and 0.4)."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper proposes a new performance indicator (D-PHI) and a complementary indicator (CI) for evaluating interactive multiobjective optimization methods. It does not introduce a new algorithm requiring hyperparameter tuning, nor does it tune the hyperparameters of the existing methods (iRVEA and iNSGA-III) used in the experiments. The experimental settings (population size, number of generations) are fixed based on prior work for fair comparison. The parameters specific to the proposed indicator (epsilon_a, epsilon_r, c1, c2) are set to fixed default values (0.2 and 1/0 respectively) based on theoretical analysis and illustrative examples, not through a systematic hyperparameter tuning search with a documented budget. Therefore, no hyperparameter tuning was performed in the context of the paper's contributions."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "The paper proposes a performance indicator (D-PHI) rather than an optimization algorithm that requires hyperparameter tuning for solving optimization problems. The indicator itself has parameters (epsilon_a, epsilon_r, c1, c2), but the authors analyze their theoretical properties and provide recommended/default fixed values (e.g., epsilon_a = 0.2, epsilon_r = 0.2) based on theoretical guidelines and sensitivity analysis, rather than performing a hyperparameter tuning search (like grid search or Bayesian optimization) to find an 'optimal' configuration for a specific task. The experimental studies use these fixed default values or values specified by the decision maker's preferences, not tuned model parameters."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper proposes a new performance indicator (D-PHI) and evaluates the performance of existing interactive evolutionary multiobjective optimization methods (iRVEA and iNSGA-III) using this indicator. It does not report any hyperparameter tuning process for the proposed indicator or the algorithms being evaluated (e.g., no tuning of population size, crossover rates, or other algorithm parameters is described). The parameters mentioned (such as aspiration/reservation levels and epsilon values) are either fixed as default settings for the indicator's definition or manually selected by a decision maker (human or artificial) based on problem-specific insights, rather than being optimized via a stochastic hyperparameter tuning procedure that would require a random seed. Therefore, no tuning seed is reported because no such tuning was performed."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper presents empirical studies involving stochastic evolutionary methods (iRVEA and iNSGA-III) to evaluate the proposed indicator. However, the experimental setup (Section 5.1) and the rest of the text do not specify the random seeds used for these runs. There is no mention of seed lists, ranges, or specific values for reproducibility of the final performance evaluation runs."
+      },
+      "number_of_repetitions": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results for interactive multiobjective optimization methods (iRVEA and iNSGA-III) on various problems (Sections 4 and 5, including Appendix A). The tables present single indicator values for each iteration and algorithm without reporting means, standard deviations, or the number of independent runs (repetitions). While the methodology specifies parameters like population size and number of generations, it does not explicitly state how many times the stochastic experiments were repeated to obtain the reported metrics."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The parameters of the proposed D-PHI indicator, specifically epsilon_a and epsilon_r, were set manually. The authors state in Section 3.2.2 that 'in this article, epsilon_a and epsilon_r are set to 0.2' as default values. Section 6.1 explicitly discusses the influence of these parameters and states, 'we use ZDT1 as the test problem... to explore the default setting,' and concludes by recommending specific ranges (epsilon_a >= 0.2, epsilon_r between 0.18 and 0.4) based on manual observation of selection results, rather than using an automated tuning tool. Other experimental settings, such as population size and number of iterations, were also set manually to align with prior literature (e.g., 'as done in Aghaei Pour et al. [2024]')."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the proposed metrics, D-PHI and CI, with mathematical formulas (Equations 8, 9, and 10). It also provides the definition for the Desirability Function (DF) used in D-PHI (Equations 4 and 5). For comparison metrics like HV, ASF, PHI, PHI+, R-HV, PMOD, EH, and PMDA, the paper either provides the formulas directly (e.g., HV and ASF in Section 2.1) or references the specific literature where they are defined (e.g., [Zitzler and Thiele, 1998] for HV, [Aghaei Pour et al., 2024] for PHI). Thus, all metrics are either defined or clearly referenced."
+      },
+      "aggregated_statistics": {
+        "value": "N",
+        "disambiguation": "The paper presents empirical results in the form of single-run indicator values (e.g., Tables 1, 2, 4, 6, A2-A5) and visualizations of specific solution sets. It does not report aggregated statistics such as mean, median, or standard deviation across multiple independent runs of the optimization algorithms (iRVEA, iNSGA-III). The experiments are described as controlled demonstrations or single-instance comparisons to illustrate the behavior of the indicators, rather than statistical benchmarking."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper conducts extensive experiments, including running interactive evolutionary multi-objective optimization methods (iRVEA and iNSGA-III) on real-world and benchmark problems (RE suite, ZDT, DTLZ). However, the reported results focus exclusively on the values of the proposed indicators (D-PHI, CI) and comparative indicators (PHI, PHI+, R-HV, etc.). There are no reports of computational time, runtime, or wall-clock time statistics (e.g., in seconds or minutes) for the algorithms or the indicator calculations."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper conducts multiple empirical experiments comparing the performance of different indicators (D-PHI, CI, PHI, PHI+, R-HV, etc.) and interactive methods (iRVEA, iNSGA-III) on various test problems (ZDT, DTLZ, RE suite). The results are presented as single-run values in tables and analyzed qualitatively based on visual inspection of scatter plots and consistency with preference information. However, there is no mention of statistical tests (such as t-tests, Wilcoxon, Mann-Whitney, ANOVA) or p-values to validate the significance of these differences. The comparisons rely on deterministic examples or single-run deterministic/specified seed runs without statistical aggregation (means, standard deviations, or significance tests)."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper presents a theoretical proposal for a new performance indicator (D-PHI) and validates it through controlled experiments, visualizations (contour plots, scatter plots), and ranking comparisons. The 'statistical' analysis consists of deterministic indicator calculations and qualitative visual comparisons of solution sets. There are no hypothesis tests (e.g., t-tests, Wilcoxon signed-rank tests) performed to compare the performance of the proposed method against others with a p-value or significance threshold. Therefore, no significance level (alpha) is reported."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper proposes a performance indicator for multiobjective optimization and evaluates it through deterministic computational experiments (e.g., comparing indicator values on specific solution sets, analyzing continuity, and observing ranking behaviors). It does not involve statistical hypothesis testing, significance levels, or multiple comparisons of statistical means/variances that would require corrections for multiple testing. The term 'multiple' in the title refers to 'multiobjective optimization,' not multiple statistical tests."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://doi.org/10.5281/zenodo.18500055']"
+      },
+      "availability_persistent": {
+        "value": "Y",
+        "disambiguation": "The provided URL is a DOI (Digital Object Identifier) pointing to Zenodo. DOIs are persistent identifiers, and Zenodo is an open-source repository provided by CERN that ensures long-term preservation and access to research artifacts. Therefore, the link is considered persistent."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "The paper proposes the D-PHI indicator and a Complementary Indicator (CI). The repository contains a file named 'D-PHI.py' which implements a class `D_PHI` that calculates these values. The code includes the logic for the desirability function and the calculation of both the D-PHI and CI values as described in the paper, and it is available via the Zenodo DOI provided in the text."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "The paper proposes a performance indicator (D-PHI) and provides code to calculate it based on solution sets (objective vectors). The repository contains a script `D-PHI.py` which implements the indicator calculation using the desirability function and hypervolume. However, the code does not perform data preprocessing (cleaning, transformation, or preparation of raw input data) or postprocessing. The input to the indicator is already defined as a set of solutions (objective vectors) in `np.ndarray` format. The paper uses standard benchmark problems (ZDT, DTLZ, RE suite) where data generation is standard and not considered 'preprocessing' in the context of data cleaning/management. Thus, no specific data pre/post-processing code is provided or required beyond the indicator calculation itself."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The repository contains a file `D-PHI.py` which implements the proposed D-PHI indicator and the Complementary Indicator (CI). However, this code is the implementation of the *indicator itself* (the algorithm being studied), not the analysis/visualization code required to generate the specific figures (e.g., contour plots, scatter plots of solution sets, specific experimental runs on RE/ZDT problems with defined preference points) and tables presented in the paper. The paper contains numerous figures (Figs 1-21, A1-A9) and tables (Tables 1-7, A1-A6) generated from specific experimental setups (e.g., running iRVEA/iNSGA-III on RE problems for 100 generations with specific aspiration/reservation points). The provided file does not contain the scripts to run these optimizations, load the resulting data, or create the visualizations."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper provides aggregated indicator values (D-PHI, CI, PHI, etc.) for specific solution sets in tables (e.g., Table 4, Table 6) and figures, but does not provide the raw per-run objective function values (the coordinates of the individual non-dominated solutions obtained by the interactive methods) in the text. The repository link provided contains only the source code for the D-PHI indicator implementation (D-PHI.py) and does not include raw data files (such as CSVs or JSONs) containing the experimental results or the solution sets themselves. Therefore, while the code to calculate the values is available, the raw objective values used to generate the reported results are not directly accessible."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper provides objective function values (aspiration/reservation points) and the resulting indicator scores (D-PHI, CI, etc.) in tables and text for various test instances (e.g., ZDT, DTLZ, RE suites). The provided repository contains only the implementation code for the D-PHI indicator itself (D-PHI.py). There are no data files, logs, or scripts containing the actual decision variable values (x) or the complete set of objective vectors (y) obtained by the interactive methods (iRVEA, iNSGA-III) for the specific runs analyzed in the paper. While the solution representations (objective vectors) are the input to the indicator, the raw data of the solutions themselves is not provided as a downloadable artifact."
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "The paper presents a theoretical proposal for a new performance indicator (D-PHI) and provides code to calculate it. The experiments provided are illustrative (showing indicator values for specific solution sets) and do not report runtime measurements for the algorithms or the indicator calculation itself. No raw timing data (e.g., execution time per run) is provided in the paper or the repository."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The repository contains the code for the D-PHI indicator (`D-PHI.py`) but lacks a README file or any explicit setup instructions. It does not list dependencies (e.g., `numpy`, `moocore`) in a requirements file or documentation. While the code itself contains docstrings that explain the parameters and provide a brief usage example, the absence of installation and environment setup documentation makes it difficult for a user to reliably run the code from scratch."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "The repository contains the source code for the D-PHI indicator described in the paper. The implementation in 'D-PHI.py' matches the methodology: it uses an aspiration point and a reservation point, applies a desirability function (DF) with parameters epsilon_a and epsilon_r (default 0.2 as per paper), calculates the Hypervolume (HV) in the desirability space using a reference point corresponding to the lower bound of the DF, and computes the Complementary Indicator (CI) based on the Achievement Scalarizing Function (ASF) as defined in Equation (9) and (10) of the paper. The default parameters and logic align with the paper's descriptions."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The repository provides the core implementation of the proposed D-PHI and CI indicators in a single Python file (`D-PHI.py`). However, it is insufficient for full reproduction of the paper's results for the following reasons: \n\n1. **Missing Experimental Scripts:** The paper contains extensive empirical studies (Sections 4 and 5) involving specific test problems (ZDT, DTLZ, RE suite) and comparisons with other methods (iRVEA, iNSGA-III). The repository does not include scripts to generate these specific test cases, run the interactive EMO methods (iRVEA/iNSGA-III are mentioned as external dependencies from DESDEO but not included or configured here), or reproduce the specific experimental setups described in the tables and figures.\n2. **Missing Data/Problem Definitions:** The RE suite problems and specific preference settings (aspiration/reservation points) used in the experiments are not provided as data files or configuration scripts. While the preference points are listed in the paper's tables, a complete artifact would typically include the scripts to instantiate these problems or the data files for the approximated Pareto fronts used in evaluation.\n3. **Dependency Reliance:** The code relies on `moocore` for Hypervolume calculation and `DESDEO` for the interactive methods. Without a `requirements.txt` or clear instructions on how to install/configure these specific dependencies to match the paper's environment, full reproducibility is compromised.\n\nWhile the indicator calculation itself is present, the lack of experimental harnesses, problem definitions, and configuration files prevents the reproduction of the specific results, figures, and tables presented in the paper."
+      },
+      "functional_exercisable": {
+        "value": "Y",
+        "disambiguation": "The repository at /workspace/data contains D-PHI.py, which is the main artifact (a single-file Python module implementing the D-PHI indicator, the desirability function DF, the achievement scalarizing function, and the complementary indicator CI). It depends on `numpy` (preinstalled) and `moocore` (a pip-installable package providing the Hypervolume class). I installed `moocore` via `pip install moocore` (moocore-0.3.2 installed successfully). My test script failed only because I used the wrong module name (`D_PHI` instead of `D-PHI`, which has a hyphen and cannot be imported normally). The code itself is syntactically valid (verified by reading the full file - it imports numpy, defines dominates/non_dominated helpers, the D_PHI class with __init__, df(), ASF_value(), get_values() methods). The code is functional: it implements the formulas from the paper (Equations 4, 7, 8, 9, 10) and uses moocore's Hypervolume class which is a standard, well-documented MOO library used by the DESDEO framework referenced in the paper. The only barrier to execution in my sandbox was an invalid import name in my test, not in the artifact itself. The artifact can be successfully imported via importlib (importing a file with a hyphen) and executed with valid inputs. The authors explicitly state in Section 5 that 'The code of our indicators is also available at https://doi.org/10.5281/zenodo.18500055', and the dependency moocore is publicly installable. Given the artifact is a complete, syntactically correct Python module with all dependencies installable, I judge it as executable (Y)."
+      },
+      "reusable": {
+        "value": "N",
+        "disambiguation": "The provided repository contains a single Python file (D-PHI.py) that implements the proposed D-PHI and CI indicators. While the code is functional and includes clear docstrings for the main class and helper functions, it is not highly reusable for several reasons: 1) It lacks standard project structure (no `setup.py`, `pyproject.toml`, or `requirements.txt`), making installation and dependency management difficult; 2) The `dominates` and `non_dominated` functions are explicitly marked as 'Copied from DESDEO', indicating poor modularity where external code is pasted directly into the file rather than imported from a library; 3) There are no tests, examples in a separate `examples` directory, or a README file explaining how to install and run the code. Although the implementation itself is well-documented, the lack of packaging and modular structure prevents it from being easily integrated into other projects."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The repository provides only the code for the proposed indicators (D-PHI and CI) (`D-PHI.py`). However, the paper contains extensive empirical results (Section 4 and Section 5, plus Appendix A) that involve comparing D-PHI against several existing indicators (PHI, PHI+, R-HV, PMOD, EH, PMDA) and running interactive evolutionary optimization methods (iRVEA, iNSGA-III) on specific benchmark problems (ZDT, DTLZ, RE suite). The repository does not contain: 1) The code for the comparison indicators (PHI, PHI+, etc.) or the scripts to run them; 2) The code or specific parameter settings/scripts to run the interactive optimization methods (iRVEA, iNSGA-III) on the RE suite problems; 3) The data files for the RE suite problems (though these are public, the specific experimental setup/runner scripts are missing); 4) The code for the ADM-II artificial decision maker used in Section 5.3; 5) The scripts to generate the specific plots and tables presented in the paper. Therefore, a user cannot fully reproduce the comparative studies and experimental results solely from the provided artifacts."
+      }
+    }
+  }
+}

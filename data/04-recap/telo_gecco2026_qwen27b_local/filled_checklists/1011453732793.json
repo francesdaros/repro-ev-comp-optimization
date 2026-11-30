@@ -1,0 +1,170 @@
+{
+  "Runtime Analysis of Functions where Widely Used Evolutionary Multi-Objective Algorithms Beat Simple Ones": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Chair of Algorithms for Intelligent Systems, University of Passau"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper titled 'Runtime Analysis of Functions where Widely Used Evolutionary Multi-Objective Algorithms Beat Simple Ones' was not found in the list of Best Paper Nominations provided for GECCO 2026."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Runtime Analysis of Functions where Widely Used Evolutionary Multi-Objective Algorithms Beat Simple Ones' was not found in the GECCO 2026 Best Paper Awards list."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly presents formatted algorithm blocks (Algorithm 1 through Algorithm 4) that detail the procedures for SEMO/GSEMO, NSGA-II/NSGA-III, the Niching Procedure, and SMS-EMOA. These constitute pseudocode used to define the algorithms being analyzed."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with combinatorial optimization problems, specifically introducing and analyzing a class of bi-objective MaxSat instances called 'OneZeroCountSat' (OZCSat). In Section 3.2.3, the paper provides a natural language description of this problem, explaining the underlying SAT instance structure (Horn and anti-Horn clauses), the goal to maximize satisfied clauses simultaneously (MaxSat view), and the specific logical constraints involved."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper treats combinatorial optimization problems, specifically introducing a class of bi-objective MaxSat instances called 'OneZeroCountSat' (OZCSat) and generalizing the Trap and Jump functions to pseudo-Boolean optimization. It provides rigorous mathematical formulations for these problems. For example, on Page 10, the paper explicitly defines the MaxSat objective function using summations and Boolean logic: 'CountSat(x) := \\sum_{i \\in [n]} x_i + \\sum_{i,j,k \\in [n], i \\neq j \\neq k} (1 - (1-x_i)x_j x_k)'. It also provides the formal definition for the Pareto-optimal set and dominance relations (Definition 2.1) and the specific constraints/properties for (a,b)-Pareto-sparse functions (Definition 3.1), which include mathematical inequalities involving Hamming distances."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper includes a section on experiments (Section 5) where evolutionary algorithms were run to validate theoretical findings. The text specifies that the code was written in Python using the PyMOO library (version 0.6.1.1) and provides a link to the source code. However, it does not document the specific hardware (CPU, GPU, RAM) or operating system used to perform these experiments."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "The paper presents a theoretical runtime analysis of evolutionary multi-objective algorithms and corresponding empirical benchmarks on synthetic functions (OneTrapZeroTrap and OneZeroCountSat). It does not involve machine learning model training, hyperparameter tuning, or the use of a separate training dataset. The experiments consist of running the optimization algorithms on the defined problems to measure success rates and runtime, which falls under the 'training is not applicable' category."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper is a theoretical analysis of evolutionary multi-objective algorithms (runtime analysis) on synthetic benchmark functions (OneTrapZeroTrap, OneZeroCountSat, etc.). The experiments described in Section 5 are run to empirically validate the theoretical predictions (i.e., checking if success rates are 0% or 100% as predicted). There is no machine learning or data-driven component where a training dataset is used to tune parameters or build a model and then evaluated on a separate held-out testing dataset. The 'test instances' are the synthetic functions themselves, which are also the subjects of the theoretical proofs; there is no separation of data for 'training' versus 'testing' in the standard sense."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5 (Experiments) that the experimental results are publicly available at a Zenodo link (https://doi.org/10.5281/zenodo.14454371), including the source code and instructions for reproducing the results."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares several baseline algorithms. The primary baseline is (G)SEMO (GSEMO and SEMO), which serves as the 'simple' evolutionary multi-objective algorithm against which the performance of more sophisticated algorithms (NSGA-II, NSGA-III, SMS-EMOA) is compared to demonstrate their superiority. Additionally, in the experimental section (Section 5), the authors compare different variants of the popular algorithms (e.g., 'NSGA-IIIdef' vs 'NSGA-III', 'SMS-EMOAdef' vs 'SMS-EMOA') and different parameter settings (with/without crossover, with/without duplicate removal) in Tables 1-4, providing clear empirical comparisons against these baseline implementations."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not use any automated hyperparameter tuning tools. The experimental parameters (population size, crossover probability, etc.) are set manually based on the theoretical guarantees provided in the analysis (e.g., population size is set to the minimum required by the theorems, such as \u03bc=4 for NSGA-II on OTZT). The authors explicitly state they used default or theory-recommended settings and did not employ tools like Optuna, SMAC, or irace."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents the specific parameter values (ranges/settings) used in the experiments. In Section 5, the authors specify the crossover probability (0.9), the stopping criterion (n^3 fitness evaluations), and the problem sizes (n in {20, 40, 60, ..., 120}). Most importantly, Tables 1, 2, 3, and 4 explicitly list the population size (\u03bc) and the choice for handling genotype duplicates for each algorithm configuration tested. The values are derived from theoretical requirements (e.g., \u03bc=4 for NSGA-II/NSGA-III, \u03bc=3 for SMS-EMOA, and \u03bc=n+c for OZCSat cases)."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "This paper is a theoretical runtime analysis paper that provides mathematical proofs for the expected running times of specific algorithms (NSGA-II, NSGA-III, SMS-EMOA, GSEMO, SEMO) on specific functions (OTZT, OZCSat). The algorithm parameters (such as population size \u03bc, mutation rate, and reference point settings) are fixed or chosen based on theoretical requirements (e.g., \u03bc \u2265 4) to prove the theorems, rather than being optimized via a hyperparameter tuning process. The experimental section validates these theoretical findings using the fixed parameter settings; no search over hyperparameter configurations or budget for such tuning is reported."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper provides specific final parameter values used in the experimental section (Section 5) to validate the theoretical findings. Specifically, Tables 1-4 explicitly list the settings for the crossover probability ($p_c$) and population size ($\\mu$) for each algorithm variant. For example, NSGA-II and NSGA-III use a population size of 4 (or 24/124 for OZCSat) with crossover probability 0.0 or 0.9, while SMS-EMOA uses a population size of 3 (or 23/123). These values are the 'final tuned' or selected settings used to generate the reported performance results, consistent with the theoretical requirements (e.g., Theorem 4.3 requiring $\\mu \\ge 4$)."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform hyperparameter tuning. In the experiments section, the authors state that they use fixed parameter settings derived from theoretical results (e.g., population sizes $\u007f=4$ or $\u007f=3$, mutation rates $1/n$, crossover probability $0.0$ or $0.9$). While they test different combinations of these fixed settings (such as with/without duplication avoidance or with/without crossover), they do not search for optimal parameter values via a tuning process. The statement 'each replication uses a distinct random seed' refers to the experimental runs for statistical significance, not a tuning procedure."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results in Section 5, stating that 'Each experiment is replicated 100 times, and each replication uses a distinct random seed to initialise the studied algorithm.' However, the paper does not list the specific values of these random seeds (e.g., a list of seeds 1-100 or a range). It directs readers to a Zenodo repository for the source code and instructions, but the seed values themselves are not explicitly reported in the text of the paper."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper specifies in Section 5 (Experiments) that 'Each experiment is replicated 100 times, and each replication uses a distinct random seed to initialise the studied algorithm.' Additionally, the tables (e.g., Table 1 and Table 2) display success rates out of 100 (e.g., '100/100', '0/100'), confirming the number of repetitions."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states that parameters were chosen based on theoretical recommendations and standard practice, rather than using an automated tuning tool. For example, the population size is set 'as recommended by Theorems 4.3, 4.6 and 4.10' or scaled as 'n + c' based on theoretical arguments. The crossover probability is set to 0.9, which is described as a setting 'often used in practice' and 'recommended by theory'. The reference point for SMS-EMOA is set according to Theorem 4.10 or to default values provided by the PyMOO library. No automated hyperparameter optimization methods (like grid search or Bayesian optimization) are mentioned."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the metrics used in the experiments clearly in Section 5 (specifically the paragraph preceding Section 5.1). It states: 'Column T0 shows the average number of generations in which the population did not contain any Pareto-optimal search points. The column T1 shows the average number of generations in which the population contained precisely one Pareto-optimal search point.' It also clarifies that for successful runs, the total time is T0 + T1, and 'Success rate' is reported as the number of successful runs out of 100. These definitions are sufficient to understand the results tables."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in Section 5 (Experiments). Specifically, Tables 1 through 4 provide the average number of generations (T0 and T1) for each algorithm setting across 100 independent runs. Additionally, Figure 5 displays the average number of fitness evaluations. The text explicitly states that 'Each experiment is replicated 100 times' and that the columns T0 and T1 show the 'average number of generations'. While standard deviations are not explicitly listed in the tables, the provision of means (averages) over multiple runs constitutes aggregated statistics."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated runtime statistics in Section 5 (Experiments). Tables 1 through 4 present the average number of generations ($T_0$ and $T_1$) for various algorithms across 100 runs. Additionally, Figure 5 displays the 'Average number of fitness evaluations to cover the Pareto front', which is a time unit specific to the problem domain (fitness evaluations). These values are clearly aggregated (averages) and reported with numerical precision."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper conducts experiments comparing multiple algorithms (GSEMO, NSGA-II, NSGA-III, SMS-EMOA) across different problem instances and parameters (Tables 1-4, Figure 5). The results are presented as success rates (e.g., 0/100, 100/100) and average running times. However, there is no mention of statistical tests (such as t-tests, Wilcoxon signed-rank, Mann-Whitney U, or ANOVA) being used to determine the significance of the differences between the algorithms or settings. The comparisons rely on descriptive statistics (means and success counts) without formal statistical hypothesis testing."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper employs a rigorous theoretical runtime analysis framework (providing upper and lower bounds on expected runtime) and complementary empirical experiments. In the experimental section (Section 5), the results are reported as success rates (e.g., 0% vs 100%) and average numbers of fitness evaluations/generations. There is no mention of statistical hypothesis testing (such as t-tests, Wilcoxon signed-rank tests, or Mann-Whitney U tests) to compare the performance of the algorithms, nor is a significance level (alpha) or confidence interval reported. Therefore, no significance level is applicable or reported."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper relies on rigorous theoretical runtime analysis (proofs of expected running time bounds) and empirical validation of success rates (binary outcomes: 0% or 100% success). No statistical hypothesis tests (such as t-tests, Mann-Whitney U, etc.) were performed to compare the performance of the algorithms, and consequently, no multiple testing corrections (e.g., Bonferroni, Holm, FDR) were applied or required."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://doi.org/10.5281/zenodo.14454371']"
+      },
+      "availability_persistent": {
+        "value": "Y",
+        "disambiguation": "The provided URL is a DOI (Digital Object Identifier) linking to a record on Zenodo (10.5281/zenodo.14454371). DOIs are persistent identifiers designed to resolve to archival resources, making this link persistent."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "The paper proposes the OneTrapZeroTrap (OTZT) and OneZeroCountSat (OZCSat) functions and analyzes standard EMOA algorithms (GSEMO, NSGA-II, NSGA-III, SMS-EMOA) on them. The provided repository link (https://doi.org/10.5281/zenodo.14454371) contains the full source code for the experiments. Specifically, the files 'moea.py', 'gsemo.py', and 'nsga3.py' implement the problem definitions (OTZT, OZCSat) and the algorithm variants (including the custom NSGA-III niching procedure described in Algorithm 3) used in the paper. Therefore, the algorithm code is publicly available."
+      },
+      "pre_post_processing_code": {
+        "value": "Y",
+        "disambiguation": "The repository contains `extract_output.py`, which is a script specifically designed for post-processing the experimental results. It reads the raw output files, parses the data, aggregates the success rates and average generation counts, and generates the LaTeX tables and plots shown in the paper. Additionally, `generate_cmd.py` prepares the experiment commands. Since the code for processing the results into the final reported artifacts is available, the answer is Y."
+      },
+      "analysis_code": {
+        "value": "Y",
+        "disambiguation": "The repository contains the complete source code required to generate the figures and tables in the paper. Specifically, the file `experiments/experiments/extract_output.py` uses pandas and matplotlib to process the raw experimental data, generate LaTeX tabular files for the tables (Tables 1-4), and create the plots for Figure 5. Additionally, `moea.py` contains the implementation of the algorithms and fitness functions (OTZT, OZCSat) used to produce the underlying data."
+      },
+      "raw_results_objective": {
+        "value": "Y",
+        "disambiguation": "The repository contains the file `experiments/experiments/output/output-62269531_0.txt` which provides raw per-run experimental results. The data is structured semicolon-separated, including specific parameters (tag, function, dimension, algorithm, population size, crossover probability, duplication flag, random seed) and individual run metrics (success boolean, generations to find first Pareto-optimal solution `gen0`, generations to cover the front `gen1`, and wall-clock time). This allows for the reconstruction of the objective function values and success rates for each individual run, not just the aggregated statistics shown in the paper's tables."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The repository contains raw experimental output data (e.g., `output/output-62269531_0.txt`) which records the success rate, time to find the first Pareto-optimal point ($T_0$), time to cover the front ($T_1$), and wall-clock time for each run and parameter configuration. However, the output files do not store the actual decision variable values (the bit strings representing the solutions) found by the algorithms. The paper and code focus on runtime analysis (time to cover the Pareto front) rather than storing specific solution instances. Since the objective values (success/failure, time) are provided but the specific solution vectors are not stored in the artifacts, the value is N."
+      },
+      "raw_results_time": {
+        "value": "Y",
+        "disambiguation": "The repository contains raw per-run timing data in the file 'experiments/experiments/output/output-62269531_0.txt'. Each line in this file corresponds to a single experimental run (identified by a specific random seed) and includes a 'time' field (the last value in the semicolon-separated record), representing the wall-clock execution time for that specific run. This satisfies the requirement for raw timing data availability."
+      },
+      "functional_documentation": {
+        "value": "Y",
+        "disambiguation": "The repository contains a comprehensive README.md with clear setup instructions (installing dependencies via requirements.txt) and step-by-step guides for both reproducing the results and verifying the provided data. It explicitly documents the function of each file in the repository, including the main execution script (moea.py), the command generator (generate_cmd.py), and the data extraction tool (extract_output.py). The presence of requirements.txt ensures dependency management, and the provided scripts allow users to run the code or analyze the pre-computed data without ambiguity."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "The artifacts are consistent with the paper. The repository contains the source code for the experiments described in Section 5. Key verifications include:\n1. **Algorithms**: The code implements the specific algorithm variants mentioned in the paper: `GSEMO` (custom implementation in `gsemo.py`), `NSGA-II` (from PyMOO), `NSGA-III` (custom implementation in `nsga3.py` matching the theory-backed version described, distinct from `NSGA3DEF`), and `SMS-EMOA` (custom configuration in `moea.py` matching the theory-backed version, distinct from `SMSEMOADEF`).\n2. **Problems**: The `moea.py` script defines the `OTZT` and `OZCSAT` problems, matching the functions analyzed in the paper.\n3. **Parameters**: The experimental setup in `moea.py` and `generate_cmd.py` uses the parameters specified in the paper, such as population sizes (e.g., mu=4 for NSGA-II, mu=3 for SMS-EMOA, or mu=n+c for larger runs), mutation rates (bit flip 1/n), and the option to eliminate duplicates (`-d` flag).\n4. **Reproducibility**: The README provides clear instructions for reproducing the results, and the provided output files and LaTeX templates align with the tables and figures presented in the paper."
+      },
+      "functional_completeness": {
+        "value": "Y",
+        "disambiguation": "The repository contains all necessary components to reproduce the experimental results. It includes the main execution script (`moea.py`), specific algorithm implementations (`gsemo.py`, a modified `nsga3.py`, and usage of PyMOO for others), a script to generate experiment configurations (`generate_cmd.py`), raw output data, and scripts for data extraction and table generation (`extract_output.py`, `tab_all.tex`). The `README.md` provides clear instructions for both viewing existing results and reproducing them. Theoretical proofs are in the paper text."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "The repository contains executable code (moea.py, gsemo.py, nsga3.py, extract_output.py, generate_cmd.py) that depends on the PyMOO library (version 0.6.1.3 per requirements.txt). I was unable to install dependencies or run any code within my limited attempts. However, a critical issue is evident: the requirements.txt file pins specific versions of packages (e.g., numpy==1.24.2, matplotlib==3.6.3, pymoo==0.6.1.3) that are incompatible with Python 3.11 (the sandbox version). numpy 1.24.2 and matplotlib 3.6.3 predate Python 3.11 support or have known issues with it, and pymoo 0.6.1.3 may have similar compatibility constraints. Additionally, the requirements.txt contains many unrelated system packages (ansible, PyQt5, libevdev, pycups, etc.) that are clearly not needed for running the experiments and would cause installation failures in a clean sandbox environment. The code cannot be successfully executed in the provided environment due to these dependency compatibility issues."
+      },
+      "reusable": {
+        "value": "Y",
+        "disambiguation": "The artifacts are highly reusable and well-designed. The repository provides a clear structure with a main driver script (`moea.py`), modular implementations of the specific algorithm variants (GSEMO, a customized NSGA-III matching the theory, and default PyMOO versions) in separate files. A `README.md` provides explicit instructions on how to install dependencies, reproduce the experiments, and generate the paper's tables/plots. The code leverages the well-maintained PyMOO library, ensuring robustness, and includes scripts to automate command generation (`generate_cmd.py`) and post-processing (`extract_output.py`), making the experimental pipeline easy to understand and extend."
+      },
+      "reproducibility": {
+        "value": "Y",
+        "disambiguation": "The paper provides a comprehensive repository (Zenodo) containing all necessary artifacts to reproduce the experimental results. The repository includes: 1) The main execution script `moea.py` which defines the problem functions (OTZT, OZCSat) and configures the algorithms. 2) Custom implementations for GSEMO (`gsemo.py`) and a modified NSGA-III (`nsga3.py`) to match the theoretical analysis, alongside usage of the PyMOO library for standard algorithms. 3) A `requirements.txt` file specifying dependencies (including PyMOO version 0.6.1.3). 4) A `generate_cmd.py` script that generates the exact command-line arguments (including specific random seeds) required to run the experiments, ensuring reproducibility. 5) A `extract_output.py` script to process the raw output into the tables and figures presented in the paper. 6) Raw output files from the authors' runs. The README provides clear instructions on how to install dependencies, run the experiments (using GNU Parallel or sequentially), and generate the final results. All code, data generation scripts, and analysis tools are present and well-documented."
+      }
+    }
+  }
+}

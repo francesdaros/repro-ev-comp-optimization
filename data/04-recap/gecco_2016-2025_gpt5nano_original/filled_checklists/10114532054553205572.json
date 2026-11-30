@@ -1,0 +1,170 @@
+{
+  "Dominance, epsilon, and hypervolume local optimal sets in multi-objective optimization, and how to tell the difference": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Arnaud Liefooghe \u2014 Universit\u00e9 de Lille / CNRS, UMR 9189 CRIStAL; Inria Lille \u2013 Nord Europe, France. Manuel L\u00f3pez-Ib\u00e1\u00f1ez \u2014 Alliance Manchester Business School, University of Manchester, United Kingdom. Lu\u00eds Paquete \u2014 University of Coimbra, Department of Informatics Engineering (DEI), CISUC, Coimbra, Portugal. S\u00e9bastien Verel \u2014 Universit\u00e9 du Littoral C\u00f4te d\u2019Opale, LISIC, Calais, France."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2018 Best Paper Nominations page. I scanned the provided list of nominated papers across tracks (GP, EMO, ENUM, ECOM, CSS, CSE, GA, RW, etc.) and did not see a paper titled 'Dominance, epsilon, and hypervolume local optimal sets in multi-objective optimization, and how to tell the difference.' Therefore the paper does not appear in the nominations list for 2018."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The GECCO 2018 Best Paper Awards list does not include the paper titled 'Dominance, epsilon, and hypervolume local optimal sets in multi-objective optimization, and how to tell the difference' (2018). The listed Best Paper winners are: CS - Data-efficient Neuroevolution with Kernel-Based Surrogate Models; DETA+THEORY+GECH - Evolving Mario Levels in the Latent Space of a Deep Convolutional Generative Adversarial Network; ECOM - Enhancing Partition Crossover with Articulation Points Analysis; EML - Evolving Bagging Ensembles Using a Spatially-Structured Niching Method; EMO - A New R2 Indicator for Better Hypervolume Approximation; ENUM - PSA-CMA-ES: CMA-ES with Population Size Adaptation; GA - Tunneling Between Plateaus: Improving on a State-of-the-Art MAXSAT Solver using Partition Crossover; GP - Program Synthesis using Uniform Mutation by Addition and Deletion; RWA - Benchmarking Evolutionary Computation Approaches to Insider Threat Detection."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "There is an explicit pseudocode listing: Algorithm 1: Adaptive Walk, with an Input/Output section and step-by-step lines describing the set-based adaptive walk for local optimal sets."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides a natural language description of a combinatorial multi-objective optimization problem. It introduces the problem in terms of a decision space X of feasible solutions, an m-objective vector f: X -> R^m to be maximized, and a set-based perspective with a preorder \u227c and a neighborhood N. It discusses Pareto dominance, nondominated sets, and set-based local search, and gives a concrete instantiation via nk-landscapes with binary strings. This constitutes a clear, human-readable description of the combinatorial optimization problem studied."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical formulation of a multi-objective combinatorial optimization problem. It defines the decision space X as binary strings, the objective function f: X \u2192 R^m to maximize, and the set-based representation \u03a3 of feasible solution-sets with cardinality bound \u03bc. It introduces set preference relations (dominance, epsilon, hypervolume) and corresponding quality indicators I_eps and I_hv, along with definitions of local optima (LO-set, sLO-set) under these relations. It also formalizes nk-landscapes with component functions fij for each objective, defines the neighborhood N via 1-bit flips, and includes explicit equations (e.g., relations (1)-(5)) and formal problem elements such as Pareto sets and fronts. This constitutes explicit objective functions, constraints through set-bounded cardinalities, and variables/relations, i.e., a mathematical formulation of the combinatorial optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes the experimental setup (nk-landscapes, parameter settings, budgets, and seeds) but does not report hardware/operating system details (CPU, RAM, OS, machine/cluster specifications, or cloud platform)."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper uses synthetic NK-landscapes and an adaptive walk to sample local-optimal sets, with experiments conducted on randomly generated instances across seeds. There is no explicit train/test split or separate training (tuning) dataset described; no distinct training data is used separate from any testing/validation dataset."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper conducts experiments on synthetic multi-objective NK-landscapes. There is no mention of a separate testing or validation dataset distinct from the training/optimization runs; instead, they generate instances, run adaptive walks, and evaluate against the Pareto front (Ieps) or a fixed reference point (Ihv). They replicate experiments with random seeds, but do not report a separate test set."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No artifacts (code repositories, supplementary materials, or datasets) are linked in the paper. The paper provides detailed algorithmic descriptions and experimental setup that could allow reproduction, but no downloadable artifacts are provided."
+      },
+      "baselines_documented": {
+        "value": "N",
+        "disambiguation": "The paper conducts experiments to study local optimal sets under different set preferences (dominance, epsilon, hypervolume) using an adaptive walk, and references related methods (PLS, SEMO) in the background. However, it does not document or report results comparing its approach against explicit baseline algorithms or competing methods. It uses the exact Pareto front as a reference for quality measures, but this is evaluative, not a competing baseline. Therefore, explicit baselines are not documented for direct comparison in the experiments."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "No automated hyperparameter tuning tool is mentioned or used in the paper. The experiments use a self-contained adaptive-walk approach and authors manually explore hyperparameters (e.g., set cardinality bound \u00b5, nk-landscape parameters k, number of objectives m, budgets) to study LO-sets, rather than applying an automated hyperparameter optimization tool."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper clearly documents the experimental parameter settings and their ranges in Section 3 (Experimental Setup). It specifies discrete options for the design parameters: n = 16; number of objectives m \u2208 {2,3,5}; non-linearity k \u2208 {0,1,2,4,8}; set cardinality bound \u00b5 \u2208 {2,4,8,16,32}; neighborhood defined by 1-bit flip; maximum budget of 1e7 evaluations and a cutoff of 30 iterations; plus 15 independently generated nk-landscape instances with 30 seeds. This constitutes a documented parameter search space for tuning the adaptive walk algorithm used in the study."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents a tuning budget for experiments: a maximum budget of 10^7 evaluations (written as 107 evaluations in the text) with a cutoff of 30 consecutive iterations for neutral walks. Experiments are conducted and analyzed across budgets defined by the number of evaluations."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "The paper does not report a final tuned hyperparameter configuration. It describes an experimental setup with multiple parameter settings (e.g., n = 16, m \u2208 {2,3,5}, k \u2208 {0,1,2,4,8}, \u00b5 \u2208 {2,4,8,16,32}) and uses an adaptive walk to study the behavior of LO-sets across these settings. There is no section providing a single best configuration or final tuned parameter values."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper states that experiments were replicated with 30 random seeds, but it does not disclose the actual seed values or a specific tuning seed used for hyperparameter tuning. They do parameter sweeps (mu, k, m) but no tuning seed is reported."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper states that experiments were replicated 30 times with different random seeds, but it does not report the specific seed values or provide a seed list (no seeds are shown in the provided text or supplementary materials)."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper states that each experiment is replicated 30 times with different random seeds (e.g., \u201cWe replicate each experiment 30 times with different random seeds.\u201d), indicating a specified number of repetitions."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper documents fixed experimental settings (nk-landscape parameters n=16, m in {2,3,5}, k in {0,1,2,4,8}; archive size bounds \u00b5 in {2,4,8,16,32}; budget 10^7 evaluations; 30 seeds; 1-bit-flip neighborhood) and uses an adaptive walk without citing any automated tuning tool. No grid search, random search, Bayesian optimization, or other hyperparameter tuning tools are mentioned, indicating manual design of parameters at the experimental level."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper explicitly defines the metrics it uses: the additive epsilon indicator I_eps and the hypervolume indicator I_hv for sets, and how they induce set-level preferences (A \u227ceps B iff I_eps(A) \u2264 I_eps(B); A \u227chv B iff I_hv(A) \u2265 I_hv(B)). It also defines the relative hypervolume deviation Ihvr(A) = (Ihv(R) \u2212 Ihv(A)) / Ihv(R) and discusses their use in evaluating LO-sets. These definitions appear in Section 2 (Set Preference Relations) and Section 4.3."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The study runs 30 replicates per instance and reports results in aggregate (e.g., lengths of adaptive walks, counts of LO-sets, convergence metrics, and quality indicators like relative hypervolume deviation and epsilon) across runs; results are presented as summarized metrics/figures rather than single raw data from individual runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results using budgets measured in solution evaluations and counts (e.g., 10^7 evaluations, number of steps, etc.), but it does not provide runtime measurements in seconds/minutes/hours or provide aggregated timing statistics."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper conducts an empirical study comparing LO-sets under different set-relationships using nk-landscapes and adaptive walks, reporting counts, lengths, and indicator values across settings and replicates. There is no mention of statistical hypothesis tests (p-values, t-tests, Wilcoxon, ANOVA, etc.). Results are presented as observations/figures rather than statistical significance tests."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No statistical hypothesis testing or p-values are reported in the paper. The experiments are simulation-based with multiple replications (30 runs) and report descriptive results (counts of LO-sets, lengths, convergence, etc.) using budgets and indicators (epsilon, hypervolume). Since no statistical tests were performed, no significance level (alpha) is provided."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "No statistical hypothesis tests or p-values are reported in the paper. The study uses descriptive statistics and comparisons across different set-preference relations (dominance, epsilon, hypervolume) with multiple random seeds, but there is no indication of multiple testing corrections (e.g., Bonferroni, Holm, BH) or a formal statistical testing framework requiring such corrections."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

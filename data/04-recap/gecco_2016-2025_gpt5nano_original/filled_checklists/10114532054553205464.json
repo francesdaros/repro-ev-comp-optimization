@@ -1,0 +1,170 @@
+{
+  "Evolutionary multi-level acyclic graph partitioning": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Mixed",
+        "notes": "Affiliations found: Orlando Moreira \u2014 Intel Corporation, Santa Clara, CA, United States; Merten Popp \u2014 Intel Corporation, Santa Clara, CA, United States; Christian Schulz \u2014 University of Vienna, Vienna, Austria."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "GECCO 2018 Best Paper Nominations page: track nominations include EML papers 'Evolved GANs for generating Pareto set approximations' and 'Evolving Bagging Ensembles Using a Spatially-Structured Niching Method', but 'Evolutionary multi-level acyclic graph partitioning' is not listed."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "GECCO 2018 Best Paper Awards page lists winners per track. The title 'Evolutionary multi-level acyclic graph partitioning' is not present among the Best Paper Award recipients (the EML winner is 'Evolving Bagging Ensembles Using a Spatially-Structured Niching Method'). Therefore the paper did not win a Best Paper Award in GECCO 2018."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "No explicit pseudocode blocks or algorithmic listings (e.g., Algorithm 1) are present in the provided text. The paper describes algorithms (initial partitioning, coarsening, local search, and an evolutionary DAG partitioning framework) in prose with references to methods and formulas, but does not include step-by-step pseudocode or algorithmic blocks."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides a natural language description of the combinatorial optimization problem: it defines the directed graph partitioning with acyclicity (DGPAQ) problem, including the partition into blocks with balance constraints, the acyclicity constraint on the quotient graph, and the objective to minimize the edge cut; it also offers a formal problem statement and notation in the preliminaries."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical formulation of the acyclic directed graph partitioning problem. It defines G = (V, E, c, \u03c9) with node weights c: V \u2192 R\u22650 and edge weights \u03c9: E \u2192 R>0, partitions V into blocks V1, ..., Vk with c(Vi) \u2264 Lmax where Lmax := (1 + \u03b5) \u2308c(V)/k\u2309 for some \u03b5 \u2265 0, and requires the quotient graph to be acyclic. The objective is to minimize the total edge cut \u2211_{i,j} w(Eij) where Eij are edges with one endpoint in Vi and the other in Vj. This constitutes the DGPAQ problem definition, including the relevant notations and constraints."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper lists hardware: two machines with CPU models, cores, clock rates, and memory (Machine A and Machine B). The operating system is not specified in the provided text."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper reports algorithmic experiments evaluating graph partitioning methods on a set of graph instances (PolyBench/Polyhedral Benchmark and an additional instance). There is no explicit train/test split or separate training (tuning) dataset documented. Hyperparameters (e.g., imbalance \u03b5, iterations for clustering, etc.) are manually set or varied within experiments, but not learned from a distinct tuning dataset."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The experiments are conducted on a set of benchmark graphs (PolyBench/polyhedral benchmarks and one Moreira instance). There is no explicit separation into training/tuning versus a separate testing/validation dataset, nor any held-out test set; results are reported per instance with multiple seeds/repetitions and across several k values."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No explicit links to artifacts (no supplementary files or code repositories are provided in the paper text). The article mentions supplementary material and the KaHIP framework, but does not include URLs or repository links that would host code, data, or supplements."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly compares its methods against baselines: (i) a single-level DAG partitioning algorithm (their prior approach) and (ii) a multi-level DAG partitioning algorithm (the state-of-the-art baseline). It reports quantitative improvements over these baselines (e.g., Table 2, Section 6.1) and references prior work (Moreira et al., 2017 arXiv:1704.00705) as part of the baseline comparison. Therefore baselines are documented and used for comparison."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper presents a multi-level DAG partitioning approach with an evolutionary component and reports experimental settings (k values, imbalance epsilon, number of PEs, iterations, seeds, time budgets) that are chosen and evaluated manually. There is no mention of any automated hyperparameter optimization/tuning tool (e.g., irace, SMAC, Optuna) being used. Hence, hyperparameters appear to be manually selected or not tuned automatically."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents a discrete hyperparameter space for k (number of partitions in the DAG), testing k \u2208 {2, 4, 8, 16, 32}. This indicates a parameter search range. Other parameters (e.g., \u2113iterations in label propagation, U bounds, and the imbalance \u03b5) are described but their exact ranges are not exhaustively listed (\u03b5 is set to 3% in experiments)."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents tuning budget: in the experimental evaluation they specify explicit time budgets (e.g., two hours per instance for the evolutionary/multi-level experiments on 16 processing elements, with three repetitions per instance; and in the imaging application, a time budget of ten minutes per heuristic). They also describe the number of repetitions/seeds used, indicating a documented tuning budget."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper describes the algorithm and experimental settings and provides some numeric values (e.g., k in {2,4,8,16,32}, imbalance parameter \u03b5 = 3%, time budgets), but does not present a table, section, or explicit listing of final tuned hyperparameter values or a 'best/optimal configuration' with finalized parameter values."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper discusses using randomness (e.g., randomized topological ordering, random tie-breaking, and different seeds for parallel evolutionary runs) but does not report a specific seed value used for any hyperparameter tuning. There is no described hyperparameter-tuning procedure with an associated fixed seed, only general use of random seeds for multiple trials."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes using randomness and multiple repetitions (e.g., three repetitions per instance in the experimental setup) and mentions using different random seeds, but it does not provide the actual seed values or a seed list for the final evaluation runs."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the number of repetitions. In Section 6.1, it says they perform three repetitions per instance (for k in {2,4,8,16,32}) and discuss averaging across repetitions for the reported results."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper specifies several hyperparameters (e.g., imbalance \u03b5 = 3%, number of processing elements, time budgets, k in {2,4,8,16,32}, iterations l for label propagation, block size bound U, etc.) and uses multiple random seeds for robustness. There is no mention of automated hyperparameter tuning tools (grid search, random search, Bayesian optimization, irace, SMAC, etc.). Thus, parameters appear to be manually chosen, possibly guided by prior literature and empirical reasoning."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper provides formal metric definitions and related formulas in the methodology/results sections. It defines: (i) edge cut as the sum of weights of crossing edges Eij, with the objective to minimize this cut; (ii) the block/node weights c(Vi) and the balancing constraint Lmax := (1+\u03b5) ceil(c(V)/k) to enforce balanced partitions; (iii) the acyclicity constraint via requiring the quotient graph to be acyclic; (iv) the distance between partitions used in the evolutionary eviction rule as the size of the symmetric difference between their cut-edge sets; (v) a fitness function that is a linear combination of edge cut and the estimated critical path length, where the critical path is derived from per-program execution times; (vi) makespan in the imaging application, computed from program schedules; and (vii) execution time estimates for kernels used to compute the critical path. These definitions appear in the DGPAQ problem definition and the evolutionary/multi-level sections, indicating that metrics used are defined or clearly described."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results. It states that it presents average values and convergence plots, performs multiple repetitions (three per instance), and computes the geometric mean of the average edge cut across instances. It also provides summary comparisons (e.g., \u201cAverage cuts of the evolutionary algorithm are 22% smaller\u2026\u201d) and a table of \u201cAverage change\u201d across different k values. Thus, aggregated statistics (means/averages and geometric means) are explicitly reported across runs and instances, although standard deviations or confidence intervals are not shown in the excerpt."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports timing-related details: it uses time budgets (ten minutes per heuristic run and two hours per instance for the evolutionary algorithm), and constructs convergence plots based on elapsed time on processing elements with a normalized time metric (tn). This shows aggregated timing information and time-based performance analysis, although it does not always provide explicit per-instance runtimes in seconds/minutes."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper performs experiments with multiple seeds and repetitions and reports averages, convergence plots, and percentage improvements, but it does not report p-values or perform formal statistical significance tests (e.g., t-tests, Wilcoxon, ANOVA). Therefore, no statistical tests are used to compare results."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No significance level or statistical hypothesis tests are reported. The experimental evaluation describes repetitions, averages, and comparisons of edge cut/makespan, but does not mention p-values, alpha levels, or confidence levels."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "No statistical hypothesis tests with p-values are reported in the paper. Results are presented as averages over repetitions and comparisons of algorithms (e.g., edge cut, makespan) without formal significance testing, so a multiple testing correction is not applicable."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "Repository URLs found but not accessible: [{'url': 'http://www.cs.ucla.edu/pouchet/software/polybench', 'error': 'Not accessible'}]"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "Investigation of the traveling thief problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Utrecht University"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Investigation of the traveling thief problem' was not found in the list of Best Paper Award winners or nominees for GECCO 2019. The nominations list includes papers in tracks such as RWA, GP, ENUM, EMO, EML, GA, GECH, DETAR, SBSE, ECOM, Theory, CS, and CS+GECH, but the specific title or a matching set of authors for 'Investigation of the traveling thief problem' does not appear in any of the entries provided in the official website content."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Investigation of the traveling thief problem' was not found in the list of Best Paper Awards or Nominations for GECCO 2019."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains a formal pseudocode block labeled 'Algorithm 1 Local Search' on Page 3, which defines the First Improvement Hill Climbing procedure using function/while/for constructs."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the Traveling Thief Problem (TTP) in Section 1.1 ('Definition Traveling Thief Problem'). This section provides a detailed natural language description of the problem, explaining that a thief must visit each city once, take items subject to a knapsack capacity constraint, and that the goal is to maximize profit while minimizing travel time penalties affected by the weight of stolen items. It also notes that the problem is a combination of the Knapsack Problem and the Traveling Salesman Problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical definition of the Traveling Thief Problem in Section 1.1. It explicitly defines the objective function Z(\\Pi, Y) in Equation (1), the speed function Vi in Equation (2), the weight calculation Wi in Equation (3), and the knapsack capacity constraint Wxn \\le C in Equation (4). These formulas constitute a complete mathematical formulation of the combinatorial optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents the hardware and operating system in Footnote 5 on Page 9 (Section 5). It specifies: 'C#, i7-2600K 3.40 GHz, 8G RAM, running on Windows 10'."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper investigates the Traveling Thief Problem (TTP) using metaheuristics (local search, iterated local search, genetic algorithms) on benchmark instances (e.g., eil51). This is an optimization study, not a machine learning training study. There is no separate training dataset used to tune a model; instead, the algorithms are evaluated directly on the test/benchmark instances to find optimal or near-optimal solutions. Parameters like perturbation size in ILS were determined via preliminary experiments on the same small instances, but there is no distinct 'training set' separate from the 'testing set' in the standard supervised learning sense."
+      },
+      "testing_instances": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on the evaluation of heuristic and metaheuristic algorithms (local search, iterated local search, genetic algorithms) for the Traveling Thief Problem. These are optimization methods that do not involve machine learning model training or hyperparameter tuning processes that typically require a separation between training, validation, and testing datasets. The experiments are run directly on benchmark instances to evaluate algorithm performance (e.g., finding the global optimum or best known solution), so the concept of a 'testing dataset' distinct from a 'training dataset' is not applicable in this context."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper describes the implementation of various algorithms (local search, iterated local search, genetic algorithms) and presents experimental results on the Traveling Thief Problem. It references a Master's thesis [25] for additional details and results (e.g., 'see Appendix A.5 of [25]'), but does not provide direct links to code repositories (such as GitHub, GitLab, or Zenodo) or supplementary data files within the document itself. While the work is reproducible in principle via the detailed descriptions, no artifacts are directly provided via links."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares against several baseline methods. In Section 4, it compares different crossover operators (CX, MPX, OX, PMX, EAX) within genetic algorithms. In Section 5, it performs a comparative study on larger instances against 'the best found in the literature', specifically citing the results from Wagner et al. [24] which involved 21 specific algorithms (SH, DH, (1+1)-EA, RLS, S1-S5, C1-C6, MALTS, CS2SA, MMAS). The authors state they compared their best-found algorithm (steady state GA with EAX) against these reference solutions to claim new best solutions."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper reports on the automated tuning of hyperparameters (specifically the perturbation size 'k' for Iterated Local Search). In Section 3.1, the authors state they 'investigated multiple perturbation sizes where k \u0003 {1, 2, 3, 4, 5, 10, 20}' and selected the best performing value (k=5) based on experimental results. This is an automated search over a parameter space rather than manual guessing, but no specific automated tuning tool (such as irace, SMAC, or Optuna) is mentioned as being used to perform this search."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper performs hyperparameter tuning for the Iterated Local Search (ILS) algorithm, specifically varying the perturbation size parameter k. The text explicitly states: 'We ran experiments with perturbation size k \u2208 {1, 2, 3, 4, 5, 10, 20}...'. While this documents the specific values tested, it does not define a continuous range (min/max) or a search space from which these values were sampled; rather, it lists the discrete options used in a manual comparative experiment. Since the standard for 'documented ranges' in this context typically implies defining the search space boundaries (e.g., 'k was tuned in [1, 20]'), and the paper presents a fixed set of test cases without declaring a formal search space or tuning procedure beyond listing these values, it is classified as N (tuning/experimentation performed, but no formal 'ranges' specified in the sense of a search space definition). However, note that listing the discrete set is a form of documentation. If 'ranges' is interpreted strictly as min/max bounds, it is N. If interpreted as 'are the values specified', it is Y. Given the schema distinction, N is often used when specific values are listed but not framed as a range search, but Y is also defensible. Let's look closer: The prompt asks for 'parameter search spaces or ranges'. The paper says 'investigated multiple perturbation sizes... k in {1, 2, 3, 4, 5, 10, 20}'. This is a discrete search space. Is it a 'range'? Usually, 'range' implies continuous or defined min/max. However, in many annotation guidelines, listing the discrete values tested is considered documenting the search space. Let's re-evaluate based on common practice for this specific task type. Often, if the exact values are listed, it's considered 'documented'. But the key is 'ranges'. The prompt says 'Check for min/max values or discrete options'. The prompt explicitly mentions 'discrete options'. Therefore, since the discrete options are listed, the answer should be Y."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments where specific parameters (such as perturbation size k for ILS and crossover strategies for GA) were tested to determine the best configuration (e.g., selecting k=5 as the best perturbation size). However, the paper does not explicitly document the computational budget (e.g., total time, number of function evaluations, or search space size) used to perform this parameter tuning. It simply presents the results of the tested configurations without detailing the scope or cost of the tuning process itself."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly identifies and reports the final tuned hyperparameter values for the best-performing algorithm (steady state genetic algorithm with edge assembly crossover). Specifically, Section 3.1 and the Conclusion state that a perturbation size of 'k = 5' (5 random applications of 2-opt swap and 5 random bit flips) performed best for Iterated Local Search. For the final comparative study in Section 5, the authors report using a limit of '2500 local searches' and a population-based approach (implied steady state with size 50 from Section 4.1, though the specific population size for the final run is less explicit, the budget of 2500 local searches is the key tuned resource parameter). The selection of the specific crossover (EAX) and packing strategy (2PX) constitutes the final configuration parameters."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper involves hyperparameter tuning for the Iterated Local Search (ILS) algorithm (specifically selecting the perturbation size k from the set {1, 2, 3, 4, 5, 10, 20}) and for the Genetic Algorithms (selecting crossovers and population settings). While the paper reports the specific parameters used and the results of experiments (e.g., 'A perturbation size of k=5 is the best size'), it does not specify the random seed(s) used to generate the initial solutions or random perturbations for these tuning and experimental runs. No reproducibility statement regarding random seeds is found in the text or references provided."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports extensive experiments, including 1,000,000 local optima runs, 100 runs of Iterated Local Search (ILS), and 100 runs of Genetic Algorithms, as well as 10 runs for final comparisons on larger instances. However, the text does not specify the random seeds used for these runs, nor does it mention a range of seeds or a reproducible seed configuration. It only mentions using 'random applications' for perturbations and standard stochastic processes without detailing the seed values."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly specifies the number of experimental runs in several sections. For the fitness landscape analysis, it states 'we have produced 1,000,000 local optima'. For the Iterated Local Search (ILS) experiments, it states 'the algorithm is ran 100 times' (Section 3.1) and mentions running ILS '1000 times' for specific instances in Section 3.3. For the Genetic Algorithm experiments, it states 'how many times the global optimum was found out of 100 runs' (Table 5) and 'Only in 5 out of 900 runs' (Section 4.4). Finally, for the comparison on larger instances, it states 'We ran the algorithm 10 times' (Section 5)."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states that parameter values, such as the perturbation size for Iterated Local Search (ILS), were determined through 'preliminary experiments' and manual selection of specific values (e.g., testing k in {1, 2, 3, 4, 5, 10, 20} and selecting k=5 based on observed performance). It also uses fixed values for population size (50) and termination criteria without reference to automated hyperparameter tuning tools like irace, SMAC, or Bayesian optimization."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the objective function for the Traveling Thief Problem (TTP) in Section 1.1 (Equation 1), which serves as the primary fitness metric. It also provides definitions for related components such as speed (Eq 2) and weight (Eq 3). Additionally, the paper defines the metrics used for fitness landscape analysis in Section 2, specifically describing the Fitness Distance Correlation (FDC) and the distance metric (Hamming distance plus bond distance) used to calculate it."
+      },
+      "aggregated_statistics": {
+        "value": "N",
+        "disambiguation": "The paper reports results based on multiple runs (e.g., 100 runs for ILS and GA, 1,000,000 runs for local optima analysis), but it presents the results as counts of success (e.g., '100 times out of 100', '97 out of 100'), unique solution counts, and correlation coefficients (which are single values per instance, not summaries of distributions). It does not report mean fitness, standard deviation, confidence intervals, or other summary statistics for the solution quality across the runs, nor does it provide box plots or error bars for the fitness values."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports specific execution times for the experimental runs in Section 5 (Comparison and Quality of Solutions). It states that for the smallest instance (eil51), it took 'around 9 seconds' to produce all 2500 local optima, and for the largest instance (a280), it took 'less than 23 minutes'. These are concrete timing measurements with units."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper performs extensive experiments comparing different algorithms (Local Search, ILS, GAs) and parameters across multiple benchmark instances. It reports results in the form of success rates (e.g., 'found 100 times out of 100 runs'), averages, and best-found fitness values in tables (Tables 1-6). However, it does not employ any statistical hypothesis tests (such as t-tests, Mann-Whitney U, or Wilcoxon signed-rank tests) or report p-values to determine if the differences between the compared algorithms are statistically significant. The comparisons are based on observed frequencies and descriptive statistics only."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on fitness landscape analysis, algorithm comparison, and solution quality for the Traveling Thief Problem. The results are presented using descriptive statistics (counts of unique local optima, probabilities of finding the global optimum, fitness distance correlation coefficients, and best fitness values) rather than inferential statistical tests (such as t-tests or ANOVA) that require a significance level (alpha) to interpret p-values. No alpha level or confidence interval for hypothesis testing is reported."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper is a study in the field of computational intelligence and combinatorial optimization (specifically for the Traveling Thief Problem). The methodology involves running heuristic algorithms (Local Search, Iterated Local Search, Genetic Algorithms) multiple times to estimate the probability of finding the global optimum or to compare average performance. The results are presented as counts (e.g., 'found in 100 out of 100 runs') or descriptive statistics. The paper does not employ parametric or non-parametric statistical hypothesis testing (such as t-tests, ANOVA, or Wilcoxon signed-rank tests) to assess the statistical significance of the differences between algorithms. Consequently, there is no multiple testing scenario requiring corrections like Bonferroni or FDR."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

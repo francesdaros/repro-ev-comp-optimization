@@ -1,0 +1,122 @@
+{
+  "Transformation-Interaction-Rational Representation for Symbolic Regression: A Detailed Analysis of SRBench Results": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Universidade Federal do ABC, Center for Mathematics, Computing and Cognition, Heuristics, Analysis and Learning Laboratory (HAL), Santo Andr\u00e9, SP, Brazil"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2023 Best Paper Nominations list. I searched the official Best Paper Nominations page across all tracks (e.g., GP, ECOM, EMO, ENUME, etc.); the exact title 'Transformation-Interaction-Rational Representation for Symbolic Regression: A Detailed Analysis of SRBench Results' did not appear in the nominations. If you have a specific track or alternate title, I can recheck."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper was not found in the GECCO 2023 Best Paper Awards list. I searched the Best Paper Awards page and reviewed all tracks (CS, ECOM, EML, EMO, GECH + Theory, ENUM, GA, GP, NE + SBSE, RWA, ACO-SI) and did not see a match for 'Transformation-Interaction-Rational Representation for Symbolic Regression: A Detailed Analysis of SRBench Results'."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper describes algorithmic components (initialization, crossover, mutation, reparametrization, and nonlinear optimization vs. OLS) in prose and with equations, but does not include explicit pseudocode blocks or formal Algorithm environments listing step-by-step pseudocode."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly discusses symbolic regression as a combinatorial optimization problem: it describes the goal of finding a symbolic expression f(x) that fits data under constraints on the function set, terminals, and expression size, and notes that jointly optimizing the structure with numeric parameters is NP-hard. It also describes the search process (evolutionary algorithms) that explore the space of expression trees and reports experimental setups (SRBench) that depend on searching over model structures, providing a natural language description of the combinatorial optimization task."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides explicit mathematical formulations for Transformation-Interaction-Rational (TIR) representation, including equations (1)\u2013(3) that define IT expressions and the rational combination, equation (2) for the interaction r_j(x), and equation (5) for a reparametrization that makes the problem linear in parameters. It also describes the optimization objective via a fitness measure (R^2) with a penalization term for model size and discusses the combinatorial search over structure (via evolutionary operators) under budget constraints. It cites NP-hardness for jointly optimizing structure and parameters. Hence, there is a formal mathematical formulation of the combinatorial optimization problem treated in the paper."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper documents the experimental setup and software environment (e.g., implementation in Haskell compiled with GHC and a Python wrapper for SRBench) but does not provide hardware/operating system details such as CPU, RAM, OS, GPUs, or cluster/cloud infrastructure used for running the experiments."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper reports an explicit train/test split used for evaluation: datasets are divided with a 0.75/0.25 ratio for training and testing, and hyperparameters are selected via a 5-fold cross-validation on the training set. After choosing hyperparameters, the model is trained on the full training data and evaluated on the test set, indicating a separate training (tuning) dataset is used."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly uses a train/test split in SRBench, with 0.75 of the data for training and 0.25 for testing, and it evaluates the final model on the test set. Cross-validation is used for hyperparameter tuning on the training data, indicating a separate testing/validation dataset is employed."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper provides links to artifacts: the TIR implementation on GitHub (https://github.com/folivetti/tir/releases/tag/0.1), the results/files on Zenodo (https://doi.org/10.5281/zenodo.7967366), and the SRBench repository (https://cavalab.org/srbench/)."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper compares Transformation-Interaction-Rational (TIR) against a broad set of SRBench algorithms (e.g., Operon, SBP-GP, FEAT, MLP, FFX, XGBoost, Random Forest, Kernel Ridge, etc.) and discusses rankings, frequencies of top placements, and performance differences across Friedman and non-Friedman datasets. It references SRBench results, uses the standard benchmark setup, and includes comparative figures/tables (e.g., error bar plots, critical difference diagrams, Table 2) to illustrate baselines and competing methods."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper uses automated hyperparameter search (halving grid search with 5-fold CV to select among kij configurations), but it does not mention any named tuning tool or library (e.g., irace, SMAC, Optuna)."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents hyperparameter tuning ranges in Table 1. It lists the grid-searchable parameter kij with explicit ranges {(-5,5), (0,5), (-2,2), (0,2), (-1,1), (0,1)} and notes that kij is the only hyperparameter adjusted via cross-validation (grid search over 6 combinations). It also provides the budget range max(5, min(15, floor(n_samples/10))). These details show that the tuning parameter ranges are documented."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents hyperparameter tuning budget. It reports a halving grid-search over hyperparameters with a maximum of 6 configurations, using 5-fold cross-validation to select them. It also specifies an overall evaluation budget for the SR algorithm of 500,000 evaluations distributed across 500 generations with a population of 1,000. Additionally, they describe initialization budget calculations and note that only the kij hyperparameter is tuned via grid search."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper lists hyperparameters used (Table 1) and notes that only kij is tuned via cross-validation, but it does not provide final per-run hyperparameter values or a specific 'best configuration' section. It shows ranges for kij and other fixed settings rather than final selected values for each dataset or overall best parameters."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes hyperparameter tuning via a halving grid search with 5-fold cross-validation and states that each algorithm is run 10 times with a fixed set of random seeds per dataset. However, it does not report the actual seed values used for tuning (or provide them in supplementary materials/code). The reproducibility note mentions seeds for dataset runs but not the tuning seeds. Therefore, tuning seeds are not reported in the text."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper states that experiments were run 10 times per dataset with a fixed set of random seeds, but it does not disclose the actual seed values or a seed list/range for the final runs. Therefore, final run seeds are not reported. "
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper states that each algorithm is executed 10 times with a fixed set of random seeds for every dataset (as per SRBench procedure), so the number of repetitions is specified."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The SRBench experimental protocol uses halving grid search with 5-fold cross-validation to select hyperparameters among a fixed set of choices. The paper states that the only hyperparameter adjusted via cross-validation is kij, with a maximum of six options. Thus, hyperparameters were determined through an automated tuning process rather than manual hand-tuning."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper uses standard regression metrics (mean squared error, mean absolute error, and R2) and reports them in SRBench contexts; it also defines a custom penalized fitness: fit'(x) = fit(x) \u2212 0.01 \u00b7 size(x). While explicit formulas for MSE/MAE/R2 are not given (they are treated as standard measures), the metrics are clearly referenced and employed in the experimental setup and results."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results. It states that results are summarized using the median across datasets/runs and presented with error bars estimated by bootstrap (1000 iterations, 95% CI). It also uses multiple-comparison statistics (critical difference diagrams with the Nemenyi test) and discusses ranks/median-of-medians, rather than listing only raw per-run results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "Experiments were run and runtime data were recorded, but the paper does not present aggregated timing statistics (e.g., mean/median runtimes with units). It mentions the runtime is stored for each run, but no summarized timing results are reported in the text or figures."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper uses statistical tests to compare results. It states that the best results are highlighted when differences are statistically significant using a t-test with alpha = 0.05 (and notes that all distributions were tested for normality). It also employs a Nemenyi post-hoc test (with alpha = 0.05) for multiple comparison diagrams to identify groups with significant differences. Additionally, error bars are derived via bootstrap iterations, which are resampling-based statistical estimates."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper explicitly specifies alpha = 0.05 for statistical significance: the Nemenyi post-hoc test is run with \u03b1 = 0.05, and a t-test is reported with \u03b1 = 0.05 for determining significance in the comparisons."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper uses a post-hoc Nemenyi test with \u03b1 = 0.05 to analyze differences among algorithms and presents critical difference diagrams, which provides a correction for multiple comparisons in the pairwise algorithm comparisons. The text also mentions t-tests for significance in some figures, but without explicit multiple-testing correction there; the main corrective method (Nemenyi) confirms a multiple-testing correction is applied."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/folivetti/tir/releases/tag/0.1', 'https://doi.org/10.5281/zenodo.7967366', 'https://cavalab.org/srbench/']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "Mixed artifact links: one DOI/Zenodo record (https://doi.org/10.5281/zenodo.7967366) is persistent; the GitHub releases URL (https://github.com/folivetti/tir/releases/tag/0.1) is not a DOI and not a direct commit URL, and the cavalab.org page (https://cavalab.org/srbench/) is a project homepage. Since not all listed artifacts point to persistent/archival repositories, the overall assessment is non-persistent (N)."
+      }
+    }
+  }
+}

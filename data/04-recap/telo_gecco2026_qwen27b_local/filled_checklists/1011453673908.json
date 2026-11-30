@@ -1,0 +1,170 @@
+{
+  "MA-BBOB: A Problem Generator for Black-Box Optimization Using Affine Combinations and Shifts": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Diederick Vermetten: LIACS, Leiden University; Furong Ye: Institute of Software, Chinese Academy of Science; Thomas B\u00e4ck: LIACS, Leiden University; Carola Doerr: Sorbonne Universit\u00e9, CNRS, LIP6"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'MA-BBOB: A Problem Generator for Black-Box Optimization Using Affine Combinations and Shifts' was not found in the list of Best Paper Nominations for GECCO 2025 provided on the official website."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'MA-BBOB: A Problem Generator for Black-Box Optimization Using Affine Combinations and Shifts' was not found in the list of Best Paper Awards for GECCO 2025. The award winners are listed under tracks such as BBSR + ENUM, CS + NE, ECOM, EML, EMO, GA + SI, GECH + THEORY, GP, L4EC, and RWA, but the title and authors of the provided paper do not appear in any of these categories."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper proposes an algorithmic procedure (the MA-BBOB problem generator) and provides the mathematical formulas defining the affine combinations, scaling functions, and the weight sampling logic (Section 3.2.3). However, these are presented as mathematical definitions and descriptive text (e.g., 'The procedure for generating weights is thus as follows: (1)... (2)... (3)...') rather than in a formal pseudocode block, algorithm environment, or code listing. Therefore, no pseudocode is present."
+      },
+      "cop_natural_language_description": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on continuous, single-objective black-box optimization. It explicitly states in the introduction that it deals with 'continuous, single-objective optimization' and uses the BBOB (Black Box Optimization Benchmark) suite, which is designed for real-parameter optimization. The proposed method, MA-BBOB, generates functions by combining continuous BBOB functions. There is no treatment of combinatorial optimization problems (such as TSP, knapsack, or graph coloring) in this paper."
+      },
+      "cop_mathematical_formulation": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on continuous, single-objective black-box optimization (specifically using the BBOB suite). It defines mathematical functions for creating affine combinations of continuous benchmark functions (e.g., Equation for C(F1, I1, F2, I2, alpha) and MA-BBOB). It does not address combinatorial optimization problems (such as TSP, Graph Coloring, Knapsack, etc.), which typically involve discrete decision variables. Therefore, the paper does not treat a combinatorial optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments involving algorithm selection, landscape analysis, and optimization benchmarking (e.g., using 1,000 functions, 50 runs per function). However, it does not specify the hardware (CPU, GPU, RAM) or operating system used to perform these computations. It mentions reproducibility via a Zenodo repository and specific software frameworks (IOHexperimenter, Nevergrad, pFlacco), but no hardware or OS specifications are provided in the text."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "In Section 5, the authors conduct experiments on algorithm selection where a random forest model is trained to predict the best algorithm. They explicitly evaluate two different training contexts: one using cross-validation (where training and testing data are mixed/split from the generated set) and one using a generalization setup where the model is 'trained on the BBOB functions' and tested on the MA-BBOB functions. This clearly documents the use of a separate training dataset (BBOB or cross-validation training folds) distinct from the testing dataset."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly describes an experiment in Section 5 ('Combining Multiple Functions: Testing Generalizability') where a separate testing dataset is used to evaluate generalization. The authors train a random forest model on the original BBOB functions (training data) and test its performance on the generated MA-BBOB functions (testing data). This is distinct from the cross-validation setups mentioned, as it specifically isolates a held-out set of 'new' functions (MA-BBOB) to assess the ability of a selector trained on standard benchmarks (BBOB) to generalize to them. Figure 16 specifically shows the 'Cumulative loss (AUC) on the 5D MA-BBOB problems for models trained on the BBOB functions', confirming a clear train/test split between two different sets of benchmark instances."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in the 'Reproducibility' section (Page 3) and Section 3.3 'Availability and Reproducibility' (Page 7) that source code, data, and additional figures are provided. Specifically, it mentions a Zenodo repository [Vermetten et al., 2024] containing performance data, ELA-features, and scripts to reproduce the experiments. The reference list includes the DOI for this repository: https://doi.org/10.5281/zenodo.11547124."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares several baseline methods and reference implementations. In Section 4.1, a portfolio of five optimization algorithms (Differential Evolution, COBYLA, Diagonal CMA-ES, modular DE, and modular CMA-ES) is established and compared across various MA-BBOB functions to analyze landscape transitions and algorithm performance. Furthermore, in Section 5, the proposed ELA-based algorithm selection model is explicitly compared against baselines including a 'virtual best solver,' single-algorithm models, and a 'naive baseline' (shuffled labels) to evaluate generalizability."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on the design and evaluation of a problem generator (MA-BBOB) for benchmarking. It does not describe the tuning of hyperparameters for any algorithm. The experiments explicitly state that the algorithms used (DE, Cobyla, dCMA-ES, modular DE, modular CMA-ES) use 'default parameter settings'. No automated tuning tools (like irace, SMAC, Optuna) or manual tuning procedures are mentioned or performed in the context of this study."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper describes an experiment in Section 5 where a Random Forest model is trained for algorithm selection. While the paper specifies the input features (ELA features or weights) and the dataset used (1,000 functions), it does not document the hyperparameter tuning process for the Random Forest model (e.g., number of trees, max depth) nor does it specify any search ranges or grid spaces for such parameters if tuning was performed. The optimization algorithms used for evaluation (DE, Cobyla, etc.) are stated to use 'default parameter settings', meaning no tuning was performed for them, but the lack of documentation for the ML selector's hyperparameters leads to an N classification as tuning of the model is implied but not detailed with ranges."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states in Section 4.1 that 'All algorithms, including the modular ones, use default parameter settings.' There is no mention of hyperparameter tuning being performed on the optimization algorithms or the algorithm selector (Random Forest) using default settings or unspecified parameters without a tuning budget. Since the paper relies on defaults and does not describe a tuning process, the condition for 'tuning was performed but budget not specified' is not met, nor is a budget documented. Thus, no tuning budget is applicable."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "This paper proposes a problem generator (MA-BBOB) and evaluates optimization algorithms using their default parameter settings. It does not perform hyperparameter tuning for the optimization algorithms or the algorithm selection model (Random Forest). While the generator has parameters (scale factors, threshold T=0.85), these are design choices fixed by the authors based on analysis, not 'tuned hyperparameters' in the context of algorithm performance optimization that would require reporting 'best configurations' from a tuning process. The algorithms tested (DE, Cobyla, CMA-ES variants) are explicitly stated to use default parameters."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper presents a benchmark problem generator (MA-BBOB) and uses standard optimization algorithms with default parameters. There is no mention of hyperparameter tuning (HPT) being performed on the optimization algorithms or the algorithm selector model (a Random Forest is trained, but no HPT process for its hyperparameters is described). Therefore, the concept of a 'tuning seed' does not apply to the methods described in this work."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results involving random runs (e.g., '50 independent runs per function', '1,000 random instances') and mentions reproducibility via a Zenodo repository containing the data and scripts. However, the text does not explicitly list the specific random seeds used for these final experimental runs. It states that the data is available in the repository, but does not provide the seed values within the paper itself."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the number of experimental repetitions in the methodology section. Specifically, Section 4.1 states: 'We perform 50 independent runs per function.' This is further confirmed in Figure 5's caption ('based on 50 runs on 50 instances') and Figure 13's caption ('calculated based on 50 runs on 25 instances')."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states that the optimization algorithms (DE, Cobyla, dCMA-ES, modde, modcma) use 'default parameter settings'. Additionally, specific parameters for the MA-BBOB generator, such as the scale factors in Table 1, were determined through a manual analysis of random samples and 'subjectively' selecting the (max+min)/2 scaling method, rather than using an automated tuning tool for the generator itself or the algorithms."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the performance metrics used in the experiments. In Section 4.1, the 'normalized Area Over The Convergence Curve (AOCC)' is defined with a specific formula: AOCC(y) = (1/B) * sum(1 - min(max((log10(y_i), -8), 2) + 8 / 10, ...)). It also mentions the use of the 'AUC' (Area Under the Curve) measure in Section 5 for the algorithm selection experiment, referring to it as a cumulative loss metric relative to a virtual best solver. The definitions are clear and provide the necessary details to understand how the results were measured."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for its experimental results. Specifically, Section 4.1 states that '50 independent runs' were performed and that to obtain the AOCC (performance measure) 'over multiple runs, we simply take the average.' Figure 5 and Figure 13 explicitly display the 'Normalized area under the ECDF curve' (AOCC) calculated based on these 50 runs. Additionally, Figure 8 visualizes the 'mean of the feature over the 50 instances' along with its variance, and Figure 6 shows the distribution of AOCC values across runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports extensive experimental results measuring algorithm performance (via AOCC/AUC based on function evaluations and log-scaled objective values) and landscape features (ELA). However, it does not report aggregated timing or runtime statistics (e.g., execution time in seconds or minutes) for the algorithms or the generation process. The budget is defined in terms of function evaluations, not wall-clock time."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper performs extensive experiments comparing optimization algorithms (e.g., CMA-ES, DE, Cobyla) across multiple benchmark functions and instances. However, it does not employ any formal statistical tests (such as Wilcoxon signed-rank, t-tests, or ANOVA) to assess the significance of the observed differences. The results are presented using visualizations like heatmaps, box plots (implied by distributions), and cumulative loss curves, along with descriptive observations of trends and rankings, without reporting p-values or confidence intervals to statistically validate the superiority of one method over another."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper presents a new problem generator (MA-BBOB) and analyzes the landscape properties (using Exploratory Landscape Analysis) and algorithm performance (using AOCC metrics and cumulative loss/AUC) on these generated problems. The results are presented through visualizations (heatmaps, scatter plots, UMAP projections) and descriptive comparisons of means/variances. There is no mention of formal statistical hypothesis testing (e.g., Wilcoxon, t-test, Friedman test) or significance levels (alpha values) to compare algorithm performance or feature differences statistically."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on the development of a benchmark function generator (MA-BBOB) and presents descriptive analyses of optimization algorithm performance using visualizations (heatmaps, distribution plots) and aggregate metrics like Area Over The Convergence Curve (AOCC) and cumulative loss (AUC). It does not perform formal statistical hypothesis tests (such as t-tests or ANOVA) to compare algorithm performance across multiple problems or algorithms, nor does it apply multiple testing corrections. The analysis is primarily exploratory and descriptive."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

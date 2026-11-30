@@ -1,0 +1,170 @@
+{
+  "Hybrid metaheuristic for combinatorial optimization based on immune network for optimization and VNS": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "All authors (Rodney O. M. Diana, S\u00e9rgio R. de Souza, Elizabeth F. Wanner, Moacir F. Fran\u00e7a Filho) are affiliated with the Federal Center for Technological Education of Minas Gerais (CEFET-MG), Brazil. Elizabeth F. Wanner also has a footnote indicating she was 'Now at School of Engineering and Applied Science - Aston University', which is also an academic institution."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Hybrid metaheuristic for combinatorial optimization based on immune network for optimization and VNS' does not appear in the provided list of GECCO 2017 Best Paper Award Winners or Nominations. The list includes papers from tracks such as ACO-SI, CS, DETA + GECH, ECOM, EML, EMO, ENUM + THEORY, GA, GP, and RWA, but the specific title and authors for this paper are not present in any of the nominated entries."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Hybrid metaheuristic for combinatorial optimization based on immune network for optimization and VNS' was not found in the list of Best Paper Award Winners or Best Paper Award Nominations for GECCO 2017 provided in the text."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly presents pseudocode for the proposed algorithm. On Page 4, 'Algorithm 1 Variable Neighborhood Search Immune Network (VNS-aiNET)' is provided in a formatted algorithm block detailing the main loop, cloning, mutation, and suppression steps. Additionally, on Page 6, 'Algorithm 2 Population suppression model' provides the pseudocode for the specific suppression operator."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with a combinatorial optimization problem, specifically a scheduling problem. In Section 3 ('Scheduling and Operators'), the paper provides a detailed natural language description of the problem. It defines the problem as 'a job sequencing problem in unrelated parallel machines with sequence-dependent setup-times and goal of minimizing makespan' and explicitly lists the definitions: (i) assignment of a set of independent jobs to a set of unrelated parallel machines, (ii) sequence processing of jobs on each machine, and (iii) minimization of the maximum completion time (makespan)."
+      },
+      "cop_mathematical_formulation": {
+        "value": "N",
+        "disambiguation": "The paper treats a combinatorial optimization problem (scheduling on unrelated parallel machines with setup times to minimize makespan). However, the mathematical formulations provided in the paper (Equations 1-8) describe the metaheuristic algorithm's internal mechanics, such as the fitness function, cloning number, mutation rate, and distance/affinity functions between solutions. The paper does not provide the formal mathematical formulation of the optimization problem itself (e.g., an objective function defined over decision variables like assignment $x_{ij}$ or sequence constraints) but rather describes the problem verbally and relies on the algorithm's evaluation of solution qualities (makespan)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the hardware and operating system used for the experiments in Section 4 (Results). It states: 'The experiments were run in an environment with Intel i5-2450M processor with 2.5 GHz, 4GB of RAM and Linux environment Ubuntu 16.04.'"
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper describes the use of the iRace framework for algorithm configuration (tuning), which uses 10,000 simulations. However, the text states that these simulations consumed the maximum time defined by Equation (9) (based on the instance dimensions n and m) but does not explicitly state that a separate, distinct subset of instances (different from the 1350 test instances) was used for this tuning phase. In many such studies, tuning is performed on the same dataset or a portion thereof without explicit separation documentation. Since the paper does not explicitly document a separate training/tuning dataset distinct from the testing dataset, the value is N."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly separates the data used for parameter tuning from the data used for final evaluation. Section 4.1 states that the parameters for the algorithms were defined by the iRace framework using '10,000 simulations' (tuning phase). Section 4.2 and Table 3 present the results of the evaluation on a separate set of '1350 instances' (testing phase). The results reported are based on this benchmark set, distinct from the tuning process."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper proposes a new algorithm (VNS-aiNET) and describes its implementation in Java, but it does not provide links to source code repositories (e.g., GitHub, GitLab) or supplementary files containing the code. While it references external sources for benchmark instances (SchedulingResearch.com) and parameters, no artifacts produced by the authors (specifically the implementation of the proposed VNS-aiNET) are shared via links."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares the proposed VNS-aiNET algorithm against several baseline methods. In Section 4 (Results), the authors state they compare their method to 'COPT-aiNET' and 'COB-aiNET[C]' (both from the aiNET family) as well as reference algorithms from the literature: 'Clonal-SL', 'ACO' (Ant Colony Optimization), and 'HABC'. Table 3 presents average RDP values for all these competing methods, and Table 4 provides ANOVA statistical analysis comparing them."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.1 (Parameters) that the parameters for the VNS-aiNET, COPT-aiNET, and COB-aiNET algorithms were defined using the 'iRace framework'. iRace is an automated tuning tool for algorithm configuration, and the authors mention running 10,000 simulations to obtain the parameters."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that the parameters for the proposed algorithm (VNS-aiNET) and the comparative algorithms (COPT-aiNET, COB-aiNET) were defined using the iRace framework (Section 4.1, 'Parameters'). It reports the final optimized values in Table 1 and Table 2 (e.g., alpha = 0.468, beta = 2, sigma_s = 0.072). However, it does not document the specific search ranges, distributions, or min/max bounds used during the iRace configuration process to arrive at these values."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the tuning budget in Section 4.1 ('Parameters'). It states that the parameters for the algorithms (VNS-aiNET, COPT-aiNET, and COB-aiNET) were defined using the iRace framework. The text specifies: 'Each algorithm used 10,000 simulations, and each simulation consumed the maximum time defined by Equation (9).' This provides a clear count of evaluations (10,000 simulations) and defines the time budget per simulation."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the final tuned hyperparameter values in Section 4.1 ('Parameters'). Table 1 lists the specific values for the VNS-aiNET algorithm (e.g., nAB=10, \u03b1=0.468, nCmax=6, mat+=0.035, \u03b2=2, \u03c3s=0.072), and Table 2 lists the parameters for the comparison algorithms COPT-aiNET and COB-aiNET. The text confirms these were defined using the iRace framework with 10,000 simulations."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 4.1 that hyperparameter tuning was performed using the 'iRace framework' for both the proposed VNS-aiNET algorithm and the comparison algorithms (COPT-aiNET and COB-aiNET). However, while the final tuned parameter values are reported in Tables 1 and 2, the paper does not specify any random seed used for this tuning process, nor does it provide a code repository or supplementary material where the seed might be found."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments where each algorithm was applied 5 times to each instance (Section 4), but it does not specify the random seeds used for these runs. It mentions using the iRace framework for parameter tuning with 10,000 simulations but does not report the specific seed values for the final performance evaluation runs or the tuning process."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4 (Results) that 'Each of the algorithms studied in this work was applied 5 times to each instance.'"
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper explicitly states in Section 4.1 (Parameters) that 'both the VNS-aiNET algorithm as the COPT-aiNET and COB-aiNET algorithms have their parameters defined by the iRace framework'. It further specifies that 'Each algorithm used 10,000 simulations' for this process. iRace is an automated racing algorithm used for algorithm configuration."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the primary evaluation metric, Relative Percentage Deviation (RPD), in Equation (10) within Section 4 (Results). It defines RPD as (method_sol - lower_instance) / lower_instance. Additionally, the paper defines the distance function d(c1, c2) in Equation (8) and the cell affinity function Af_cell in Equation (7), which are used to measure the diversity of solutions in Section 4.3. These formulas provide clear definitions for the metrics used in the experiments."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for its results. Specifically, Section 4.2 mentions that 'Table 3 shows the means of the relative percentage deviations' across multiple runs (5 runs per instance). Furthermore, the paper performs a one-way ANOVA (Table 4) and presents boxplots (Figure 1), which summarize the distribution and central tendency of the results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 4 that the stopping criterion for the algorithms was established in terms of 'execution time in seconds' and provides an equation (Equation 9) to calculate this time limit based on instance dimensions ($n/m$). However, the reported results (Table 3, Table 4, Figures 1, 2, 3, 4) focus exclusively on solution quality (Relative Percentage Deviation - RPD), statistical significance (ANOVA, Tukey HSD), and solution diversity. The paper does not report aggregated timing statistics (such as mean, median, or total execution times) for the algorithms compared; instead, it uses time as a fixed budget constraint for the experiments."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that a one-way ANOVA (with experimental design with blocks) was performed to verify statistical differences in algorithm performance. It reports p-values (specifically p < 0.05 and < 2e-16 in Table 4) and uses the Tukey HSD test for post-hoc comparisons with a 95% confidence level to determine statistical significance between the proposed VNS-aiNET algorithm and other approaches."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the significance level used for statistical tests. In Section 4 (Results), it mentions: 'A confidence level of 95% (\u03b1 = 0.05) is used.' Additionally, Table 4 is titled 'ANOVA with \u03b1 = 0.05' and Figure 2 caption mentions 'confidence level 95%'."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper performs a one-way ANOVA to compare six different algorithms (VNS-aiNET, COPT-aiNET, COB-aiNET, Clonal-SL, ACO, HABC) on their performance. Following the ANOVA, a post-hoc Tukey HSD test is applied with a 95% confidence level to determine which specific pairs of algorithms differ significantly. The Tukey HSD test is a standard multiple testing correction method (controlling the family-wise error rate) used to handle the multiple pairwise comparisons arising from the omnibus test."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

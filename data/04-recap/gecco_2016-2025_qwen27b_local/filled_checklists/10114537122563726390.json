@@ -1,0 +1,122 @@
+{
+  "Dynamic Temperature Control of Simulated Annealing using Hyper-Heuristics": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "University of Udine, Vienna University of Technology"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Dynamic Temperature Control of Simulated Annealing using Hyper-Heuristics' was not found in the list of Best Paper Nominations provided for GECCO 2025. I searched through all tracks listed (BBSR, CS, ECOM, EML, EMO, ENUM, GA, GECH, GP, L4EC, NE, RWA, SI, THEORY) and the specific title does not appear."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Dynamic Temperature Control of Simulated Annealing using Hyper-Heuristics' was not found in the GECCO 2025 Best Paper Awards list. I checked all tracks (BBSR + ENUM, CS + NE, ECOM, EML, EMO, GA + SI, GECH + THEORY, GP, L4EC, RWA) and this specific title does not appear among the winners."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly contains 'Algorithm 1 Pseudo-code for a SA employing a cut-off mechanism' on Page 4, which presents the step-by-step logic of the standard Simulated Annealing implementation used as a baseline and reference for the proposed framework."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper treats four specific combinatorial optimization problems (k-Graph Coloring, Permutation Flowshop Scheduling, Traveling Salesperson, and Capacitated Facility Location with Customer Incompatibilities). In Section 4.1 ('Case Studies'), the paper provides explicit natural language descriptions of each problem, defining their inputs, constraints, objective functions, and cost normalization methods (e.g., 'given an undirected graph... the objective is to assign a color to each node...')."
+      },
+      "cop_mathematical_formulation": {
+        "value": "N",
+        "disambiguation": "The paper treats combinatorial optimization problems (k-Graph Coloring, Permutation Flowshop Scheduling, Traveling Salesperson, and Facility Location). However, it provides only high-level textual descriptions of the objective functions and constraints for these problems (e.g., 'minimize the makespan', 'minimize the travel distance') and details of the metaheuristic algorithms (SA parameters, acceptance probabilities). It does not provide formal mathematical formulations (such as defining decision variables, objective functions using summation notation, or constraint equations) for the underlying combinatorial optimization problems themselves."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents the hardware used for experiments in Section 4.2 (Technical Details), stating: 'The experiments were run on a 2x Intel Xeon Platinum 8368 2.4GHz 38C machine equipped with 512GB RDIMM.'"
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents a separation between training (tuning) and testing datasets in Section 4.3 ('Experimental Setup'). It states: 'For each problem domain, 50 test instances and 20 tuning instances were randomly selected.' It further clarifies in Section 4.4.2 that the tuning process (using irace or other methods) was applied only to the SA baseline on the tuning instances, while the results were evaluated on the test instances."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.3 (Experimental Setup) that 'For each problem domain, 50 test instances and 20 tuning instances were randomly selected.' It further clarifies that the tuning process was applied only to the SA baseline (using the tuning instances), while the proposed HHSA method is tuning-free. The results and comparisons are evaluated on the distinct set of 50 test instances, which are separate from the 20 tuning instances used for parameter calibration of the baseline."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in the Introduction (Section 1, under the fourth bullet point) that 'The implementation of HHSA as a software tool is publicly available [29] along with relevant data of this paper.' Reference [29] in the bibliography list provides the GitHub link: https://github.com/iolab-uniud/hhsa."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares the proposed HHSA framework against several baselines. Specifically, it compares against a fine-tuned Simulated Annealing (SA_t), a non-tuned Simulated Annealing (SA_nt), and a random hyper-heuristic (HH_r). These baselines are named, their configurations are described (including tuning procedures for SA_t), and statistical comparisons (Wilcoxon signed-rank tests) along with gap analysis results are provided in Tables 3, 4, and 5."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.4.2 ('SA Parameter Tuning') that 'k-GCP, PFSP, and TSP are tuned using irace v.3.5'. Although the proposed method (HHSA) is tuning-free, the baseline comparison (fine-tuned SA) relies on the automated tuning tool irace."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the parameter search ranges used for tuning the baseline Simulated Annealing (SA) in Table 2. The table lists the 'range' for parameters T0, Tf, alpha, and rho (e.g., T0: 0.20000 \u2013 1.00000, alpha: 0.95000 \u2013 0.99000). Additionally, Section 4.4.1 specifies the fixed temperature values used for the Hyper-Heuristic SA (HHSA) LLHs as {0.00001, 0.25, 0.5, 0.75, 1}."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the tuning budget for the baseline Simulated Annealing (SA) configuration. In Section 4.4.2, it states that the tuning procedure for k-GCP, PFSP, and TSP using irace was granted a total of 8,000 experiments. Additionally, Table 2 provides a detailed breakdown of the number of experiments ('exp.') and the estimated computation time in hours ('exp. (h)') for each problem domain, confirming that the budget is specified."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the final tuned hyperparameter values for the baseline Simulated Annealing (SA) algorithm in Table 2. This table, titled 'SA parameters, with tuning range and final values,' lists specific numeric values for the initial temperature (T0), final temperature (Tf), cooling rate (alpha), and cut-off ratio (rho) for each of the four problem domains (k-GCP, PFSP, TSP, CFLP-CI). Although the proposed method (HHSA) is designed to be tuning-free, the paper includes a fine-tuned SA comparison and provides the specific parameter configurations resulting from the tuning process (using irace for three problems and prior work for CFLP-CI)."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly performs hyperparameter tuning for the Simulated Annealing (SA) baseline using the tool 'irace v.3.5' (Section 4.4.2). However, the text does not report the specific random seed used to configure this tuning process or the subsequent experimental runs. While the code is available in a repository, the paper itself does not list the seed value."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports that each algorithm was executed 10 times on each instance to account for stochasticity (Section 4.3). However, the specific random seeds used for these final experimental runs are not listed in the main text, the experimental setup details, or the supplementary materials/appendix provided."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.3 (Experimental Setup) that 'Each algorithm was executed 10 times on each instance to account for stochasticity.' Additionally, Section 4.5 (Comparison Methodology) confirms this by stating 'we select the best value of the cost function out of 10 runs.'"
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper explicitly states that the parameters for the baseline Simulated Annealing (SA) were tuned using automated tools. Specifically, Section 4.4.2 states: 'k-GCP, PFSP, and TSP are tuned using irace v.3.5' with a budget of 8,000 experiments. For the CFLP-CI problem, the paper uses 'the parameter tuning of the original paper', which is noted as an automated tuning process in the context of the comparison (Table 2 lists the experiment counts and hours for the tuning). While the proposed HHSA method is designed to be tuning-free (manual/automatic by design without tuning), the paper's experimental methodology relies on automated tuning (irace) to configure the comparative SA algorithm."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the primary evaluation metric, the 'gap', in Section 4.5. It provides the mathematical formula: gap(S) = (F(S) - F(Sb)) / (1 - F(Sb)) * 100%, and explains its interpretation (0 means same cost, >0 means baseline is better, <0 means new solution is better). Additionally, the statistical test used (Wilcoxon signed-rank test) is specified with parameters (alpha=0.05, two-sided, Pratt correction)."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics. Specifically, Table 4 and Table 5 explicitly report the 'Average gap (%)' for the algorithms compared against baselines. Additionally, the text mentions using the Wilcoxon signed-rank test and reports p-values in Tables 3, 4, and 5, which are statistical summaries derived from multiple runs (10 runs per instance as stated in Section 4.3)."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports that experiments were conducted with specific timeouts (Table 1 lists 'average timeouts in seconds' for each problem domain, and Table 2 lists tuning time in hours). However, these values represent the time limits/budgets applied to the runs, not the measured runtime or execution time statistics (e.g., mean/median completion times) of the algorithms themselves. The results section compares solution quality (gap %) and statistical significance of performance, but does not report aggregated timing statistics such as how long the algorithms actually took to run."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.5 (Comparison Methodology) that it uses the 'Wilcoxon signed-rank test (\u03b1 = 0.05)' to assess differences between algorithms. Furthermore, Tables 3, 4, and 5 present the results of these statistical tests, including specific p-values and significance indicators (e.g., '\u2713(SAt)', 'p-value < 0.001'). This confirms that statistical tests were used to validate the results."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the significance level used for statistical testing in Section 4.5 (Comparison Methodology). It mentions: 'we use the Wilcoxon signed-rank test (\u03b1 = 0.05) to assess the differences between the algorithms.'"
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple statistical comparisons using the Wilcoxon signed-rank test across four different problem domains (k-GCP, PFSP, TSP, CFLP-CI) and several algorithm pairs (SAt vs. various HHSA variants, HHSA vs. SAnt, etc.), as shown in Tables 3, 4, and 5. The paper explicitly states the use of Wilcoxon signed-rank test with alpha=0.05, but it does not mention any correction for multiple comparisons (such as Bonferroni, Holm, or FDR/Benjamini-Hochberg) to account for the large number of tests performed. Therefore, multiple tests were performed without correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/iolab-uniud/ms-cflp-ci', 'https://github.com/iolab-uniud/hhsa']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URLs point to the main branch of GitHub repositories (https://github.com/iolab-uniud/ms-cflp-ci and https://github.com/iolab-uniud/hhsa) rather than specific commit hashes, tags, or archived versions. Additionally, they are not DOIs. Therefore, they are not considered persistent or archival as the content could change or the repository could be deleted without a fixed identifier ensuring long-term access."
+      }
+    }
+  }
+}

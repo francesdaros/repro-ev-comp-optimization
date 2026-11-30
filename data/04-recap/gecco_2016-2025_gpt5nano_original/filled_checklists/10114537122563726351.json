@@ -1,0 +1,170 @@
+{
+  "Smooth Transition Instance Chains in Combinatorial Optimization Problems": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Valentino Santucci \u2014 University for Foreigners Perugia; Marco Baioletti \u2014 University of Perugia; Marco Tomassini \u2014 University of Lausanne. All authors are affiliated with academic institutions (universities/research institutes)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found on the GECCO 2025 Best Paper Nominations page. The nominations list includes tracks such as BBSR, CS, ECOM, EMLE, ENUM, GA, GECH, GP, L4EC, NE, RWA, RWA, SIC, THEORY with multiple papers, but it does not include 'Smooth Transition Instance Chains in Combinatorial Optimization Problems'."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The GECCO 2025 Best Paper Awards page lists winners across tracks (BBSR + ENUM, CS + NE, ECOM, EML, EMO, GA + SI, GECH + THEORY, GP, L4EC, RWA) and includes the following titles; 'Smooth Transition Instance Chains in Combinatorial Optimization Problems' is not among them."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes Algorithm 1 (Abstract STIC construction scheme) and Algorithm 2 (STIC construction procedure for the MCP) with explicit step-by-step pseudo-operations, indicating the presence of pseudocode blocks."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly describes the combinatorial optimization problem (Maximum Cut, MCP) in natural language. It provides a narrative and formal explanation of the problem in Section 2 (Maximum Cut Problem), detailing graphs, weights, cuts, and the objective function, and also discusses COP concepts and instance representations in Section 3. This constitutes a natural language description of the COP being studied."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit mathematical formulations: it defines a combinatorial optimization problem as a triple (I, S, f) (Definition 1), introduces the maximum cut problem with objective f({S, V\\S}) = sum_{e in E_S} w(e) and represents instances via a symmetric weight matrix W (Eq. (1) and (2)), encodes solutions as bit-strings, and defines other formal notions (fitness profile, instance correlation, surrogate distance, STIC). It also provides definitions and procedures (Algorithm 1/2) based on these formulations, confirming the presence of a mathematical formulation of a COP."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper presents experimental methodology and parameter settings (e.g., instance sizes n, edge probability p_edge, w_max, selection strategies, and step size in the STIC construction) and reports results, but it does not provide any details about the hardware or operating system used (CPU/GPU, RAM, OS version, cloud/cluster resources, etc.)."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments on synthetically generated MCP instances (ER graphs) and analyzes properties of Smooth Transition Instance Chains. There is no separate training (or tuning) dataset documented, nor any train/test split for a model. Hyperparameters (e.g., step size sigma, selection strategy) are tuned within the experimental procedure, not via a distinct training dataset."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper conducts experiments by generating MCP instances and evaluating STIC properties, but there is no explicit separation into training/tuning data and separate testing (or validation) data. No held-out test sets or external benchmarks are used; instead, multiple randomized experiments are performed on generated instances within the same study."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links or references to artifacts (GitHub, Zenodo, supplementary materials) are found in the provided paper text. The article discusses methods and experiments (algorithms and experimental setup) but does not provide any downloadable code, data, or supplementary files. The only link mentioned is the paper's ACM/DOI page and a PDF download, which are not artifact repositories."
+      },
+      "baselines_documented": {
+        "value": "N",
+        "disambiguation": "The paper conducts experiments on STIC construction for Max-Cut but does not document baseline/reference methods or external algorithms for comparison. It compares internal variants of its own method (best/worst/random selection strategies) but does not name or evaluate against established baselines or reference implementations for Max-Cut."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "No automated hyperparameter tuning tool is mentioned or used. The paper defines and uses several manual parameters (e.g., wmax=10, p_edge values, n range, sigma step sizes, and candidate selection strategies best/worst/random) and conducts experiments by varying these values, but it does not employ an automatic tuning tool (like irace/SMAC/Optuna) to optimize hyperparameters."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the experimental parameter ranges used to explore the STIC methodology: MCP instances are generated with size n in {11,12,...,20} (with general mention of 10 < n \u2264 20 in the setup), edge probability pedge in {0.25, 0.5, 0.75, 1}, and weight bound wmax = 10. It also specifies the distance-based step size sigma used to move between instances, ranging from small values (e.g., sigma = 1,2,...) up to larger values (the paper reports analyses up to sigma = 553 in a concrete example, and up to ceil(\u21131(Winit,Wfinal)/2) in their larger runs). Additionally, it notes the use of three candidate-selection strategies (best, worst, random). Thus, the parameter search ranges and grids are clearly documented."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper investigates constructing and evaluating Smooth Transition Instance Chains (STIC) for the Maximum Cut Problem and reports experimental settings (e.g., sigma values, selection strategies, number of runs) but does not document a budget for hyperparameter tuning (no number of configurations tried for tuning hyperparameters or a time budget for tuning is provided)."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper performs extensive experiments exploring multiple hyperparameters (e.g., step size sigma, candidate selection strategies best/worst/random, graph parameters p_edge, instance size n) and discusses their effects on STIC construction. However, it does not report a single final tuned configuration or provide a table/list of final parameter values. There is no 'best configuration' or 'optimal parameters' section with explicit final values, only qualitative/empirical insights about parameter impact."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes randomized experimental procedures (random generation of MCP instances, random candidate selection, and multiple runs), but it does not report any random seed values or reproducibility statements for the tuning/execution randomness. There is no mention of a code repository or supplementary materials providing seeds. Therefore, tuning seed is not reported."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes random generation of MCP instances and multiple runs (e.g., 50 experiments, 32 runs per combination) but does not report any random seeds or seed lists/ranges for the final evaluation runs. Seeds are not specified in the text provided."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the number of experimental repetitions. In the exploratory experiments (n=10) there were 32 runs per combination, totaling 1,536 runs. In the subsequent experiments (n\u2208{11,...,20}) they performed 32 runs on randomly generated endpoints and 32 runs on antipodal endpoints for each n, totaling 640 runs across those sizes. This shows that the repetition count is specified and quantified in multiple experiments."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper uses fixed, manually chosen experimental parameters rather than an automated tuning process. Values such as wmax=10, p_edge in {0.25, 0.5, 0.75, 1}, instance size n in ranges like {10..20}, and step sizes sigma ranging from 1 up to 500\u2013553 are specified and varied across predefined configurations. There is no mention of using automated hyperparameter optimization tools (e.g., IRACE, SMAC, grid search, random search, Bayesian optimization)."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper provides explicit metric definitions in the methodology/results sections. Key metrics defined or formalized include: (i) Fitness Profile F(I): the vector of objective values for all m solutions of an instance (Definition 3); (ii) Instance Correlation using Kendall\u2019s tau with two variants, unweighted (\u03c4u) and weighted (\u03c4w) (Definition 4), plus notes on strongly correlated (\u03c4 \u2265 0.9) and antipodal (\u03c4 = \u22121) (Definition 5); (iii) Surrogate Distance d between instances, including three required properties and its alignment with \u03c4 (Definition 7); (iv) A concrete \u21131 surrogate distance for MCP (Equation 3) used in Algorithm 2; (v) The partition distance dp(x,y) between consecutive optima (used to quantify changes in optimal solutions; Table 1 and related discussion) and (vi) the Smooth Transition Instance Chain (STIC) concept (Definition 6). These are either formal definitions provided by the authors or clearly defined metrics used in their analysis. Some are standard metrics (e.g., Kendall\u2019s tau) but are defined/used in context."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for experimental results, including means and minimums of correlation measures (e.g., \u03c4_w and \u03c4_u), distributions (violin plots), and summary percentages in tables (e.g., Table 1: distances between consecutive optima). It also provides counts and averages across many runs (e.g., 32 runs per setting, 640 runs in a set) and presents aggregate statements such as \u201cnearly all chains are STICs\u201d with supporting averages/mins, and summary figures (e.g., Fig. 6 showing min and average \u03c4_w). Hence, aggregated statistics are indeed reported."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "Experiments are described and analyzed in terms of algorithmic costs (e.g., time complexity \u0398(n\u00b72^{n\u22121}), \u0398(m), etc.) and counts of iterations, but the paper does not report any aggregated timing statistics in standard time units (seconds/minutes) or means/medians of runtimes."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly uses a statistical test to validate results: in section 4.2 they state that the significance of trends in the correlation time series was assessed with the Mann\u2013Kendall (MK) trend test, and they use the Hamed\u2013Rao modification to account for autocorrelation. They report a conventional significance threshold of 0.05 and note that observed p-values are practically 0, indicating statistically significant monotonic trends in the chains."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper states the significance threshold used for the Mann-Kendall trend test: \u201cThe significance of a trend was determined by performing the Mann Kendall (MK) trend test \u2026 with the conventional significance threshold of 0.05 (though observed p-values are practically 0).\u201d This explicitly reports alpha = 0.05 (Section 4.2)."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The study uses Kendall's tau correlations and Mann\u2013Kendall trend tests (with the Ha\u0300med Rao modification) to analyze chains, applying a 0.05 significance threshold. There is no explicit mention or application of multiple testing corrections (e.g., Bonferroni, Holm, FDR) to adjust for the large number of correlations/tests performed."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

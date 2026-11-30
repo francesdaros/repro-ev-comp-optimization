@@ -1,0 +1,170 @@
+{
+  "Local search pivoting rules and the landscape global structure": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Coastal University of Opal Coast (Univ. Littoral C\u00f4te d\u2019Opale), University of Stirling"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Local search pivoting rules and the landscape global structure' was not found in the list of Best Paper Nominations for GECCO 2021 provided in the source text. The list includes papers from tracks such as ECOM, CSB, EML, RWA, GP, ENUM, CS, NE, GA, GECH, ACO-SI, EMO, and Theory, but none match the specified title."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Local search pivoting rules and the landscape global structure' was not found in the GECCO 2021 Best Paper Awards list. The awarded papers are: 'Self-Adjusting Population Sizes for Non-Elitist Evolutionary Algorithms: Why Success Rates Matter' (ACO-SI + ENUM + THEORY Tracks), 'Biodiversity in Evolved Voxel-based Soft Robots' (CS Track), 'Genetic Algorithm Niching by (Quasi-)Infinite Memory' (ECOM Track), 'Policy Gradient Assisted MAP-Elites' (EML + GECH + NE Tracks), 'Greedy Approximated Hypervolume Subset Selection for Many-objective Optimization' (EMO Track), 'A Novel Surrogate-assisted Evolutionary Algorithm Applied to Partition-based Ensemble Learning' (GA Track), 'A Generalizability Measure for Program Synthesis with Genetic Programming' (GP Track), and 'Evolutionary Minimization of Traffic Congestion' (RWA Track)."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains a specific algorithm block labeled 'Algorithm 1 Iterated local search used in this work.' in Section 3.1 (Page 4). This block provides a step-by-step pseudocode listing with numbered lines, variable assignments, and control structures (if, while), clearly describing the ILS procedure used in the study."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly deals with combinatorial optimization problems, specifically NK landscapes and the Unconstrained Binary Quadratic Problem (UBQP). In Section 2.3 ('Problems'), the authors provide a natural language description of these problems. For example, they describe UBQP as being 'composed of a matrix Q containing N x N integers. A solution is a bit-string x of size N...'. They also describe NK landscapes as being 'determined by means of two parameters: N and K... N determines the number of decision variables... while K determines the interdependency levels between variables.' These descriptions constitute a natural language definition of the combinatorial optimization problems treated."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper treats combinatorial optimization problems (NK landscapes and the Unconstrained Binary Quadratic Problem). It provides explicit mathematical formulations and definitions related to the optimization process, including the definition of a fitness landscape triplet $(X, N, \\mathfrak{f})$, formal definitions for global optima ($x^* \\in \\arg\\max_{x \\in X} \\mathfrak{f}(x)$) and local optima ($\\forall x' \\in N(x), \\mathfrak{f}(x') \\le \\mathfrak{f}(x)$), and the mathematical structure of the Monotonic Local Optima Network ($MLON = (L, E)$). These constitute the mathematical formulation of the problem landscape and search space constraints/definitions."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper contains extensive empirical experiments (Section 4 and 5) comparing different pivoting rules on NK and UBQP landscapes, with results presented in Tables 1, 2, and 3 and Figures 1-3. However, the text does not specify the hardware (CPU, GPU, RAM) or operating system used to run these experiments. It only mentions the software tools used for visualization (R and igraph) in Section 5.2, but lacks specific hardware/OS configuration details."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "This paper conducts an empirical study on the performance of local search pivoting rules within an Iterated Local Search (ILS) framework and analyzes the resulting fitness landscapes using Local Optima Networks. It does not involve machine learning or statistical modeling where a separate training dataset is required to tune parameters. The experiments are run directly on the benchmark instances (NK landscapes and UBQP) to observe algorithm behavior and network structure; there is no process of training a model on one set of data and testing it on another."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "This paper describes an empirical study on the performance of local search pivoting rules on synthetic benchmark instances (NK landscapes and UBQP). The experiments do not involve a machine learning training phase or a separation of data into training and testing sets. The 'instances' are fixed problem definitions used to evaluate the algorithm's performance directly; there is no concept of a 'training' dataset to tune the algorithm parameters separately from a 'testing' dataset. The authors run the algorithms on these instances to measure performance metrics (fitness, convergence), which is a direct evaluation, not a train/test split."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper presents empirical results (tables and figures) derived from running algorithms on benchmark problems (NK landscapes and UBQP). While the paper contains reproducible components (experimental protocols, algorithm definitions, and problem parameters) that would allow a researcher to recreate the results, there are no explicit links provided to code repositories (GitHub, GitLab, etc.), supplementary data files, or archived artifacts (Zenodo) within the text, footnotes, or references. Therefore, no artifacts are provided via links, but the work is reproducible."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares five specific pivoting rules: Best improvement (B), First improvement (F), Worst improvement (W), Approximated worst improvement (W2), and Maximum expansion (E). The introduction explicitly identifies Best and First improvement as 'classical' or standard pivoting rules that serve as the baseline against which the 'alternative' rules (Worst, Approximated Worst, Maximum Expansion) are compared. Tables 1 and 2 provide empirical results comparing these methods side-by-side on NK and UBQP landscapes."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper describes an empirical study of local search pivoting rules within an Iterated Local Search (ILS) framework. The parameters used in the experiments, such as the number of perturbations (P = 5, 10) and the size of the landscape, are fixed manually for specific test cases to compare different pivoting rules under identical conditions. There is no mention of any automated hyperparameter optimization tool (e.g., irace, SMAC, Optuna) or automated search procedure for tuning the algorithm's parameters. The study focuses on comparing the behavior of different move policies rather than optimizing the algorithm configuration itself."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents specific discrete values for the hyperparameters of the Iterated Local Search (ILS) algorithm used in the experiments. In Section 4.1 (Experimental Protocol), the authors state that they used a perturbation size P = {5, 10} and an approximation parameter kappa = 2 for the W-kappa rule. Additionally, the instance parameters (N and K for NK landscapes, N and density for UBQP) are listed with specific discrete sets in Section 2.3."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the budget used for the experimental runs in Section 4.1. It states that for each configuration, the stopping criterion was a fixed number of climbing processes: '10 000 on NK landscapes and 5 000 on UBQP landscapes'. This constitutes a specific budget limitation for the evaluations performed."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly lists the specific values for the algorithmic components and experimental settings used in the study. Section 4.1 states that the perturbation size P was set to {5, 10}, the number of runs was 30, and the stopping criteria were 10,000 climbing processes for NK landscapes and 5,000 for UBQP landscapes. Additionally, for the 'approximated worst improvement' rule, the parameter kappa (k) was fixed at 2 (denoted as W2). These values are used to generate the reported results in Tables 1 and 2, and the specific instance parameters (N, K, density) are also defined, constituting the final configuration values used for the experiments."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes empirical experiments involving stochastic components (random initial solutions, random perturbations in ILS, random selection in pivoting rules) and mentions conducting 30 runs. However, it does not specify the random seed used for these processes or for generating the benchmark instances (NK landscapes and UBQP). Therefore, while tuning/experiments were performed, the seed is not reported."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results based on 30 runs using 'randomly generated solutions' and 'random perturbation', but it does not specify the random seeds used for these runs. Therefore, while experiments were conducted, the seeds are not listed."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.1 (Experimental Protocol) that 'we conducted 30 runs from the same set of 30 randomly generated solutions.' Additionally, Section 5 mentions constructing Local Optima Networks by 'aggregating all the unique nodes and edges encountered across 30 independent runs'. Table 1 and Table 2 also reference results 'over 30 runs'."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states the parameter values used in the experiments without mentioning any automated tuning process. In Section 4.1, the authors state: 'we use P = {5, 10}', '\u03ba= 2', and specific stopping criteria ('10 000 on NK landscapes and 5 000 on UBQP landscapes'). These values were selected based on prior work (citing [24] for the stopping criteria) and fixed experimental design choices, rather than being optimized via grid search, random search, or other automated methods."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the evaluation metrics used in Section 5.1 ('Network Metrics') and summarizes them in Table 3. Specifically, it defines 'nodes' (number of unique local optima), 'fitness' (average fitness), 'strength' (normalized incoming weighted degree of the best local optimum), and 'best-comp' (size of the connected component containing the best local optimum, normalized by total nodes). Additionally, the performance metrics in the ILS experiments (best local optimum found, number of runs reaching the global optimum) are clearly described in Section 4.2 and Table captions."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in its results. Specifically, Table 2 reports the number of climbing processes required to reach the global optimum with standard deviations (e.g., '78\u00b144'). Additionally, the text in Section 4.1 mentions that rankings in Table 1 are determined by Mann-Whitney statistical tests, and Section 5 discusses average fitness values and network metrics derived from 30 runs, indicating aggregation of experimental data."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results based on a fixed computational budget defined by the number of 'climbing processes' (e.g., 10,000 on NK landscapes and 5,000 on UBQP landscapes) rather than a time-based budget. The tables report metrics such as average fitness, rank, and the number of climbing processes required to reach the global optimum. While the text notes that some pivoting rules require 'significantly higher number of evaluations' or 'higher number of evaluations', no actual runtime measurements in time units (seconds, minutes, hours) are provided for the experiments."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly mentions the use of statistical tests in the caption of Table 1 (Page 6). It states: 'The ranking for each (landscape, P) is obtained according to a Mann-Whitney statistical test with \u03b1 = 0.05 and a Bonferroni correction.' This confirms that non-parametric statistical tests were used to compare the performance of different pivoting rules."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports the significance level in the caption of Table 1 (Page 6). The caption states: 'The ranking for each (landscape, P) is obtained according to a Mann-Whitney statistical test with \u03b1 = 0.05 and a Bonferroni correction.'"
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in the caption of Table 1 (Page 6) that the ranking of pivoting rules is obtained according to a Mann-Whitney statistical test with \u03b1 = 0.05 and a Bonferroni correction. Since the study involves multiple pairwise comparisons among five different pivoting rules, the application of Bonferroni correction confirms that multiple testing correction was used."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

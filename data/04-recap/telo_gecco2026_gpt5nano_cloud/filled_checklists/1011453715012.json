@@ -1,0 +1,170 @@
+{
+  "Combining Multi-Objective Bayesian Optimization with Reinforcement Learning for TinyML": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Friedrich-Alexander-Universit\u00e4t Erlangen-N\u00fcrnberg (FAU), Erlangen, Germany; Fraunhofer Institute for Integrated Circuits IIS (Fraunhofer IIS), Erlangen, Germany."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2025 Best Paper Nominations list. I scanned the Best Paper Nominations page across all tracks (BBSR, CS, ECOM, EMLE, ENUM, GA, GECH, GP, L4EC, THEORY, NE, RW A, etc.). The title 'Combining Multi-Objective Bayesian Optimization with Reinforcement Learning for TinyML' does not appear in the nominations."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper was not found in the GECCO 2025 Best Paper Awards list. Searched across all tracks (BBSR + ENUM, CS + NE, ECOM, EML, EMO, GA + SI, GECH + THEORY, GP, L4EC, RWA); no match for 'Combining Multi-Objective Bayesian Optimization with Reinforcement Learning for TinyML'."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains Algorithm 1: Multi-Objective Bayesian Optimization with Augmented Random Search, presented as a numbered pseudocode block with explicit steps and procedural flow (plus accompanying equations), i.e., a clear pseudocode listing."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper contains natural-language descriptions of the optimization problem: it discusses multi-objective optimization over DNN hyperparameters (an HPO/MOOpt problem) with objectives such as accuracy, memory (ROM/RAM), and FLOPs, and defines Pareto optimality and hypervolume as performance metrics. Definitions 3.1\u20133.3 in the Background section describe MOOpt and its problem formulation in natural language, and the Method section explains solving this combinatorial problem via BO and RL, confirming the presence of a descriptive, non-formula-only narrative of the optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper formalizes a multi-objective optimization problem (MOBOpt) with a vector of objectives f(x) = [f1(x), ..., fn(x)] (e.g., accuracy, ROM/RAM memory, FLOPs) subject to constraints g(x) \u2265 0 and x \u2208 X (compact). It defines Pareto dominance and the Pareto front (PF), and uses a scalarization/hypervolume framework (HV) and acquisition functions (EI) within Bayesian optimization. It provides Algorithm 1 for Multi-Objective Bayesian Optimization with ARS RL agents to optimize the hyperparameters (architecture/training/pruning/quantization), and specifies a feasible region via hardware constraints (e.g., <1 MB ROM, <256 KB RAM, <1e9 FLOPs). Therefore, a formal mathematical formulation of the combinatorial optimization problem is present."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper discusses TinyML deployment on microcontrollers and lists resource constraints (e.g., 256 KB RAM, 1 MB ROM, <1e9 FLOPs) and mentions deployment on microcontrollers, but it does not specify a concrete hardware platform (CPU/model, board) or operating system used in the experiments. Therefore hardware/OS details are not documented."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The experiments use standard dataset splits (CIFAR-10 and DaLiAc) with training performed on the dataset's training portion and evaluation on the test portion. The hyperparameter optimization is conducted within MOBOpt using those evaluations, and the paper does not document a separate, dedicated tuning/training dataset beyond the standard train/test splits."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments on CIFAR-10 and DaLiAc datasets and discusses training, pruning, and evaluation of accuracy, memory, and FLOPs, but does not explicitly state a separate testing/validation dataset distinct from the training data (no explicit hold-out test set or external benchmark described in the provided text)."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper states it has open-sourced the implementation and provides a Zenodo link (https://doi.org/10.5281/zenodo.13918411) with documentation, indicating that artifacts (code and accompanying docs) are available."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares against multiple baseline/reference methods. Baselines include MOOpt methods ParEGO, TurBO, MorBO, and NSGA-II, plus a random sampling baseline (Section 5.1, Figure 2). It also includes PPO as a RL-baseline competitor (Section 5.4.1), and deployments/NAS baselines such as MCUNet and ProxylessNAS (Section 5.4.2), and AMC as an automated pruning baseline (Section 5.4.3). Results tables/figures (e.g., Tables 2\u20133 and Figures 2, 5, 6; Appendix A) show explicit comparisons, with baselines named and described in the text."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly uses automated hyperparameter optimization tools: MOBOpt is implemented with BoTorch (and Optuna) for Bayesian optimization, and Optuna is used for PPO hyperparameter tuning in comparisons (and ARS-based MOOpt serves as an automated solver). This indicates automated HPO tooling is employed rather than manual tuning."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents hyperparameter search spaces and intervals: Table 1 lists MOOpt hyperparameters (epochs, batch size, learning rate, momentum, lr schedule, lr gamma, weight decay, pruning start/end/steps/sparsity) with defined intervals; text notes these as the search space. Additionally, Appendix C provides a PPO hyperparameter table with search space and optimized vs default values. This constitutes documented ranges for tuning."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents hyperparameter tuning budget: Algorithm 1 lists a search budget J, and Section 5.1 states that each optimization strategy is allotted a search budget of 150 samples to evaluate the objectives (with the first 10 samples used as priors via Latin Hypercube sampling). This provides a clear count of configurations evaluated during tuning."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper reports final tuned hyperparameters. For the ARS-based MOBOpt, the authors identify the final ARS settings that yielded the best performance: approximately 3,000 sampling directions (N \u2248 3000), a top-k selection rate of 1% (b \u2248 30 when N = 3000), and a rollout horizon H = 4, with exploration noise v = 0.008. These concrete values are discussed as the final tuned parameters in the Methods/Evaluation sections. Additionally, the paper provides detailed PPO hyperparameters that were optimized (Table C1 in Appendix), indicating further tuned values. Therefore, final parameter values are reported."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper states that five independent seeds were used for each strategy and reports the resulting variance, but it does not disclose the actual seed values or random seeds used for hyperparameter tuning, so the tuning seed is not reported."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper states it used five independent seeds for each strategy (Section 5.1) and reports variance, but it does not provide the actual seed values or a seed list in the text or supplemental materials, so final-run seeds are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper states that experiments were run with five independent seeds per strategy (Section 5.1) and repeats this in Section 5.4.1 for PPO, i.e., five repetitions per condition."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper uses an automated MOBOpt loop with ARS RL agents to search and select hyperparameters for DNN training, pruning, and quantization. Priors are initialized with Latin Hypercube sampling, ARS-based sampling determines subsequent hyperparameters, and PPO hyperparameters are also optimized via an automated process. No manual per-parameter tuning is reported; parameters are chosen through automated tuning tools and experimental design."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper clearly defines the evaluation metrics used in experiments. It treats multi-objective optimization over four objectives (accuracy, memory ROM/RAM, and FLOPs) as the objective vector f(x) and defines Pareto dominance (Definitions 3.1) and the Pareto front (Definition 3.2). It uses the hypervolume HV indicator (Definition 3.3) as the primary scalar performance metric for comparing PFs, and provides formulas and discussion for HV and related scalarization (Equation 7 and 8) and the acquisition function EI. It also describes how the memory and FLOPs are measured in practice (through an objective function evaluator that trains, prunes, quantizes, and generates code to estimate memory usage and FLOPs). Thus metrics are not only used but explicitly defined."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "Aggregated statistics (means and standard deviations across seeds/runs) are reported. The paper states using five independent seeds and recording means and standard deviations (e.g., in Section 5.1 for ARS vs baselines and in Section 5.4 for PPO comparisons). Results tables (e.g., accuracy, HV, memory, FLOPs) and figures summarize aggregated results rather than only raw single-run values."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments comparing MOOpt methods using metrics such as HV, accuracy, ROM/RAM, and FLOPs, and discusses runtime overhead qualitatively (e.g., 'negligible overhead' of ARS) but does not provide aggregated timing statistics in seconds/minutes (no mean/median execution times or runtime comparisons in time units)."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper compares optimization methods using metrics such as hypervolume (HV) and Pareto fronts and reports results over multiple seeds with means and standard deviations. However, it does not perform formal statistical hypothesis tests (e.g., t-tests, Wilcoxon, ANOVA) or report p-values to establish statistical significance."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No significance level (alpha) is reported, and there is no mention of statistical hypothesis testing with p-values or confidence levels. The paper presents optimization methodology and evaluation metrics (e.g., hypervolume, accuracy, memory, FLOPs) with multiple seeds but does not perform or report statistical tests requiring a significance level."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "No statistical hypothesis testing with p-values is reported; comparisons are descriptive (HV curves, means and standard deviations over seeds). Therefore no multiple-testing correction is applied or required."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://doi.org/10.5281/zenodo.13918411']"
+      },
+      "availability_persistent": {
+        "value": "Y",
+        "disambiguation": "The provided URL is a DOI (10.5281/zenodo.13918411) resolving to Zenodo, an archival repository. DOIs and Zenodo-hosted items are persistent and intended for long-term access, unlike personal web pages or non-archived links."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "The paper states that the implementation is open-sourced and provides a public artifact at https://doi.org/10.5281/zenodo.13918411. The repository snapshot included here contains the MOBOpt/ARS-based solver, ARS agents, GP surrogates, the MOOpt optimization loop, and the end-to-end pipeline (training, pruning, quantization, and deployment) referenced in the paper, indicating that the algorithm code is publicly available."
+      },
+      "pre_post_processing_code": {
+        "value": "Y",
+        "disambiguation": "The repository provides extensive data preprocessing and postprocessing code: (i) data preprocessing - multiple dataset wrappers and transforms (e.g., CIFAR10/CIFAR100 wrappers, MNIST, OfficeHome, Animals, Flowers, Stanford Cars, ImageNet wrappers) with resizing, cropping, flipping, color jitter, normalization, and augmentation pipelines in training/dataloaders; (ii) postprocessing - compression/deployment pipeline including pruning and quantization, model-to-code generation for memory estimation, and a deployment workflow; and (iii) open-source code and YAML configurations referenced in the paper (e.g., training/configs, deepcompression/pipeline, and Zenodo release), enabling end-to-end preprocessing and postprocessing steps."
+      },
+      "analysis_code": {
+        "value": "Y",
+        "disambiguation": "Yes\u2014the repository contains explicit visualization/plotting code used to generate figures described in the paper. Notable files include deepcompression/deepcompression/visualize/pareto_front.py and deepcompression/deepcompression/visualize/contour.py, which implement Pareto front plotting and contour visualizations. The paper text also notes an open-source release of the MOBOpt implementation, and the repo includes the optimization pipeline and plotting utilities that would produce HV plots, 2D Pareto fronts, and related figures referenced in the article."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated results (e.g., HV, accuracy, ROM/RAM, FLOPs) and variance over seeds/datasets, but does not provide per-run or per-instance raw objective values in the text. The repository contains code that could generate per-run data, but no raw per-trial objective values are included in the provided artifacts."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The repository and paper artifacts provide code, configurations, and reported objective values (HV, accuracy, ROM/RAM, FLOPs) and tables comparing methods, but there is no publicly included storage of raw solutions (i.e., explicit Pareto-optimal decision variable vectors, architectures, or per-instance solution files). The work references an open-source implementation and generated results, but no per-example raw solution data artifacts are present in the provided materials."
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No raw timing data or per-run runtimes are provided in the paper or the repository artifacts. The paper reports aggregated metrics (e.g., hypervolume, accuracy, ROM/RAM, FLOPs) and qualitative statements about computational cost (e.g., ARS is computationally inexpensive) but does not include per-run timing measurements or any artifacts containing raw time data."
+      },
+      "functional_documentation": {
+        "value": "Y",
+        "disambiguation": "The Zenodo-hosted repository for the paper includes explicit installation and usage documentation: an environment.yml file with dependencies (Optuna, BoTorch, distiller, etc.), a Getting Started guide (doc/getting_started.md) detailing installation steps and how to run the multi-objective MOBOpt RL optimization (including an example command), and a full set of training/compression configuration files (training/config and YAMLs) plus run scripts (scripts/optim_*.sh) to execute experiments. This provides setup, dependency information, usage examples, and runnable scripts, indicating sufficient documentation to run the code."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "Overall, the repository artifacts align with the paper's methodology and claims. Key consistencies:\n- MOBOpt with ARS RL agents: The repo includes a complete MOBOpt implementation with an ARS-based sampler (ARS in paper), including ARS policies (two-layer MLP with 64 hidden units) and a sampling/update loop described in the paper. This matches the paper\u2019s two building blocks: MOBOpt loop and ARS-based objective evaluator.\n- Objectives and scalarization: The code uses four objectives (accuracy, ROM, RAM, FLOPs) and employs a Chebyshev-based scalarization reward similar to the paper\u2019s Equation (7)/(8) framework for ARS training and acquisition guidance.\n- Initial priors and acquisition: Latin Hypercube sampling is used to initialize priors, consistent with the paper. The surrogate model is GP-based, and MC sampling is used to approximate the acquisition function as described.\n- Hyperparameter space and pruning/quantization: The repository contains detailed optimization configs for training, pruning, and quantization (e.g., iterative filter pruning and post-training static quantization) and a pipeline to evaluate memory and FLOPs, matching the paper\u2019s objective evaluator block.\n- DNN architectures and TinyML targets: The artifacts include DNN architectures and TinyML-targeted datasets (CIFAR-10 and DaLiAc) with corresponding training/pruning configs, mirroring the paper\u2019s evaluation setup. The two main use-cases (MobileNetV3/ResNet18 on CIFAR-10 and DaLiAc) are represented via dataset wrappers and model configs.\n- Datasets present: CIFAR-10 and DaLiAc data loaders/configs are present in the repo, consistent with the paper\u2019s reported experiments. The paper also discusses UEA/UCR datasets in appendices; those are not required to reproduce the exact results, and the primary datasets used (CIFAR-10, DaLiAc) are present.\n- Open-source artifacts: The repository includes environment specs, getting-started notes, and code corresponding to the Zenodo release linked in the paper, aligning with the stated intent to open-source the implementation.\n\nNotes on minor discrepancies:\n- ROM constraint values: The paper states a target of 1 MB ROM for TinyML deployment. The repository config files (optim.yml for various architectures) show ROM upper bounds that differ by architecture (examples include 1e6 for some setups and 512000 for others). This is a minor variation in unit bounds across architectures, but all configs remain within the same order of magnitude and the general constraint spirit (memory/FLOPs) aligns with the paper. The core methodology (optimize under memory/FLOPs constraints) is preserved.\n- Some architecture variants differ (e.g., AMC/MobileNet variants vs. MobileNetV3) but the paper explicitly discusses an ensemble of policies and ARM-based/pruning approaches; the repo contains compatible variants and corresponding training/configs, suggesting faithful coverage of the design space described in the paper."
+      },
+      "functional_completeness": {
+        "value": "Y",
+        "disambiguation": "The repository release provides comprehensive artifacts to reproduce the work: (i) complete code implementing the MOBOpt-based MO optimization with ARS RL (including MOBOpt sampler, RL agents, ARS, PPO comparison, GP surrogates, and integration points), (ii) multiple DNN architectures and training/pruning pipelines (MBedNet, MobileNet, ResNet variants) with corresponding training, pruning, and quantization configurations, (iii) detailed configuration files for training, compression, and optimization (e.g., training/config/mbednet/train.yml, train_animals.yml, compress.yml, optim.yml for various targets), (iv) data-loading wrappers for CIFAR-10, time-series datasets (DaLiAc, UEA/UCR), and other benchmarks, (v) an environment and dependency spec (environment.yml) to reproduce the software environment, and (vi) getting-started guidance and an executable runner that ties the pipeline together. A practical note: certain datasets (e.g., DaLiAc/UCR) are external data sources; CIFAR-10 is accessible via torchvision, and the repo provides wrappers for others. Some preprocessed data files (e.g., specific .npy arrays used by particular dataset wrappers) may need to be supplied by the user or generated externally per the repo\u2019s data-loading code. Nevertheless, the artifacts appear sufficient to reproduce the experiments given access to the datasets, matching the paper\u2019s described pipelines and configurations."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No executable artifacts could be verified in the expected repository path. The sandbox did not contain the cloned repo at /workspace/cloned_repo (ls showed no such directory), only a /workspace/data/paper_release with a ZIP archive and extracted deepcompression-paper_release contents. Because there is no runnable entry point available in /workspace/cloned_repo to execute (no run.py or main script confirmed), I cannot install dependencies or run the code to confirm executability. Please provide the repository clone mounted at /workspace/cloned_repo or specify a concrete runnable entry point, then I can attempt installation and a lightweight run to verify."
+      },
+      "reusable": {
+        "value": "Y",
+        "disambiguation": "The repository provides a substantial, modular, and well-documented open-source implementation of the paper\u2019s MOBOpt with ARS-based TinyML optimization framework. It includes: an MIT license, a reproducible environment (environment.yml), a Getting Started guide, and extensive training/compression/config workflows; a suite of data loaders and DNN architectures; end-to-end pipeline code for training, pruning, quantization, and deployment; MOBOpt components (sampler, selection, trust regions); RL components (ARS, PPO), Gaussian process surrogates, and RL environments; and example experiments/datasets. The code is organized into coherent modules with defined interfaces, supporting reuse and extension for related multi-objective optimization and TinyML research. Some file excerpts in the snapshot are truncated, but the available structure and artifacts indicate high reusability."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The authors provide a substantial codebase and configuration files (BO with ARS RL integration, MOBOpt components, pruning/quantization pipelines, and multiple training/compression configs) and an environment.yml to reproduce experiments. However, the release appears to rely on dataset files not included in the repository (e.g., the DaLiAc time-series data and specific .npy data files like daliac_train_data.npy, daliac_val_data.npy, etc.). Without these data artifacts (or a clear, bundled download link in the release), reproducing the full reported results (particularly the DaLiAc experiments) is not possible purely from the provided artifacts. CIFAR-10 experiments could be reproduced in principle using torchvision, but the TinyML/Daliac results cannot be replicated end-to-end with the available materials. Hardware deployment aspects (TinyML on microcontrollers) also require external tooling and hardware setup described but not verifiable purely from the artifacts. Therefore, the paper cannot be reproduced purely from the provided artifacts (N)."
+      }
+    }
+  }
+}

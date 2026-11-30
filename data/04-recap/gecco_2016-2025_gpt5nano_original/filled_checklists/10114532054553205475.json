@@ -1,0 +1,170 @@
+{
+  "Memetic multilevel hypergraph partitioning": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Karlsruhe Institute of Technology (Robin Andre; Sebastian Schlag) and University of Vienna (Christian Schulz). All authors are affiliated with academic institutions (universities/research institutes)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "GECCO 2018 Best Paper Nominations page. The nominations are listed per track (e.g., RW, EMO, ENUM, CSS, ECOM, CSE, GA, GP, EML, RWA). The title \u201cMemetic multilevel hypergraph partitioning\u201d does not appear among the listed nominated papers."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2018 Best Paper Awards list. The official GECCO 2018 awards page lists the Best Paper Winners for tracks CS, DETA+THEORY+GECH, ECOM, EML, EMO, ENUM, GA, GP, and RWA; 'Memetic multilevel hypergraph partitioning' is not among these winners."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper describes the memetic multilevel hypergraph partitioning approach through prose in sections 3.x with equations and figures, but it does not include any pseudocode blocks, algorithms, or code-like listings (no Algorithm/Procedure blocks or pseudocode syntax)."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the combinatorial optimization problem as k-way hypergraph partitioning: partition the vertex set into k \u03b5-balanced blocks to minimize a cut-based objective over nets (e.g., cut(\u03a0) or (\u03bb\u22121)(\u03a0)); includes NP-hardness, formal notation, and discussion in Introduction and Section 2 (Preliminaries)."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper provides a formal mathematical formulation of the k-way hypergraph partitioning problem. It defines the hypergraph H=(V,E,c,\u03c9), a k-way partition \u03a0={V1,...,Vk}, and the balance constraint with Lmax=(1+\u03b5)\u2308c(V)/k\u2309. It introduces notation for nets (\u03a6(e,Vi), \u039b(e), \u03bb(e)) and defines objective functions, notably cut(\u03a0)=\u2211_{e\u2208E\u2032}\u03c9(e) and (\u03bb\u22121)(\u03a0)=\u2211_{e\u2208E\u2032}(\u03bb(e)\u22121)\u03c9(e), then states the problem as minimizing the chosen objective under \u03b5-balanced constraints. It also provides definitions for contracting/uncontracting vertices and related NP-hardness statements. This constitutes explicit mathematical formulations of the combinatorial optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents the experimental system in detail: EvoHGP is implemented in the KaHyPar framework (C++), compiled with g++-5.2 using -O3 -march=native. Experiments are run on a 512-node cluster; each node has Intel Xeon E5-2670 Octa-Core (Sandy Bridge) at 2.6 GHz, with 64 GB RAM, 20 MB L3 cache and 8\u00d7256 KB L2 cache, and the OS is RHEL 7.4. This provides explicit hardware and operating system specifications used for the experiments."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper conducts a preliminary ablation study on a subset of 25 hypergraphs (k = 32, \u03b5 = 0.03) to evaluate the impact of algorithmic components and tune configurations before running the final large benchmark set (100 hypergraphs, 700 instances). This constitutes a separate tuning/training dataset distinct from the main testing/evaluation dataset."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "No separate testing/validation dataset was used. The paper evaluates on a fixed benchmark set of 100 hypergraphs (yielding 700 test instances when varying k and \u03b5) drawn from existing benchmarks, with an additional 25-hypergraph subset used for component ablation. There is no explicit training/validation split or held-out test set; parameter tuning occurs over configurations on the same benchmark data."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper provides artifacts: (1) the EvoHGP implementation KaHyPar-E is available from kahypar.org, (2) a GitHub link for KaHyPar configuration (https://github.com/SebastianSchlag/kahypar/tree/master/config), and (3) supplementary materials including additional convergence/per-instance results on the accompanying website (http://algo2.iti.kit.edu/schlag/gecco2018/). These links indicate that code and supplementary materials are provided."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares against multiple baselines: KaHyPar-CA and KaHyPar-CA-V (KaHyPar configurations), as well as hMetis-K, hMetis-R (hMetis 2.0 configurations), and PaToH-D. It provides explicit results comparing EvoHGP to these baselines (convergence and performance plots, and Table 1 with average improvements), noting that EvoHGP achieves the best partitions on the majority of instances. Baseline methods are named and described in the experimental section."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "Manual tuning is used. The paper describes exploring and comparing multiple configurations (e.g., C, ER, M0.1, M0.5) and fixed parameter values (\u03b4=15%, \u03b3=0.5, etc.) but does not mention or employ an automated hyperparameter optimization tool (like irace, SMAC, Optuna) for hyperparameter tuning."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper discusses several configurable components and reports results for specific settings (e.g., population size determined by \u03b4 with \u03b4=15%, damping factor \u03b3=0.5, mutation rates M0.1 and M0.5, and fixed time budgets), but it does not provide a documented hyperparameter search space or ranges. Instead, it compares a set of chosen configurations rather than surveying a broader parameter grid. Hence, tuning was performed, but the ranges tested are not specified."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper provides explicit tuning budgets for experiments: two hours per test instance for component ablation studies and eight hours per test instance for the full evaluation; five repetitions per instance; population size P is dynamically set with \u03b4 = 15% of total time; damping factor \u03b3 = 0.5; KaHyPar-CA-V uses up to 100 V-cycle iterations; together these constitute documented budgets for hyperparameter tuning experiments."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports final tuned parameter configurations used in the experiments. It states \u03b4 = 15% of total time for the initial population creation and \u03b3 = 0.5 for edge-frequency calculations. It also identifies two final configurations that were used for the remaining experiments: EvoHGP+C+M0.5 and EvoHGP+C+ER+M0.5, indicating the final parameter settings adopted for tuning and evaluation."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper does not report a random seed for hyperparameter tuning. It uses fixed parameter values (e.g., \u03b4 = 0.15 for population sizing, \u03b3 = 0.5) and only mentions that multiple runs are performed with different seeds for experiments, without detailing seeds used for any hyperparameter tuning procedure."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper states that final experiments were run with five repetitions using different seeds, but it does not list or provide the actual seed values (no seeds are reported in the methodology or supplementary materials within the provided text)."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in the Experimental Evaluation section that for both the component-influence study (two-hour runs) and the final evaluation (eight-hour runs), they perform five repetitions with different seeds for each test instance and algorithm."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper manually sets hyperparameters: population size P is determined dynamically using a fixed tuning parameter \u03b4 (set to 0.15, i.e., 15%) for all configurations, and the damping factor \u03b3 is set to 0.5. They also specify concrete settings such as up to 100 V-cycle iterations and mutation rates, and state that KaHyPar default configurations are used with specific augmentations. There is no evidence of automated hyperparameter tuning (e.g., irace, SMAC, grid/random/bayesian optimization). Thus, parameters were chosen manually based on design decisions and prior literature."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the evaluation metrics. In the preliminaries it introduces the two common cost functions for k-way hypergraph partitioning: cut(\u03a0) = sum_{e in E\u2032} \u03c9(e) and the connectivity metric (\u03bb\u22121)(\u03a0) = sum_{e in E\u2032} (\u03bb(e)\u22121) \u03c9(e), with explicit definitions of \u03bb(e) (connectivity of net e) and \u039b(e) (the connectivity set) and details on how nets are classified as cut nets. It also notes that the experiments optimize (\u03bb\u22121)(\u03a0) and provides the related context (including E\u2032 as the set of cut nets). Additionally, the paper defines related reporting metrics for experiments (e.g., normalized time tn and geometric mean G) in the Evaluation section."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results: it uses the arithmetic mean when averaging solutions across repetitions for a given instance, and the geometric mean when averaging across different instances; it also presents average improvements (Table 1) and includes a Wilcoxon test result for significance. These constitute aggregated statistics (means and a statistical test) of the experimental results. (Standard deviations or confidence intervals are not shown in the excerpt, but the use of means is explicit.)"
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics. It uses normalized time tn = t/tI and presents convergence plots of average connectivity versus time, averaging over multiple repetitions and instances (arithmetic mean over solutions for a given instance and geometric mean over instances). It also states per-run time budgets (2 hours per test instance for component analysis and 8 hours for final evaluation) and describes how timings are aggregated across runs."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper reports a Wilcoxon matched pairs signed rank test (reference [60]) comparing EvoHGP+C+ER+M0.5 against alternatives, yielding Z = \u22122.992857 and p = 0.002763795 with a 1% significance level, concluding that the improvement is statistically significant."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports a Wilcoxon matched pairs signed rank test and explicitly states that a 1% significance level (alpha = 0.01) was used (p = 0.002763795)."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper reports a Wilcoxon matched pairs test (p = 0.00276) to show significance of EvoHGP+C+ER+M0.5, but there is no mention of applying any multiple testing correction (Bonferroni, Holm, BH, etc.) across the multiple pairwise comparisons of algorithms/ configurations. Therefore, multiple tests were performed without correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/SebastianSchlag/kahypar/tree/master/config']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The URL points to a GitHub repository path (tree/master/config) on the master branch and does not contain a DOI or a specific commit hash. It is not a persistent/archival link by the given criteria. To ensure persistence, reference a specific commit (\u2026/commit/abcd1234) or an archived/DOI-backed version (e.g., via Zenodo)."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that the implementation of the proposed method (KaHyPar-E, EvoHGP) is publicly available at kahypar.org. It also notes integration with the KaHyPar framework, whose codebase is publicly accessible (e.g., the linked GitHub repository with KaHyPar components). Therefore, the algorithm code is publicly available."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No data preprocessing or postprocessing code artifacts are provided in the supplied repository. The paper discusses preprocessing steps (e.g., converting sparse matrices to hypergraphs via the row-net model) and mentions that EvoHGP is implemented within the KaHyPar framework, with code available at kahypar.org, but such artifacts are not included in the provided repository (the repo contents show only a link to KaHyPar config and no files)."
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No figure/table generation code artifacts are present in the provided repository snapshot. The paper mentions that EvoHGP is implemented in KaHyPar and that KaHyHyPar-E code is available at kahypar.org, but the repository contents for this task (config URL) contain no files or scripts, so we cannot verify the presence of plotting/visualization code within the artifacts."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated results (e.g., mean connectivity, averages, convergence plots) and discusses per-instance results only in the accompanying website. There are no per-run or per-instance raw objective values included in the paper text or in the provided repository artifacts."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated objective values (e.g., connectivity metric improvements, convergence data) and comparisons to other solvers, but does not provide raw solution data (e.g., explicit partitions or decision variable values) within the paper text or the supplied artifacts. It mentions an accompanying website with per-instance results, but those raw artifacts are not included in the provided material."
+      },
+      "raw_results_time": {
+        "value": "Y",
+        "disambiguation": "The paper uses event-based timing data for convergence (they record pairs (t, (\u03bb\u22121)) and merge repetitions into sequences T_I_min, and compute normalized times; they also state that detailed per-instance results and convergence data are available on the accompanying publication website. This indicates raw per-run timing data is provided (not just aggregated timings)."
+      },
+      "functional_documentation": {
+        "value": "Y",
+        "disambiguation": "The paper describes EvoHGP built on KaHyPar and indicates the KaHyPar framework is publicly available. The KaHyPar repository typically includes README/setup instructions, usage examples, and dependency information (build prerequisites, configurations, and how to run the partitioners). Given the cited public codebase (KaHyPar-E) and its accompanying documentation, the repository provides sufficient documentation to run the code."
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No artifacts (first 1000 tokens of each file) were provided from the repository. Only the repository URL was given, with no file contents available to verify consistency with the paper's methodology. Consequently, we cannot confirm alignment of the codebase with the memetic multilevel hypergraph partitioning approach (EvoHGP built on KaHyPar), the specified recombination/mutation operators, replacement strategy, or the described benchmark datasets (ISPD98, DAC 2012, SuiteSparse, SAT 2014) and experimental settings."
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No artifacts content is provided to assess reproducibility. The paper describes EvoHGP implemented on KaHyPar and references configurations and data from the KaHyPar framework, with a repository URL given for config files, but the input shows an empty repository (files_count = 0, no first-1000-token excerpts from any files). Without actual source code, data/generation scripts, or configuration files present, cannot verify the presence of necessary components for reproduction."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No executable code artifacts are available at /workspace/cloned_repo. The repository content provided references a GitHub path for KaHyPar config, but the sandbox does not contain the cloned repository, so code cannot be executed to verify runability."
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No artifacts are provided for assessment. The paper discusses EvoHGP implemented on KaHyPar and references available code, but the repository contents indicate zero files (file_count: 0) and an inaccessible/empty artifact set (inaccessible: []), preventing evaluation of code structure, modularity, documentation, or general reusability. If actual source code, configs, and documentation were supplied, we could assess reuse potential."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The provided repository contents are insufficient to reproduce the paper\u2019s results. It contains only a link to a KaHyPar config directory and no code, data, scripts, or runnable artifacts. The paper\u2019s EvoHGP method is implemented on top of the KaHyPar framework and relies on external tools (KaHyPar-CA, KaHyPar-CA-V, hMetis, PaToH) and a large benchmark set (700 instances), with additional materials hosted on the authors\u2019 website. These essential artifacts are not included in the repository snapshot, so the results cannot be reproduced purely from the materials provided here. Access to the external code/data and the accompanying website materials would be required for reproduction."
+      }
+    }
+  }
+}

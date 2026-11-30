@@ -1,0 +1,170 @@
+{
+  "Distributed evolutionary k-way node separators": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Karlsruhe Institute of Technology, University of Vienna, Colgate University"
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Nominated in ECOM track. The paper 'Distributed Evolutionary k-way Node Separators' by Peter Sanders, Christian Schulz, Darren Strash, and Robert Williger is listed in the 'Best Paper Award Nominations' table under the track 'ECOM'."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Distributed evolutionary k-way node separators' by Peter Sanders, Christian Schulz, Darren Strash, and Robert Williger is listed in the 'Best Paper Award Nominations' section for the ECOM track. However, it is not listed in the 'Best Paper Award Winners' section. Therefore, the paper was nominated but did not win the award."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains a formatted algorithm block labeled 'Algorithm 1 locallyEvolve' on page 7 (Section 5.1 Miscellaneous). This block presents pseudocode for the parallel execution of the evolutionary algorithm, including steps for estimating population size, looping while time is left, and performing mutation or recombination operations."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the k-way node separator problem, which is a combinatorial optimization problem. Section 1 (Introduction) and Section 2.1 (Preliminaries) contain natural language descriptions of the problem. For example, Section 1 states: 'Given a graph G = (V, E), the k-way node separator problem is to find a small separator S \u2282 V, and k disjoint subsets of V, V1, . . . , Vk called blocks, such that no edges exist between two different blocks... The objective is to minimize the size of the separator S... while the blocks Vi have similar overall weight.' This constitutes a natural language description of the optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical definition of the k-way node separator problem in Section 1 (Introduction) and Section 2 (Preliminaries). Specifically, it defines the graph G, the separator set S, and the blocks V1...Vk. It explicitly states the objective function: 'minimize the size of the separator S' or 'minimize the cumulative weight of its nodes', denoted as c(S) = \\sum_{v \\in S} c(v). It also formally defines the balancing constraint as c(V_i) \\le (1+\\epsilon)\\lceil c(V)/k \\rceil for all i. These constitute a mathematical formulation of the combinatorial optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The 'Methodology' subsection within the 'Experiments' section (Section 6) explicitly documents the hardware used: 'two Octa-Core Intel Xeon E5-2670 processors running at 2.6 GHz with 64 GB of local memory.' It also mentions the compiler (gcc 4.8.3) and programming language (C++)."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 6 (Experiments), under 'Methodology', that 'We mark the instances that have been used for the parameter tuning in Table 1 with a * and exclude these graphs from our experiments.' Table 1 lists several graphs (e.g., fe_body, bcsstk33, fe_tooth, vibrobox, 2cubes_sphere, G2_circuit) with an asterisk, indicating they were reserved for tuning/hyperparameter selection and separated from the final evaluation set."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 6 (Experiments) that specific instances were used for parameter tuning and were subsequently excluded from the final evaluation experiments. Table 1 identifies these tuning instances with an asterisk (*). The remaining instances (192 total, as noted in Table 3) served as the separate test set for benchmarking the algorithm's performance against competing methods."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 6 (Methodology) that 'Our new code will also be included into the KaHIP graph partitioning framework [25]'. While this indicates the code is associated with a public framework (KaHIP), the paper itself does not provide a direct link to the specific code repository or supplementary materials containing the new algorithms described. It only references the general homepage of the framework. Therefore, no direct artifacts are provided via links within the text, but the work is reproducible via the mentioned framework."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares against specific baseline methods in the experimental section (Section 6). It explicitly names three competing algorithms: 'Simple' (based on KaFFPa-Strong and Pothen/Fan decoupling), 'SimpleEvo' (a modified version of KaFFPaE), and 'AdvReps' (repeated executions of the authors' non-evolutionary algorithm 'Adv'). Results tables (Table 2 and 3) and convergence plots (Figure 3) compare the performance of the proposed 'AdvEvo' algorithm against these baselines."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states in the Methodology section: 'However, we performed a number of experiments to evaluate the in\ufb02uence and choose the parameters of our algorithms.' This indicates that manual experimentation was used for parameter selection rather than an automated tuning tool. No specific automated hyperparameter optimization tools (such as irace, SMAC, or Optuna) are mentioned or used."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 6 (Methodology) that 'we performed a number of experiments to evaluate the in\ufb02uence and choose the parameters of our algorithms.' It identifies specific instances used for this tuning (marked with a * in Table 1). However, the authors state: 'Due to space constraints we omit details here and refer the reader to [28]' (Williger's Bachelor's Thesis). Therefore, while tuning was performed, the specific ranges or search spaces for the hyperparameters are not documented within this paper."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that parameter tuning was performed ('we performed a number of experiments to evaluate the in\ufb02uence and choose the parameters') and identifies specific instances used for tuning (marked with a * in Table 1). However, the paper does not document the specific computational budget for this tuning process (e.g., number of configurations tried, time spent per configuration, or total runtime for the tuning phase). It only mentions that details are omitted due to space constraints and refers the reader to a bachelor's thesis [28], but the primary paper itself does not contain the budget information."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper states in Section 6 (Methodology) that 'we performed a number of experiments to evaluate the influence and choose the parameters of our algorithms' and that specific instances were used for parameter tuning (marked with * in Table 1). However, the authors explicitly state, 'Due to space constraints we omit details here and refer the reader to [28]' (the Bachelor's Thesis). The main text of the paper does not list the final tuned hyperparameter values (such as specific probabilities for mutation vs. recombination, population size estimates, or other internal settings), only referring to the external source for these details."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that parameter tuning was performed: 'We mark the instances that have been used for the parameter tuning in Table 1 with a * and exclude these graphs from our experiments.' It also mentions choosing parameters based on experiments to evaluate influence (referring to [28] for details). However, no specific random seed value is reported in the text for this tuning process or the main experiments. While 'different random seeds' are mentioned as part of the parallelization strategy, the specific values are not listed."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments involving repeated executions and mentions in Section 5 that different processing elements use 'different random seeds' and in Section 6.1 that sequential algorithms were parallelized with 'different seeds'. However, the specific random seed values or ranges used for the final runs are not reported in the text, tables, or methodology sections."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "In Section 6.1 (Separator Quality), the text explicitly states: 'We look at k \u2208 {2,4,8,16,32,64} and performed three repetitions per instance.'"
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper states that while the algorithm is not too sensitive to precise parameter choices, the authors 'performed a number of experiments to evaluate the influence and choose the parameters'. It explicitly mentions that specific graphs (marked with a * in Table 1) were used for 'parameter tuning' and excluded from the final evaluation. The imbalance parameter \u03f5 was also set to a standard default (3%). There is no mention of automated hyperparameter optimization tools like grid search, random search, or Bayesian optimization; the tuning was done via manual experimentation on specific instances."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the primary evaluation metric, which is the size (cardinality) of the node separator. In Section 2.1, the objective of the node separator problem is defined as minimizing the size of the separator c(S). Additionally, in Section 4, the fitness function used in the evolutionary algorithm is defined as the size of the separator. The experiments (Section 6) report results based on this metric (e.g., 'average values', 'convergence plots' showing separator size). Since the metric is clearly described and the standard definition is provided, it is considered defined."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in Section 6 (Experiments). Specifically, Table 2 presents the 'Average of AdvEvo' and 'average increase in separator size' for different algorithms across instances and k-values. The text explicitly states that 'average values (geometric mean)' are used to present multiple views on the data, and convergence plots are described as reporting 'average values (t, avg. separator size)' over multiple repetitions."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports timing statistics. Specifically, in the 'Experiments' section (Section 6), the authors state that each run was given 'two hours of time per instance'. Furthermore, in Section 6.1 'Separator Quality', they describe using 'convergence plots' which track solution quality against 'time' and mention normalizing timestamps by the 'average time that the sequential algorithm needs to compute a separator'. The text also explicitly compares 'running time' in the conclusion."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper conducts experiments comparing four algorithms (AdvEvo, AdvReps, SimEvo, SimReps) across multiple instances and values of k. However, the results are presented using descriptive statistics (geometric means, percentage differences, and counts of instances where a method was best, as seen in Tables 2 and 3). There are no mentions of statistical significance tests (such as t-tests, Wilcoxon, or ANOVA) or p-values to validate that the observed differences are statistically significant."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper presents an algorithmic study and experimental comparison of heuristics for the k-way node separator problem. The evaluation relies on deterministic metrics such as separator size, convergence plots, and counting the number of instances where one algorithm outperforms others (win counts). No statistical hypothesis tests (e.g., t-tests, ANOVA) or significance levels (alpha values) are reported or used in the analysis."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper is a computer science study focused on algorithm design and benchmarking for graph partitioning (k-way node separators). The evaluation methodology compares the performance and solution quality of different algorithms using deterministic metrics (separator size) and average values from repeated runs. There are no statistical hypothesis tests (such as t-tests or ANOVA) performed to determine significance, and consequently, no multiple testing corrections (like Bonferroni or FDR) are applied or discussed."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

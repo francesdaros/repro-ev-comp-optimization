@@ -1,0 +1,170 @@
+{
+  "Golden parameter search: exploiting structure to quickly configure parameters in parallel": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "The University of British Columbia, Leiden University"
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Nominated in Evolutionary Combinatorial Optimization and Metaheuristics (ECOM) track"
+      },
+      "best_paper": {
+        "value": "Y",
+        "source": "Won best paper in ECOM (Evolutionary Combinatorial Optimization and Metaheuristics) Track"
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit pseudocode in Section 3 (Golden Parameter Search). Specifically, 'Algorithm 1: The main algorithm for Golden Parameter Search' is presented on Page 3, listing inputs, outputs, and step-by-step procedural logic (lines 1-48) for the GPS procedure."
+      },
+      "cop_natural_language_description": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on Automated Algorithm Configuration (AAC), specifically introducing the Golden Parameter Search (GPS) algorithm to optimize the hyper-parameters of other algorithms (such as TSP solvers, SAT solvers, and MIP solvers). While the underlying applications involve combinatorial optimization problems (TSP, SAT, MIP), the paper itself does not treat these as the primary combinatorial optimization problem to be solved. Instead, it treats the *search for the optimal parameter configuration* as the main problem. This configuration process is framed as an optimization task (often viewed as black-box optimization or hyperparameter optimization) rather than a direct combinatorial optimization problem with a specific combinatorial structure (like a graph or set) being solved via a combinatorial algorithm description. The methodology describes the parameter search process, not a natural language description of a combinatorial optimization problem's solution space or constraints in the context of solving that problem directly."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper formally defines the Automated Algorithm Configuration problem as an optimization task. Specifically, in Section 2 (Preliminaries), it defines the set of parameters P, the configuration space C, and the objective function as finding c* such that m_I(c*) <= m_I(c) for all c in C. Additionally, the paper provides specific mathematical formulations for components of the GPS algorithm, including the golden ratio properties for bracket updating (Section 3.2), the decay weight function w_i (Eq. 1-4), the adaptive capping mechanism (Eq. 5-6), and the bandit sampling probability (Eq. 7). While automated algorithm configuration is often treated as a black-box optimization or continuous/discrete search problem, the formal definition of the objective and the discrete nature of the configuration space (especially with categorical parameters) fit the criteria for a mathematical formulation of the problem being treated."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the hardware and operating system used for experiments in Section 4 (Experimental Setup). It states: 'All experiments were run on a cluster of 20 nodes, each equipped with 32 2.10 GHz Intel Xeon E5-2683 v4 CPUs with 40 960 KB cache and 96 GB RAM each, running openSUSE Leap 42.1 (x86_64).'"
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the use of a separate training instance set for the algorithm configuration process. In Section 3 (Algorithm 1, Line 3), the input is defined as 'I, the training instance set'. Additionally, Section 4 mentions that for SMAC, 'all of the final incumbents [were] evaluated on the entire training set' during the standard protocol. The results section also distinguishes between the 'Configuration budget (excluding validation)' and the subsequent validation/test phase, confirming the separation of data used for tuning (training) versus evaluation."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not document a separate testing dataset distinct from the training (tuning) set. In Section 4 (Experimental Setup), the authors describe evaluating configurations on 'the entire training set' using the standard protocol for SMAC and similar validation procedures for other methods (e.g., 'When evaluating the configurations on the test set, we ran each configuration on each instance...'). In the context of automated algorithm configuration using ACLib scenarios (as cited in Ref [18] and discussed in Ref [26]), the 'training set' used for optimization is the same set used for the final validation/testing of the incumbent configurations, as opposed to a held-out external benchmark. There is no mention of a distinct, unseen test set separate from the instances used during the tuning process."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper mentions that 'The remainder of the results are available as supplementary material' (Section 5) and refers readers to it, but no direct URLs (GitHub, Zenodo, etc.) are provided in the text to access this material. Additionally, no code repository links for the GPS algorithm itself are included."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares the proposed method, Golden Parameter Search (GPS), against three state-of-the-art baseline algorithm configurators: SMAC 3.0, GGA++, and irace 3.3. These baselines are named in Section 4 (Experimental Setup) and their performance is compared against GPS in the results tables (Table 2) across multiple benchmark scenarios (TSP, SAT, MIP)."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly mentions and uses several automated tuning tools. In the 'Experimental Setup' section, the authors state they compared their proposed method (GPS) to 'SMAC 3.0', 'GGA++', and 'irace 3.3'. These are well-known automated algorithm configuration tools that were executed to generate the results presented in the tables."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper describes the GPS algorithm which requires parameter configuration spaces (ranges and constraints) as input (see Algorithm 1, input 'C'), and references using ACLib benchmark scenarios (Table 1) which define these spaces. However, the paper does not explicitly document the specific minimum, maximum, or discrete values for the parameters of the tested algorithms (LKH, EAX, CaDiCaL, probSAT, CPLEX). It relies on the user providing these via a 'parameter configuration space file' (Section 3.2) or the ACLib library, rather than listing the specific search ranges searched during the experiments in the text or tables."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the computational budget used for the hyperparameter tuning experiments. In Section 4 (Experimental Setup), the authors state: 'We evaluated the performance of the configuration procedures on six ACLib [18] scenarios... To compare the performance of each configurator for different overall configuration budgets, we performed the previously described analysis for the anytime incumbent configurations after 30 minutes, 1 hour, 3 hours, 6 hours, 12 hours and 24 hours.' They further clarify that a 24-hour wall-clock budget was used as the primary upper limit (reduced from the recommended 48 hours due to resource constraints) and that 8 CPU cores were used for parallel runs (32 cores for the CPLEX stretch test)."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper describes the GPS algorithm and compares its performance (speedups) against other configurators on various benchmark scenarios (TSP, SAT, MIP). While it reports the resulting speedups and the number of parameters for each algorithm in Table 1 and Table 2, it does not list the specific final tuned hyperparameter values (e.g., the specific integer or real-valued settings for LKH, CaDiCaL, CPLEX, etc.) found by GPS or the baselines for these scenarios. The text notes that the remaining results are available as supplementary material, but the specific parameter configurations are not included in the main text of the paper provided."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes an automated algorithm configuration process (hyperparameter tuning) for various solvers (LKH, EAX, CaDiCaL, CPLEX). It mentions using random seeds for instance selection and re-runs (Section 3.8: \"adding instances it has already used with new random seeds\") and running multiple independent trials to simulate experiments. However, no specific random seed value is reported in the methodology or results to ensure reproducibility of the tuning runs themselves."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes an experimental evaluation involving multiple independent runs (5 for parallel configurators, 40 for SMAC) and mentions using random instances and random orders for evaluation (Section 4 and 3.8). However, it does not specify the random seeds used for these runs. It refers to supplementary material for results but does not list the seeds in the main text provided."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly specifies the number of independent runs in Section 4 (Experimental Setup). It states: 'To answer this question, we performed 5 independent runs of each parallel algorithm configurator (and 40 independent runs of SMAC) for each scenario.' Additionally, for the stretch test (CPLEX on RCW2), it mentions increasing the SMAC runs to 160."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper introduces a new algorithm (GPS) and provides specific default values for its internal hyperparameters (e.g., decayRate=0.2, alpha=0.05, numInitInst=1) in Algorithm 1. The text explicitly states that the specific functional form for the bound multiplier (BM) was determined by the authors 'simulating the effects of varying x' and that they 'chose this function'. There is no mention of using an automated tuning tool (like SMAC or irace) to optimize GPS's own hyperparameters; rather, the authors manually derived or selected these settings through informal preliminary simulations and design considerations."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the performance metric used in the experiments in Section 4 (Experimental Setup). It explicitly states: 'We measured the performance of each target algorithm using penalized average running time 10 (PAR10), where censored runs (runs unable to complete within their running time cutoff or within the 3 GB RAM limit) are replaced with 10 times their running time cutoff.' This provides a clear definition for the primary evaluation metric."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics for its results. Section 4 states that the authors used bootstrap sub-sampling to obtain 'median speedups and 95% bootstrap percentile confidence intervals' from 1,001 independent trials. Table 2 presents these results, showing median values along with their corresponding 95% confidence intervals (e.g., '1.20 [0.95, 1.20]') for each configurator across different scenarios and time budgets."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics for the computational cost of the configuration procedures. Specifically, in Section 5, the authors compare the validation times for different algorithms, explicitly stating values such as \"GPS required 1.64 hours for validation and SMAC required 139.79 hours\" and \"0.08 vs 0.63 hours required to validate the 24-hour configuration budget runs on LKH\". These are mean or representative execution times reported in units of hours."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4 (Experimental Setup) that it used 'bootstrap sub-sampling to simulate 1 001 independent trials of each type of experiment to obtain median speedups and 95% bootstrap percentile confidence intervals.' Furthermore, in Section 5 (Results) and Table 2, the authors compare the performance of different configurators and mark results in boldface if they are 'not statistically worse than the best speedup... according to a permutation test with a 5% significance level.' This confirms the use of statistical tests (permutation tests) and confidence intervals to validate the results."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the significance level used for statistical tests. In Section 3 (Algorithm 1, line 10), the input parameter is defined as '\u03b1, a real number in (0, 1) (default: 0.05)'. Furthermore, Section 3.1 states that the permutation test determines evidence 'at a given significance level \u03b1', and the results section (Table 2 caption) confirms that comparisons were made 'according to a permutation test with a 5% significance level'."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper describes a statistical method (Golden Parameter Search) that inherently uses statistical testing to make decisions. Specifically, Section 3.1 states that GPS uses a 'permutation test' to determine significance between parameter values at a significance level \u03b1 (default 0.05). Section 3.6 outlines an incumbent updating process where candidates are admitted only if there is 'statistically sufficient evidence of improved performance... according to a permutation test'. This represents a form of statistical correction/strict testing for the multiple comparisons inherent in selecting the best parameter value among candidates. Additionally, Section 5 notes that in the experimental results table, median speedups are marked in bold only if they are 'not statistically worse than the best speedup... according to a permutation test with a 5% significance level'. While this refers to a single test for the comparison in the table, the algorithm itself relies on this statistical framework to handle the multiple comparisons of candidate configurations during the optimization process."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

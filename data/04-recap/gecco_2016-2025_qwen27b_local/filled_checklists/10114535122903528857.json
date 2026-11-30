@@ -1,0 +1,170 @@
+{
+  "Efficient heuristics and metaheuristics for the unrelated parallel machine scheduling problem with release dates and setup times": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "University of Technology of Troyes, \u00c9cole nationale Sup\u00e9rieure d\u2019Informatique Algiers"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Efficient heuristics and metaheuristics for the unrelated parallel machine scheduling problem with release dates and setup times' was not found in the GECCO 2022 Best Paper Nominations list provided."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Efficient heuristics and metaheuristics for the unrelated parallel machine scheduling problem with release dates and setup times' was not found in the GECCO 2022 Best Paper Awards list provided. The list includes winners for CS, ECOM, EML, EMO, ENUM + Theory, GA, GECH, GP, NE + SBSE, and RWA tracks, but this specific title is not among them."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly presents pseudocode for the proposed algorithms in Section 3. Specifically, Algorithm 1 (Best-Insertion-Based Approach), Algorithm 2 (GRASP), Algorithm 3 (Meta-RaPS), Algorithm 4 (Late Acceptance Hill Climbing), Algorithm 5 and 6 (SA neighborhood variants), and Algorithm 7 (Simulated Annealing) are all formatted as numbered algorithm blocks with step-by-step procedural logic (e.g., 'function', 'repeat', 'for', 'if...then')."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the Unrelated Parallel Machine Scheduling Problem with release dates and setup times, which is a combinatorial optimization problem. Section 2, titled 'PROBLEM DESCRIPTION', provides a detailed natural language description of the problem, defining the objective (minimize makespan), the constraints (unrelated machines, no preemption, release dates, sequence-dependent setup times), and the notation used."
+      },
+      "cop_mathematical_formulation": {
+        "value": "N",
+        "disambiguation": "The paper treats a combinatorial optimization problem (unrelated parallel machine scheduling) and provides a formal description of the problem components (jobs, machines, processing times, setup times, release dates) and the objective function (minimize makespan). However, it does not provide a full mathematical formulation (such as an Integer Linear Program) with indexed sets, decision variables, and explicit algebraic constraints (e.g., assignment constraints, flow constraints, or timing equations) to define the feasible region. The problem is defined descriptively and via standard notation ($R|r_j, s_{ijk}|C_{max}$), and the solution approaches are described via pseudo-code algorithms rather than a closed-form mathematical model."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the hardware used for experiments in Section 4 (Results). It states: 'All the algorithms presented in this work were coded in Python 3.9 and ran using a PyPy interpreter on a dedicated server with Intel(R) Xeon(R) Gold 5120 CPU @ 2.20GHz and 96GB of RAM.'"
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents a separate training dataset for parameter tuning. In Section 3.3.3 (Parameter tuning), the authors state that they used ParamILS on a reduced benchmark of 32 instances, which was 'divided into 24 training instances and 8 test instances'. The training instances were used to determine the parameters (e.g., history list size for LAHC, temperature parameters for SA), while the testing was performed on the larger, separate benchmark of 1620 instances described in Section 4."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents a separate testing dataset for parameter tuning. In Section 3.3.3, it states that a reduced benchmark of 32 instances was chosen for ParamILS and that this set 'is divided into 24 training instances and 8 test instances.' This clearly separates the tuning (training) and validation (testing) data."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.1 (Benchmark description) that 'The benchmark and the detailed results are available at www.scheduling.cc.' Additionally, the Introduction mentions that the proposed benchmark is 'made available for the scheduling community.' While no direct GitHub link is provided in the text, the website link serves as the artifact availability link for the data and results."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares multiple baseline methods. Specifically, it compares three constructive heuristics (BIBA, GRASP, and Meta-RaPS) against each other in Tables 4-6 to determine the best initial solution generator. It then compares three metaheuristics (LAHC, SA variant 1, and SA variant 2) against each other in Tables 8-10. While the paper does not compare its new results against external algorithms from previous literature (e.g., GA from Vallada & Ruiz), it clearly documents and compares the performance of distinct algorithmic approaches (heuristics and metaheuristic variants) to derive conclusions about their relative efficiency and dominance on different instance sets."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 3.3.3 that 'ParamILS [18], a widely used in the literature to tune different kinds of algorithms (metaheuristics, solvers, etc), was used.' It details how ParamILS was used to determine parameters for LAHC (history list size) and Simulated Annealing (initial/final temperatures and cooling factor)."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "Section 3.3.3 ('Parameter tuning') explicitly documents the search ranges used with ParamILS. For LAHC, the history list size $L_H$ range is given as {10, 20, 30, 40, 50}. For Simulated Annealing, the ranges are specified as: Initial temperature $T_0$ in {1.1, 1.2, 1.3, 1.4, 1.5}, final temperature $T_f$ in {0.01, 0.02, 0.03, 0.04, 0.05}, and cooling factor $b$ in {0.99, 0.98, 0.97, 0.96, 0.95}."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 3.3.3 that 'ParamILS' was used for parameter tuning on a reduced benchmark of 32 instances. While it details the search spaces for the parameters (e.g., 5 values for LH, 5 values each for SA temperatures and cooling factor, totaling 220 configurations for SA), it does not specify the computational budget (time limit or number of trials/iterations) allowed for the ParamILS tuning process itself. Therefore, tuning was performed, but the budget was not documented."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "Section 3.3.3 'Parameter tuning' explicitly reports the final tuned parameter values determined using ParamILS. For LAHC, the best value for the list size L_H is reported as 30. For Simulated Annealing, the best configuration returned is T0 = 1.4, T_f = 0.01, and b = 0.99. The paper also specifies fixed parameters like n_iter=20 and k=0.1."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 3.3.3 that hyperparameter tuning was performed using the ParamILS framework on a reduced benchmark of 32 instances. However, the text does not report the random seed used for this tuning process or for the subsequent experimental runs (although it mentions that methods were run 5 times, it does not specify a fixed seed for reproducibility of the stochastic algorithms or the tuner itself)."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes running stochastic metaheuristics (LAHC, SA variants) and reports that 'All the methods are run 5 times and the median of the returned Cmax is considered for each instance.' This indicates that randomization was used and multiple runs were performed to mitigate variance. However, the specific random seeds used for these final experimental runs are not reported in the methodology, results, or any other section of the paper."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4 (Results) that 'All the methods are run 5 times and the median of the returned Cmax is considered for each instance.'"
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper explicitly states in Section 3.3.3 ('Parameter tuning') that 'ParamILS, a widely used in the literature to tune different kinds of algorithms... was used' to determine the parameters for the Late Acceptance Hill Climbing (LAHC) and Simulated Annealing (SA) metaheuristics. Specific parameter values (e.g., LH=30 for LAHC, T0=1.4, Tf=0.01, b=0.99 for SA) were returned by this automated tool after testing on a reduced benchmark. Although some heuristic parameters (like GRASP's X) were set to default values, the core optimization parameters for the metaheuristics were determined via automated tuning."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the evaluation metrics used in the results section. Specifically, in Section 4.2, it provides the formula for the Relative Percentage Deviation (RPD) as $RPD_h = \\frac{C_h^{max} - C_{best}^{max}}{C_{best}^{max}}$. Additionally, in Section 4.4, it defines the 'time to best ratio' as the ratio of the time needed to find the best solution with respect to the total runtime. The 'best count' is also described contextually as the number of instances for which an approach obtained the best solution."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics. In Section 4 (Results), it states that 'All the methods are run 5 times and the median of the returned Cmax is considered for each instance.' Furthermore, Tables 4 through 10 present 'Average Relative Percentage Deviation' (RPD) and average performance metrics aggregated across multiple instances and groups of parameters (n x m). These tables include 'Avg' rows summarizing the performance across the entire set, confirming the use of aggregated statistics."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports 'Time to best ratio (%)' in Tables 8, 9, and 10. This metric is a relative percentage representing the ratio of the time needed to find the best solution to the total runtime, rather than absolute timing statistics (e.g., seconds, minutes, hours) or mean/median execution times in standard time units. No aggregated absolute timing statistics are provided."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper conducts extensive experiments comparing multiple heuristics and metaheuristics on a benchmark of 1620 instances. It reports performance metrics such as Relative Percentage Deviation (RPD), best count, and time to best ratio. However, it uses the median of 5 runs for each instance and aggregates results by class. There are no mentions of statistical significance tests (such as t-tests, Wilcoxon signed-rank, Friedman test, or ANOVA) to validate the differences between the algorithms. The conclusions are drawn based on observed average performance and counts without statistical validation."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper presents a comparative study of heuristic and metaheuristic algorithms for a scheduling problem. The evaluation is based on deterministic performance metrics such as Relative Percentage Deviation (RPD), best count, and time to best ratio. No statistical hypothesis tests (e.g., t-tests, ANOVA) were conducted to compare the performance of the algorithms, and therefore, no significance level (alpha) was reported."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper is an operations research/computational study focused on proposing and comparing heuristic and metaheuristic algorithms for a scheduling problem. The evaluation relies on deterministic performance metrics (such as Relative Percentage Deviation, best count, and execution time) across a benchmark dataset. No statistical hypothesis tests (e.g., t-tests, ANOVA, Wilcoxon signed-rank test) were performed, and therefore no multiple testing corrections (e.g., Bonferroni, Holm) were applicable or used."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['http://www.scheduling.cc']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL 'http://www.scheduling.cc' is a general institutional/academic homepage (Scheduling Repository) and not a specific DOI, permanent archival link (like Zenodo or DataCite), or a pinned commit hash. While it may host the artifacts, the root domain URL is not considered 'persistent' in the strict sense of a unique, immutable identifier for a specific artifact version, and personal/institutional webpages can change or be archived differently than DOIs."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The paper states that the benchmark and detailed results are available at www.scheduling.cc. However, the repository contents provided show only a PDF file ('example.pdf') and no source code (e.g., Python scripts, which the paper states was used). Since the algorithm code itself is not present in the accessible repository files, the code is not publicly available via the provided link."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "The repository provided (www.scheduling.cc) only contains a view file and a PDF of the paper example. It does not contain the source code for the heuristics, metaheuristics, or the benchmark instance generation script described in the paper. Since no code artifacts are provided in the repository to inspect for data preprocessing or post-processing logic, the availability of such code cannot be confirmed."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper contains several figures (Figure 1) and numerous tables (Tables 1-10) presenting experimental results and benchmark data. The text mentions that the benchmark and detailed results are available at www.scheduling.cc. However, the repository/files provided contain only a PDF and an empty view file. No code for generating the figures or tables (or the underlying algorithms/results) is present in the provided artifacts."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper provides detailed experimental results in tables (Tables 4-10), presenting aggregated metrics such as Relative Percentage Deviation (RPD), Best Count, and Time to Best ratio for 1620 instances. While the text states that 'detailed results are available at www.scheduling.cc', the provided repository content for this URL contains only an empty view file and a PDF example, with no raw data files (e.g., CSV, JSON) or per-instance/per-run objective values (makespan) accessible in the provided context. Therefore, only the aggregated results from the paper text are available."
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "The paper mentions that the benchmark and detailed results are available at www.scheduling.cc. However, no repository containing solution files or decision variable values is provided or accessible via the provided URL (which appears to be a general scheduling website, not a direct repository link with code or data files). The repository content check shows only a PDF and an empty view, with no raw solution data or code files available to extract solutions."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper provides aggregated timing data in the form of 'Time to best ratio (%)' in Tables 8, 9, and 10. This metric represents the percentage of total runtime used to find the best solution, aggregated by instance classes (N x M). The paper does not provide per-run timing logs, individual instance runtime files, or raw time measurements in seconds/milliseconds. The repository contains only a PDF file and no raw data artifacts."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The paper mentions that the benchmark and detailed results are available at www.scheduling.cc, and the repository URL provided points to this site. However, the repository contents provided for analysis only include a binary PDF file and an empty 'view' file. There are no source code files (Python scripts for the heuristics/metaheuristics mentioned in the paper), no README with setup instructions, no dependency information (e.g., requirements.txt for Python 3.9/PyPy), and no usage examples or tutorials to run the code. Therefore, while a repository link is provided, it lacks the necessary documentation and code artifacts to allow a user to run the implementations described in the paper."
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "The paper mentions that the benchmark and detailed results are available at www.scheduling.cc. However, the provided repository files only contain an empty view file and a binary PDF (example.pdf), with no actual code, benchmark data, or implementation of the proposed heuristics (BIBA, GRASP, Meta-RaPS) or metaheuristics (LAHC, SA) available for inspection. Since no functional artifacts (code/data) are present to verify against the methodology, the consistency cannot be assessed."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The paper mentions that the benchmark and detailed results are available at www.scheduling.cc, but the repository provided only contains a binary PDF file (example.pdf) and no source code, benchmark data files, or configuration scripts. Without the actual Python code for the heuristics (BIBA, GRASP, Meta-RaPS) and metaheuristics (LAHC, SA), or the 1620 benchmark instances, the results cannot be reproduced."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No executable code artifacts are provided in the repository. The repository only contains a binary PDF file (example.pdf) and a URL reference (www.scheduling.cc). The paper mentions the code was written in Python 3.9 using PyPy, and that the benchmark is available at www.scheduling.cc, but no source code, scripts, or runnable programs were provided in the repository. Therefore, the artifacts cannot be executed as there is no code to run."
+      },
+      "reusable": {
+        "value": "N",
+        "disambiguation": "The repository associated with the paper (http://www.scheduling.cc) contains only a single PDF file (example.pdf) and no source code. While the paper describes efficient heuristics and metaheuristics and mentions a benchmark, the absence of the implementation code (Python, as mentioned in the text) means the artifacts are not reusable in a computational or extension sense. Users cannot access, modify, or run the proposed algorithms directly from the provided artifact link."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper describes a computational study with heuristics and metaheuristics, so it is not NA. However, the artifacts provided are insufficient for reproduction. The repository only contains a single PDF file ('example.pdf') and a link to a website ('http://www.scheduling.cc'). While the paper states that the benchmark and results are available at that website, the source code for the heuristics (BIBA, GRASP, Meta-RaPS), the metaheuristics (LAHC, SA), the local search operators, and the parameter tuning process is not provided in the repository. Without the code, an independent researcher cannot rerun the experiments to verify the results (Tables 4-10), even if they had the benchmark data (which is also only referenced, not directly contained in the provided file list). Therefore, the results cannot be reproduced purely from the artifacts provided."
+      }
+    }
+  }
+}

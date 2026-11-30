@@ -1,0 +1,170 @@
+{
+  "Game theory, Extremal optimization, and Community Structure Detection in Complex Networks": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Babe\u015f-Bolyai University, Cluj Napoca, Romania (authors Mihai Alexandru Suciu; Rodica Ioana Lung; No\u00e9mi Gask\u00f3)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2016 Best Paper Nominations. Searched the Best Paper Nominations page across tracks (GP, GA, CS, EM, RW, ECOM, SBSE, etc.) and did not find the title 'Game theory, Extremal optimization, and Community Structure Detection in Complex Networks' listed as a nominee in any track."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "GECCO 2016 Best Paper Awards page. The winners listed were: The (1+1) Elitist Black-Box Complexity of LeadingOnes is \u0398(n^2); Demonstrating the Feasibility of Automatic Game Balancing; A Multi-Objective Evolutionary Algorithm based on Parallel Coordinates; A Dispersion Operator for Geometric Semantic Genetic Programming; Extension of the CMSA Algorithm: An LP-based Way for Reducing Sub-instances; Planning Inspection Paths through Evolutionary Multi-objective Optimization; Quantifying Deception: A Case Study in the Evolution of Antimicrobial Resistance; Breaking the Billion Variable Barrier in Real-World Optimization Using a Customized Evolutionary Algorithm; Evaluation of a Tree-based Pipeline Optimization Tool for Automating Data Science. The queried paper title does not appear among the listed Best Paper Award winners."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit algorithm blocks labeled Algorithm 1 (kEO(s, sbest) iteration) and Algorithm 2 (NoisyEO algorithm) with numbered steps, i.e., pseudocode describing the extremal optimization procedures used for community detection."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides a natural-language definition of the combinatorial optimization problem: network community detection (identifying densely connected groups of nodes). It discusses optimization-based formulations (maximizing fitness like modularity and community fitness) and game-theoretic formulations (nodes as players choosing communities with payoffs), along with NL descriptions and supporting equations."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper presents explicit mathematical formulations for the combinatorial optimization problem of community detection. It defines objective/fitness functions such as modularity Q (eq. 1), the community fitness f(C) (eq. 2) and the aggregate fitness L (eq. 3), as well as a payoff function ui(s) (eq. 4) within a game \u0393 = (N, S, U). It further formalizes Nash and Berge-Zhukovskii equilibria, generative relations, and operators tN and tB, plus an extremal optimization procedure (NoisyEO) that uses these formulations. These constitute formal problem definitions, objective functions, and constraints typical of combinatorial optimization."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper reports numerical experiments and describes algorithmic parameters (population size, pshift, G, NrShifts) and datasets, but does not specify any hardware (CPU/GPU usage), memory (RAM), or operating system. There is no documented hardware/OS detail for the experiments."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments on synthetic benchmarks and real networks using fixed parameter settings and does not mention a separate training (tuning) dataset distinct from the evaluation data. There is no explicit training/test split or cross-validation described for tuning parameters; evaluation is conducted on multiple networks (GN/LFR/real networks) with pre-defined settings."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper conducts experiments by evaluating NoisyEO variants on synthetic benchmark networks (GN, LFR) and real-world networks. There is no explicit training/validation split described; evaluation is performed on these benchmark networks rather than on a separate held-out test set."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper references external software used in experiments, providing a link to Lancichinetti's software (https://sites.google.com/site/andrealancichinetti/software). This indicates the presence of code artifacts that could be used to reproduce results; no explicit supplementary materials are mentioned, but a code repository is linked."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper includes an experimental section where the NoisyEO variants are explicitly compared against four established baseline methods: Louvain, OSLOM, Infomap, and ModOpt. It names these baselines, cites their original works, and discusses their underlying fitness criteria (e.g., modularity for Louvain, probabilistic/Infomap approaches, etc.). It reports comparative results (NMI) and significance tests, indicating that baselines are documented and used for evaluation."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The study uses fixed, manually configured EO parameters (popsize=30, initial value of pshift=1, G=45, NrShifts=150, etc.) and compares variants without any automated hyperparameter optimization tool. No tuning tool (e.g., SMAC, Optuna, irace) is mentioned or used."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper provides fixed parameter settings used in experiments (e.g., popsize=30, initial pshift=1, G=45, NrShifts=150) and describes a dynamic k, but it does not report a hyperparameter search space with min/max values or discrete options. Therefore tuning parameter ranges are not documented."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper explicitly documents tuning budgets: population size (popsize = 30), initial pshift (pshift = 1), G = 45, NrShifts = 150, and the interval for the number of communities; it also reports a fixed number of independent runs (30 per network) and uses a termination condition based on G*NrShifts (maximum generations). These details provide concrete budgets for tuning and evaluation."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly lists the parameter settings used in the experiments: popsize = 30, initial value of pshift = 1, G = 45, NrShifts = 150, and it also states that the interval for the number of communities is estimated per network so that the correct number is included and assigned to approximately 25% of the population. These constitute the final tuned hyperparameter values reported for the study."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning is described in the paper. The authors use fixed algorithm parameters for NoisyEO (popsize, initial pshift, G, NrShifts) and do not report any random seed or tuning procedure for hyperparameters. They perform multiple runs but seeds for those runs are not disclosed."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports multiple independent runs (e.g., 30 runs for each real network and 30 networks per GN/LFR set) but does not specify any random seeds or seed ranges for the final evaluation runs; seed values are not disclosed in the text."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The Numerical Experiments section states that Wilcoxon sign-rank tests are performed based on 30 independent runs for each real network and on 30 networks for each GN/LFR synthetic set, i.e., the paper specifies a repetition count of 30."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper fixes algorithmic parameters explicitly (popsize = 30, initial pshift = 1, G = 45, NrShifts = 150) and notes that the interval for the number of communities is estimated per network to include about 25% of the population. There is no mention of automated hyperparameter tuning tools (e.g., grid/random search, SMAC, IRACE, Bayesian optimization) or using default values; parameters were chosen by the authors."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the metrics it uses: modularity Q (Eq. 1), the community fitness f(C) (Eq. 2) and the overall fitness L (Eq. 3) for optimization; node payoffs ui(s) are defined in terms of f(C) (Eq. 4), and the game equilibria (Nash and Berge-Zhukovskii) are described with these payoffs. It also uses Normalized Mutual Information (NMI) as an evaluation metric for comparing partitions, described conceptually (with 1 indicating identical partitions) and cited to a standard reference [7]. Therefore, both custom metrics and the well-known NMI are properly defined or clearly referenced."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics: box plots of NMI values over 30 independent runs per network and per synthetic benchmark, it discusses mean NMI values (mean NMI curves/points in figures) across runs and networks, and uses Wilcoxon signed-rank tests with reported p-values to compare results. This indicates presence of aggregated summaries rather than only raw data."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results using NMI and statistical tests, with details on algorithm parameters (population size, shift probability, generations, shifts, etc.), and shows results over iterations/time indirectly via NMI plots. However, it does not provide runtime measurements in time units (seconds/minutes), nor mean/median execution times or explicit computational-cost comparisons between methods."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper uses statistical testing: it applies the Wilcoxon signed-rank test to compare results across methods (30 independent runs per network), reports p-values and significance (p<0.05), and marks significant differences in figures."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states a significance level for statistical testing: Wilcoxon signed-rank test with level \u03b1 = 0.05 (null hypothesis rejected if p < 0.05)."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs many pairwise Wilcoxon tests (comparing five EO variants across multiple synthetic and real networks) using a fixed significance level \u03b1 = 0.05. There is no mention of applying any multiple testing correction (e.g., Bonferroni, Holm, FDR), so the study does not appear to adjust for multiple comparisons."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "Repository URLs found but not accessible: [{'url': 'https://sites.google.com/site/andrealancichinetti/software', 'error': 'Not accessible'}]"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

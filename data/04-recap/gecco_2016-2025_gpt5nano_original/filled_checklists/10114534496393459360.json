@@ -1,0 +1,170 @@
+{
+  "On the design and anytime performance of indicator-based branch and bound for multi-objective combinatorial optimization": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: 1) University of Lille, Lille, Hauts-de-France, France (CNRS; Centrale Lille; Inria; UMR 9188 - CRIStAL). 2) Univ. Lille, CNRS, Centrale Lille, Inria, UMR 9189 - CRIStAL, F-59000 Lille, France. 3) University of Coimbra, CISUC, DEI, Coimbra, Portugal."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper was not found in the GECCO 2021 Best Paper Nominations list provided. I scanned the list of nominated papers across tracks (e.g., Genetic Algorithm Niching by (Quasi-)Infinite Memory; Biodiversity in Evolved Voxel-based Soft Robots; Signal Propagation in a Gradient-Based and Evolutionary Learning System; Evolutionary Minimization of Traffic Congestion; Towards Effective GP Multi-Class Classification Based on Dynamic Targets; etc.) and could not locate the title 'On the design and anytime performance of indicator-based branch and bound for multi-objective combinatorial optimization'."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in the GECCO 2021 Best Paper Awards page. The Best Paper Awards listed papers are: Self-Adjusting Population Sizes for Non-Elitist Evolutionary Algorithms: Why Success Rates Matter (CS Track); Biodiversity in Evolved Voxel-based Soft Robots (ECOM Track); Genetic Algorithm Niching by (Quasi-)Infinite Memory (EML + GECH + NE Tracks); Policy Gradient Assisted MAP-Elites (EML Track); Greedy Approximated Hypervolume Subset Selection for Many-objective Optimization (EMO Track); A Novel Surrogate-assisted Evolutionary Algorithm Applied to Partition-based Ensemble Learning (GA Track); A Generalizability Measure for Program Synthesis with Genetic Programming (GP Track); Evolutionary Minimization of Traffic Congestion (RWA Track). The target paper does not appear in this list."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes an explicit algorithm block titled 'Algorithm 1: Eager branch-and-bound' with numbered steps (1-12), inputs/outputs, and control-flow constructs, i.e., standard pseudocode format used to describe the eager branch-and-bound procedure."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly discusses multi-objective combinatorial optimization (MOCO) and provides a natural language description of the problem class, including formal definitions (maximize a vector of objectives f(x), feasible space X, Pareto efficiency) and a concrete MOCO instance (multi-objective knapsack) with mathematical formulations. Therefore, it contains a natural language description of the combinatorial optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit mathematical formulations of the MOCO problem. It defines a multi-objective optimization problem in standard form: argmax over x in X of f(x) = (f1(x),\u2026, fm(x)) and formal dominance relations (y \u2265 y', y > y', incomparable), the concept of the efficient set, and scalar indicators (hypervolume H and binary hypervolume H(A,B,r), the multiplicative \u03b5-indicator E(A,B)). It also provides concrete problem definitions and bounds for a MOCO instance: the multi-objective binary knapsack problem argmax over x in {0,1}^n of \u2211i xi vi^j with j=1..m subject to \u2211i xi ci \u2264 C, as well as formulas for lower/upper bounds (e.g., \u2113_j, u_j) used within the algorithm. These collectively constitute the mathematical formulation of the combinatorial optimization problem studied."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents hardware details used in experiments (two Intel Xeon Silver 4210R processors, 8 GB memory limit) and the software toolchain (C++20, GCC 10.2.0). The operating system is not specified in the text."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper conducts an empirical study of an indicator-based branch-and-bound (I-BB) algorithm using randomly generated multi-objective knapsack instances. There is no mention of a separate training or tuning dataset; experiments use fixed sets of synthetic instances per configuration and report runtime and anytime performance, without a train/test split or a distinct tuning dataset."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper conducts an empirical study of the I-BB algorithm on synthetic multi-objective knapsack instances. There is no training/validation/testing split or separate testing dataset described; they generate and use multiple instances (e.g., 10 per configuration) for evaluation, but the study does not employ a distinct test set separate from the training data (there is no learning component requiring a train/test split)."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to code, data, or supplementary materials are provided in the paper. The article describes experiments and implementation details (e.g., C++20, instance generation, parameter settings) but does not include repository links or downloadable artifacts. While the experimental setup could in principle be reproduced from the description, no artifacts are shared."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents baseline comparison methods: naive depth-first search (DFS) and breadth-first search (BFS) strategies, which are explicitly named and described in the MOCO branch-and-bound framework and used as baselines in the empirical study to compare runtime and anytime performance against the indicator-based BeFS/BeDFS variants."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "Manual exploration and comparison of algorithm configurations (branching order, selection strategies, indicator types, etc.) were performed. The paper does not mention using any automated hyperparameter tuning tool (e.g., irace, SMAC, Optuna) for automatic parameter optimization."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents the hyperparameter search space used in experiments, including: branching type (dichotomic); branching order options (Random or Rank Sum); selection strategies (DFS, BFS, HV BeFS/BeDFS, \u03b5-ind BeFS/BeDFS); problem sizes n in {10,15,20,25,30,35,40,45,50,100,200}; number of objectives m in {2,3,5,7}; 10 instances per combination; timeout of 300 seconds; 8 GB memory limit. These details constitute explicit ranges and configurations used for tuning/hyperparameter exploration."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform hyperparameter tuning or report a tuning budget. It fixes experimental settings (e.g., DFS/BFS/BeFS selection strategies, random or rank-sum branching orders, hypervolume vs. \u03b5-indicator, etc.) and reports a 300-second time budget per run with an 8 GB memory limit, which are experimental execution budgets rather than a hyperparameter tuning budget (number of configurations tried)."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports a final tuned hyperparameter value: the threshold for rebuilding the priority queue is set to 10 consecutive calls to the selection methodology without an update. This 10 value was chosen empirically during preliminary testing. Other algorithmic choices (indicator type, BeFS/BeDFS, branching order) are described but not presented as fixed final numeric tunings."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning is performed in the study, and the paper does not report any random seed used for tuning. While randomness appears in instance generation and some ordering decisions, there is no tuning process with a reported seed (e.g., for hyperparameter optimization)."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments and randomness (e.g., random branching orders and randomly generated instances) and provides details on hardware, timeouts, and instance counts, but it does not report any random seeds used for the final performance runs or for reproducibility."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper reports the number of experimental repetitions: for each combination of parameters (n and m), 10 independently generated instances were used in the empirical study; experiments were run in parallel (one per thread) with a 300-second timeout."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper presents design choices and parameter settings that were determined manually through preliminary experiments rather than via automated tuning tools. Examples include the use of specific branching orders (Default Random vs Rank Sum), selection strategies (DFS, BFS, BeFS, BeDFS with Hypervolume or \u03b5-indicator), and a threshold of 10 consecutive calls to refresh the priority queue cache for the quality indicators (chosen empirically). There is no mention of automated hyperparameter tuning tools (e.g., irace, SMAC, grid search, Bayesian optimization) being used."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines and uses explicit evaluation metrics with formulas: the unary hypervolume H(A,r) for archive quality (Eq. 2), the binary hypervolume H(A,B,r) (Eq. 3), and the multiplicative \u03f5-indicator E(A,B) (Eq. 4). It also discusses performance measures for anytime behavior, including the performance profile P\u03a9(t,q) (Eq. 5) and the bi-dimensional integral \u222b0^\u221e\u222b0^t P\u03a9(t,q) dt dq (Eq. 6). These definitions cover the metrics used to evaluate runtime, archive quality, and anytime performance (and references to hypervolume contributions). Thus metrics are defined in the methodology and results sections."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper reports aggregated statistics: it presents average runtimes across multiple instances per setting (e.g., using averages for runtime), and uses aggregated performance measures such as performance profiles P\u03a9(t,q) and the bi-dimensional integral over runs to summarize anytime performance. It also reports aggregated counts (ratios) of instances where a strategy performed best. While explicit standard deviations or confidence intervals are not shown in the provided text, the use of means and aggregated performance metrics indicates aggregated statistics are reported."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics (CPU time) with units (seconds). It provides runtime averages (Figure 3) and anytime performance traces (Figure 4) across multiple runs, mentions a 300-second timeout, and defines performance profiles and an integral (Eq. 5\u20136) to aggregate timing across runs."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper reports empirical comparisons of runtime and anytime performance across methods using averages, traces, and ratio tables, but does not include any statistical hypothesis tests (no p-values, t-tests, Wilcoxon/Mann-Whitney, ANOVA, etc.)."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No statistical hypothesis tests or alpha-level signaling are reported in the paper. The study focuses on algorithmic performance metrics (runtime, anytime performance, hypervolume/\u03b5-indicator) and performance profiles rather than statistical inference."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper does not report statistical hypothesis tests or p-values that would require multiple-testing corrections. It presents empirical results (runtime and hypervolume metrics) across many configurations (different objective counts, instance sizes, and selection strategies) but does not apply corrections such as Bonferroni, Holm, or FDR for multiple comparisons."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

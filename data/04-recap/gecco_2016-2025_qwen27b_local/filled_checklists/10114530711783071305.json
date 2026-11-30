@@ -1,0 +1,170 @@
+{
+  "Building a better heuristic for the traveling salesman problem: combining edge assembly crossover and partition crossover": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Federal Technological University of Paran\u00e1, Colorado State University, University of S\u00e3o Paulo"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Building a better heuristic for the traveling salesman problem: combining edge assembly crossover and partition crossover' was not found in the list of Best Paper Award Winners or Nominations for GECCO 2017."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Building a better heuristic for the traveling salesman problem: combining edge assembly crossover and partition crossover' was not found in the list of Best Paper Award Winners or Nominations for GECCO 2017."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit pseudocode for multiple algorithms. Specifically, Algorithm 1 (Recombination by Partition Crossover), Algorithm 2 (Recombination by EAX), Algorithm 3 (Standard EAX), Algorithm 4 (EAX+CLK), Algorithm 5 (EAX+CLK+GPX), and Algorithm 6 (EAX+CLK+GPXall) are all presented in formatted algorithm environments with step-by-step instructions."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the Traveling Salesman Problem (TSP), which is a combinatorial optimization problem. In the Introduction (Section 1), the authors provide a natural language description of the problem: 'The objective in the TSP is to find the Hamiltonian cycle with minimal evaluation,' accompanied by the formal definition of the graph and the objective function. They also explain the context of symmetric vs. asymmetric TSP and the difficulty (NP-Hard) of finding exact solutions for large instances, thereby describing the problem in natural language."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper treats the Traveling Salesman Problem (TSP), a combinatorial optimization problem. On Page 2 (Section 1), the paper provides a formal mathematical formulation of the TSP. It defines the instance as a complete weighted graph G(V, E), specifies the objective function to minimize the Hamiltonian cycle evaluation using the formula f(x) = w_{xn,x1} + \\sum_{i=1}^{n-1} w_{xi,xi+1} (labeled as equation (1)), and defines the decision variable x as a permutation vector. This constitutes a mathematical formulation of the problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents the hardware and operating system used for experiments in Section 5 (Results). Specifically, it states: 'the algorithms were run using eight identical HP workstation xw6600, each equipped with quad-core 3.0 GHz Intel Xeon E5450 processors and 16GB main memory. All experiments were run using Fedora Linux, version 24 and compiled with gcc-6.2.1.'"
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper evaluates heuristic algorithms for the Traveling Salesman Problem (TSP) using specific benchmark instances from TSPLIB and National instances (e.g., rl5934, ja9847). In combinatorial optimization, these specific instances serve as the test cases. There is no mention of a separate training or tuning dataset distinct from these test instances. The algorithms are configured with fixed parameters (e.g., population size, brood size) as described in Section 4, and the experiments directly measure the performance (fitness, time, optimal solution count) of these configured algorithms on the benchmark instances. Therefore, no separate training dataset is documented."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not document a separate testing (or validation) dataset distinct from a training (or tuning) dataset. The experimental setup involves evaluating the proposed heuristic algorithms (EAX, EAX+CLK, etc.) on a fixed set of benchmark instances from TSPLIB and National instances. There is no mention of using a subset of data for parameter tuning or training that is held out separately for testing; rather, the algorithms are tested directly on the standard benchmark suites to compare solution quality and runtime."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper proposes new heuristic algorithms (EAX+CLK, EAX+CLK+GPX) for the Traveling Salesman Problem and provides detailed pseudo-code (Algorithms 1-6) and parameter settings, making the results reproducible. However, the text does not contain any links to code repositories (e.g., GitHub), supplementary materials, or source code files. The references include links to data sets (TSPLIB), but not to the authors' implementation."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly compares the proposed algorithms (EAX+CLK, EAX+CLK+GPX, and EAX+CLK+GPXall) against the 'Standard EAX' implementation (the baseline genetic algorithm using Edge Assembly Crossover). Section 5 states, 'We compare results to the standard Nagata and Kobayashi implementation of the EAX genetic algorithm.' Table 1 provides the specific results for this baseline ('Standard EAX'), which are then compared to the results of the modified algorithms in Tables 2, 3, and 4."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not use an automated hyperparameter tuning tool. While the introduction mentions that other researchers (Mu et al. [6]) used automated algorithm configuration, this paper explicitly states in Section 4: 'The following parameter settings are used in all of the experiments and algorithms.' It then lists fixed values for parameters such as number of children (Nch = 50), stopping condition, population sizes, and generation limits (k=5, j=5). There is no mention of using tools like irace, SMAC, or Optuna, nor of performing a search over these parameter values; they are set manually based on the standard EAX implementation and preliminary experiments."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents specific parameter values used in the experiments in Section 4. It explicitly states: 'The number of children generated by EAX is denoted by Nch where Nch = 50. The stopping condition associated with stagnation is 100 generations without an improvement. Three population sizes are used: popSize = 200, popSize = 400 and popSize = 800.' Additionally, it specifies Nclk = 200, M = 20, k = 5, and j = 5 for the specific algorithm variations. While it does not list broad search ranges (e.g., 'popSize was chosen from 100 to 1000'), it provides the specific discrete values tested, which constitutes documentation of the parameter settings/ranges used in the study."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper documents that specific parameter settings were used for all experiments (e.g., Nch = 50, stopping condition = 100 generations, population sizes 200/400/800, and specific thresholds for GPX application such as k=5 or j=5). While the number of experimental runs (10 or 30 trials per dataset) is documented, the paper does not specify a search budget for determining these hyperparameters (e.g., it does not state how many configurations were tested to select these specific values or if a fixed time/compute budget was used for this tuning process)."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the specific parameter settings used in the experiments in Section 4 ('PROPOSED ALGORITHMS'). It states: 'The following parameter settings are used in all of the experiments and algorithms. The number of children generated by EAX is denoted by Nch where Nch = 50. The stopping condition associated with stagnation is 100 generations without an improvement. Three population sizes are used: popSize = 200, popSize = 400 and popSize = 800.' Additionally, specific parameters for the modified algorithms are defined: Nclk = 200, M = 20, k = 5, and j = 5. Although the paper mentions preliminary experiments led to these choices rather than listing a large grid search table, the final tuned/configured values for the hyperparameters are clearly provided."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes hyperparameter settings (e.g., Nch=50, popSize, stopping conditions) and mentions using 'same seed' for specific visualizations (Figure 4 and 5 discussion), indicating that random seeds were used in the experiments. However, the specific numerical value of the random seed used for tuning or the main experiments is not reported in the text."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments with multiple runs (e.g., 'thirty experiments' and 'ten experiments') and presents mean/std. dev. statistics in Tables 1-4. The text in Section 5 mentions 'same seed' regarding the figures, implying different seeds were used for the trials, but the specific random seed values or ranges used for the final reported runs are not listed in the paper."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly specifies the number of experimental runs (repetitions) in Section 5 (Results). It states: 'we have ran thirty experiments for those datsets considered easy to solve... and ten experiments for more complex datasets'. Additionally, the results tables (Tables 1-4) include a column 'Number Opt. Sol.' which lists counts like '12/30' or '1/10', confirming the specific number of trials performed for each dataset configuration."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states specific values for all key parameters in Section 4, such as Nch = 50, population sizes (popSize) of 200, 400, and 800, Nclk = 200, M = 20, and the stagnation threshold. The text indicates these were determined through preliminary experiments and incremental testing of algorithm changes (e.g., 'Preliminary experiments indicated...', 'we have made these changes... incrementally'), rather than using an automated tuning tool like irace or grid search. While the paper mentions automated configuration in a citation (Mu et al.), the authors themselves report manually fixed values for their experiments."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the objective function (fitness) for the Traveling Salesman Problem in Equation (1) on Page 2, which calculates the total length of the Hamiltonian cycle. The results section (Section 5) reports metrics such as 'Fitness' (Mean/Std. Dev), 'Generations', 'Running Time', and the number of times the 'Opt. Sol.' (Optimal Solution) was found. 'Fitness' is defined by the equation provided, and 'Optimal Solution' is a standard, well-understood term in this context referring to the known best solution for the test instances from TSPLIB. Therefore, the metrics are defined or clearly referenced."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in Tables 1 through 4. For each dataset and algorithm configuration, the tables explicitly list the Mean and Standard Deviation for fitness, generations, and running time across multiple experimental runs (e.g., 30 runs for easier instances and 10 runs for harder ones)."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics in Tables 1, 2, 3, and 4 under the column 'Running Time (sec.)'. These tables provide both the mean and standard deviation of the running time in seconds for various datasets and algorithm configurations."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper conducts multiple experiments comparing four algorithms (Standard EAX, EAX+CLK, EAX+CLK+GPX, EAX+CLK+GPXall) across various TSP instances. The results are presented in Tables 1-4 using descriptive statistics (Mean and Standard Deviation). However, there is no mention of any inferential statistical tests (such as t-tests, Wilcoxon signed-rank, or ANOVA) or p-values to determine the statistical significance of the performance differences between the compared methods."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper reports empirical results for heuristic algorithms (EAX, GPX2) on TSP instances using descriptive statistics (Mean, Std. Dev) and counts of optimal solutions found. However, it does not perform formal statistical hypothesis tests (such as t-tests, ANOVA, or Wilcoxon tests) to compare the significance of differences between the algorithms. Consequently, no significance level (alpha) is reported."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper presents an algorithmic improvement for the Traveling Salesman Problem (a combinatorial optimization task) and evaluates performance using descriptive statistics (mean and standard deviation) and visual plots of fitness over generations. There are no statistical hypothesis tests (e.g., t-tests, Wilcoxon rank-sum) performed to compare groups, and consequently, no multiple testing corrections (such as Bonferroni or Holm) are applied or mentioned. The comparisons are observational and descriptive in nature, typical of evolutionary computation papers."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

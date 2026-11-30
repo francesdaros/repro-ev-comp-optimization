@@ -1,0 +1,170 @@
+{
+  "Specific single- and multi-objective evolutionary algorithms for the chance-constrained knapsack problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "University of Adelaide, School of Computer Science"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Specific single- and multi-objective evolutionary algorithms for the chance-constrained knapsack problem' was not found in the provided list of Best Paper Nominations for GECCO 2020."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Specific single- and multi-objective evolutionary algorithms for the chance-constrained knapsack problem' was not found in the list of Best Paper Awards for GECCO 2020. The awarded papers in the Combinatorial Optimization track (ECOM) and other tracks do not match this title."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly contains pseudocode in formatted algorithm blocks. Specifically, 'Algorithm 1' describes the heavy-tail mutation operator, 'Algorithm 2' details the (1+1) EA, 'Algorithm 3' outlines the (\u03bc+1) EA, and 'Algorithm 4' presents the GSEMO algorithm."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the chance-constrained knapsack problem, which is a combinatorial optimization problem. It contains clear natural language descriptions of the problem in the Abstract ('The objective is to maximize the total profit of the selected items under the condition that the weight of the selected items only exceeds the given weight bound with a small probability of \u03b1') and in Section 1 Introduction ('The goal of the chance-constrained knapsack problem is to select a subset of items with the maximum profit when satisfying the chance constraint. The chance constraint is satisfied if the probability that the weight of the selected subset violates the knapsack capacity if at most \u03b1')."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides a mathematical formulation of the chance-constrained knapsack problem in Section 2.1 (Problem formulation). It defines the objective function to maximize profit P(x) = \u000b\u000b\u000b\u000b\u000b_{i \u000b\u000b\u000b N} p_i x_i and the chance constraint Pr(\u000b\u000b\u000b\u000b\u000b_{i \u000b\u000b\u000b N} w_i x_i \u000b\u000b\u000b C) \u000b\u000b\u000b \u000b\u000b\u000b, along with the binary decision variable constraints x \u000b\u000b\u000b {0, 1}^n."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper presents extensive experimental results involving single-objective and multi-objective evolutionary algorithms (Sections 4 and 5), specifying parameters such as the number of fitness evaluations (5 * 10^6) and population sizes. However, the 'Experimental Setup' section (4.2) and the rest of the paper do not specify the hardware (CPU, GPU, RAM) or the operating system used to run these experiments."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "The paper evaluates the performance of specific evolutionary algorithms (EAs) on benchmark instances of the chance-constrained knapsack problem (CCKP). Evolutionary algorithms in this context are optimization heuristics that do not involve a 'training' phase to learn parameters from a dataset. The algorithms run directly on the problem instances to find optimal solutions, and the results are reported based on the quality of the solutions found within a fixed number of fitness evaluations. There is no separate training dataset or tuning dataset used to configure the algorithms; the algorithm parameters (such as mutation rates or population sizes) are fixed or defined by the operators' theoretical properties, not learned from a training set."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper applies evolutionary algorithms to a combinatorial optimization problem (Chance-Constrained Knapsack Problem). In this context, the 'instances' (specific knapsack problems defined by items, weights, profits, and capacity) serve as the test cases for evaluating the performance of different algorithm operators (mutation, crossover). There is no distinction between a 'training' set used to tune the algorithms and a separate 'testing' set for evaluation. The experiments report the performance of the algorithms on specific benchmark instances (e.g., 'eil101 with 500 items') without holding out a separate dataset for validation or tuning parameters distinct from the final test results."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper does not provide any links to code repositories (GitHub, GitLab, etc.) or supplementary materials. It presents specific algorithms (heavy-tail mutation, problem-specific crossover) and experimental results on standard benchmarks (eil101), which constitutes reproducible components, but no artifacts are explicitly shared via links in the text."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares against several baseline methods. In the single-objective section (Section 4), it compares the proposed heavy-tail mutation and problem-specific crossover against the 'Standard (1+1) EA' using standard bit mutation, which is identified as a baseline in previous research [37]. In the multi-objective section (Section 5), it uses 'GSEMO' and 'NSGA-II' as baseline algorithms and compares the new multi-objective model against the 'old model' from previous work [37]. The results in Tables 1-8 clearly show comparisons between these standard/baseline configurations and the new proposed methods."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not mention any automated hyperparameter tuning tools (such as irace, SMAC, or Optuna). The hyperparameters are set manually or based on established recommendations from the literature (e.g., the exponent beta is set to 1.5, citing Doerr et al. [14] as the recommended value; population sizes and stopping criteria are fixed in the experimental setup). Therefore, no automated tuning was performed."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper performs experiments using specific parameter settings (e.g., population size \u03bc=10, power-law exponent \u03b2=1.5, stopping criteria) and compares different algorithm variants (standard vs. heavy-tail mutation, uniform vs. PS crossover). However, it does not document a search space or range of values explored for these hyperparameters (e.g., it does not state that \u03bc was tested in [5, 20] or \u03b2 in [1.5, 3.0]). The values are presented as fixed experimental configurations rather than the result of a documented tuning process with defined ranges."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper employs evolutionary algorithms where specific hyperparameters (such as the power-law exponent \u03b2=1.5 for heavy-tail mutation, population sizes \u03bc=10 and 20, and stopping criteria based on fitness evaluations) are set for the experiments. While the stopping criteria (5*10^6 or 5*10^5 fitness evaluations) define the runtime of each run, the paper does not document a search budget or tuning process (e.g., number of configurations tested or time spent on hyperparameter optimization) for selecting these specific values."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper performs experiments with specific hyperparameters but does not present a hyperparameter tuning process or report 'final tuned' values as a result of an optimization/search. Instead, the authors fix specific values in the experimental setup section (Section 4.2): the heavy-tail mutation exponent beta (\u03b2) is set to 1.5 (cited from prior work as a recommended value), population size for (\u03bc+1) EA is set to 10, and population size for NSGA-II is set to 20. Since these values are fixed based on literature recommendations or design choices rather than being the result of a tuning experiment where multiple values were tested to find the 'best' or 'final' configuration, the final tuned parameters are not reported in the sense of a tuning output."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results from 30 independent runs (Section 4.2) for various evolutionary algorithms, which implies that random initialization and stochastic operators were used. However, the text does not specify a random seed or any method for controlling the randomness (such as a specific seed value) to ensure reproducibility. It only reports mean and standard deviation over these runs."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results based on '30 independent runs' (Section 4.2) but does not specify the random seeds used for these runs. No seed lists, ranges, or specific values are provided in the methodology, results, or supplementary sections."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.2 (Experimental Setup) that it reports 'the mean profit and the standard deviation of 30 independent runs for all algorithms.' This indicates that the number of experimental repetitions (30) is specified."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states that the parameters were set manually based on prior literature or standard definitions. Specifically, the exponent \u03b2 for the heavy-tail mutation operator was set to 1.5 because it is the 'recommended value of \u03b2 from Doerr et al. [14]'. The population size for the (\u03bc+1) EA was set to 10, and for NSGA-II to 20, without mention of a tuning process. The standard mutation probability was set to 1/n. There is no mention of automated tuning tools (like irace, SMAC, or grid search) being used to determine these hyperparameters."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the evaluation metrics used in its experiments. Specifically, in Section 4.1 (Equation 8), it explicitly defines the fitness function $f(X)$ for the single-objective approach as a tuple $(u(x), v(x), P(x))$ and provides the mathematical definitions for each component: $u(x)$ (capacity violation), $v(x)$ (probability constraint violation), and $P(x)$ (total profit). In Section 5.1 (Equations 9 and 10), it defines the objective functions $g_1(X)$ and $g_2(X)$ for the new multi-objective model. Additionally, Section 4.2 describes the statistical measures used for reporting results (mean profit and standard deviation) and the statistical test used for comparison (Kruskal-Wallis)."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.2 (Experimental Setup) that it reports the 'mean profit and the standard deviation of 30 independent runs'. Additionally, Tables 1 through 8 present results with columns labeled 'Mean' and 'Std', confirming that aggregated statistics are provided for the experimental results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports extensive experimental results including mean profit, standard deviation, and statistical significance tests (Kruskal-Wallis) for various evolutionary algorithms solving the chance-constrained knapsack problem. However, it does not report any execution time, runtime, or computational cost statistics (e.g., in seconds, minutes, or CPU time). The comparisons are based solely on solution quality (profit)."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.2 (Experimental Setup) that a 'Kruskal-Wallis test [8] with 95% confidence interval integrated with the posterior Bonferroni test is used to compare multiple solutions.' Furthermore, the results tables (e.g., Table 1) include a 'stat' column which indicates statistical significance between algorithm variants (e.g., '2(-)' meaning significantly worse than algorithm 2)."
+      },
+      "significance_level_reported": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 4.2 that a 'Kruskal-Wallis test with 95% confidence interval' is used for statistical comparisons. While a 95% confidence interval implies a significance level (alpha) of 0.05, the specific alpha value (e.g., \u03b1 = 0.05) is not explicitly written in the text. Therefore, the significance level is implied but not directly reported as a value."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.2 (Experimental Setup) that a 'Kruskal-Wallis test [8] with 95% confidence interval integrated with the posterior Bonferroni test is used to compare multiple solutions.' The results in Tables 1 through 8 show pairwise comparisons between multiple algorithms, and the 'stat' columns indicate significant differences based on these corrected tests. Therefore, a multiple testing correction (Bonferroni) is applied."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://arxiv.org/abs/2002.06766']"
+      },
+      "availability_persistent": {
+        "value": "Y",
+        "disambiguation": "The provided URL is an arXiv abstract page (https://arxiv.org/abs/2002.06766). arXiv assigns persistent Digital Object Identifiers (DOIs) to its papers and archives them, making them a recognized persistent and archival repository for academic preprints. Therefore, the artifact is considered persistent."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The paper proposes specific evolutionary algorithms (heavy-tail mutation, problem-specific crossover, and a new multi-objective model). However, no repository URL containing code is provided in the paper text. The only URL found, `https://arxiv.org/abs/2002.06766`, is a reference to a different, related paper cited in the references ([1]), and the provided file content for this URL is binary data (likely a compressed PDF), not executable algorithm code. Therefore, the code for the specific algorithms in this paper is not publicly available via the provided links."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "The provided repository URL (https://arxiv.org/abs/2002.06766) points to a PDF document, not a code repository. The file content is a compressed PDF stream, containing no executable code. Furthermore, the paper is a theoretical/combinatorial optimization study on the Chance-Constrained Knapsack Problem (CCKP) using synthetic benchmark instances (e.g., 'eil101' with specific parameters for weights, profits, and uncertainty). No external real-world dataset requiring cleaning, transformation, or preparation is used. Therefore, no data preprocessing or postprocessing code is applicable or provided."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper contains multiple tables (Tables 1-8) presenting statistical results (mean, standard deviation, significance tests) from experimental runs of evolutionary algorithms. However, the only repository URL provided (https://arxiv.org/abs/2002.06766) points to a different paper (Reference [1] in the bibliography, 'Evolutionary Bi-objective Optimization for the Dynamic Chance-Constrained Knapsack Problem...'). The content of this file is the PDF of that other paper, not the code for the current paper. No code repository for the current paper's experiments is available."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper provides only aggregated results (mean and standard deviation over 30 runs) in Tables 1-8. No repository with raw data files was found; the provided URL points to an unrelated arXiv paper (1926.06766 is not the code for this 2020 paper, and the file content appears to be a compressed PDF of a different document). Thus, raw per-run objective values are not available."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper provides tables containing the mean and standard deviation of the objective function values (profit) for various instances and algorithms. However, it does not provide the raw solution vectors (bit-strings) or decision variable values that correspond to these results. The repository link points to a different paper (Assimi et al., ECAI 2020) and the content is not accessible/relevant to the solutions of this specific paper's experiments."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated timing or performance data (mean and standard deviation of profit over 30 independent runs) in Tables 1-8. It explicitly states that results are the mean profit and standard deviation of 30 runs. However, the provided repository link points to an unrelated paper (arXiv:2002.06766 is 'Evolutionary Bi-objective Optimization for the Dynamic Chance-Constrained Knapsack Problem' by Assimi et al., not the current paper by Xie et al. 2020, and the content is binary/corrupted or simply the wrong file). Since no raw per-run timing files are available in the provided artifacts and the paper only presents statistical aggregates, the value is N."
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "The URL provided (https://arxiv.org/abs/2002.06766) points to a pre-print of a related paper, not a code repository. The file content is a compressed PDF binary, not source code. The main paper does not explicitly provide a link to a code repository in the text provided."
+      },
+      "functional_consistency": {
+        "value": "N",
+        "disambiguation": "The repository URL provided (https://arxiv.org/abs/2002.06766) points to a different paper: 'Evolutionary Bi-objective Optimization for the Dynamic Chance-Constrained Knapsack Problem Based on Tail Bound Objectives' by Assimi et al. (2020), which is cited as Reference [1] in the current paper. The current paper is 'Specific Single- and Multi-Objective Evolutionary Algorithms for the Chance-Constrained Knapsack Problem' by Xie et al. (2020). The artifact provided is a PDF of the wrong paper and does not contain the code, algorithms, or experimental data for the paper under analysis."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The provided repository URL (https://arxiv.org/abs/2002.06766) points to a different paper (likely a companion or related work 'Evolutionary Bi-objective Optimization for the Dynamic Chance-Constrained Knapsack Problem' by Assimi et al., cited as [1] in the main text) rather than the current paper 'Specific single- and multi-objective evolutionary algorithms for the chance-constrained knapsack problem'. Furthermore, the file content provided is binary/compressed data (gzip format) and not readable code or configuration files. There is no accessible source code, data generation script, or configuration file for the specific algorithms (PS crossover, heavy-tail mutation, GSEMO/NSGA-II variants) described in the GECCO '20 paper."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "The repository contains only a single file (2002.06766) which is a gzip-compressed PDF (magic bytes 1f8b0800) corresponding to the arxiv paper 2002.06766 by the same authors (a related paper on the Dynamic Chance-Constrained Knapsack Problem). There are no executable code artifacts (no Python scripts, no source code, no requirements.txt, no README with run instructions) in the repository. The paper itself describes evolutionary algorithms (heavy-tail mutation, problem-specific crossover, (1+1) EA, (\u03bc+1) EA, GSEMO, NSGA-II) for the chance-constrained knapsack problem but provides no accompanying code to run. Since no executable code was provided by the authors, executability assessment is not applicable (NA)."
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "The repository URL provided (https://arxiv.org/abs/2002.06766) points to a different paper (a preprint for ECAI 2020 by the same authors on a related topic) rather than the code artifacts for the specific paper analyzed. The content retrieved is a compressed PDF or abstract page, not a code repository. Since no code artifacts were found in the provided URL, the assessment is NA."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper does not provide a repository containing the source code or data necessary to reproduce the results. The only URL provided in the paper (https://arxiv.org/abs/2002.06766) corresponds to a different paper by the same authors (\"Evolutionary Bi-objective Optimization for the Dynamic Chance-Constrained Knapsack Problem...\"), not the current one. Consequently, the specific implementations of the proposed operators (Heavy-tail mutation, PS crossover), the algorithms ((1+1) EA, (\u03bc+1) EA, GSEMO, NSGA-II), and the benchmark instance generation code are missing."
+      }
+    }
+  }
+}

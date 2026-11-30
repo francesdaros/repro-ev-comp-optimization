@@ -1,0 +1,170 @@
+{
+  "Diversifying greedy sampling and evolutionary diversity optimisation for constrained monotone submodular functions": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "The University of Adelaide, University of M\u00fcnster"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Diversifying greedy sampling and evolutionary diversity optimisation for constrained monotone submodular functions' was not found in the GECCO 2021 Best Paper Nominations list. While a paper with a similar title regarding 'Evolutionary Diversity Optimisation' ('Analysis of Evolutionary Diversity Optimisation for Permutation Problems') is listed in the GA track, the specific paper provided does not appear in the nominations."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Diversifying greedy sampling and evolutionary diversity optimisation for constrained monotone submodular functions' was not found in the GECCO 2021 Best Paper Awards list provided. The awards list includes papers in tracks such as ACO-SI + ENUM + THEORY, CS, ECOM, EML + GECH + NE, EMO, GA, GP, and RWA, but this specific title is not present in any of the listed categories."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains three explicitly formatted pseudocode blocks labeled as Algorithm 1 (Diversifying Greedy Sampling), Algorithm 2 (Generalized Diversifying Greedy Sampling), and Algorithm 3 (Diversifying EA / DIVEA)."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with combinatorial optimization problems, specifically constrained monotone submodular function maximization (e.g., maximum coverage, influence maximization). Section 2 'Problem Formulation' provides a formal definition, while Section 6.1 'The Influence Maximisation Problem' and Section 6.2 'The Maximum Coverage Problem' provide clear natural language descriptions of the specific combinatorial problems being solved, explaining the goal (e.g., 'maximise the spread of influence', 'find a collection of subsets... such that the number of covered elements is maximised') and the constraints in prose."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides explicit mathematical formulations for the combinatorial optimization problems it treats. In Section 2 ('Problem Formulation'), it defines the objective function to maximize as $f(X)$ subject to a cost constraint $c(X) \\le B$, written formally as $OPT = \\arg \\max_{X \\subseteq V} \\{ f(X) | c(X) \\le B \\}$. It also formally defines the submodularity condition and the submodularity ratio $\\alpha_f$ using mathematical inequalities. Additionally, in Section 5, it defines the diversity objective using an entropy formula $H(P) = -\\sum p(v_i) \\log_2 p(v_i)$. These constitute clear mathematical formulations of the problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper includes an 'Experimental Investigations' section (Section 6) where algorithms were run on specific datasets (frb30-15-01) with defined parameters. However, the text does not specify the hardware (CPU, GPU, RAM) or the operating system used to perform these experiments."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "The paper presents theoretical analyses of diversifying greedy sampling and evolutionary diversity optimization for submodular functions and reports experimental results on specific benchmark instances (frb30-15-01). However, the algorithms evaluated are heuristic optimization methods for combinatorial problems, not machine learning models that require a separate training dataset. The 'experiments' consist of running the algorithms on specific problem instances to measure solution diversity and quality; there is no distinction between a 'training' set and a 'testing' set in the supervised learning sense."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments conducted on a specific real-world graph instance ('frb30-15-01') for the influence maximization and maximum coverage problems. The experiments involve running the proposed algorithms (DGS, GDGS, DIVEA) on this single instance with various parameter settings (budget B, margin m, population size \u03bc) and comparing the entropy and quality metrics between the algorithms. There is no mention of splitting data into training and testing sets, nor is there a separate held-out validation dataset distinct from the test instance. This is an optimization/algorithmic study rather than a machine learning study with a supervised learning setup, where such splits are typical. The evaluation is based on the performance of the algorithms on the given problem instances."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper describes algorithms (DGS, GDGS, DIVEA) and provides detailed pseudocode (Algorithms 1-3) within the text, making the methods reproducible. However, there are no links to external code repositories (GitHub, Zenodo, etc.), supplementary material, or datasets provided in the paper or footnotes."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares its proposed methods against standard baseline algorithms. Specifically, it introduces 'Diversifying Greedy Sampling' (DGS) and 'Generalized Diversifying Greedy Sampling' (GDGS) as baselines, which are described in Sections 3 and 4 with theoretical guarantees. In the experimental section (Section 6), the results in Tables 1, 2, 3, and 4 explicitly compare the entropy and threshold values of these greedy sampling approaches against the proposed 'Diversifying EA' (DIVEA). The paper also references classical greedy algorithms from prior work (e.g., Nemhauser et al. [18]) to establish the approximation quality standards that the baselines meet."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not use any automated hyperparameter tuning tools (such as Optuna, SMAC, or irace). The experimental section explicitly states that specific parameters (margin m, population size \u03bc, budget B) were tested across a predefined set of combinations (e.g., m = 2, 5, 8 and \u03bc = 5, 10, 15, 20). The mutation rate in the evolutionary algorithm is fixed at 1/n. Since the parameters were manually selected for the experiments and no automated search or tuning tool was employed, the value is NA."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the specific values (discrete ranges) for the key parameters tested in the experimental section. Section 6.4 states that for uniform constraints, 'we consider all combinations of m = 2, 5, 8 and \u03bc = 5, 10, 15, 20 for B = 10, 15'. Section 6.5 states that for knapsack constraints, 'We consider budgets B = 100 and margins m = 10, 20, 30. The sizes of the populations is the same as for the uniform constraints' (implying \u03bc = 5, 10, 15, 20). These values are also clearly listed in the headers of Tables 1, 2, 3, and 4."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper performs experimental evaluations of an evolutionary algorithm (DIVEA). Section 6.4 states: 'For each instance, we run each algorithm 30 times for 10^m iterations'. While the number of runs (30) and the termination condition (iterations based on margin m) are specified, the paper does not explicitly document the computational budget (e.g., total function evaluations, time limits) or specify that a separate hyperparameter tuning process was conducted to select these specific parameters (m, mu, t_max). Since the focus is on the algorithm's performance rather than a tuning study, and the runtime is defined by the iteration count rather than a fixed budget constraint, the tuning budget is not explicitly documented in the context of hyperparameter optimization."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly lists the final tuned hyperparameter settings used in the experimental investigations in Section 6.4 and 6.5. Specifically, the text states: \"we consider all combinations of m = 2, 5, 8 and \u0015 = 5, 10, 15, 20 for B = 10, 15\" and later \"We consider budgets B = 100 and margins m = 10, 20, 30. The sizes of the populations is the same as for the uniform constraints.\" These specific numeric values for the margin (m), population size (\u0015), and budget (B) are the parameters tuned/selected for the experiments."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes an evolutionary diversity optimization approach (DIVEA) and diversifying greedy sampling (DGS/GDGS) which involve stochastic processes (random sampling of elements, mutation operators). The experimental section states that algorithms were run 30 times for 10m iterations. However, the paper does not specify a random seed used for these experiments or any hyperparameter tuning process. While it reports parameter values (B, m, mu) tested, it does not mention a specific seed for reproducibility of the random runs or tuning."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results (Tables 1-4) obtained by running algorithms (DGS, GDGS, DIVEA) multiple times (e.g., 'run each algorithm 30 times' and 'simulate... 100 times'). However, the text does not specify the random seeds used to initialize these random processes or for the independent simulations. Therefore, while experiments were run, the specific seeds are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "In Section 6.4 (Diverse Sets for Uniform Constraints), the text explicitly states: 'For each instance, we run each algorithm 30 times for 10^m iterations and record the final population.'"
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper manually selects specific values for the experimental parameters. In Section 6.4, the authors state they 'consider all combinations of m = 2, 5, 8 and \u03bc = 5, 10, 15, 20 for B = 10, 15'. For knapsack constraints (Section 6.5), they specify 'budgets B = 100 and margins m = 10, 20, 30'. The maximum number of iterations is fixed at '10^m iterations' (likely a typo for 10^5 or similar, but described as a fixed setting rather than tuned). There is no mention of automated tuning tools (like irace, SMAC, or Bayesian optimization) to determine these hyperparameters; they are chosen to analyze the trade-offs between quality and diversity across a pre-defined range."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the entropy-based diversity measure in Section 5.1 with the formula H(P) = -\\sum p(v_i) log_2 p(v_i). It also provides the definition for the quality threshold and discusses the statistical test (Kruskal-Wallis) used in the experimental evaluation."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics in its experimental results. Tables 1, 2, 3, and 4 present the 'mean' and 'std' (standard deviation) of the entropy scores obtained over 30 independent runs for each experimental setting. The text in Section 6.4 also mentions using the Kruskal-Wallis test for statistical significance, further confirming the use of aggregated statistical analysis."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper conducts experimental investigations on the influence maximisation and maximum coverage problems (Section 6). It reports results in terms of threshold values and entropy diversity scores (Tables 1-4) and mentions running algorithms for a specific number of iterations (10m) and simulations (100 times). However, it does not report any runtime statistics, computational costs, or execution times in units of time (seconds, minutes, etc.)."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 6.4 that 'In order to test the statistical significance of the results we use the Kruskal-Wallis test with 95% confidence'. The results tables (Tables 1-4) include a 'stat' column indicating the outcome of these statistical tests (e.g., '3(-)' and '2(+)'), confirming that statistical tests were used to compare the performance of the different algorithms."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports the use of the Kruskal-Wallis test with a 95% confidence level (which corresponds to a significance level of 0.05) in Section 6.4 to determine the statistical significance of the experimental results."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple statistical tests to compare the performance of two algorithms (DGS/GDGS vs DIVEA) across various parameter settings (budget B, margin m, population size mu) and problem instances (Influence Maximization, Maximum Coverage). Specifically, in Section 6.4, the authors state they use the 'Kruskal-Wallis test' to measure statistical validity. The results in Tables 1-4 report significance indicators for these comparisons. However, the paper does not mention any correction for multiple comparisons (such as Bonferroni, Holm, or Benjamini-Hochberg) despite conducting numerous pairwise tests across different experimental conditions."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

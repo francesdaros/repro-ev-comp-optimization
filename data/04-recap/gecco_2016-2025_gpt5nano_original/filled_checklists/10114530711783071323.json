@@ -1,0 +1,170 @@
+{
+  "Automatic design of multi-objective local search algorithms: case study on a bi-objective permutation flowshop scheduling problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found (universities and research institutes): Universit\u00e9 de Lille, CNRS, Centrale Lille, UMR 9189 - CRIStAL, INRIA. All three authors (Aymeric Blot, Laetitia Jourdan, Marie-\u00c9l\u00e9onore Kessaci) list these affiliations on page 2; page 1 also notes University of Lille for the authors. No industry affiliations detected."
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Nominated in ECOM track: 'Automatic Design of Multi-Objective Local Search Algorithms' by Aymeric Blot, Laetitia Jourdan, Marie-\u00c9l\u00e9onore Kessaci-Marmion (GECCO 2017 Best Paper Nominations)."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "GECCO 2017 Best Paper Awards: The paper 'Automatic Design of Multi-Objective Local Search Algorithms' by Aymeric Blot et al. is listed in the Best Paper Award Nominations for the ECOM track, but it does not appear among the Best Paper Award Winners, so it did not win."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit algorithm blocks labeled Algorithm 1 (Multi-Objective Local Search Algorithm) and Algorithm 2 (Iterated Multi-Objective Local Search Algorithm) that present step-by-step pseudocode, including inputs/outputs and procedural steps (selection, exploration, update, archive management, perturbation, etc.)."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper contains a natural-language description of a combinatorial optimization problem: the bi-objective permutation flowshop scheduling problem (PFSP). Section 3.2 explicitly defines PFSP, describes scheduling N jobs on M machines, a permutation representation, the processing times pi,,m, and the two objectives (minimizing makespan and total flowtime). It also discusses PFSP neighbourhoods, placing the problem description in natural language form."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper includes formal mathematical formulations: (i) a multi-objective optimization framework with Pareto dominance definitions (Section 2.1); (ii) a bi-objective permutation flowshop scheduling problem (PFSP) definition with permutation representation of N jobs and M machines, and objectives to minimize makespan and total flowtime (Section 3.2); (iii) explicit performance indicators with mathematical formulas, including unary hypervolume and the Delta spread formula (Section 3.3); (iv) algorithmic pseudo-code (Algorithms 1 and 2) detailing the Multi-Objective Local Search structure. These collectively establish a formal mathematical formulation of the combinatorial optimization problem studied."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "Experiments hardware is specified (two Intel E5-2609v3 machines with 24 cores total and 32 GB RAM), but the operating system is not stated."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that MO-ParamILS is trained on a completely disjoint training set of PFSP instances (newly generated Taillard-like instances: 80 per number of jobs, across M = 5, 10, 20), separate from Taillard validation/test sets. It then reassesses on training/validation data and finally tests on Taillard instances, indicating a clearly separated training (tuning) dataset from testing data."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The study uses separate data partitions for evaluation. It trains on a disjoint set of automatically generated PFSP instances, then reassesses on a validation set, and finally evaluates final configurations on three Taillard validation/test sets, i.e., separate data from the training instances are used for testing/validation."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to supplementary materials, code repositories, or data are provided in the paper. The text describes the experimental setup and MO-ParamILS usage and provides parameter tables and instance descriptions, which could enable reproducibility, but no downloadable artifacts are supplied."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents baselines and compares against them: (i) an exhaustive analysis of all feasible MOLS configurations (providing a reference Pareto front), and (ii) a manual/design approach as a baseline. Results explicitly compare MO-ParamILS/AAC against these baselines, with Pareto-optimal configurations from the exhaustive search and performance relative to manual designs discussed in the results."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper uses MO-ParamILS, a multi-objective automatic algorithm configurator, to automatically design/tune the MOLS algorithm configurations (hyperparameters/strategies). It explicitly treats MO-ParamILS as the AAC procedure and compares its results to exhaustive analysis."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper explicitly documents the hyperparameter search space. Table 1 enumerates the tunable MOLS parameters and their discrete value options (e.g., initStrat \u2208 {rand, neh, ig}, selectStrat \u2208 {all, rand, newest, oldest}, selectSize \u2208 {1,3}, explorStrat \u2208 {all, imp, ndom}, explorRef \u2208 {pick, arch}, explorSize \u2208 {1,3}). It also specifies termination criteria for inner/outer processes (e.g., Trun = 0.1 \u00d7 N \u00d7 M seconds; inner stop after N\u00d7N iterations or N successive no-improvement steps) and reports the total number of configurations (189). This constitutes a clearly documented tuning/search space and ranges."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper explicitly documents tuning budgets. It reports an exhaustive analysis over 189 feasible MOLS configurations with 30 runs per configuration on all Taillard validation instances, and provides time/iteration budgets (termination criteria: Trun = 0.1 \u00d7 N \u00d7 M seconds; inner MOLS stops after N^2 iterations or N consecutive non-improvements). It also details an AAC evaluation using MO-ParamILS, with 30 MO-ParamILS runs on training sets, and per-run training time budgets (36 minutes for 20-job sets, 1 hour 30 minutes for 50-job sets, 3 hours for 100-job sets) plus reassessment on 80 training instances and total runtimes for training, reassessment, and testing. These elements together constitute a well-documented tuning budget."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports final tuned parameter values: it lists Pareto-optimal and MO-ParamILS final configurations in Tables 2\u20134, detailing Init, Selection, Exploration (and sub-parameters) used to obtain non-dominated performance on Taillard PFSP instances; thus final parameter values are provided."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes using MO-ParamILS with multiple runs and mentions that they used different random seeds and permutations of the training instances, but it does not report the actual seed values or provide a seed list in the text or supplementary materials."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes running MO-ParamILS with multiple runs and mentions that seeds were varied across runs, but it does not provide the specific random seed values or a seed list for the final evaluation runs."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states repetition counts: (i) Exhaustive approach uses 30 runs of every valid MOLS configuration on all Taillard validation instances (on 30 instances per size, leading to 900 runs per configuration for the validation phase); (ii) MO-ParamILS (AAC) training uses 30 runs on each training instance set, with reassessment on a joint subset before final validation. Thus, the number of repetitions is clearly specified."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper explicitly uses MO-ParamILS, a multi-objective automatic algorithm configurator, to automatically search and select among a large space of MOLS configurations (initStrat, selectStrat, selectSize, explorStrat, explorRef, explorSize, etc.). They compare AAC results to exhaustive analysis and discuss training/reassessment/validation of configurations, indicating the hyperparameters were tuned via an automated procedure rather than manually set."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the optimization objectives for the case study as makespan and flowtime (bi-objective PFSP). It also defines the evaluation metrics used to compare configurations: (i) unary hypervolume (HV) and its complement (HV = 1 \u2212 hypervolume with goals minimised), and (ii) Delta spread (\u0394) with a explicit formula. Normalization to [0,1] is stated, and HV is described as the measure of Pareto-set quality. Therefore, all metrics used in experiments are defined or clearly described."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics by using arithmetic means across multiple runs for performance indicators (hypervolume HV and the \u2206spread). For example, it states that the quality of a configuration is obtained by computing the arithmetic means of HV and \u2206spread over all runs, and presents results summarized by these mean values."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated runtimes with units. It gives total times for training, reassessment, and testing across instance sets (e.g., \u22481 day 22 hours for 20-job Taillard instances; \u22487 days 5 hours for 50-job; \u224815 days 4 hours for 100-job). It also provides comparisons to the exhaustive approach (\u224846/115/230 days), confirming explicit timing statistics."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "No statistical hypothesis tests (p-values, t-tests, Wilcoxon, etc.) are reported. Results are compared using multi-objective performance indicators (hypervolume and spread) and Pareto-front analysis, with means over runs and comparisons between exhaustive and AAC approaches rather than formal statistical tests."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No statistical tests or alpha levels are reported in the paper. The evaluation uses multi-objective performance indicators (unary hypervolume and Delta spread) computed over multiple runs; results are presented as means/plots without any reported significance tests or alpha."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "No statistical hypothesis tests or p-values are reported in the paper. The study uses multi-objective algorithm configuration with means of hypervolume and spread across runs, and compares configurations via descriptive statistics and Pareto analysis rather than statistical tests, so no multiple testing correction is applicable."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

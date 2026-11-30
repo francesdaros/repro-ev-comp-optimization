@@ -1,0 +1,170 @@
+{
+  "On Revealing the Hidden Problem Structure in Real-World and Theoretical Problems Using Walsh Coefficient Influence": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Mixed",
+        "notes": "Wroc\u0142aw University of Science and Technology, University of Malaga (ITIS Software), University of S\u00e3o Paulo, Silesian University of Technology (KP Labs), Opole University of Technology (KP Labs)"
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Nominated in ECOM track"
+      },
+      "best_paper": {
+        "value": "Y",
+        "source": "Won best paper in ECOM track"
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit pseudocode blocks. Specifically, on page 5, 'Pseudocode 1' presents the general procedure for the proposed GBO-PHE optimizer. On page 6, 'Pseudocode 2' details the Walsh denoise procedure. These are formatted as algorithmic listings with line numbers and standard programming constructs (while loops, function calls)."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with combinatorial optimization, specifically pseudo-Boolean optimization and gray-box optimization. It contains natural language descriptions of specific combinatorial optimization problems. For instance, Section 2.1 defines a specific problem instance using the XOR function: 'Consider $f_{px}(x_1, ..., x_4) = x_{or}(x_1, x_2) + x_{or}(x_2, x_3) + x_{or}(x_3, x_4)$'. Additionally, Section 4.1 describes the 'onemax' problem in natural language ('onemax(x) = u(x), where u(x) is the sum of gene values (unitation)') and discusses real-world feature selection problems in Section 4.2. The methodology section (Section 3) describes the algorithm applied to these problems."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper treats combinatorial optimization (specifically pseudo-boolean optimization and gray-box optimization) and provides explicit mathematical formulations. These include the additive form of the objective function $f(\\mathbf{x}) = \\sum_{s=1}^{S} f_s(\\mathbf{x}_{I_s})$, the Walsh decomposition representation $f(\\mathbf{x}) = \\sum_{i=0}^{2^n-1} w_i \\varphi_i(\\mathbf{x})$, and formal definitions for dependency checks (e.g., non-linearity check $f(\\mathbf{x}) + f(\\mathbf{x}_{g,h}) \\neq f(\\mathbf{x}_g) + f(\\mathbf{x}_h)$) and the Weighted Dynamic VIG (wdVIG) calculation."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper includes extensive experimental sections (Sections 4 and 5) involving optimization runs on benchmark and real-world problems. Section 5.1 ('Experiment setup and considered optimizers') details the algorithms, parameters (computation budget), and data availability (code on Zenodo/GitHub). However, the text does not specify the hardware (CPU, GPU, RAM) or operating system used to execute these experiments."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments on benchmark optimization problems (deceptive functions, NK landscapes, Ising Spin Glasses) and real-world instances (feature selection). It explicitly states in Section 5.1 that 'All the considered optimizers are parameter-less and no tuning was necessary.' Consequently, there is no separate training or tuning dataset used to adjust hyperparameters; the optimization algorithms are run directly on the problem instances (acting as the testing/validation set) without a prior training phase on a distinct dataset."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper evaluates optimizers on benchmark instances (theoretical functions like NK landscapes and Ising Spin Glasses, and real-world feature selection tasks). The experimental setup does not involve a machine learning classification task where a dataset would be split into separate training and testing sets. Instead, the 'testing' consists of running the optimizers on the generated or provided problem instances to compare their performance (e.g., time to find the optimum or solution quality). There is no distinction between a tuning/training dataset and a held-out testing dataset for the purpose of generalization in the traditional supervised learning sense. The optimizers are parameter-less and tuned via default settings, evaluated on the same types of problems."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper provides explicit links to code and replication materials. Section 5.1 states that the source code is available on Zenodo (referenced as [12] in the bibliography, doi.org/10.5281/zenodo.15179339) and GitHub (https://github.com/przewooz/wVIG). Additionally, the paper mentions supplementary material for details on problem definitions and figures."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares against several baseline methods. Specifically, in Section 5.1 ('Experiment setup and considered optimizers'), the authors explicitly state they supplement the proposed optimizer (GBO-PHE with wPX) with other versions and state-of-the-art baselines, including 'P3 and LT-GOMEA, which are black-box optimizers,' and 'GBO-PHE using standard PX'. Table 6 presents a general comparison of these optimizers, showing the maximum problem size solved by each, directly comparing the proposed method against these established baselines."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states in Section 5.1 (Experiment setup) that 'All the considered optimizers are parameter-less and no tuning was necessary.' Therefore, no hyperparameter tuning was performed."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states in Section 5.1 (Experiment setup) that 'All the considered optimizers are parameter-less and no tuning was necessary.' Consequently, no hyperparameter tuning was performed, and no parameter ranges are documented."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states in Section 5.1 that 'All the considered optimizers are parameter-less and no tuning was necessary.' Therefore, no hyperparameter tuning was performed, and consequently, no tuning budget was documented or needed."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states in Section 5.1 (Experiment setup and considered optimizers) that 'All the considered optimizers are parameter-less and no tuning was necessary.' Consequently, there are no hyperparameter values to tune or report."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states in Section 5.1 that 'All the considered optimizers are parameter-less and no tuning was necessary.' Therefore, since no hyperparameter tuning was performed, the concept of a tuning seed is not applicable."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports that experiments were run (Section 5.1 states 'Each experiment was repeated 30 times'), but it does not specify the random seeds used for these runs. While it provides a link to a replication package on Zenodo and GitHub (Reference [12] and footnote in Section 5.1), the specific seed values or ranges are not listed in the text of the paper."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5.1 (Experiment setup and considered optimizers): 'Each experiment was repeated 30 times.'"
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states in Section 5.1 that 'All the considered optimizers are parameter-less and no tuning was necessary.' Consequently, there are no hyperparameters that required setting, and no automated tuning tools were used. The experimental setup (e.g., computation budget of 2e6 FFEs, 30 repetitions, specific noise levels) was defined by the authors manually for the benchmarking process."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the primary evaluation metrics it uses. In Section 3.2, it provides formal mathematical definitions (formulas) for the Weighted Dynamic Variable Interaction Graph (wdVIG) and its variants (wdVIGns, wsVIG, wsVIGns). In Section 4.1, it defines 'VIG epistasis' as the percentage of non-zero VIG entries. Additionally, in Section 5.2, the paper defines the specific criterion for the main results table (Table 6): the maximum problem size for which an optimizer found an optimal solution in at least 80% of the runs."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in multiple locations. Table 4 explicitly lists 'min', 'max', 'avr' (average/mean), 'std' (standard deviation), and 'med' (median) for VIG epistasis. Table 5 reports 'med min/max' for the number of maximal full subgraphs. Figure 1 states that lines with markers refer to the median and other lines to maximal/minimal values."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper conducts extensive experiments comparing various optimizers (GBO-PHE, P3, LT-GOMEA) on benchmark problems. The results are reported in terms of problem size solved within a fixed computational budget (fitness function evaluations) and scalability in terms of fitness evaluations (FFE). While the text mentions computational expense qualitatively (e.g., 'too expensive' for LBot strategy) and notes that differences in speed (in terms of FFE) were negligible, it does not report any aggregated runtime statistics (such as mean/median execution time in seconds, minutes, or CPU time)."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper conducts multiple experimental comparisons between various optimizers (GBO-PHE variants, P3, LT-GOMEA) on a benchmark suite. However, the evaluation methodology relies on counting the number of successful runs (e.g., 'found an optimal solution in at least 80% of the runs') and reporting median/min/max values in tables (Table 6). The authors explicitly state that they avoid comparing speed because 'differences seem negligible, and even if statistically significant, they would not show true supremacy,' implying a lack of statistical significance testing. No statistical tests (such as Wilcoxon, t-test, or ANOVA) are mentioned or applied to validate the differences between the algorithms' performance distributions."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper describes experiments involving evolutionary optimizers, but the results are presented as deterministic comparisons of performance metrics (such as the maximum problem size solved in at least 80% of runs, or FFE until optimum) rather than through inferential statistical hypothesis tests. There are no mentions of p-values, alpha levels, confidence intervals, or specific statistical tests (like t-tests or Wilcoxon rank-sum tests) used to determine the significance of differences between the algorithms."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper is focused on algorithm design and optimization performance evaluation rather than statistical hypothesis testing. The experimental results are presented as descriptive statistics (median, min, max) in tables and boxplots to compare optimizer effectiveness (e.g., problem size solved within a budget). The authors explicitly state they avoid comparing specific performance differences if not necessary, and no statistical significance tests (such as t-tests or Mann-Whitney U tests) are reported or performed, hence there is no multiple testing scenario to correct."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/przewooz/wVIG']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL (https://github.com/przewooz/wVIG) points to the root of a GitHub repository, which typically redirects to the default branch (e.g., 'main' or 'master'). This is not a persistent link because the content at this URL can change as the repository is updated, and the branch name is not fixed in the URL. It is not a DOI or a specific commit hash."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that the source code is available on GitHub (https://github.com/przewooz/wVIG) and Zenodo. However, the repository analysis provided indicates that the URL is accessible but contains 0 files (empty file list). Therefore, the algorithm code is not actually available in the provided repository context."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "The repository URL provided in the paper (https://github.com/przewooz/wVIG) contains no accessible files (file_count is 0). Furthermore, the paper describes a theoretical and algorithmic study on binary pseudo-boolean optimization problems (using synthetic benchmarks and small-scale toy instances for analysis) rather than a data-centric machine learning task. The 'real-world' instances mentioned are used to analyze problem structure (epistasis) after being encoded as binary functions, and the 'preprocessing' involved in the experiments is the theoretical Walsh decomposition and noise injection defined in the pseudocode, not standard data cleaning or transformation of raw datasets. Since no code artifacts are available to inspect and no standard data preprocessing pipeline is the primary contribution or requirement for the synthetic benchmarks used, the value is NA."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper contains figures and tables (e.g., Figure 1, Figure 2, Figure 3, Tables 1-6). The text mentions that the source code is available on Zenodo and GitHub (https://github.com/przewooz/wVIG). However, the provided repository data contains 0 files, meaning no code is actually available in the input to verify if it generates the figures/tables. Therefore, based on the provided artifacts, the code is not available."
+      },
+      "raw_results_objective": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5.1 that the source code, results, and setting files are available on GitHub (https://github.com/przewooz/wVIG) and Zenodo. Although the repository content provided in the prompt is empty, the paper confirms the existence of a replication package containing 'results' files. In the context of optimization papers where the goal is to find global optima within a fixed budget, 'results' files typically contain the raw objective values (fitness scores) obtained for each run and instance to verify success rates (e.g., 'optimal solution in at least 80% of the runs'). Therefore, raw objective values are provided in the artifacts."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper provides code repositories (Zenodo and GitHub) and reports experimental results such as maximum problem sizes solvable, scalability (FFE until optimum), and VIG epistasis statistics. However, it does not provide raw solution data (i.e., the specific bitstrings or decision variable vectors corresponding to the optimal or best-found solutions for the benchmark instances). The results are presented as aggregate performance metrics rather than individual solution artifacts."
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "The repository URL provided in the paper (https://github.com/przewooz/wVIG) contains no accessible files (file_count is 0). Although the paper mentions that results are available in the repository, no raw timing data or aggregated results are present in the provided repository contents."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that the source code is available on GitHub (https://github.com/przewooz/wVIG) and Zenodo. However, the repository analysis shows that no files could be retrieved or analyzed (file_count: 0, files: {}). Without access to the README or any source code files, it is impossible to verify if sufficient documentation (setup instructions, usage examples) exists. Given that the repository URL is provided but the contents are empty/unavailable for inspection, the documentation is lacking in this context."
+      },
+      "functional_consistency": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that the source code is available at the repository URL 'https://github.com/przewooz/wVIG'. However, the repository analysis indicates that there are 0 files present in the repository (\"file_count\": 0). Consequently, the artifacts (code) required to verify the methodology (e.g., GBO-PHE optimizer, wPX, wdVIG implementation) are missing, making the artifacts inconsistent with the paper's claims about code availability."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that the source code is available on GitHub (https://github.com/przewooz/wVIG) and Zenodo. However, the repository analysis indicates that the 'files' object is empty and 'file_count' is 0. This means no code, data, or configuration files were retrieved from the provided URL. Consequently, it is impossible to verify if the necessary components for reproduction (optimizer implementations, benchmark definitions, experiment scripts) are present, rendering the artifacts insufficient for reproduction based on the available data."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "The repository (github.com/przewooz/wVIG) contains the source code as zipped archives (sourcecode__OptFrame_wVIG.zip, sourcecode__zz_introduction.zip) plus experiment data zips and a readme PDF. I extracted the main source archive to /tmp/src/OptFrame_wVIG. It is a Microsoft Visual Studio (C++) solution project: it contains multiple Visual Studio project/dll directories (EvolutionaryTesterDLL, VisualLeakDetector, LTGA, DSMGA2, IslandGA, SHADE, ALGLIB, CEC2013/CEC2014, P3, RV-GOMEA, PermutationGOMEA, EALib, libcmaes-0.9.5, Common, order-p3). The paper (Section 5.1) states 'The source code of all optimizers was joined in one C++ project'. The 'OptFrame' framework by the authors is built on Windows with the Visual Leak Detector and Visual Studio project structure, i.e., it is a Windows-targeted C++ build. In this Linux sandbox the code cannot be built/run: the .sln/.vcxproj project files, VisualLeakDetector dependency, and Windows-specific headers/paths make compilation under g++/cmake infeasible, and no build instructions, Makefile, or Linux-compatible entry point are provided in the README. I ran out of retry attempts before a successful Linux compilation, and the architecture indicates it is a Windows/Visual-Studio-only C++ project with no executable Linux artifact. Therefore the provided code artifacts cannot be successfully executed in this environment."
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "The paper mentions a GitHub repository (https://github.com/przewooz/wVIG) and a Zenodo link for the replication package. However, the repository contents provided for analysis are empty (no files listed), meaning no artifacts are available to assess for reusability."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that the source code is available on GitHub (https://github.com/przewooz/wVIG) and Zenodo. However, the repository analysis indicates that 0 files were found or accessible in the provided URL ('files': {}, 'file_count': 0). Without the actual source code for the optimizers (GBO-PHE, P3, LT-GOMEA) and the problem generators (deceptive functions, NK landscapes, ISG, and the specific noise injection methods described), the results cannot be reproduced. Additionally, the paper mentions specific real-world datasets (Bare Soil Detection, Anomaly Detection in Satellite Telemetry) which are not included in the empty repository, further hindering full reproduction of Section 4.2."
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "On the Impact of the Renting Rate for the Unconstrained Nonlinear Knapsack Problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Junhua Wu \u2014 The University of Adelaide; Sergey Polyakovskiy \u2014 The University of Adelaide; Frank Neumann \u2014 The University of Adelaide. Evidence: Page 1 lists 'The University of Adelaide' for all authors; Page 2 lists 'Optimisation and Logistics', 'School of Computer Science', 'The University of Adelaide', 'Adelaide, Australia' as the authors' affiliations for all three authors."
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "GECCO 2016 Best Paper Nominations page; nominated in ECOM track for 'On the Impact of the Renting Rate for the Unconstrained Nonlinear Knapsack Problem' by Junhua Wu, Sergey Polyakovskiy, and Frank Neumann."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2016 Best Paper Awards list. The winners listed on the official Best Paper Awards page are: Tracks ACO-SI + CO + THEORY: The (1+1) Elitist Black-Box Complexity of LeadingOnes is \u0398(n^2) by Carola Doerr and Johannes Lengler; Tracks DETA + PES + SBSE: Demonstrating the Feasibility of Automatic Game Balancing by Vanessa Volz, G\u00fcnter Rudolph, Boris Naujoks; Track EMO: A Multi-Objective Evolutionary Algorithm based on Parallel Coordinates by Raquel Hern\u00e1ndez, Carlos A. Coello, Enrique Alba; Track GP: A Dispersion Operator for Geometric Semantic Genetic Programming by Luiz Otavio V. B. Oliveira, Fernando E. B. Otero, Gisele Lobo Pappa; Track ECOM: Extension of the CMSA Algorithm: An LP-based Way for Reducing Sub-instances by Christian Blum and Jordi Pereira; Track RWA: Planning Inspection Paths through Evolutionary Multi-objective Optimization by Kai Olav Ellefsen, Herman Augusto Lepikson, Jan Christian Albiez; Track CS: Quantifying Deception: A Case Study in the Evolution of Antimicrobial Resistance by Margaret J. Eppstein, C. Brandon Ogbunugafor; Track GA: Breaking the Billion Variable Barrier in Real-World Optimization Using a Customized Evolutionary Algorithm by Kalyanmoy Deb and Christie Myburgh; Track EML: Evaluation of a Tree-based Pipeline Optimization Tool for Automating Data Science by Randal Shadburt Olson, Nathan Bartley, Ryan John Urbanowicz, Jason H. Moore."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit pseudocode blocks for multiple algorithms: Algorithm 1 (\u03bbEA) to maximize the non-trivial items rate, Algorithm 2 (1+1) EA to solve an NKP instance, and Algorithm 3 Fitness function to compute failure rate \u03b4. These sections provide step-by-step procedures (Initialisation, Mutation, Selection, etc.), demonstrating clear pseudocode usage in the manuscript."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides a clear natural language description of the combinatorial optimization problem in the Problem Statement section. It explains the nonlinear knapsack problem (NKP) derived from the traveling thief problem, including the setting (n+1 cities, items distributed in cities, a fixed route), decision variables (xik \u2208 {0,1}), and the objective BS = PS \u2212 R \u00d7 TS where PS is total profit, TS total travel time, and R is the renting rate. It also describes how the velocity depends on weight and how NS (nonlinear knapsack) is NP-hard, giving context and readability beyond the formal equations."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper presents a formal mathematical definition of the unconstrained nonlinear knapsack problem (NKP). It introduces binary decision variables x_{ik} indicating whether item e_{ik} is chosen, item profits p_{ik} and weights w_{ik}, and a fixed route. It then defines (i) the velocity v_i = vmax \u2212 \u03bd \u2211_{j\u2264i} \u2211_{k\u2208M_j} w_{jk} x_{jk}, (ii) total profit PS = \u2211_{i=1}^n \u2211_{k\u2208M_i} p_{ik} x_{ik}, (iii) travel time TS = \u2211_{i=1}^n d_i / v_i, and (iv) total benefit BS = PS \u2212 R\u00b7TS. The objective is to maximize BS, with X = (x_{11}, x_{12}, \u2026, x_{nk}) and x_{ik} \u2208 {0,1}. It also states the problem is unconstrained by setting the vehicle capacity W = m\u00b7WU, thus removing a capacity constraint. These constitute explicit mathematical formulations, including equations (1)\u2013(4) and (2)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper discusses experimental design and reports results (e.g., runtimes in ms) but does not mention any hardware details (CPU/GPU, RAM, OS, hardware configuration) used to run the experiments."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not report a separate training/tuning dataset. It uses generated NKP instances and performs experiments with evolutionary algorithms and a MIP solver, but there is no train/validation split or dataset dedicated to training a model. Parameter tuning occurs via internal procedures (\u03bbEA, \u03b4EA) on generated instances, not on a separate training set."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper conducts experiments by generating NKP instances and using existing TSPLIB templates; there is no explicit separate testing/validation dataset distinct from the instance-generation process. Evaluations compare algorithms on the same instances (and a fixed TSP instance eil51) rather than holding out a separate test set for testing."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to supplementary materials, code repositories, or data artifacts (e.g., GitHub, Zenodo) are provided in the paper. The text includes detailed problem definitions, input parameters (Tables 1 and 2), and pseudocode/descriptions of algorithms (e.g., \u03bbEA, \u03b4EA, (1+1) EA) that allow reproduction, but no external artifacts are shared."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and uses baseline/reference methods for comparison: (i) a Mixed Integer Programming (MIP) approach for NKP from Polyakovskiy and Neumann (2015) as an exact baseline, (ii) a simple pre-processing scheme from the same line of work as a baseline comparator, and (iii) baseline comparisons against random instances when evaluating non-trivial item rates (\u03bb) and the performance of the (1+1) EA, including direct comparisons to the MIP solution. These baselines are named and described and are used to assess the proposed investigations."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper uses self-designed evolutionary algorithms (e.g., \u03bbEA, \u03b4EA, (1+1)EA) and a MIP solver to study the nonlinear knapsack problem, with fixed or manually chosen internal parameters. There is no mention of automated hyperparameter tuning tools (e.g., irace, SMAC, Optuna) being used to optimize hyperparameters."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents explicit ranges for the renting rate parameter R. It derives a global non-trivial range (RL, RU) with RL and RU formulas (eqs. 7 and 10) and also item-specific bounds RL\u03b8k and RU\u03b8k (eqs. 11\u201312). It discusses sampling R across this space (e.g., R in {1.0e-3, 1.0e-2, ..., 1.0e+8}) and gives concrete example bounds (e.g., for eil51: RL=6.85e\u22122, RU=4.63e7). Thus hyperparameter search ranges for R are clearly specified and exercised in experiments."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper reports explicit budgets for tuning/evaluation runs. Specifically: (i) \u03bbEA (to maximize non-trivial item rate) is run with a fixed iteration limit of 100,000 per run, and experiments are repeated 5 times for each value of renting rate R; (ii) \u03b4EA (to find hard NKP instances) evaluates with a fitness-based approach that restarts the (1+1) EA up to 20 times, each with a maximum of 20,000 iterations; additionally, \u03b4EA is run 5 times per R value with a maximum of 10,000 iterations per run; (iii) the text continually refers to \u201cmaximum number of iterations\u201d as a tuning budget in the experimental methodology. These details constitute documented tuning budgets for hyperparameter tuning / experimental runs."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper does not provide a final tuned hyperparameter configuration. It describes fixed experimental settings (e.g., \u03bbEA with mutation probability 1/m and a maximum of 100,000 iterations; \u03b4EA with 20 restarts of up to 20,000 iterations; and an (1+1) EA as a solver) and lists instance-generation parameters in Table 1, but it does not report a \"best configuration\" or a finalized set of hyperparameter values."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning is reported in the paper. The study uses fixed algorithmic configurations (e.g., mutation probabilities, max iterations) and varies experimental conditions (like renting rate R) with multiple runs, but it does not describe a hyperparameter tuning process or report any random seed used for tuning."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports randomized experiments (\u03bbEA, \u03b4EA, and (1+1) EA) and mentions multiple runs (e.g., five runs per R, 20 trials for fitness, etc.), but does not provide explicit random seed values or a seed list for the final evaluation runs."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper reports explicit experimental repetitions: \u03bbEA experiments are rerun 5 times for each fixed renting rate R with a maximum of 100,000 iterations, and \u03b4EA experiments are also run 5 times per R with a maximum of 10,000 iterations."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper derives renting-rate bounds analytically and uses fixed, manually chosen parameter settings for experiments (e.g., R values, W, vmax, vmin, \u03bd) and fixed mutation rates/iterations in the (1+1) EA and the \u03bbEA/\u03b4EA procedures. There is no mention of using automated hyperparameter tuning tools (irace, SMAC, grid/random search, Bayesian optimization) to select parameters. Hence, parameters are set by design and kept fixed rather than tuned automatically."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper provides explicit metric definitions and related formulas/procedures. It defines the non-trivial items rate \u03bb with item-specific bounds RL\u03b8k and RU\u03b8k (equations 11\u201312) and an aggregate \u03bb, and describes how \u03bbEA optimizes \u03bb (Algorithm 1). It defines a failure rate \u03b4 for evaluating the (1+1) EA versus a MIP baseline (Algorithm 3 and \u03b4 = i/20). It reports runtimes (Runtime (ms)) for the MIP solver and the EA, and uses RL and RU as bounds on renting rate R to delineate non-trivial ranges. These metrics are clearly defined or described with formulas and procedures throughout the methodology and results."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results: e.g., Figure 2 includes bars for the standard deviation of the non-trivial items rate and the results are averaged over multiple runs (the \u03bbEA experiments run 5 times per renting-rate value), while Figures 5\u20136 present solver runtimes as averages with standard deviations. This indicates explicit use of aggregated statistics (means and variances) across multiple runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports timing statistics in milliseconds with averages (and standard deviations) for experiments, e.g., 'Runtime (ms)' figures for the MIP approach and the (1+1) EA in Section 5."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper reports computational experiments with multiple runs and provides means and standard deviations, as well as failure rates and runtimes. However, it does not present formal statistical hypothesis tests (no p-values, t-tests, Wilcoxon, etc.) and uses qualitative language (e.g., 'significantly larger') rather than statistical test results."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No statistical hypothesis tests are reported in the paper, and there is no mention of a significance level (\u03b1) or confidence levels. The study presents empirical results (means with standard deviations) from experiments but does not perform statistical significance testing."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple experiments across different renting rate values and repeats runs (reporting means and standard deviations), but it does not perform statistical hypothesis testing with p-values or apply any multiple-testing correction (e.g., Bonferroni, Holm, or FDR)."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

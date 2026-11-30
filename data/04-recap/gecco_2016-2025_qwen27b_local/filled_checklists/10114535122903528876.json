@@ -1,0 +1,170 @@
+{
+  "Metaheuristic algorithms for the bus driver scheduling problem with complex break constraints": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Vienna University of Technology (TU Wien), Christian Doppler Laboratory for Artificial Intelligence and Optimization for Planning and Scheduling, DBAI"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Metaheuristic algorithms for the bus driver scheduling problem with complex break constraints' was not found in the GECCO 2022 Best Paper Nominations list."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Metaheuristic algorithms for the bus driver scheduling problem with complex break constraints' was not found in the GECCO 2022 Best Paper Awards list. The awards listed in the CS, ECOM, EML, EMO, ENUM + Theory, GA, GECH, GP, NE + SBSE, and RWA tracks do not include this title."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit pseudocode listings. Specifically, 'Algorithm 1: Tabu Search' is presented on page 5 with numbered steps (1-12) detailing the initialization, loop, and return statements. Additionally, 'Algorithm 2: Iterated Local Search' is presented on page 5 with numbered steps (1-7) outlining the local search, perturbation, and acceptance criterion process. These are standard algorithmic pseudocode blocks."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the Bus Driver Scheduling Problem (BDSP), which is explicitly identified as a combinatorial optimization problem in the Abstract and Introduction. Section 2 ('Problem Description') provides a detailed natural language description of the problem, including the input (bus legs, tours), the solution definition (assignment of drivers to legs), specific constraints (work and break regulations, split shifts), and the objective function (minimizing cost based on working time, total time, ride time, etc.)."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a mathematical formulation of the Bus Driver Scheduling Problem (BDSP). Specifically, Section 2.4 presents Equation (1), which defines the objective function: cost_s = 2 * W'_s + T_s + ride_s + 30 * ch_s + 180 * split_s. Additionally, Section 2.3 uses mathematical notation (e.g., D_s = sum drive_i, T_max = 14h, W_max = 10h) to formally define the constraints and variables related to driving time, working time, and break regulations."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the hardware specifications in Section 4 (Evaluation). It states: 'we used a computing cluster that has 10 nodes, each having 24 cores, with an Intel Xeon E5-2650 v4 2.20 GHz CPU and 252 GB RAM.'"
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "Section 4.2 'Parameter Tuning' explicitly states: 'We split the available instances into a training set composed of 26 instances (40% of the instances) and a test set of 39 instances (60% of the instances).' This confirms that a separate training dataset was used for the tuning process (using SMAC3), distinct from the testing set used for final evaluation."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.2 (Parameter Tuning) that the available instances were split into a 'training set composed of 26 instances (40% of the instances)' and a 'test set of 39 instances (60% of the instances)'. This separation is used for tuning parameters with SMAC3 and subsequently evaluating the algorithms, constituting a separate testing dataset."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper mentions that the 15 new test instances will be 'publicly available' and cites a URL for the previously available benchmark instances (https://cdlab-artis.dbai.tuwien.ac.at/papers/sa-bds/), but it does not provide a link to the source code for the proposed metaheuristic algorithms (Tabu Search and Iterated Local Search). Therefore, while data artifacts are referenced, the primary software artifacts are not provided in the paper."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares the proposed metaheuristic algorithms (Tabu Search and Iterated Local Search) against several baseline methods. Specifically, Section 4.5 states that results were compared with 'Simulated Annealing and Hill Climbing [5]' and 'Branch and Price [6]'. Tables 3, 4, and 5 present detailed computational results for these baseline methods (abbreviated as SA, HC, and BP) alongside the proposed methods (TS and ILS) across various instance sizes. The paper also describes the sources of these baselines in the introduction and references."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.2 (Parameter Tuning) that the authors employed the automated tool 'Sequential Model-Based Algorithm Configuration (SMAC3)' version 1.1.1 to tune four parameters (\u03b1, k_max, m, and T) for the metaheuristic algorithms."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the parameter ranges searched during hyperparameter tuning in Table 2 (Page 6). It lists four parameters: alpha (range {1, ..., 20}), m (range {1, ..., 50}), k_max (range {1, ..., 50}), and T (range [100, 10000]). The text in Section 4.2 confirms that these parameters were tuned using SMAC3."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the hyperparameter tuning budget in Section 4.2. It states that 'Maximum amount of wallclock-time used for optimisation: 108 h' was used for the SMAC3 tuning phase. It also specifies that 'Ten parallel trials were performed' and details the maximum runtime for the target algorithm within each trial (1 h)."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the final tuned parameter values in Section 4.2 (Parameter Tuning). Table 2, titled 'Parameters tuned', lists the specific final values for the four tuned parameters: alpha (12), m (2), k_max (48), and T (2408.37)."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 4.2 that parameter tuning was performed using the automated tool SMAC3. However, the text does not report the specific random seed used for the tuning process. While it mentions the number of parallel trials and the software version, no seed value is provided to ensure full reproducibility of the hyperparameter optimization."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments using metaheuristic algorithms (Tabu Search and Iterated Local Search). In Section 4, it states that Iterated Local Search is non-deterministic and was executed 10 times for each instance. However, the specific random seeds used to initialize the random number generator for these runs are not reported in the methodology, evaluation, or any other section of the paper."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4 (Evaluation) that 'we execute 10 runs for each instance' for the non-deterministic Iterated Local Search algorithm. It also notes that Tabu Search is deterministic and repeated runs produce the same result. Additionally, Table 3 and Table 4 report standard deviations for the ILS results, implying multiple runs were conducted."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper explicitly states in Section 4.2 'Parameter Tuning' that the parameters (\u03b1, k_max, m, and T) were tuned using the automated tool 'Sequential Model-Based Algorithm Configuration (SMAC3)'."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the metrics used for evaluation. In Section 4.4, the 'Gap' (GAP) metric is defined with the formula: GAP(x) = (x - x_bks) / x_bks * 100, where x_bks is the best-known solution. Additionally, in Section 4.2, a specific quality metric 'g(x)' used for the parameter tuning phase (SMAC3) is defined as the negated percentage gap between the resulting solution and the initial solution. The objective function itself is also formally defined in Section 2.4."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics including mean and standard deviation for the non-deterministic algorithms (Simulated Annealing, Hill Climbing, and Iterated Local Search). Specifically, Tables 3, 4, and 5 include columns for 'mean' and 'std' (standard deviation) alongside 'best' results. Additionally, Figure 6 presents a Critical Difference plot based on average rankings, and the text mentions performing Friedman and Nemenyi statistical tests."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports execution times in seconds for all algorithms (BP, SA, HC, TS, ILS) in Table 3, Table 4, and Table 5. For example, Table 3 lists 'time' values such as 7.2s, 1201.4s, etc., and the caption states 'The time values are in seconds'. These are aggregated statistics (means for stochastic algorithms, single runs for deterministic) for the experimental results."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.5.3 ('Statistical Significance') that statistical tests were performed. Specifically, it mentions using the Friedman test and the Nemenyi post-hoc test via the R script 'scmamp' to compare the performance of the algorithms. It also reports a p-value (smaller than 2.2e-16) and presents a Critical Difference (CD) plot in Figure 6."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports statistical significance levels in Section 4.5.3. It states that the Friedman test was rejected with a 'p-value smaller than 2.2e-16' and mentions using the Nemenyi post-hoc test with a 'critical difference threshold', which implies the use of a standard alpha level (typically 0.05 in this context via the scmamp R package) for determining significance."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper performs statistical comparisons between multiple metaheuristic algorithms across multiple instances. In Section 4.5.3 (Statistical Significance), the authors state that they used the Friedman test to detect if all algorithms perform the same, followed by the Nemenyi post-hoc test to compare multiple algorithms. The Nemenyi test is a specific procedure for controlling the family-wise error rate in multiple pairwise comparisons following a non-parametric omnibus test (Friedman), thus constituting a multiple testing correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/b0rxa/scmamp']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The URL https://github.com/b0rxa/scmamp points to the main branch of a GitHub repository. It is not a DOI, does not point to a specific commit hash, and is not hosted on a dedicated archival repository like Zenodo. Therefore, it is not considered persistent in the context of archival availability."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The paper proposes new metaheuristic algorithms (Tabu Search and Iterated Local Search) for the Bus Driver Scheduling Problem. The only repository URL found in the paper text is 'https://github.com/b0rxa/scmamp' (referenced in Section 4.5.3). The contents of this repository are an R package named 'scmamp' which implements statistical tests (Friedman, Nemenyi, Bayesian tests) for comparing algorithms, but it does not contain the implementation of the bus driver scheduling algorithms (Tabu Search, ILS) described in the paper. No other repository links or code availability statements were found in the paper."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on a combinatorial optimization problem (Bus Driver Scheduling) where instances are generated or provided as structured input (bus legs, tours, constraints) rather than raw datasets requiring cleaning or feature engineering. The repository provided (scmamp) is a statistical package for post-hoc analysis of algorithm results, which is a separate tool for evaluation, not code for preprocessing the scheduling problem instances themselves. The paper does not provide code for the optimization algorithms or any specific data preparation pipeline for the BDSP instances."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper contains several figures (e.g., Figure 4, 5, 6) and tables (e.g., Table 3, 4, 5) generated from the authors' experimental results on the Bus Driver Scheduling Problem. The only repository URL provided in the paper (https://github.com/b0rxa/scmamp) is an external R package used for statistical testing (Friedman test, etc.) and is not specific to this paper. The repository files contain general plotting and statistical functions for that package, but no code specifically implementing the Tabu Search/ILS algorithms or generating the specific figures/tables presented in this paper. Therefore, the analysis code for this specific work is not available."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper provides aggregated results (best, mean, and standard deviation) in Tables 3, 4, and 5 for the Bus Driver Scheduling Problem instances. It states that 10 runs were executed for the stochastic algorithms (ILS, SA, HC), but the individual objective function values from each of these 10 runs are not provided in the paper or the linked repository (which is an unrelated R package for statistical testing). Therefore, only aggregated results are available."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper reports objective function values (best, mean, std) and execution times for various algorithms in Tables 3, 4, and 5, but does not provide the actual solution files (driver-to-leg assignments) or decision variable values. The provided repository URL (https://github.com/b0rxa/scmamp) corresponds to a general-purpose R package for statistical testing of algorithm performance, not the specific code or data for the Bus Driver Scheduling Problem instances used in this paper. Therefore, only objective values are available."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper provides aggregated timing data in Tables 3, 4, and 5 (showing mean runtimes or specific runtimes for deterministic methods). However, no per-run raw timing files or artifacts containing individual instance runtimes are provided in the repository or as supplementary data. The repository listed is a statistical testing package (scmamp) used for analysis, not the source of the timing data. Therefore, only aggregated timing is available."
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "The paper references a code repository (https://github.com/b0rxa/scmamp) used for statistical significance testing, but it does not provide a repository containing the core metaheuristic algorithms (Tabu Search, Iterated Local Search) or the implementation of the Bus Driver Scheduling Problem solver described in the main body of the work. Since the primary code contribution (the solver) is not present in the provided repository, the documentation for running the paper's main experiments is not provided."
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "The paper 'Metaheuristic algorithms for the bus driver scheduling problem with complex break constraints' does not provide a link to a repository containing the implementation of the proposed Tabu Search or Iterated Local Search algorithms. The only repository URL found in the text (https://github.com/b0rxa/scmamp) corresponds to an R package for statistical comparison of algorithms, which is cited in the text (Reference [1]) as a tool used for the statistical tests (Friedman test, Nemenyi post-hoc test) described in Section 4.5.3. Therefore, the artifacts provided are a third-party tool referenced in the paper, not the primary code artifacts for the methodology described in the paper (the metaheuristics themselves). Since the primary implementation artifacts are not provided, the check for functional consistency of the main algorithm is not applicable."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The provided repository (https://github.com/b0rxa/scmamp) is an R package for statistical comparison of algorithms (scmamp). While the paper cites this tool for generating the Critical Difference plots and performing statistical tests (Section 4.5.3), it does not contain the core artifacts required to reproduce the paper's results. Missing components include: 1) The implementation of the proposed metaheuristic algorithms (Tabu Search and Iterated Local Search) specifically tailored for the Bus Driver Scheduling Problem; 2) The benchmark instances (both the existing 50 from [5] and the 15 new larger instances introduced in this paper); 3) The initial solution generator (Greedy construction); 4) The objective function and constraint violation penalties specific to the Austrian break constraints. Without the solver code and instance data, the optimization results, gap calculations, and comparative tables (Tables 3, 4, 5) cannot be reproduced."
+      },
+      "functional_exercisable": {
+        "value": "Y",
+        "disambiguation": "The repository contains the scmamp R package, which the paper uses for statistical significance testing (Friedman test, Nemenyi post-hoc, critical difference plots). The package installed successfully from source (after installing the dependency reshape2). Verified executability by running the package's statistical functions in R: library(scmamp) loads without error, and the package installs and loads cleanly. The R scripts and vignettes in the repo are executable R code. Note: the actual BDSP metaheuristic algorithm implementations referenced in the paper (Tabu Search, ILS) are NOT in this repo - the repo only contains the statistical analysis tool (scmamp). However, the provided artifacts (the scmamp package) can be successfully executed, so I marked Y."
+      },
+      "reusable": {
+        "value": "Y",
+        "disambiguation": "The repository contains a highly reusable, well-structured, and documented R package (`scmamp`) that implements standard statistical tests for comparing algorithm performance. It features a professional directory structure, comprehensive documentation via roxygen2 and detailed vignettes, modular source code (separating tests, plotting, loading, and Bayesian analysis), and unit test data. Although it is a general-purpose tool rather than the specific code for the paper's metaheuristic algorithms, it is a high-quality artifact referenced for the statistical analysis section of the paper."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The provided repository (https://github.com/b0rxa/scmamp) is an R package for statistical analysis, specifically used for the statistical significance tests (Friedman, Nemenyi, etc.) mentioned in Section 4.5.3 of the paper. However, it does not contain the core implementation of the proposed metaheuristic algorithms (Tabu Search and Iterated Local Search) for the Bus Driver Scheduling Problem. Furthermore, the repository does not contain the problem instances (neither the existing benchmark set nor the 15 new large instances introduced in the paper) nor the code for the parameter tuning process (SMAC3). Therefore, the main experimental results regarding the performance of the proposed algorithms cannot be reproduced from the provided artifacts."
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "Local Optima Correlation Assisted Adaptive Operator Selection": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Southern University of Science and Technology, University of Birmingham, Victoria University of Wellington"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Local Optima Correlation Assisted Adaptive Operator Selection' was not found in the provided list of Best Paper Nominations for GECCO 2023. The list includes papers from tracks such as GA, Theory, RWA, CS, GECH, ACO-SI, ECOM, S, BSE, ENUM, GP, NE, EML, and EMO, but none match the title or authors of the queried paper."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Local Optima Correlation Assisted Adaptive Operator Selection' was not found in the list of Best Paper Awards for GECCO 2023. The awarded papers are: 'MAP-Elites with Descriptor-Conditioned Gradients...' (CS), 'New Knowledge about the Elementary Landscape Decomposition...' (ECOM), 'Covariance Matrix Adaptation MAP-Annealing' (EML), 'Pareto Local Optimal Solutions Networks...' (EMO), 'Calculating lexicase selection probabilities is NP-Hard' (GECH + Theory), 'Using Affine Combinations of BBOB Problems...' (ENUM), 'First Improvement Hill Climber with Linkage Learning...' (GA), 'Grammar-guided Linear Genetic Programming...' (GP), 'Learning by Viewing: Generating Test Inputs for Games...' (NE + SBSE), 'Multi-Objective Multi-Gene Genetic Programming...' (RWA), and 'The Impact of Morphological Diversity in Robot Swarms' (ACO-SI)."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains two distinct pseudocode listings: Algorithm 1 (General framework of local search with AOS) and Algorithm 2 (General framework of local search with LOC-assisted AOS). These are presented in standard algorithm block format with line numbers, 'Require' statements, and control flow structures (for, if-else), clearly constituting pseudocode."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly deals with combinatorial optimization, specifically the Capacitated Vehicle Routing Problem (CVRP). In Section 4.1.1 ('Problem instances'), the authors provide a natural language description of the problem: 'A CVRP instance can be formed into a graph G=(V, E) with a set of capacitated vehicles. Each vertex in V, called customer, owns a numerical feature named demand. Each edge in V represents a road connecting two customers and owns a travel cost. The objective is to find a routing plan that minimises the total travel cost of all vehicles, without violating the capacity constraint of any vehicle.'"
+      },
+      "cop_mathematical_formulation": {
+        "value": "N",
+        "disambiguation": "The paper treats a combinatorial optimization problem, specifically the Capacitated Vehicle Routing Problem (CVRP). However, it does not provide a mathematical formulation (objective function, constraints, decision variables) for the CVRP itself. Instead, it describes the problem in text (e.g., 'minimises the total travel cost... without violating the capacity constraint') and explicitly refers the reader to an external source [26] for the mathematical model. The mathematical formulations present in the paper (Eq. 1-5) define the metrics for the proposed algorithm (Local Optima Correlation, probability matching, etc.), not the underlying optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper presents extensive experimental results involving the Capacitated Vehicle Routing Problem (CVRP) using various algorithms (L2I, PM, AP, and the proposed AOS-LOC) on multiple benchmark instances (Li, Loggi, ORTEC, UniRand). However, the 'Experimental Studies' section (Section 4) and the rest of the paper do not specify the hardware (CPU, GPU, RAM) or the operating system used to run these experiments."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly uses a separate training dataset for the L2I baseline method and for generating the LOC matrix used in the AOS-LOC framework. Specifically, Section 4.1.4 states that 'L2I is trained and tested only on UniRand instances, since it requires a large number of training instances'. Furthermore, Section 4.3 describes that the LOC matrix used in the AOS-LOC experiments was 'calculated from one single sampling from a UniRand instance', which served as the training/tuning data (experience) to assist the operator selection during testing on various instances (including new UniRand instances and benchmark instances like Li, Loggi, ORTEC). Thus, the training data (for L2I and LOC calculation) is distinct from the broader set of testing instances or is a specific subset used for tuning the operator selection strategy."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly separates training and testing datasets for the L2I baseline method. Section 4.1.4 states that 'L2I is trained and tested only on UniRand instances' but implies a separation by noting it requires training instances following the same distribution. More clearly, the experiments involve calculating the LOC matrix (training/feature extraction) on one sampling of a UniRand instance, and then testing the AOS-LOC framework on a distinct set of '2000 UniRand instances generated for testing' (Section 4.3) as well as held-out benchmark instances (Li, Loggi, ORTEC) where the LOC is applied as a pre-computed feature. This constitutes a separate testing dataset."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper does not provide a link to its own code or supplementary materials (e.g., no GitHub link for the proposed LOC-assisted AOS framework). It references external code for the baseline L2I method (github.com/rlopt/l2i) and benchmark data, but does not release the implementation of the new algorithm proposed in this work."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly compares the proposed method (AOS-LOC) against three baseline adaptive operator selection (AOS) methods: Probability Matching (PM), Adaptive Pursuit (AP), and L2I (a deep reinforcement learning approach). These baselines are described in Section 4.1.4, and their performance is compared against the proposed methods (PM-LOC, AP-LOC, L2I-LOC) in Section 4.3 using results presented in Figure 3, Table 5, and Table 6."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states that the parameters for the adaptive operator selection methods (PM and AP) were 'arbitrarily set' (e.g., Pmin = 0.5/(K-1), alpha = 0.2, beta = 0.2) and that the L2I model parameters were set as suggested in the original reference [10]. No automated hyperparameter tuning tools (such as Optuna, SMAC, or irace) were used, and no systematic automated parameter search was performed."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper mentions that hyperparameters for the base Adaptive Operator Selection (AOS) approaches (specifically PM and AP) were 'arbitrarily set' with specific values (P_min = 0.5/(K-1), alpha = 0.2, beta = 0.2) and that L2I parameters were set as suggested in the original work. However, no search ranges, grids, or spaces were explored for these parameters; they were fixed based on prior knowledge or arbitrary choice, so tuning ranges are not documented."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper performs hyperparameter tuning/configuration, specifically for the base Adaptive Operator Selection (AOS) approaches used in the experiments. In Section 4.1.4, the authors state that 'Parameters in PM and AP are arbitrarily set as Pmin = 0.5/(K-1), alpha = 0.2 and beta = 0.2.' However, they do not document the tuning budget (e.g., grid search ranges, number of trials, or time limits) used to arrive at these 'arbitrary' values or the settings for L2I (which they note are 'set as suggested in [10]' without detailing local tuning efforts if any were performed for this specific study)."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly lists the parameter settings for the adaptive operator selection (AOS) approaches used in the experiments in Section 4.1.4 ('Validation of AOS-LOC'). It states: 'Parameters in PM and AP are arbitrarily set as Pmin = 0.5/(K-1), \u0001\u0001 = 0.2 and \u0001\u0002 = 0.2.' Additionally, it mentions that L2I parameters are set as suggested in the referenced work [10]. Although the text notes the values were 'arbitrarily set' rather than tuned via an exhaustive search, these are the specific final numerical values reported for the method's execution."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes conducting experiments involving random sampling of solutions and running stochastic optimization algorithms (Adaptive Operator Selection methods). In Section 4.1.4, it states that parameters for PM and AP are 'arbitrarily set' rather than tuned via a search process, and it references a code repository for L2I. While the paper involves random processes (randomly generated instances, independent trials), it does not report any specific random seed values used for initializing these random processes or for any hyperparameter tuning that might have occurred. Therefore, while the experiments are reproducible in structure, the specific seed for the random components is not listed."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results from multiple runs (e.g., 'ten independent solution sampling trials' in Section 4.2 and '30 repeats' in Section 4.3) to evaluate the proposed method. However, the specific random seeds used to initialize these runs or generate the random instances are not listed in the methodology, experimental setup, or supplementary information sections provided in the text."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper specifies the number of repetitions in the experimental study section. For the first experiment (LOC pattern analysis), it states: 'ten independent solution sampling trials are conducted'. For the second experiment (benchmark instances), it states: 'Each approach is tested independently for 30 repeats on each instance.' Table 6 also explicitly mentions 'Averaged distances... over 30 trials'."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states in Section 4.1.4 that 'Parameters in PM and AP are arbitrarily set as P_min = 0.5/(K-1), alpha = 0.2 and beta = 0.2.' Additionally, it notes that for the L2I approach, 'the parameters are set as suggested in [10]' (prior literature). There is no mention of automated tuning tools like grid search, Bayesian optimization, or irace. The use of the term 'arbitrarily set' and reliance on literature values indicates a manual parameter setting process."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines its primary custom metric, 'Local Optima Correlation' (LOC), in Section 3.1 (Equation 4). It describes the construction of the local-optimum-trapped vector and provides the formula for calculating the correlation between operators based on binary sequences. Additionally, the paper uses standard metrics like Kendall correlation coefficient (referenced in Section 4.2) and Wilcoxon signed-rank test (referenced in Section 4.3), which are either standard statistical measures or described by name in the context of their application."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in multiple tables. Table 3 explicitly lists the 'Mean' and 'Variance' of the similarity of LOC matrices. Table 5 reports the 'Avg. #trapped' (average number of times) for different approaches. Table 6 reports 'Averaged distances of final solutions' over 30 trials. Additionally, statistical significance is tested using the Wilcoxon signed-rank test."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper conducts extensive experiments on CVRP benchmark instances (Li, Loggi, ORTEC, and UniRand) comparing different adaptive operator selection methods. The results reported include solution quality (average final distance in Tables 4 and 6) and computational efficiency metrics in terms of the number of iterations or the number of times trapped operators were selected. However, the paper does not report wall-clock execution times (runtime) in seconds, minutes, or hours."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that the Wilcoxon signed-rank test was used to compare the results. Specifically, in Section 4.3, it mentions that 'Wilcoxon signed-rank test indicates that the quality of final output solution... is significantly better... with p < 0.05'. Additionally, Table 6 caption confirms that '+' and '-' highlights indicate cases where the difference is significant under the Wilcoxon signed-rank test with p < 0.05."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the significance level used for statistical tests in multiple locations. Specifically, in Section 4.3, it states that the Wilcoxon signed-rank test indicated significant differences with 'p < 0.05'. This is repeated in the descriptions for Table 4 ('p < 0.05'), Table 5 ('p < 0.05'), and Table 6 ('p < 0.05')."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple statistical comparisons using the Wilcoxon signed-rank test (e.g., comparing AOS-LOC variants against their base counterparts across multiple benchmark instances and 2000 random instances). However, the results are reported with a fixed significance threshold (p < 0.05) for each test, and there is no mention of applying any multiple testing corrections (such as Bonferroni, Holm, or Benjamini-Hochberg) to account for the multiple instances or multiple comparisons performed."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/rlopt/l2i']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL 'https://github.com/rlopt/l2i' points to the root of a GitHub repository. It does not include a specific commit hash, version tag, or DOI. As a result, the content is mutable and not persistent in an archival sense, meaning the code could change or be deleted over time without a fixed record."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The paper proposes a new algorithm called 'Local Optima Correlation Assisted Adaptive Operator Selection' (AOS-LOC) and a new metric (LOC). However, the only repository URL provided in the paper (https://github.com/rlopt/l2i) contains code for a different, previously published algorithm (L2I from Lu et al., 2020), which is used in the paper only as a baseline/comparison method. The paper does not provide a link to the implementation of its own proposed LOC metric or the AOS-LOC framework."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "The paper does not provide a repository containing the code for the proposed method (AOS-LOC) or the preprocessing/postprocessing steps specific to the paper's experiments (e.g., generating the LOC matrices, sampling solutions as described in Section 4.1.3). The only repository URL found in the paper (https://github.com/rlopt/l2i) is a reference to a baseline method (L2I) from a previous work [10], not the artifact of the current study. Since no artifacts for the current paper are provided, the answer is NA."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper contains multiple figures (Figures 1, 2, 3) and tables (Tables 1-6) presenting experimental results and analysis of the proposed Local Optima Correlation (LOC) metric and AOS-LOC framework. The only repository URL provided in the paper is 'https://github.com/rlopt/l2i', which is the official code for the baseline method L2I [Reference 10], not the code for the current paper. The files in this repository (ml_opt.py, sequence_encoder.py) contain implementation details for the L2I reinforcement learning algorithm (training/inference for the baseline), but there is no code provided in this repository or linked for generating the LOC matrices, calculating the correlations, or plotting the specific figures/tables presented in this paper (e.g., the LOC heatmap in Fig 1, similarity matrix in Fig 2, or convergence curves in Fig 3)."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper presents only aggregated results (e.g., average distances over 30 trials in Table 6, average number of trapped selections in Tables 4/5) and convergence curves averaged over 2000 instances (Figure 3). The linked repository is the codebase for a baseline method (L2I) cited in the paper, not the authors' implementation of the proposed LOC-AOS method, and contains no raw experimental result logs or per-run objective values."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper provides tables (Table 6) containing the average objective function values (distances) for the final solutions found on various CVRP benchmark instances. However, the actual route sequences or decision variables (the raw solutions) are not included in the paper. The provided repository (github.com/rlopt/l2i) contains the implementation code for the L2I method (a baseline) but does not contain the generated solution files or the results data from the experiments reported in this specific paper."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated timing data (average number of iterations/times an operator was selected, averaged over multiple runs and instances in Tables 4, 5, and 6) and convergence curves averaged over 2000 instances (Figure 3). However, no repository containing raw per-run timing logs or individual run data files is provided or linked in the paper (the only linked repository is for the baseline method L2I code, not the results of this paper). Therefore, only aggregated timing/performance metrics are available."
+      },
+      "functional_documentation": {
+        "value": "Y",
+        "disambiguation": "The repository provides a README.md file that includes setup instructions (dependencies: Python>=3.6, TensorFlow) and a 'Quick Start' section with specific command-line arguments for running the code (e.g., `python ml_opt.py --num_training_points 20 ...`). Although the repository is for the L2I baseline method cited in the paper rather than the LOC framework itself, the documentation is sufficient to run the provided code."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly cites the repository 'https://github.com/rlopt/l2i' as the source for the 'L2I' baseline method used in the experiments (Section 4.1.4, footnote 2). The provided repository contents match this URL and contain the implementation of the L2I algorithm (a learning-based iterative method for VRPs using reinforcement learning) described in the paper's methodology and background. The paper does not claim to provide code for its own proposed LOC methodology but rather relies on this external repository for the baseline comparisons, which is consistent with the artifacts provided."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The repository provided (https://github.com/rlopt/l2i) contains the code for the baseline method 'L2I' (Lu et al., 2020), which the paper uses for comparison. However, the paper's primary contributions are the 'Local Optima Correlation' (LOC) metric and the 'AOS-LOC' framework (Algorithm 2). The repository does not contain the implementation of the LOC calculation, the specific CVRP local search operators described in Table 1 (2opt, symmetric-exchange, etc.), the AOS-LOC framework, or the data generation scripts for the benchmark instances (Li, Loggi, ORTEC) used in the experiments. Therefore, the artifacts are insufficient to reproduce the paper's novel results."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "The repository provided is the L2I (Learning-based Iterative) method code from github.com/rlopt/l2i, referenced in the paper as a baseline (not the authors' own LOC/AOS-LOC code). The code uses TensorFlow 1.x APIs extensively: 'from tensorflow.contrib import rnn', 'tf.contrib.distributions', 'tf.contrib.layers.fully_connected', 'tf.contrib.layers.batch_norm', 'tf.contrib.layers.xavier_initializer', and 'tf.contrib.framework.get_global_step'. The tensorflow.contrib namespace was completely removed in TensorFlow 2.x. I attempted to install TensorFlow 1.x (tensorflow==1.15.0) to satisfy these dependencies, but no compatible wheels exist for the sandbox's Python 3.11 (TF 1.15 supports only Python 3.5-3.8). Only TF 2.x (2.12+) is installable for Python 3.11, which lacks the contrib modules. Therefore the code cannot be imported or executed in this environment. Even if it could be installed, the code requires training a deep RL policy network on CVRP instances, which is not the authors' actual artifact for this paper. The code fails to execute due to unresolvable TensorFlow 1.x dependency incompatibility with the available Python version."
+      },
+      "reusable": {
+        "value": "N",
+        "disambiguation": "The repository provided is for a different paper (Lu et al., ICLR 2020) and does not contain the code for the Local Optima Correlation (LOC) method proposed in the current article. While the L2I code itself is a functional implementation of a baseline, it is not the artifact of the proposed work, and without the specific LOC implementation, it is not reusable for reproducing the paper's primary contributions."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper proposes a novel metric (Local Optima Correlation, LOC) and a framework (AOS-LOC) for adaptive operator selection. While the paper references the code for the L2I baseline (provided in the repository `github.com/rlopt/l2i`), it does not provide a link or repository for the authors' own implementation of the LOC calculation, the specific solution sampling procedure described in Section 4.1.3 (which involves modifying the L2I algorithm to apply all operators simultaneously for sampling), or the AOS-LOC framework itself. The repository provided only contains the baseline L2I code. Without the specific implementation details and code for calculating LOC matrices and integrating them into the AOS loop (Algorithm 2), the main results regarding the effectiveness of the proposed AOS-LOC framework cannot be independently reproduced. The benchmark data sources are public, but the core algorithmic contribution code is missing."
+      }
+    }
+  }
+}

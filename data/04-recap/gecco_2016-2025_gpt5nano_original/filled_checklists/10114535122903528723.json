@@ -1,0 +1,170 @@
+{
+  "Local ranking explanation for genetic programming evolved routing policies for uncertain capacitated Arc routing problems": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Victoria University of Wellington, Wellington, New Zealand"
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Nominated in GECH track: Local Ranking Explanation for Genetic Programming Evolved Routing Policies for Uncertain Capacitated Arc Routing Problems by Shaolin Wang, Yi Mei, Mengjie Zhang (GECCO 2022 Best Paper Nominations)."
+      },
+      "best_paper": {
+        "value": "Y",
+        "source": "Won best paper in ECOM Track for Local Ranking Explanation for Genetic Programming Evolved Routing Policies for Uncertain Capacitated Arc Routing Problems (Shaolin Wang, Yi Mei, Mengjie Zhang) \u2014 GECCO 2022 Best Paper Awards"
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes an explicit algorithm block (Algorithm 1: Local Ranking Explanation). It provides step-by-step pseudocode describing inputs, data preparation, linear model training, coefficient analysis, and output of a local explanation for GP-evolved routing policies."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly discusses the Uncertain Capacitated Arc Routing Problem (UCARP) and includes a natural-language problem description in Section 2.1 (Problem Description): graph representation, edges as tasks, random demands and costs, vehicle fleet with capacity, objective to minimize cost, and constraints that vehicles start/end at the depot and the per-vehicle demand between depot visits does not exceed capacity. It treats a combinatorial optimization problem and proposes Local Ranking Explanation for GP-evolved routing policies for UCARP."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical formulation of the combinatorial optimization problem UCARP. It describes UCARP as a graph-based problem on G(V,E) with a depot, where each edge has a random deadheading cost and each task has a random demand and a serving cost, and a fleet of vehicles with capacity Q must serve all tasks with minimum cost under constraints (start/end at the depot; vehicle capacity limits between depot visits). This constitutes a formal problem definition with objective and constraints. Additionally, the paper presents explicit equations relevant to the method (Local Ranking Explanation): Eq. 1 y = C \u00b7 A (linear model representation), Eq. 2 Loss = sum over tasks of (model(t) \u2212 RP(t))^2 + lambda sum |c| (regularized least squares), and Eq. 3 Attribute Importance = (1/|T|) sqrt(sum over t in T (model(t) \u2212 model\u2032(t))^2). These together show both the combinatorial optimization formulation and the mathematical treatment used for explanation (linear models and optimization)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental setup and software used (ECJ for GP and Scikit-learn for linear regression) but does not provide any hardware or OS details (CPU, RAM, GPU, OS, or machine configurations)."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "No explicit separate training (or tuning) dataset is reported for evaluating the GP-evolved routing policies. The experiments use predefined UCARP instances (Ugdb/Uval) with multiple simulations and do not mention a train/test split. The Local Ranking Explanation (LRE) method trains a local linear model per decision situation from candidate-task data within that situation, which is used for explanation rather than a separate, held-out training dataset for model evaluation."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments using six UCARP instances (Ugdb and Uval datasets) with 30 simulations per instance to evaluate GP-evolved routing policies and to perform the Local Ranking Explanation analysis. There is no explicit description of a separate testing/validation dataset held out from training data; training data comprises training instance samples and simulations, with no mention of an external or held-out test set."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to artifacts (code repositories, supplementary materials, Zenodo/DOIs) are evident in the provided text. The paper describes experimental setup and references tools (ECJ, scikit-learn) and datasets used, and provides equations and parameter values, but does not supply code, data supplements, or repository URLs. Hence, artifacts are not provided, though the described setup could be reproduced from the details given."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents three baseline linear models (LR-0, LR-0.5, LR-1) used to explain the GP-evolved routing policy. They describe the models, training setup (loss function with regularization), and compare their performance (error, correlation, consistency) against the GP policy across multiple UCARP instances, providing explicit baselines for comparison."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper uses the ECJ package to evolve GP routing policies with manually set hyperparameters (e.g., population size 1000, generations 100, depth 8, crossover 0.85, mutation 0.15, tournament size 7). No automated hyperparameter optimization tool (such as irace, SMAC, Optuna) is mentioned or employed."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper reports fixed hyperparameters for GP (generations=100, population=1000, max depth=8, crossover/mutation rates, etc.) and uses a small set of linear models (LR-0, LR-0.5, LR-1). It does not describe any hyperparameter tuning process or search ranges, so hyperparameter tuning ranges are not documented."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper does not report any hyperparameter tuning budget. It specifies fixed GP configuration settings (e.g., generations=100, population=1000, tournament size=7, max depth=8, crossover=0.85, mutation=0.15) and reports experiments over 6 UCARP instances with 30 full simulations per GP policy, but there is no mention of number of configurations tried for tuning, time budget for tuning, or tuning runs over hyperparameters."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper explicitly lists the final hyperparameter values used in the experiments: GP settings (generations = 100, population size = 1000, tournament size = 7, max depth = 8, crossover rate = 0.85, mutation rate = 0.15) and linear regression configurations with regularization strengths LR-0, LR-0.5, LR-1 (i.e., lambda = 0, 0.5, and 1). These are reported in the Experimental Setup (Section 4.1)."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes GP hyperparameters (generations, population, tournament size, depth, crossover/mutation rates) and reports performing 30 simulations per instance, but there is no mention of any random seed used for tuning or experiments, nor a reproducibility statement or code repository in the provided text."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper mentions running 30 full simulations per instance and provides GP and linear regression settings, but it does not list any random seed values, seed ranges, or seed lists for the final evaluation runs in the provided text (no reproducibility seed details observed)."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the experimental repetition count: 30 full simulations per GP-evolved routing policy for each of the 6 UCARP instances (and results are reported as over 30 simulations in Table 2)."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states GP hyperparameters (generations=100, population size=1000, tournament size=7, maximum depth=8, crossover rate=0.85, mutation rate=0.15) and linear regression regularization choices (LR-0, LR-0.5, LR-1) without mentioning any automated tuning tools (e.g., grid search, random search, Bayesian optimization, irace, SMAC). This indicates parameters were manually set (or chosen by the authors) rather than automatically tuned."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines and uses three evaluation metrics for the linear models explaining the GP routing policy: (i) Error/Mean Squared Error between the linear model output and the routing-policy-ranked values (Eq. 4); (ii) Correlation measured as Spearman correlation between the linear model outputs and the policy ranks (Eq. 5); and (iii) Consistency, the proportion of decision situations where the linear model and the routing policy select the same task (Eq. 6). It also defines an attribute-importance measure (Eq. 3) used to interpret the explanations; these definitions appear in the Experimental Analysis section."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results. Specifically, Table 2 presents mean and standard deviation across 30 simulations for three metrics (Error, Correlation, Consistency), and other tables also report mean values with standard deviations for various measurements (e.g., number of nodes/leaf nodes) across runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "Experiments were run (GP experiments with 30 simulations per instance across six UCARP instances), but the paper does not report aggregated timing statistics (no runtimes in seconds/minutes/hours or mean/median execution times). It reports performance metrics (error, correlation, consistency) and model complexity instead."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper reports mean and standard deviation over 30 simulations for metrics evaluating linear model fit (error, correlation, consistency) and for coefficient analysis, comparing different linear models. There are no p-values or formal statistical significance tests (e.g., t-tests, Wilcoxon, ANOVA) reported to assess differences between methods."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper uses linear regression and correlation-based evaluation metrics (MSE, Spearman correlation, and consistency) but does not report any significance level (alpha) for statistical tests, nor any p-values or confidence levels."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The article uses descriptive statistics (means and standard deviations) across several instances and compares several linear models, but it does not report any statistical hypothesis tests (no p-values) or multiple comparison corrections (e.g., Bonferroni, Holm, FDR). Hence, there is no multiple testing correction applied."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

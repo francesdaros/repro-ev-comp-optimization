@@ -1,0 +1,170 @@
+{
+  "On the use of quality diversity algorithms for the traveling thief problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "All authors (Adel Nikfarjam, Aneta Neumann, Frank Neumann) are affiliated with The University of Adelaide."
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Nominated in the ECOM track"
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'On the use of quality diversity algorithms for the traveling thief problem' was not found in the GECCO 2022 Best Paper Awards list. The listed papers are for the CS, ECOM, EML, EMO, ENUM + Theory, GA, GECH, GP, NE + SBSE, and RWA tracks, and none match the title or authors of the provided paper."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains a formatted algorithm block labeled 'Algorithm 1: The MAP-Elites-Based Evolutionary Algorithm' on Page 4. It lists numbered steps (1 through 10) describing the procedural logic of the BMBEA algorithm, including initialization, the main loop, offspring generation, and survival selection based on the behavioural descriptor."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly deals with the Traveling Thief Problem (TTP), which is a combinatorial optimization problem. In Section 2, titled 'THE TRAVELING THIEF PROBLEM', the authors provide a detailed natural language description of the problem. They explain the integration of the Traveling Salesperson Problem (TSP) and the Knapsack Problem (KP), describing the setup where a 'thief' visits cities, collects items, and pays rent, with speed dependent on weight. This textual description is accompanied by formal mathematical definitions, confirming the presence of a natural language description of the combinatorial optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "Section 2 ('The Traveling Thief Problem') provides a formal mathematical definition of the problem. It explicitly defines the objective function for the TSP (f(x)), the objective function and constraints for the Knapsack Problem (g(y) subject to weight constraints), and the final objective function for the Traveling Thief Problem (z(x, y)) including the formula for the traveling cost based on speed and weight, along with the constraint for the knapsack capacity."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes the implementation details in Section 4, mentioning that the algorithms were run for 10,000 iterations and reporting 'average CPU time' in the results tables (Tables 2, 3, and 4). However, it does not specify the hardware (CPU model, RAM, GPU) or the operating system used for these experiments."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "The paper applies an evolutionary algorithm (BMBEA based on MAP-Elites) directly to solve specific instances of the Traveling Thief Problem (TTP). In this context, the TTP instances (e.g., eil51, pr152) serve as the test problems themselves. There is no dataset of labeled inputs used to 'train' or 'tune' a model in the traditional machine learning sense; rather, the algorithm optimizes solutions for each given instance. While hyperparameters (like alpha1 and alpha2) were set based on 'initial experimental investigations,' no separate training dataset distinct from the testing instances is defined or used for model training. The experiments are conducted by running the optimizer on the benchmark instances and comparing the results to best-known values."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper evaluates the proposed algorithm (BMBEA) on a set of TTP benchmark instances. Unlike machine learning tasks that typically split data into training and testing sets, evolutionary algorithms for combinatorial optimization are typically tested directly on the benchmark instances to compare solution quality (e.g., TTP score) against known bests or other algorithms. The paper does not mention using a subset of instances for tuning/hyperparameter optimization and a separate, held-out subset for final testing. While it mentions 'initial experimental investigations' were used to set hyperparameters (\u03b11, \u03b12), the final results are reported on the same pool of benchmark instances used for those investigations (specifically Table 1 lists the instances used in the paper, and the results in Table 2 are a subset of these). There is no explicit documentation of a separate, disjoint test dataset distinct from the data used for any preliminary tuning or analysis."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper describes the implementation of an algorithm (BMBEA) and presents experimental results, which implies the existence of code. However, the provided text does not contain any links to GitHub, GitLab, Zenodo, or other repositories where the code or supplementary data can be downloaded. There are no statements in the abstract, footnotes, or conclusion indicating that the code is available or providing a link to access it."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares against several baselines. Specifically, in Section 4.2 and Tables 2-4, the authors compare their proposed algorithm (BMBEA with various operators) against 'Best-known values' derived from the literature (citing [7] and [38]). Additionally, the paper compares different operator configurations (EAX vs 2-OPT, DP vs (1+1)EA) against each other as internal baselines to evaluate component effectiveness."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not employ an automated hyperparameter tuning tool. The hyperparameters (such as alpha_1, alpha_2, and termination criteria) are set manually based on 'initial experimental investigations' or fixed to specific values (e.g., 10000 iterations). There is no mention of tools like irace, SMAC, or Optuna, nor is there a description of an automated search process for these parameters."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents specific parameter settings and ranges in the Experimental Investigation section (Section 4). It specifies that for the main experiments, the termination criterion was set to 10,000 iterations, and for larger instances, it was increased to 100,000 iterations. Additionally, in Section 3 and Section 4, the paper defines the map boundaries using specific percentage gaps to the optimal values: alpha_1 = 5% and alpha_2 = 20% for balanced instances, and alpha_1 = 2% and alpha_2 = 60% for unbalanced instances. While it notes these were determined based on 'initial experimental investigations,' the specific values used are explicitly listed."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper performs hyperparameter tuning for the parameters \u001c\u001c1 and \u001c\u001c2, stating they were set 'based on initial experimental investigations' (Section 3) and later reset for unbalanced instances based on similar investigations (Section 4.2). However, the paper does not document the specific budget for this tuning process (e.g., number of trials, time spent, or range of values tested)."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports the specific final values for the key hyperparameters that define the behavioral space grid in the MAP-Elites algorithm. Specifically, in Section 3 (Bi-Level Map-Elites-Based Evolutionary Algorithm), the text states: 'In this study \u03b11 and \u03b12 are set to 5 and 20, respectively, based on initial experimental investigations.' These parameters determine the range of the TSP and KP scores accepted for the map. Additionally, for the unbalanced instances discussed in Section 4.2, the paper explicitly reports that 'we set \u03b11 and \u03b12 to 2 and 60 percent, respectively.' These numeric values are clearly listed in the text."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper performs extensive experiments involving stochastic components (evolutionary operators, random initialization/selection) and reports results over 'ten independent runs' (Section 4.1). However, the text does not specify a random seed used for initialization or these stochastic operations. There is no mention of a specific seed value in the methodology, experimental setup, or reproducibility statements."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes comprehensive experimental studies involving stochastic evolutionary algorithms (BMBEA using EAX/2-OPT and DP/(1+1)EA). The results are reported as averages and best values over 'ten independent runs' (e.g., in Section 4.1 and Table 2). However, the specific random seeds used for these runs are not listed in the experimental section, the methodology, or the provided text. Therefore, experiments were run, but the seeds are not specified."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the number of experimental repetitions in the 'Experimental Investigation' section. Specifically, in Section 4.1, it mentions that the maps are colored based on the average TTP score of solutions within the cells over '10 independent runs.' Additionally, Section 4.2 states that Table 2 shows results for 'ten independent runs'."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states that the hyperparameters alpha1 and alpha2 (defining the gap to optimal values for the behavioral space) were 'set to 5 and 20, respectively, based on initial experimental investigations.' Additionally, for unbalanced instances, it states 'Based on initial experimental investigations, we set alpha1 and alpha2 to 2 and 60 percent, respectively.' The termination criteria (10,000 or 100,000 iterations) were also set manually as part of the experimental protocol. No automated tuning tools (like irace, SMAC, or grid search) are mentioned."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the objective function (metric) for the Traveling Thief Problem (TTP) in Section 2. The formula for $z(x, y)$ is provided, which represents the total profit (total item profit minus the traveling cost/rent). The components of this metric, such as the TSP cost $f(x)$ and the KP profit $g(y)$, are also formally defined with their respective mathematical expressions in Section 2. These defined metrics are then used in the experimental results (Section 4) to evaluate the performance of the proposed algorithm."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in Tables 2, 3, and 4. Specifically, these tables present 'Average' TTP scores and 'Average' CPU times over ten independent runs. Additionally, the text mentions using a 'Kruskal-Wallis test at significance level 5%' to compare the algorithms, which implies the use of statistical summaries across multiple runs. Figure 3 and Figure 4 also visualize results based on 'average TTP scores' and 'frequency... over 10 independent runs'."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics in seconds. Specifically, Table 2 on page 8 includes a 'CPU time' column for each algorithm variant (EAX-DP, EAX-EA, 2-OPT-DP, 2-OPT-EA) across multiple instances. The text on page 7 explicitly refers to these as 'average CPU time in ten independent runs' (e.g., 'the EAX-EA averagely finishes the 10000 iterations in 263 seconds')."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.2 (Page 7) that the observations regarding the performance of different search operators (EAX vs 2-OPT) are 'confirmed by a Kruskal-Wallis test at significance level 5% and Bonferroni correction.' Additionally, Tables 2, 3, and 4 include a 'Stat' column that reports the results of these Kruskal-Wallis statistical tests."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.2 (and the caption for Table 2) that the results are confirmed by a Kruskal-Wallis test at 'significance level 5% and Bonferroni correction'."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.2 that statistical comparisons were performed using a Kruskal-Wallis test at a significance level of 5% with 'Bonferroni correction'. This is further confirmed in the caption of Table 2, which notes that the 'Stat' column shows the results of the Kruskal-Wallis statistical test at significance level 5% and Bonferroni correction. Since multiple pairwise comparisons were made across different instances and algorithms, the application of Bonferroni correction constitutes a multiple testing correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

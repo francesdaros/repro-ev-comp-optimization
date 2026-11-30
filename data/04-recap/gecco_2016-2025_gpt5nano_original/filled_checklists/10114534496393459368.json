@@ -1,0 +1,170 @@
+{
+  "An efficient implementation of iterative partial transcription for the traveling salesman problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Anirban Mukhopadhyay \u2014 University of Kalyani, Kalyani, West Bengal, India; Darrell Whitley \u2014 Colorado State University, Fort Collins, Colorado, USA; Renato Tin\u00f3s \u2014 University of S\u00e3o Paulo, S\u00e3o Paulo, Brazil. All authors are affiliated with academic institutions."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2021 Best Paper Nominations. I reviewed the official Best Paper Nominations page; none of the listed tracks include the paper title \u201cAn efficient implementation of iterative partial transcription for the traveling salesman problem,\u201d so it does not appear among the nominated papers."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in the GECCO 2021 Best Paper Awards page. The official awards page lists eight winning papers across tracks (ACO-SI + ENUM + THEORY Tracks; CS Track; ECOM Track; EML + GECH + NE Tracks; EMO Track; GA Track; GP Track; RWA Track). The title 'An efficient implementation of iterative partial transcription for the traveling salesman problem' does not appear among the listed Best Papers."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper presents Algorithm 1: Extended Edge Table-based IPT, with Step 1 through Step 7 detailing the procedural steps to implement IPT (removing common edges, ghost vertices, creating the Extended Edge Table, identifying recombining components, merging, and generating offspring). This is a formal, pseudocode-like algorithm description embedded in the text."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly discusses the Traveling Salesman Problem (a combinatorial optimization problem) and provides a natural-language description and formal definition of the problem (graph G=(V,E), permutation representing a Hamiltonian circuit, and the objective f(x) to minimize). This establishes a natural language description of the combinatorial optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper presents a formal mathematical formulation of the Traveling Salesman Problem (TSP) and uses it to define the IPT/crossover framework. It includes: (i) the TSP objective function f(x) for a Hamiltonian circuit on a complete weighted graph (Eq. (1)); (ii) a decomposition of the objective f(x) as a sum of subfunctions fi(x) in the Partition Crossover discussion (Eq. (2)); (iii) formal definitions of recombining components, portals, AB cycles, and the Extended Edge Table (EET) used to identify components; (iv) algorithmic steps and complexity analyses, all of which are explicit mathematical formulations related to a combinatorial optimization problem (TSP)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The Experimental Results section lists MATLAB 2014b, an Intel Core i5 2.3 GHz machine (4 MB cache), and macOS Big Sur, indicating that hardware and operating system were explicitly documented for the experiments."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper evaluates IPT algorithms on randomly generated Euclidean TSP instances (sizes 100 to 10,000) and TSPLIB benchmark instances, with tours improved by 2-opt. There is no separate training (tuning) dataset or train/test split reported; results are collected as algorithmic experiments on fixed instance sets, and nf is a fixed parameter rather than a learned model component."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The study evaluates two IPT implementations by running experiments on randomly generated TSP instances and TSPLIB benchmark instances. There is no training/tuning phase with a separate training dataset, and no held-out validation/testing split is reported; the benchmark instances are used for evaluation rather than a distinct testing dataset."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No code repository, supplementary materials, or artifacts are provided. The paper describes IPT and an efficient IPT variant and presents experimental results, but it does not include links to code or downloadable supplementary files. It does cite TSPLIB as a data source (a standard benchmark data library), but this is not a paper-specific artifact."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper compares the proposed EET-IPT against the original IPT (the baseline). It documents and describes both methods, and presents results on random and benchmark TSP instances showing offspring costs and runtimes, thereby establishing baselines for comparison."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "Manual tuning; no automated hyperparameter optimization tool is used. The paper fixes parameters (e.g., nf = 100) and does not describe any automated hyperparameter search or tuning tool (e.g., irace, SMAC, Optuna) in its experimental setup."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper uses a fixed nf = 100 in experiments and does not report any hyperparameter search or ranges; there is no documented tuning process or search space for hyperparameters."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper does not document a tuning budget. It uses fixed algorithmic settings (e.g., nf = 100) and reports experimental results under those settings rather than exploring configurations or allocating a budget for tuning."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning is described in the paper. The authors fix nf to 100 as a constant for their experiments, and do not report a best configuration or final tuned parameter set."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper does not describe any hyperparameter tuning process. It uses a fixed nf=100 and reports experiments on random and benchmark TSP instances, with coordinates generated randomly but without a seed specified. Therefore, no tuning seed is reported (no tuning performed or parameters not tuned)."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments using randomly generated TSP instances and random tours but does not report any random seed values, seed lists, or ranges. There is no reproducibility section or supplementary materials providing seeds for the final runs. They only mention the software ( Matlab 2014b ) and a fixed nf value."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The Experimental Results section specifies the number of repetitions: in 5.1 they ran ten pairs of random tours and averaged over ten recombination events; in 5.2 they used five pairs of random tours per benchmark instance. Therefore, the paper specifies explicit repetition counts for the experiments."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper does not report any automated parameter-tuning workflow. The experimental setup fixes a single constant nf=100 (used to control the number of times Steps 4\u20136 are repeated) and uses other design choices (ghost vertices, EET, AB cycles) as part of the algorithm. There is no mention of grid search, random search, Bayesian optimization, IRACE, SMAC, or other automated tuning tools, nor of parameters being selected from preliminary experiments beyond this stated constant."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the evaluation metric as the TSP tour cost f(x) in Eq. (1), i.e., the sum of edge weights along the tour, which is used to compare offspring and parents. It also reports runtime (in seconds) and statistical summaries (mean \u00b1 stddev) to compare algorithms, and discusses time complexity (O(n) vs O(n^2)) analytically. Thus metrics are defined/referenced."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics (mean and standard deviation) for results. In Table 2 it lists 'Mean time \u00b1 s.d.' and Section 5 states 'The average time with standard deviation is also shown,' indicating results are summarized with aggregated statistics (means and standard deviations) rather than only raw values."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports runtime measurements in seconds (e.g., 'Required time (sec.)' and 'Mean time \u00b1 s.d. (sec.)' in Table 2) and discusses runtime behavior (Fig. 3). It provides mean times with standard deviations across random and benchmark TSP instances, confirming aggregated timing statistics are reported."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results using descriptive statistics (mean and standard deviation) for runtimes and costs when comparing IPT implementations. There are no p-values or formal statistical significance tests (e.g., t-tests, Wilcoxon, ANOVA) reported, so no statistical tests were used."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No significance level (alpha) is reported. The paper presents experimental results with means and standard deviations but does not mention any statistical hypothesis tests or p-values, so no alpha is specified."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper reports algorithmic comparisons and descriptive statistics (means and standard deviations) for runtime and solution quality; it does not perform statistical hypothesis testing or report p-values, so there is no multiple testing scenario requiring corrections."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

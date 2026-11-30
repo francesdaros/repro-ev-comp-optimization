@@ -1,0 +1,122 @@
+{
+  "Digging to the Ground Truth: Solving Multi-objective Gray-Box Optimization Problems through Hyperplane Elimination": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Mixed",
+        "notes": "Paderborn University, University of Twente, Colorado State University, ITIS Software, University of Malaga"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Digging to the Ground Truth: Solving Multi-objective Gray-Box Optimization Problems through Hyperplane Elimination' was not found in the GECCO 2026 Best Paper Nominations list provided on the official website. I searched the titles and authors listed under all tracks (EMO, RWA, BBSR, ECOM, ENUM, CS, GP, THEORY, L4EC, N, EM, SI) and did not find a match for this specific title."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Digging to the Ground Truth: Solving Multi-objective Gray-Box Optimization Problems through Hyperplane Elimination' was not found in the GECCO 2026 Best Paper Awards list."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains 'Algorithm 1' on Page 4, titled 'Find all PLOs using Hyperplane Elimination'. It presents the proposed multi-objective algorithm in a numbered, step-by-step pseudocode format with lines 1 through 22, including loops, conditionals, and function calls."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly deals with Multi-Objective NK (MNK) landscapes, which are defined in the Introduction and Background sections as a class of multi-objective combinatorial optimization problems. The text provides a detailed natural language description of the problem structure, including the search space (binary strings), the objective functions (sum of contribution subfunctions with epistatic links), and the goal (finding Pareto local optima and the Pareto front). Sections 1 and 2 contain substantial prose explaining the problem definition, construction strategies (random, adjacent, correlated), and the specific optimization targets."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper treats Multi-objective NK (MNK) landscapes, which are explicitly defined as multi-objective combinatorial optimization problems. It provides formal mathematical formulations for the objective functions (Equation 1: $f(x) = \\sum_{i \\in [n]} f^{(i)}(i, \\Pi_i)$), the search space ($X = B^n$), the Pareto dominance relation, the delta function ($\\Delta_m(x) = f(x \\oplus m) - f(x)$), and the hyperplane elimination logic (Equations 2-5)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "Section 4.1 (Experimental Setup) explicitly states: 'The experiments ran on the Noctua2 HPC cluster that has homogeneous compute infrastructure with nodes each holding 2 AMD Milan 7763 CPUs with hyper threading turned off.' This documents the specific hardware (CPU type and cluster name) used for the experiments."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "The paper presents an exact optimization algorithm (MO Goldman) for solving combinatorial optimization problems (MNK landscapes). The experiments involve running the algorithm on specific problem instances to compute the exact Pareto front or to benchmark runtime compared to full enumeration. There is no machine learning model involved, and therefore no concept of a 'training' or 'tuning' dataset distinct from the testing/validation data. The instances are used directly for evaluation (testing), not for training a predictive model."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly distinguishes between the dataset used for developing/benchmarking the exact solver and the subset used for validating approximation algorithms. In Section 4.4 ('Comparison to Approximations'), the authors state: 'The set of instances with n \u2265 10 solved by MO Goldman (Hyper) within one hour are the references.' This defines a specific subset of instances (n \u2265 10) used to evaluate (test) the performance of approximation algorithms (IPLS and Omni-Optimizer) against the ground truth provided by the proposed method. While the primary purpose is to demonstrate the utility of the computed Pareto sets, it functions as a separate testing/validation setup for the approximation algorithms, distinct from the full set of instances (including n < 10) used to benchmark the exact solver's runtime and scalability in earlier sections. Furthermore, the paper contributes a 'collection of MNK landscapes with known Pareto sets that can be used for benchmarking purposes,' indicating the separation of instance generation and the creation of a reference dataset for testing."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides a GitHub link for the source code in footnote 2 on page 5: 'The complete source code is available at https://github.com/MALEO-research-group/mo-goldman_gray-box-optimisation.' Additionally, footnote 3 states that the resulting problems and Pareto sets are also available at GitHub."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares its proposed method against a baseline algorithm: 'Full Enumeration'. In Section 4.1 ('Algorithms'), the authors state, 'We compare its performance to a full enumeration of the Pareto local optima...'. Table 1 and Figures 1, 3, and 5 provide direct runtime and success rate comparisons between the proposed 'MO Goldman' variants (Hyper, Reorder, Prefix) and the 'Enumeration' baseline. Additionally, Section 4.4 compares approximation algorithms (IPLS and Omni-Optimizer) against the reference fronts generated by the proposed method, further validating the results against established baselines."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper proposes an exact algorithm (MO Goldman) that does not have hyperparameters requiring tuning for the core enumeration process; parameters such as bit string length (n), interaction order (k), and prefix size (p) are problem settings or fixed experimental configurations. For the comparison experiments involving approximation algorithms (IPLS and Omni-Optimizer), the text explicitly states they were run with their 'default configuration as stated in [18]'. No automated hyperparameter optimization tools (e.g., irace, SMAC, Optuna) are mentioned or used in this paper."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper proposes an exact deterministic algorithm (MO Goldman) based on hyperplane elimination. The experimental section does not describe any hyperparameter tuning or search space exploration for the proposed algorithm itself; the parameters (such as neighborhood radius r=1 and prefix size p=5) are set to fixed values. While comparison algorithms are used, they are stated to be run with their 'default configuration'. Therefore, no hyperparameter tuning was performed or documented in this study."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper proposes a deterministic, exact algorithm (MO Goldman) for enumerating all Pareto local optima. It does not employ stochastic hyperparameter tuning or adaptive configuration methods (e.g., HPO, AutoML, or algorithm configuration like SMAC) for the proposed method. The algorithm parameters (neighborhood radius r=1, prefix size p=5) are fixed or manually selected based on problem constraints rather than tuned via a search over configurations. While a budget (3600 seconds) is mentioned for the computational experiments to determine solvability, this is a computational time limit for the algorithm execution, not a tuning budget for finding optimal hyperparameters."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "The paper proposes a deterministic exact algorithm (MO Goldman) for solving specific synthetic benchmark problems (MNK landscapes). It does not employ a stochastic optimizer that requires hyperparameter tuning. While the algorithm uses a fixed neighborhood radius (r=1) and specific problem parameters (n, k) are tested, there is no process of tuning hyperparameters to find a 'best configuration.' The comparison algorithms (IPLS, Omni-Optimizer) are explicitly stated to be used with their 'default configuration,' and no tuned values for these or the main algorithm are reported."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper proposes an exact deterministic algorithm (MO Goldman based on hyperplane elimination) to solve the MNK landscapes, rather than using an approximate algorithm that would require hyperparameter tuning. The algorithm's parameters (neighborhood radius r=1, prefix size p) are fixed or structural choices described in the methods, not tuned hyperparameters. While stochastic approximation algorithms (IPLS, Omni-Optimizer) are evaluated in Section 4.4, they are run with 'default configuration' and are not part of the proposed method's development or tuning process. Therefore, no tuning was performed for the proposed method, making the tuning seed not applicable."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results (runtime comparisons, coverage heatmaps) and mentions running stochastic approximation algorithms (IPLS, Omni-Optimizer) ten times on each instance. However, the text does not specify the random seeds used for generating the MNK landscapes or for initializing the stochastic runs of the approximation algorithms. While the code is available on GitHub, the seeds themselves are not listed in the paper's text or methodology section."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper specifies the number of repetitions in Section 4.4 (Comparison to Approximations). It states: 'Considering the stochasticity, we run each algorithm ten times on each instance and consider the performance over all runs.'"
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The parameters in the paper were set manually. The problem instances were generated with specific values for $n$, $k$, and $\\rho$ (e.g., $\\rho = \\pm 0.5$) chosen by the authors. The algorithm's neighborhood radius was fixed to $r=1$, and the prefix length for parallelization was manually set to $p=5$. For the comparison with approximation algorithms (IPLS and Omni-Optimizer), the paper explicitly states they were run with their 'default configuration as stated in [18]'. There is no mention of automated hyperparameter tuning tools (like SMAC or irace) being used to configure the proposed algorithm or the baselines in this study."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the metrics used in its experiments in Section 4.1 ('Performance Measures'). It explicitly states that 'runtime' is the metric used, measured as wall clock time with a 3600-second limit. Additionally, in Section 4.4, the paper introduces 'coverage' (percentage of the Pareto front covered) as a metric for evaluating approximation algorithms, defining the context of how it is assessed against the computed reference fronts."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in the form of boxplots (which visualize median, quartiles, and ranges) for runtime results across 60 instances for various problem sizes. Specifically, Figure 1 and Figure 3 use boxplots to summarize the runtime distributions. Additionally, the study on approximation algorithms (Section 4.4) involves running stochastic algorithms 10 times and presenting the results as heatmaps showing coverage metrics (Figure 6), which implies an aggregation of performance over multiple runs. Table 1 also summarizes the number of solved instances out of 60, which is a count-based aggregate statistic."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports runtime statistics in seconds. Figure 1, Figure 3, Figure 4, and Figure 5 all plot 'Runtime in s' or 'Time (s)' on their axes, showing the execution time for different algorithms and problem sizes. Additionally, the text mentions a wall clock limit of 3600 seconds and specific runtime comparisons (e.g., 'MO Goldman... nearly one magnitude faster', 'Omni-Optimizer... coverage is 100% in 600 seconds')."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper presents experimental comparisons of the proposed algorithm (MO Goldman, with Reorder and Prefix variants) against Full Enumeration and approximation methods (IPLS, Omni-Optimizer). It reports runtime differences, speed-ups, and coverage metrics, but does not employ any statistical hypothesis tests (such as t-tests, Wilcoxon, or Mann-Whitney U) or report p-values to validate the significance of these differences. The results are presented via tables, boxplots, and scatter plots without formal statistical testing."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on proposing an exact algorithm for solving multi-objective optimization problems and comparing the runtime/efficiency of different algorithmic variants (Enumeration, Hyperplane Elimination, Reorder, Prefix) on benchmark instances. The evaluation is based on runtime metrics and the number of solved instances. No statistical hypothesis tests (e.g., t-tests, Wilcoxon) or significance levels (alpha) are reported to compare the results."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper presents a computational optimization algorithm (MO Goldman) and evaluates its performance based on runtime and the number of instances solved within a time limit. While comparisons are made between different algorithms and problem variants, the study does not employ statistical hypothesis testing (e.g., t-tests, Wilcoxon tests) to determine significance between groups. Consequently, there is no scenario requiring multiple testing corrections (such as Bonferroni or FDR), as no p-values or statistical significance claims are generated."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/MALEO-research-group/mo-goldman_gray-box-optimisation']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL is a direct link to a GitHub repository's main page (https://github.com/MALEO-research-group/mo-goldman_gray-box-optimisation). It is not a DOI, nor does it point to a specific commit hash, release tag, or archive. Since the content of the repository can change over time (files added, removed, or modified on the default branch), it is not considered a persistent or archival link."
+      }
+    }
+  }
+}

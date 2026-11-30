@@ -1,0 +1,122 @@
+{
+  "Local Optima Markov Chain: A New Tool for Landscape-aware Analysis of Algorithm Dynamics": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "University of Malaga, University of Stirling, INRIA Institut National de Recherche en Informatique et en Automatique, Univ. Lille, CNRS, Centrale Lille, UMR 9189 CRIStAL"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Local Optima Markov Chain: A New Tool for Landscape-aware Analysis of Algorithm Dynamics' was not found in the GECCO 2023 Best Paper Nominations list provided. I searched the titles in the 'List of Best Paper Nominations' section, and this specific title does not appear among the nominated papers for any track (GA, Theory, RWA, CS, GA, GECH, ACO-SI, ECOM, SBE, ENUM, GP, GP, ENUM, ENUM, RWA, ACO-SI, EML, ECOM, NE, EML, GP, CMA, EML, EMO, EMO, EMO)."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Local Optima Markov Chain: A New Tool for Landscape-aware Analysis of Algorithm Dynamics' was not found in the GECCO 2023 Best Paper Awards list. The awards for each track (CS, ECOM, EML, EMO, GECH + Theory, ENUM, GA, GP, NE + SBSE, RWA, ACO-SI) were checked, and this title does not appear."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit pseudocode listings for three algorithms. Algorithm 1 (Page 3) describes the 'Family of ILS Algorithms'. Algorithm 2 (Page 6) details the 'Computation of 1' (a specific function in the LOMA computation). Algorithm 3 (Page 6) details the 'Computation of 2' (another function in the LOMA computation)."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with combinatorial optimization, specifically pseudo-Boolean optimization using NK Landscapes. In Section 4.1 'Methodology', the paper provides a natural language description of the problem: 'We use random NKQ Landscapes in pseudo-Boolean optimization as optimization problem. In random NKQ Landscapes, the search space is the set of binary strings of size n and the objective function has the form... The goal in our experiments is to maximize the objective function.' This clearly describes the combinatorial optimization problem being treated."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper treats combinatorial optimization problems, specifically pseudo-Boolean optimization and NK/NKQ landscapes. It provides explicit mathematical formulations for the objective function (Equation 26: f(s) = \\sum f_i(s_i)), the definition of the search space, the set of local optima (Equation 7), and the transition probabilities of the Markov chain used to analyze the algorithm dynamics. These formulas constitute the mathematical formulation of the problem context and the analytical tool."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper includes an experimental study (Section 4) where algorithms were run on generated instances. The Acknowledgments section thanks the 'Supercomputing and Bioinnovation Center (SCBI) of Universidad de M\u00e1laga for their provision of computational resources and support,' indicating that specific hardware was used. However, the paper does not explicitly list the specific hardware specifications (e.g., CPU model, RAM amount, GPU) or the operating system used for the experiments in the text."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "The paper proposes a theoretical analysis tool (Local Optima Markov Chain, LOMA) for studying the dynamics of optimization algorithms on specific problem instances. The experiments involve computing exact LOMAs on a set of 120 randomly generated NK Landscape instances to analyze properties like expected hitting times and stationary distributions. There is no machine learning model training involved, nor is there a setup where a separate 'training' dataset is used to tune an algorithm or model before evaluating it on a 'testing' dataset. The instances serve as test cases for the proposed analysis method, not as training data for a learning process."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper proposes a theoretical analysis tool (Local Optima Markov Chains) for optimization algorithms. The experimental section evaluates this tool on 120 generated NKQ Landscape instances. There is no concept of 'training' or 'testing' data in this context; the tool is applied directly to the instances to compute metrics (like expected first hitting time) via full enumeration of the search space. Therefore, no separate testing or validation dataset is used or documented."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides a link to a replication package containing the results in footnote 1 on page 7 (Section 4.1), stating: 'We invite the interested reader to review the results for the missing metrics in the replication package associated to this paper1. 1Available at https://doi.org/10.5281/zenodo.7851465'. This constitutes the provision of supplementary artifacts."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper proposes a new analysis tool called Local Optima Markov Chain (LOMA). In the experimental section (Section 4.1), the authors compare the dynamics of two baseline algorithms: Iterated Local Search (ILS) and Dynamic Recombination-based Iterated Local Search (DRILS). They compute LOMAs for both algorithms across multiple instances and perturbation strengths, presenting comparative results in Figure 1 (Expected first hitting time) and Table 1 (Optimal value for U). Additionally, the text explicitly contrasts the capabilities of LOMAs with traditional Local Optima Networks (LONs) and autocorrelation metrics, noting that LOMAs provide information 'out of the reach of other landscape-aware tools.' Thus, both algorithmic baselines (ILS, DRILS) and methodological baselines (LONs) are documented and compared."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper proposes a new analytical tool (Local Optima Markov Chain) to study algorithm dynamics. In the experimental section, the authors manually sweep the parameter of interest (perturbation strength, denoted as U or alpha) across a range of values (1 to n-1) to compute the LOMA for each value. They then identify the optimal value analytically based on the computed metrics (expected first hitting time). No automated hyperparameter tuning tool (such as irace, Optuna, or SMAC) is used or mentioned as part of the experimental methodology. The reference to 'irace' is only in the bibliography as a related tool for parameter finding, not as a tool used in this study."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the range of the perturbation parameter (U) in Section 4.1 (Methodology). It states: 'The value of U will change between U = 1 and U = n - 1.' Additionally, Section 4.3 presents Table 1 which lists the median optimal values for U for different instance sizes, further confirming that U was the tuned parameter and its effective range (1 to n-1) was explored and documented."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper presents a theoretical analysis tool (Local Optima Markov Chain, LOMA) and does not perform hyperparameter tuning in the standard sense of optimizing algorithm parameters for performance (e.g., using an algorithm like irace or random search to find the best configuration). While the paper evaluates the effect of a parameter (perturbation strength U) by computing metrics for all possible values, this is an exhaustive analysis to understand the landscape and algorithm dynamics, not a tuning process to select a single best configuration for a solver. The experimental section explicitly states they computed a LOMA for 'each instance, algorithm, and value of alpha' to observe behavior, rather than tuning the algorithm to a specific optimum via a search budget."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper performs a parameter analysis for the perturbation strength parameter $\\alpha$ (referred to as $U$ in the text). Table 1 explicitly reports the 'Median of the optimal value of $\\alpha$' for different problem instance sizes ($n$) and complexity levels ($K$) for both DRILS and ILS algorithms. These are the final tuned parameter values derived from the analysis."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper does not report a random seed for hyperparameter tuning because no hyperparameter tuning (search over a design space to optimize a target metric) was performed. The experimental section (Section 4) evaluates the algorithm's performance by manually varying the perturbation strength parameter U (alpha) across its entire possible range (1 to n-1) to compute the resulting LOMAs and metrics (like expected hitting time). This is a theoretical analysis/sweep, not a tuning process that requires a random seed for the configuration search. While the paper mentions using different random seeds to generate the 120 NKQ landscape instances, it does not specify the seeds used for the instance generation, nor is there a 'tuning' phase to which a seed would apply."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes an experimental study involving 120 randomly generated NKQ Landscape instances. Section 4.1 states that 'For each combination of n and K we generated 10 different instances with different random seeds.' However, the paper does not list the specific numerical values of these random seeds in the text, nor does it provide a reproducibility section or supplementary appendix within the provided document that details them. While a replication package is linked, the seeds themselves are not reported in the paper body."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper specifies in Section 4.1 (Methodology) that 'For each combination of n and K we generated 10 different instances with different random seeds.' Additionally, it states that a total of 120 instances were generated. This explicitly specifies the number of experimental repetitions (instances) used for the analysis."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper does not employ automated tuning tools (such as irace or Bayesian optimization) to set algorithm parameters. Instead, the parameters are manually selected for the analysis. Specifically, the problem instance sizes (n=10, 15, 20; k=2, 3, 4, 5) and the range for the perturbation strength parameter (alpha, U) are manually fixed to cover values from 1 to n-1. The goal of the study is to analyze how the algorithm dynamics vary across these manually chosen values by computing exact Local Optima Markov Chains (LOMAs) for each setting, rather than to automatically find the single best parameter configuration. While the paper reports the 'optimal' value of U derived from the analysis, the experimental setup itself relies on manual selection of the instance parameters and the sweep of the perturbation parameter."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the evaluation metrics used. Specifically, in Section 2.4 (Background), the paper provides the mathematical definition and formula (Equation 5) for the 'expected first hitting time', which is the primary metric reported in the experimental results (Section 4.2). Additionally, the 'stationary probability distribution' (defined in Section 2.4 via Equations 2 and 3) and 'number of communicating components' (standard Markov chain concepts described in Section 2.4) are defined and used."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in its experimental results. Specifically, Table 1 presents the 'Median' of the optimal perturbation factor values across instances. Table 2 reports the 'Avg.' (average) number of communicating components. Additionally, Figure 1 explicitly states that the solid lines represent the 'median value' and the shaded regions represent the first to third quartiles, summarizing results from 10 instances for each parameter combination."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper conducts an extensive experimental study (Section 4) involving 120 NKQ Landscape instances and 3,360 LOMA computations. It reports metrics such as 'Expected first hitting time' (in terms of algorithm iterations/steps), optimal perturbation strength, and the number of communicating components. However, it does not report real-world execution times, wall-clock time, or computational cost in units of seconds, minutes, or hours. While theoretical time complexity is discussed in terms of Big-O notation (e.g., $O(|\\mathcal{O}|^2)$), no actual runtime statistics (mean/median execution time in time units) are provided."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper performs an experimental study comparing two algorithms (DRILS and ILS) across multiple instances and parameter settings. However, the results are presented using descriptive statistics (medians, quartiles in Figure 1; median optimal values in Table 1; counts and averages in Table 2). There are no mentions of statistical hypothesis tests (such as t-tests, Wilcoxon, or Mann-Whitney) or p-values to validate the statistical significance of the differences between the algorithms or parameters. For instance, in Section 4.3, the authors attribute a difference in median values to a 'statistical fluctuation' without applying a formal test."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper proposes a theoretical tool (Local Optima Markov Chain) and validates it using exact computations on small, fully enumerated search spaces (NKQ Landscapes with n=10, 15, 20). The results are presented as deterministic metrics (expected first hitting times, stationary distributions, number of components) derived from the exact Markov chain transition matrices. The authors do not perform statistical hypothesis testing (e.g., t-tests, Mann-Whitney U) to compare algorithm performance against a baseline or to assess significance between groups. They report medians and quartiles for descriptive purposes in Figure 1, but no p-values, confidence intervals, or alpha levels are mentioned."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper proposes a theoretical framework (Local Optima Markov Chain) and validates it using full enumeration of small search spaces. The results are presented as exact calculations (e.g., expected first hitting times, stationary distributions) rather than statistical tests comparing means of multiple groups. The experimental section reports metrics like medians and quartiles over a set of instances to illustrate trends, but it does not perform multiple pairwise hypothesis tests (like t-tests or ANOVA) that would necessitate multiple testing corrections (e.g., Bonferroni or Holm). Therefore, no multiple testing scenario is present."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://doi.org/10.5281/zenodo.7851465']"
+      },
+      "availability_persistent": {
+        "value": "Y",
+        "disambiguation": "The provided URL is a DOI (10.5281/zenodo.7851465) pointing to a Zenodo repository. Zenodo DOIs are persistent and resolve to an archived version of the dataset/software, ensuring long-term availability."
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "When Frequency Fitness Assignment Fails: Trapped States in Frequency-Guided Local Search": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Hefei University \u2013 School of Artificial Intelligence and Big Data (Hefei, Anhui, China) for Jiazheng Zeng, Thomas Weise, Zhize Wu; Monash University \u2013 Faculty of Information Technology (Clayton, Australia) for Markus Wagner."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2026 Best Paper Nominations across all tracks. Searched the nominated papers list (GP, ECOM, EMO, RW, ENUM, CS, THEORY, L4, etc.). The title \"When Frequency Fitness Assignment Fails: Trapped States in Frequency-Guided Local Search\" does not appear in the nominations."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2026 Best Paper Awards list. The awards page lists papers such as 'When Does Neuroevolution Outcompete Reinforcement Learning in Transfer Learning Tasks?' (BBSR + ENUM), 'Extract-QD Framework: A Generic Approach for Quality-Diversity in Noisy, Stochastic or Uncertain Domains' (CS + NE), 'On Revealing the Hidden Problem Structure in Real-World and Theoretical Problems Using Walsh Coefficient Influence' (ECOM), 'Evolution of Inherently Interpretable Visual Control Policies' (EML), 'Exploring Phase-Specific Configuration of Interactive Evolutionary Multiobjective Optimization Methods' (EMO), 'Empirical Linkage Learning Provably Builds Truthful Models on Concatenated Traps and H-IFF' (GA + SI), among others. The target paper title does not appear in the listed Best Paper Awards for GECCO 2026."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit algorithm blocks with labeled pseudocode (Algorithm 1\u20134). For example, Algorithm 1 presents (1+1)EA with procedural steps; Algorithm 2 shows (1+1)FEA; Algorithms 3 and 4 define EAFEAA and EAFEAB variants. These are formal, step-by-step pseudo-code listings accompanying their textual descriptions."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper includes natural language descriptions of combinatorial optimization problems. It discusses and describes common binary-encoded benchmark problems (e.g., OneMax, LeadingOnes, Trap, Jump, TwoMax, LABS, Ising variants, N-Queens, W-Model) in prose, explains the minimization objective, and provides narrative explanations of problem structure (e.g., what makes problems deceptive or unimodal), in addition to formal definitions."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit mathematical formulations: definitions of objective functions for multiple binary combinatorial benchmarks (e.g., OneMax, LeadingOnes, LinHarm, BinInt, Trap, TwoMax, Jump, Plateau, Ising, N-Queens, LABS) with equations and variable encodings, and formal descriptions of Frequency Fitness Assignment (FFA) and related algorithms. This constitutes formal problem definitions, objective functions, and variable representations."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results (numbers of FEs, ERTs, and runs per instance) but does not specify hardware/OS details (no CPU/GPU/RAM, OS, or machine configurations are listed). A reproduction package is mentioned, but hardware particulars are not provided."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments evaluating eight optimization algorithms on a set of discrete benchmark problems (OneMax, LeadingOnes, Trap, TwoMax, Jump, Plateau, Ising, N-Queens, W-Model, LABS) across multiple instance sizes and runs. There is no mention of a separate training (tuning) dataset distinct from the evaluation data, nor a train/test split. Hyperparameters are not documented as being learned from a separate dataset; instead, results are reported over benchmark instances with fixed configurations. Therefore, no separate training dataset is documented."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper evaluates algorithms on a suite of benchmark problem instances (OneMax, LeadingOnes, Trap, Jump, LABS, etc.) with multiple sizes and at least 99 runs per instance. There is no explicit train/test split or separate testing dataset; benchmarks serve as testbeds rather than a distinct testing dataset."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states an immutable reproduction package (including code and instructions) is available at Zenodo with DOI 10.5281/zenodo.18333914, indicating that artifacts (code and supplementary materials) are provided."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the baselines as the classical (1+1)EA and Randomized Local Search (RLS), which are used for comparison in experiments. It also introduces and evaluates comparison methods (e.g., (1+1)FEA, FRLS, EAFEAA, EAFEAB, EAFEAAX, EAFEA BX variants) against these baselines across multiple benchmark problems, and the baselines are clearly named and described in Section 3 (Algorithms). Hence baselines are documented and used for comparison."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "No automated hyperparameter tuning tool is mentioned or used. The paper investigates manually designed algorithm variants (e.g., (1+1)EA, RLS, FRLS, EAFEAA, EAFEAB, EAFEAAX/BX) and employs fixed parameter choices (e.g., flip1 vs. flip\u2113 with \u2113 ~ Bin>0(n,1/n), 108 fitness evaluations budget, 99 runs) rather than using automation tools like irace, SMAC, or Optuna for hyperparameter optimization."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning is reported in the paper. The experiments use fixed algorithm configurations (e.g., (1+1)EA with mutation length l ~ Bin>0(n,1/n), RLS with flip1, FRLS, and several hybrids with predetermined crossover variants) and a fixed budget of evaluations, but the authors do not document any hyperparameter search spaces, min/max values, or discrete option ranges that were explored."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The study compares fixed algorithm configurations and reports per-run computational budgets (e.g., at least 99 runs with a maximum of 1e8 fitness evaluations per run), but it does not perform hyperparameter tuning or document a tuning budget (no search over hyperparameters or configuration counts are reported)."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning is reported in the paper. It presents several fixed algorithm configurations (e.g., (1+1)EA, (1+1)FEA, RLS, FRLS, and various EAFE hybrids with specific operators and problem-specific settings) and compares their performance, but it does not list final tuned hyperparameter values or a \u2018best configuration\u2019."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform hyperparameter tuning (it uses fixed algorithm configurations). It reports multiple independent runs and a reproducibility package, but it does not disclose any random seed used for tuning or experimentation."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper mentions that at least 99 runs were performed with a maximum budget of 108 FEs and provides a reproduction package, but it does not list or provide a range of random seeds used for the final evaluation runs."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper reports the number of experimental repetitions: for each problem instance and algorithm, at least 99 runs were conducted (with up to 10^8 fitness evaluations per run). A figure also presents traces from 19 independent runs for OneMax with n=16, confirming explicit repetition counts."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper specifies explicit, manually chosen parameters and configurations for all algorithms (e.g., Bin>0(n, 1/n) mutation, flip1 vs flip\u2113 with \u2113 drawn from Bin>0(n, 1/n), use of uniform crossover in some hybrids, one-directional solution transfers, and budget settings such as 10^8 fitness evaluations per run and at least 99 runs). There is no mention of automated hyperparameter tuning tools (e.g., irace, SMAC, grid search, Bayesian optimization) being used to select these parameters; instead, they are based on standard algorithm design choices and prior literature."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines all metrics used: it explicitly defines ERT (expected running time) as the ratio of the total fitness evaluations (FEs) across runs until success or budget exhaustion, divided by the number of successful runs, and explains how restarts are treated; it uses FEs as the budget unit; it defines the objective benchmark functions (OneMax, LeadingOnes, LinHarm, BinInt, Trap, TwoMax, Jump, Plateau, Ising, N-Queens, LABS) with explicit equations; it defines LABS energy and the merit factor F = n^2/(n f(x)) (and reports mean merit factors); it also reports the mean best merit factor across runs. Therefore, the evaluation metrics are defined or explicitly described. "
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics. It uses the mean-based performance metric ERT (expected running time in FEs), computed across at least 99 runs per instance and analyzed over problem sizes, and also reports mean merit factors (mean F(x)) for LABS. These are explicitly described as aggregated results (e.g., ERT curves, mean values across runs) rather than only raw single-run data."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports runtime statistics in terms of ERT (expected running time) measured by fitness evaluations (FEs) rather than wall-clock time (seconds/minutes/hours). No aggregated timing statistics with explicit time units are provided."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper reports results (ERTs, mean merit factors) across many runs but does not mention p-values, confidence intervals, or any statistical hypothesis tests (t-test, Wilcoxon, ANOVA, etc.). Therefore, no statistical tests are used to compare results; conclusions are drawn from descriptive metrics."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No alpha (significance level) is reported. The study presents experimental results using metrics like ERT and mean merit factor across multiple runs, but there is no indication of statistical hypothesis testing, p-values, or confidence levels."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "No statistical hypothesis tests or p-values are reported in the paper. The study compares multiple algorithms across many problem instances using descriptive statistics (e.g., ERT, mean merit factor) and qualitative assessments, but does not conduct statistical significance testing or apply corrections for multiple comparisons (Bonferroni, Holm, FDR, etc.). Therefore, no multiple testing correction is applicable."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/borkob/git_labs']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The URL points to a GitHub repository homepage (https://github.com/borkob/git_labs) and is not a DOI, nor a commit-specific or archived snapshot. Therefore it is not persistent under the criteria; a URL to a specific commit, a DOI, or an archived snapshot would be considered persistent."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "Public repository at https://github.com/borkob/git_labs contains an explicit LABS solver implementation that includes eight algorithms matching the paper\u2019s lineup: (1+1)EA, (1+1)FEA, RLS, FRLS, EAFEAA, EAFEAB, EAFEAAX, and EAFEABX. The repository\u2019s solvers/lssMAts-lssRRts directory and related LABS code implement the Frequency Fitness Assignment (FFA) based approaches and their hybrids (including crossover-based transfers) described in the GECCO \u201926 paper. The project artifacts (source code, build scripts, readmes) publicly expose the algorithm implementations studied in the paper; this aligns with the paper\u2019s claim of public artifacts and a reproduction package (also noted in the paper)."
+      },
+      "pre_post_processing_code": {
+        "value": "Y",
+        "disambiguation": "Post-processing code is present: for example, solvers/lssMAts-lssRRts/src/results.R reads walkLength.txt to compute mean and confidence interval, indicating a post-processing artifact. A reproduction package is also available (zenodo link in the paper). There is no clearly identifiable standalone preprocessing/data-cleaning pipeline in the repo; preprocessing is largely embedded in solver code and data generation, while explicit post-processing scripts are provided (e.g., results.R)."
+      },
+      "analysis_code": {
+        "value": "Y",
+        "disambiguation": "The repository includes reproducible LABS solver code and an analysis script that can be used to generate figures/tables. Specifically, there is an R script at solvers/lssMAts-lssRRts/src/results.R used to compute statistics (e.g., ERT) from test run outputs, and a collection of testRuns stdout logs and result data (e.g., results-2016, LABS outputs). This indicates that code to reproduce figures and tables (or at least to generate the underlying data) is available. The paper itself also mentions an immutable reproduction package (zenodo link), supporting accessibility of analysis/plotting code."
+      },
+      "raw_results_objective": {
+        "value": "Y",
+        "disambiguation": "Raw per-run objective values are available in the repository artifacts. In particular, the LABS solvers (e.g., lssMAts-lssRRts) produce per-run traces in testRuns/stdout_*.txt (and stdout_run*.txt), where each line includes a current objective value (the 'value' column) for every evaluated solution. Examples show values such as 133, 173, 293, etc., across many steps and runs, indicating raw per-run objective values (not only aggregates). Hence raw objective data are provided rather than only aggregated results."
+      },
+      "raw_results_solutions": {
+        "value": "Y",
+        "disambiguation": "Raw solution data is provided in the paper and repository. The paper reports best-known solutions for LABS with explicit solution representations (e.g., in Table 1, x in hexadecimal form for various n such as 600, 625, 700, 800, 900, 1000, 1024). The repository also contains artifacts with raw sequences and encodings (e.g., LABS-related stdout logs showing coordInit, coordBest, coordBestFull, and hex-encoded sequences in results-2016 and in test outputs). This demonstrates availability of raw solutions or direct representations, not only objective values."
+      },
+      "raw_results_time": {
+        "value": "Y",
+        "disambiguation": "Raw per-run timing data is present in the repository artifacts. There are multiple per-run logs (e.g., stdout_run1.txt, stdout_run2.txt, stdout_run3.txt, stdout_run4.txt, etc.) from the LABS solvers (lssMAts-lssRRts, lssMAts, lRRts) that include wall-clock runtime values (runtime or runtimeLmt fields) for individual runs, in addition to detailed run traces. This provides raw timing data separate from the paper\u2019s reported aggregated metrics (ERT in FEs)."
+      },
+      "functional_documentation": {
+        "value": "Y",
+        "disambiguation": "The repository includes multiple solver projects (e.g., lssOrel, lssMAts-lssRRts) with README-style documents (00readme.txt) that provide compile and run instructions, usage examples, and dependency details (such as building and linking with the dcmt library). These documents cover setup, example commands, and runtime options, indicating sufficient documentation to run the code. While there is no single unified README, the available setup guides across components are adequate for reproduction."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "The repository artifacts align with the paper's methodology as follows: \n- The LABS problem is implemented (LABS.h, LABS.c) with the autocorrelation-based energy function and merit-factor formulation described in the paper. \n- The eight algorithms discussed in the GECCO \u201926 paper are represented in the codebase: (1+1)EA, (1+1)FEA, RLS, FRLS, and the hybrid variants EAFEAA, EAFEAB, EAFEAAX, EAFEABX that combine FFA-guided strands with objective-guided strands and, in some variants, crossover-based solution transfers between branches (as described in the paper). \n- The hybrids explicitly implement crossover-based transfers between the FFA and objective-guided branches (EAFEAAX, EAFEABX), matching the paper\u2019s emphasis on recombination to blend diverse objective-value exploration with fast objective-directed search. \n- The LABS benchmark data in the repo includes the best-known results and experiment outputs (e.g., LABS outputs and mean merit factors) consistent with the paper\u2019s evaluation on LABS; the code computes merit factors and tracks best energies as described. \n- The repository includes the supporting components (LABS solver, random generation via the DCMT-based Mersenne Twister library, and auxiliary modules) that implement the described methodology, including the two-branch hybrids and their interaction. \n\nNotes: While the paper discusses a broad set of benchmarks (OneMax, LeadingOnes, Jump, etc.), the artifacts here focus on LABS as the NP-hard domain used to illustrate the FFA hybrids. The LABS-related artifacts and the eight algorithm implementations present in the repo are consistent with the paper\u2019s scope and claims."
+      },
+      "functional_completeness": {
+        "value": "Y",
+        "disambiguation": "The repository appears to contain a complete, self-contained artifact set capable of reproducing the paper's results. Evidence: (a) eight algorithms and their FFA/hybrid variants described in the paper are implemented in the solvers/lssMAts-lssRRts package (and related LABS solver code in LABS.c/.h, LABS.h), including RLS, (1+1)EA, (1+1)FEA, FRLS, EAFEAA, EAFEAB, EAFEAAX, and EAFEA BX, with crossover support as described. (b) Benchmark/problem implementations cover OneMax, LeadingOnes, LinHarm, BinInt, Trap, TwoMax, Jump, Plateau, Ising (1D/2D), N-Queens, W-Model, and LABS, aligning with the paper\u2019s test suite. (c) Data generation and experiment harness exist (e.g., LABS problem setup, LABSRandomSeq, merit factor calculations, ERT measurements, and test runs outputs provided). (d) Build/configuration files and dependencies are present (Makefiles for solvers and the DCMT library, lib/dcmt0.6.1 with include and lib, etc.), and there are readme/docs guiding reproduction. (e) Auxiliary artifacts such as results and best-known values are included to validate reproduction. Given this, artifacts seem sufficient for reproducing the study's results. Caveats: external compute resources and potential long runtimes are required, and some components rely on the included DCMT/Mersenne-Twist library which is supplied in the repo.)"
+      },
+      "functional_exercisable": {
+        "value": "Y",
+        "disambiguation": "Ran a basic executable from the repo: built and executed the LABS solver binaries in /workspace/cloned_repo/solvers/lMAts-lRRts/bin. The binaries lMAts and lRRts exist and ran for a tiny test case (n=5) with exit code 0, producing output indicating it started and did not crash. This confirms the artifacts are executable in the provided sandbox environment. If more thorough testing is desired (larger n, reproducibility, dependency checks), please specify."
+      },
+      "reusable": {
+        "value": "N",
+        "disambiguation": "Artifacts exist (code, binaries, tests) related to labs/LABS solvers and hybrids, but they are not readily reusable as a clean, modular package. The repository bundles multiple, tightly coupled components (C/C++, external DCMT RNG library, Lab-specific solvers like LABS,Orel, Othello-like code), with heavy dependencies, inconsistent documentation, and bespoke build scripts. Interfaces are not stable or clearly defined for reuse in other projects, and substantial refactoring would be required to extract a reusable core (e.g., generic LABS solver library, standalone FFA hybrids, or portable interfaces). The presence of large, incompletely documented code-bases and external dependencies (DCMT, libdcmt.a, platform-specific Makefiles) further reduces immediate reusability. If a curated reproduction package (as claimed in the paper) exists separately (e.g., a Zenodo package), it may improve reuse, but based on the repository contents provided, the artifacts here are not ready-to-use reusable components."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper reports extensive empirical results across multiple discrete benchmarks (OneMax, LeadingOnes, Trap, TwoMax, Jump, Plateau, Ising, N-Queens, W-Model, LABS) and provides an immutable reproduction package via a Zenodo DOI. In the provided artifacts, the repository contains code and some LABS-related test runs, but it does not include a complete, ready-to-run artifact set for all benchmarks, preprocessing/analysis scripts for every experiment, or the full external dependencies and data needed to reproduce all results. At minimum, reproducing the full study would require the authors\u2019 full reproduction package (as claimed) and a consistent experimental environment; without that, several benchmarks cannot be independently recreated from the artifacts here (only LABS-related components and partial outputs are present). Therefore, the paper cannot be reproduced purely from the provided artifacts."
+      }
+    }
+  }
+}

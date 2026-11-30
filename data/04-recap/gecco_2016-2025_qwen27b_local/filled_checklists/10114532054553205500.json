@@ -1,0 +1,170 @@
+{
+  "Iterated greedy algorithms for the hybrid flowshop scheduling with total flow time minimization": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Yasar University, Huazhong University of Science and Technology"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Iterated greedy algorithms for the hybrid flowshop scheduling with total flow time minimization' was not found in the list of Best Paper nominees or winners for GECCO 2018 provided in the official website content."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Iterated greedy algorithms for the hybrid flowshop scheduling with total flow time minimization' was not found in the list of Best Paper Awards for GECCO 2018. The awarded papers in the provided text are: 'Data-efficient Neuroevolution with Kernel-Based Surrogate Models' (CS), 'Evolving Mario Levels in the Latent Space of a Deep Convolutional Generative Adversarial Network' (DETA+THEORY+GECH), 'Enhancing Partition Crossover with Articulation Points Analysis' (ECOM), 'Evolving Bagging Ensembles Using a Spatially-Structured Niching Method' (EML), 'A New R2 Indicator for Better Hypervolume Approximation' (EMO), 'PSA-CMA-ES: CMA-ES with Population Size Adaptation' (ENUM), 'Tunneling Between Plateaus: Improving on a State-of-the-Art MAXSAT Solver using Partition Crossover' (GA), 'Program Synthesis using Uniform Mutation by Addition and Deletion' (GP), and 'Benchmarking Evolutionary Computation Approaches to Insider Threat Detection' (RWA)."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides pseudocode for the proposed algorithms and their components. Specifically, Figure 2 shows the pseudocode for the NEH heuristic, Figure 3 shows the First Improvement Insertion Local Search, Figure 4 shows the RIS Local Search, Figure 5 shows the Iterated Greedy (IG) algorithm, and Figure 6 shows the IGALL algorithm."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the Hybrid Flowshop Scheduling Problem (HFSP), which is a combinatorial optimization problem. In Section 3 ('Problem Formulation'), the authors provide a detailed natural language description of the problem. They explain that there are m stages in series, a set of n jobs must be processed consecutively, each stage has identical parallel machines, and the objective is to find the schedule that minimizes total flow time. They also specify constraints such as non-preemption, unlimited intermediate storage, and known deterministic data."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper presents a mathematical formulation of the combinatorial optimization problem (Hybrid Flowshop Scheduling Problem with total flow time minimization) in Section 3. It defines decision variables ($s_{kj}, x_{ji}^k, y_{kjr}, C_j$) and provides a Mixed Integer Programming (MIP) model with an objective function (Eq. 1) to minimize total flow time and a set of constraints (Eqs. 2-7) describing job assignment, sequencing, and time dependencies."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "Section 5 (Computational Results) explicitly states the hardware used for the experiments. It mentions that the MIP model was solved on 'a Core i7, 2.60 GHz, 8 GB RAM computer' and the IG algorithms were run on 'a Core i5, 3.20 GHz, 8 GB RAM computer' using Microsoft Visual Studio 2013. While the specific OS is not named (only the IDE is mentioned), the CPU and RAM specifications are clearly documented, which satisfies the criteria for hardware documentation."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "The paper proposes heuristic algorithms (IG and IGALL) for solving a deterministic combinatorial optimization problem (hybrid flowshop scheduling). The experiments involve running these algorithms on standard benchmark instances and comparing the results against a mixed-integer programming solver (CPLEX) and known optimal solutions. There is no machine learning model, no parameter training phase, and no separation of data into training and testing sets. The concept of a 'training dataset' is not applicable to this type of algorithmic study."
+      },
+      "testing_instances": {
+        "value": "NA",
+        "disambiguation": "The paper presents heuristic algorithms (IG and IGALL) for a combinatorial optimization problem (Hybrid Flowshop Scheduling). In this context, there is no 'training' or 'learning' data. The 'benchmark instances' serve as the test cases to evaluate the algorithm's performance against optimal or near-optimal solutions (from CPLEX). The concepts of 'training' vs 'testing' datasets do not apply to deterministic heuristic optimization experiments where the goal is to solve specific instances, not to generalize from a learned model."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper proposes heuristic algorithms (IG and IGALL) and presents computational results. It mentions that the code was written in C++, but there are no links provided to source code repositories (GitHub, etc.) or supplementary materials. Therefore, no artifacts are provided via links."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares the proposed IG and IGALL algorithms against a baseline method: the Mixed Integer Programming (MIP) model solved using IBM ILOG CPLEX Optimization Studio. The abstract explicitly states that the performance of the proposed algorithms is measured by comparisons with the time-limited CPLEX results. Section 5 (Computational Results) and Tables 1 and 2 present detailed comparisons, including the CPLEX flow time values ($F_{CPLEX}$), gaps to optimality, and the relative percent gaps of the proposed algorithms compared to the CPLEX results."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper states that the parameters for the proposed algorithms were set manually to fixed values ('the destruction size is taken as \u03ba =2 and the temperature for the acceptance criterion is taken as \u03c4P =0.4'). There is no mention of using an automated hyperparameter tuning tool (such as irace, SMAC, Optuna, etc.) or conducting an automated parameter search."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper employs iterated greedy (IG) and IGALL algorithms which contain tunable hyperparameters, specifically the destruction size (\u03ba) and the temperature parameter for the acceptance criterion (\u03c4P). While the paper states that specific fixed values were used (\u03ba = 2 and \u03c4P = 0.4), it does not document any search space, range, or sensitivity analysis to justify these choices. There is no mention of a tuning process or the ranges searched to determine these specific values."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper specifies the hyperparameter values used (destruction size \u03ba=2 and temperature parameter \u03c4P=0.4) and the computational budget for the algorithm runs (10nm or 50nm milliseconds per replication, with 20 replications). However, it does not document any tuning process, such as the number of configurations evaluated, time spent on tuning, or a search space exploration for these parameters. The values are stated as fixed settings without a description of how they were selected or optimized."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the final parameter values used for the experiments in Section 5 (Computational Results). It states: 'the destruction size is taken as \u03ba =2 and the temperature for the acceptance criterion is taken as \u03c4P =0.4.'"
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes the use of random processes in the Iterated Greedy (IG) and IGALL algorithms, specifically mentioning that '\u03ba jobs are randomly removed' in the destruction step and that 'twenty replications are carried out for each instance'. However, the paper does not report a specific random seed used to initialize these random number generators or to ensure reproducibility of these stochastic runs."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results from stochastic algorithms (IG and IGALL) involving 20 replications per instance. However, the text does not specify the random seeds used for these runs or for any initialization processes (e.g., NEH heuristic variations or random restarts if applicable, though NEH is typically deterministic given input order, the destruction in IG is random). Since the experiments were run but the specific seed values or ranges are not listed, the value is N."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5 (Computational Results) that 'In each algorithm, twenty replications are carried out for each instance.' It further mentions that 'Best results in twenty replications are reported.' Thus, the number of repetitions is specified as 20."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper states in Section 5 (Computational Results) that the parameters were set directly by the authors: 'the destruction size is taken as \u03ba =2 and the temperature for the acceptance criterion is taken as \u03c4P =0.4.' There is no mention of using automated tuning tools, grid search, or preliminary experiments to determine these values; they are presented as fixed settings for the algorithms."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the primary objective metric, Total Flow Time (TFT), as the sum of completion times ($\\sum C_j$) in the mathematical formulation (Equation 1). Additionally, in the Computational Results section (Section 5), the paper provides the specific formula for the Relative Percent Gap ($RG$) used to compare heuristic results against the CPLEX baseline (Equation 9)."
+      },
+      "aggregated_statistics": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that 'Best results in twenty replications are reported' for the IG and IGALL algorithms. The results tables (Table 1 and Table 2) list single objective function values for each instance, representing the best value found, rather than aggregated statistics like mean or standard deviation. Although 'Avg.' rows are provided at the bottom of the tables, these are aggregate values calculated across different instances, not statistical summaries across multiple runs for a single instance. Therefore, only raw (best) results are reported, not aggregated statistics."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports computational results (solution values and gaps from optimality) in Tables 1 and 2, but it does not report aggregated runtime statistics (e.g., mean or median CPU time in seconds/minutes) for the proposed algorithms or the CPLEX solver. While it mentions the time limits used (1 hour for CPLEX, $10nm$ ms for IG/IGALL), it does not provide a table or text summarizing the actual execution times taken by the algorithms across the instances."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper performs computational experiments comparing the proposed IG and IGALL algorithms against CPLEX results across 87 benchmark instances. However, the evaluation is based solely on deterministic metrics such as Relative Gap (RG) and average improvements. There are no mentions of statistical significance tests (e.g., t-tests, Wilcoxon, Mann-Whitney, ANOVA) or p-values to validate if the observed differences are statistically significant."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper presents a mathematical model and heuristic algorithms (IG and IGALL) for scheduling problems. The evaluation is based on deterministic comparisons of solution quality (Total Flow Time) and gaps from optimality against CPLEX results. No statistical hypothesis tests (e.g., t-tests, Mann-Whitney U) were performed, and consequently, no significance level (alpha) was reported."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper presents a study on heuristic algorithms (Iterated Greedy) for a combinatorial optimization problem (Hybrid Flowshop Scheduling). The evaluation is based on deterministic performance metrics (Total Flow Time values and relative percentage gaps) compared against a time-limited exact solver (CPLEX). There are no statistical hypothesis tests, no pairwise comparisons of means requiring p-values, and consequently no need for multiple testing corrections."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "Generalised Kruskal Mutation for the Multi-Objective Minimum Spanning Tree Problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Jakob Bossek \u2014 Paderborn University (Department of Computer Science), Germany; Christian Grimme \u2014 University of M\u00fcnster (Department of Information Systems), Germany."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in the GECCO 2024 Best Paper nominations list. The page lists nominated papers by track (e.g., EC..., EMO, etc.), and the title 'Generalised Kruskal Mutation for the Multi-Objective Minimum Spanning Tree Problem' does not appear among the listed nominations."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2024 Best Paper Awards list. The Best Paper Awards page lists winners across tracks (CS + L4EC, ECOM, EML, EMO, ENUM + SI, GA + THEORY, GECH + NE, GP, RWA); none correspond to 'Generalised Kruskal Mutation for the Multi-Objective Minimum Spanning Tree Problem'."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper includes explicit pseudocode blocks for multiple algorithms, labeled as Algorithm 1 (Generalised-Kruskal GK), Algorithm 2 (Deletion-First DF), Algorithm 3 (Insertion-First IF), Algorithm 4 (USGS), Algorithm 5 (SGS), Algorithm 6 (USGS-F), Algorithm 7 (USGS-PRE), and Algorithm 8 (IF-G), i.e., clear step-by-step algorithmic listings."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper contains natural language descriptions of the combinatorial optimization problem, including explicit definitions of the classic MST problem (finding a spanning tree of minimum total weight) and its multi-objective extension moMST, as well as explanations of Pareto-dominance, Pareto-set/front, and scalarization in the introduction and preliminaries."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides formal mathematical definitions for the combinatorial optimization problem studied (the multi-objective minimum spanning tree, moMST). It defines graph notation G=(V,E), edge weights c: E -> R^q, spanning trees T, the Pareto-set and Pareto-front under Pareto-dominance, and the weighted-sum scalarisation c_\u03bb(x)=\u03bb^T c(x). It also discusses NP-hardness and embeds Kruskal-based construction into a general framework with explicit algorithms and runtime analyses. Such content constitutes a formal mathematical formulation of the moMST problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The Experimental Benchmark section reports the hardware/OS used: Apple M2 Max MacBook with 32 GB RAM, running macOS Sonoma v14.2.1, with Python v3.12 for the experiments."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "No separate training (or tuning) dataset is described. The experiments benchmark mutation operators on a fixed set of 40 complete graphs with two objectives, using random seeds and predefined NSGA-II runs. There is no train/test split or model training using a separate dataset; hyperparameters are set a priori rather than learned from data."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "No separate testing (or validation) dataset is documented. The experiments use a fixed benchmark of 40 complete graphs with n=100 and two weights per edge, evaluated via NSGA-II runs, with no train/validation/test split or external testing set reported."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "GitHub repository link provided: https://github.com/jakobbossek/GECCO2024-MOMST. The repo hosts code related to the Generalised Kruskal Mutation for the moMST paper, indicating artifacts (code) accompany the work."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper documents and uses baseline/methods from prior work (SGS and USGS, including variants USGS-F and USGS-PRE) as baselines. It embeds SGS/USGS into the Generalised-Kruskal framework and conducts experiments that compare GK-based mutations against these baselines, with results shown in figures and tables (e.g., Fig. 9, Table 1/2), including statistical comparisons."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "No automated hyperparameter tuning tool (e.g., IRACE, SMAC, Optuna) is mentioned or used. The paper describes mutation operators and experimental settings with manually chosen/fixed parameters (e.g., s, sigma, and L weight vectors) and NSGA-II with standard, pre-defined settings rather than an automated tuning process."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents tunable parameter ranges and how they were used in experiments. It specifies \u03c3 (and derived s) as the primary mutation control, with \u03c3 values chosen for experiments (e.g., \u03c3 = n for IF-G and \u03c3 = log2 n for SGS/USGS-F/USGS-PRE) and s drawn from 1..\u03c3 (or 3..\u03c3 in SGS/related variants). It also describes the weight-vector set \u039b used for weighted-sum scalarisation and provides a concrete method to generate two-objective weights \u03bbi (\u03bbi1 = (i\u22121)/(L\u22121), \u03bbi2 = 1\u2212\u03bbi1). While the exact L (number of weight vectors) is not always specified, the generation rules and ranges are documented, indicating documented tuning ranges."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The Experimental Benchmark section states that for each instance/mutator combination, the authors perform 30 independent NSGA-II runs with a maximum of 100n function evaluations per run (n being the number of nodes). They also specify a population size of mu = n = 100. This provides a clear budget for tuning/evaluations (configurations tried and total compute per run)."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports the final hyperparameter settings used in the experiments. Specifically, it states how key parameters were chosen after preliminary experimentation: (i) the sigma parameter for IF-G is set to \u03c3 = n, while for SGS, USGS-F, and USGS-PRE it is set to \u03c3 = log2(n); (ii) in SGS and related mutators, the inner parameter s is drawn from {3,\u2026,\u03c3} (with examples showing s values such as 4 or 2 in figures); (iii) random weight vectors \u03bb are used for scalarisation. These choices constitute the final tuned configurations used in the experimental evaluation, though the paper does not present a single universal table of best values across all instances."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper performs a benchmarking study of mutation operators within NSGA-II and mentions running 30 independent runs with different seeds for experiments, but there is no hyperparameter tuning described and no seed reported for tuning hyperparameters. Therefore, a tuning seed is not applicable. A GitHub repository is provided for replication, but it does not specify tuning seeds."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper states that 30 independent NSGA-II runs were performed with different seeds, but it does not list the seed values or provide a seed list in the text or supplementary materials. Therefore, final run seeds are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The Experimental Benchmark section states that for each combination of instance and mutator they perform 30 independent runs with different seeds, i.e., 30 repetitions per configuration (plus details like using 100n function evaluations limit and Broder\u2019s algorithm for initial population)."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper tunes key mutation parameters via preliminary experiments, e.g., sigma is set to sigma = n for IF-G and sigma = log2(n) for SGS, USGS-F, and USGS-PRE, rather than using automated hyperparameter optimization tools. Other settings are described as part of the algorithm design (NSGA-II settings, pre-processing for weight vectors) rather than being found by an automated tuner."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper references/defines standard MO metrics: Pareto-dominance and Pareto-set/front are defined in the preliminaries, and the experiments use the Hypervolume (HV) indicator as a performance measure (Table 2). While HV is not given with a formal formula in the text, it is a well-known, established MO metric, and its use is explicitly stated. No custom metric definitions are introduced beyond these standard notions."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results. Table 2 presents mean values with standard deviations (Mean values \u00b1 sd) for the HV indicator across runs, and runtimes are reported as mean \u00b1 sd as well (RT). It also includes Wilcoxon\u2013Mann\u2013Whitney test results, indicating aggregated statistical summaries across multiple runs/instances."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated runtime statistics in seconds for the mutation operators. In particular, Table 2 includes a runtime row (RT) with mean and standard deviation (e.g., 8.05s \u00b1 0.44, 4.32s \u00b1 0.37, 4.04s \u00b1 0.26, 4.47s \u00b1 0.28) and text states average runtimes per NSGA-II run (\u22484s for SGS, ~4\u20134.5s for IF-G and USGS-PRE). Figures 3, 6, and 8 show runtime distributions. Therefore timing statistics with units are reported."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper reports statistical comparisons using Wilcoxon-Mann-Whitney tests (a non-parametric test) at a 0.01 significance level on the HV indicator, with Bonferroni\u2013Holm p-value adjustments for multiple tests. Table 2 summarizes these results, indicating significant differences among mutators (e.g., USGS-F and USGS-PRE outperform SGS on all 40 instances; several pairwise differences are reported)."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports a significance level \u03b1 = 0.01 for Wilcoxon-Mann-Whitney tests (Table 2) evaluating differences in the HV-indicator among mutation operators."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper reports statistical comparisons (Wilcoxon tests) and explicitly notes a Bonferroni-Holm p-value adjustment to account for multiple testing."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/jakobbossek/GECCO2024-MOMST']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL points to the GitHub repository homepage (main branch) rather than a DOI or a link to a specific commit/archived snapshot. It is not a persistent artifact under the stated criteria; persistence would require a DOI (e.g., Zenodo) or a commit-specific/archived URL."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "Public repository exists (e.g., https://github.com/jakobbossek/GECCO2024-MOMST) containing algorithm implementation tied to the paper, including Generalised-Kruskal mutation operators (USGS, SGS, USGS-F, USGS-PRE, IF-G) and supporting graph/EA components, enabling reproduction of the described methods."
+      },
+      "pre_post_processing_code": {
+        "value": "Y",
+        "disambiguation": "The repository contains explicit pre-processing and post-processing components related to the MO-MST mutation operators described in the paper. Pre-processing: USGS-PRE mutation is implemented (see USGMutatorWithPresorting / Alg. 7 logic), which builds pre-sorted, per-edge-weight-lambda edge lists and uses them in mutation. The codebase includes the corresponding class(es) and tests (e.g., USGMutatorWithPresorting in EA/Operators.py and unit tests). Post-processing: there are extensive evaluation/benchmark artifacts (e.g., NSGA-II integration in EA/Operators, indicator analysis in ex04_indicators.R, and tables/plots aggregating HV indicators), enabling Pareto-front computation and performance analysis after mutations."
+      },
+      "analysis_code": {
+        "value": "Y",
+        "disambiguation": "The paper's GitHub repository and the provided artifacts contain code and scripts to generate figures and tables. Evidence includes: (i) Python and R scripts for mutation operators and experiments (e.g., EA/Operators.py, ex01_usgs.py, ex00_sgs.py, ex03_ifg.py, ex04_executer.R, ex04_analyse.R), (ii) precomputed results and indicators (outdata/ex04_pf.csv, results/ex04_indicators.csv), (iii) atex table/figure sources (tables/indicators.tex), and (iv) a GitHub link cited in the paper (https://github.com/jakobbossek/GECCO2024-MOMST). This indicates there is code available that can reproduce or generate the figures and tables presented in the paper."
+      },
+      "raw_results_objective": {
+        "value": "Y",
+        "disambiguation": "Raw objective values are provided in the repository. In particular, results/ex04_pf.csv (and related files) contain per-run objective vectors for each instance and mutator, with explicit c1 and c2 values (two-objective moMST). This includes per-run data (jobid, repl, mutator, class) enabling retrieval of raw objective values rather than only aggregates."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The GECCO-24 paper describes mutation-based methods and reports objective values (e.g., HV indicators, frontiers) and runtime benchmarks. In the provided repository, there are multiple CSVs and analysis scripts containing objective values and performance statistics (e.g., outdata/ex04_pf.csv, results/ex01_usgs.csv, etc.), but there is no artifact containing raw solution representations (e.g., actual edge lists or trees) for each instance, nor best-found solution objects per instance. Therefore, only objective-oriented artifacts are provided, not raw solutions."
+      },
+      "raw_results_time": {
+        "value": "Y",
+        "disambiguation": "The paper reports experimental benchmarks with runtime measurements and the repository provides per-run timing data artifacts. Concrete evidence includes CSVs in results (e.g., ex03_ifg.csv with a runtime column; ex01_usgs.csv and ex00_sgs.csv showing per-run runtimes for mutators such as USGS-F, USGS-PRE, SGS, IF-G, etc.). These files contain per-run timing data rather than only aggregated timings, indicating raw timing measurements are provided for replication and analysis. The paper\u2019s Sec. 7 and Figure 3 describe per-run runtimes as well."
+      },
+      "functional_documentation": {
+        "value": "Y",
+        "disambiguation": "The repository includes documentation and tooling to run the code: a README noting reproduction guidance and contact, an environment.yml for dependencies, a setup.py for Python packaging, a Makefile for testing, and multiple runnable scripts (e.g., ex01_usgs.py, ex02_usgs_bounds.py, ex03_ifg.py, ex04_analyse.R) that align with the paper\u2019s mutation operators. Although there is no single one-click runner and the README states that the files must be executed in a specified order, the combination of setup instructions, dependency specification, and example execution scripts provides sufficient documentation to reproduce and run the code."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "Artifacts are consistent with the paper \"Generalised Kruskal Mutation for the Multi-Objective Minimum Spanning Tree Problem\" (GECCO \u201924, 2024). Rationale: \n- The repo implements the Generalised-Kruskal (GK) framework and the mutation operators described in the paper: Deletion-First (DF), Insertion-First (IF), USGS variants (USGS-F, USGS-PRE, USGS-PRE pre-sorting), SGS, and the IF-G variant. The codebase includes corresponding components: GK construction, DF/IF mutation workflows, and USGS/SGS implementations embedded via GK, matching Algorithms 1\u20138 described in the paper. \n- The dataset usage aligns with moMST two-objective setup and the GECCO-style experiments: multiple complete graphs with two weights per edge, four Pareto-front shapes (C1\u2013C4), and 40 ECJ-like instances (as described in the paper). The repository contains instance files (classed as CLASS1\u2013CLASS4) across n=50 and n=100, plus two-weight graphs, which match the moMST testbed discussed. \n- The repository includes modules and utilities for: edge sampling and sorting (EdgeSampler, EdgeOrderer), Kruskal-based relinking (KruskalRelink references in code), BFS/DFS utilities for SGS-like subgraph handling, and mutation operators implemented as classes consistent with the paper\u2019s descriptions. \n- The experiments and outputs present in the repo (e.g., ex00_sgs.csv, ex01_usgs.csv, ex02_usgs_bounds.csv, ex04_indicators.csv, and ex04_pf.csv) align with the paper\u2019s evaluation metrics and reported runtime/quality analyses. \n- Key files exist that map directly to the paper\u2019s algorithms and descriptions (e.g., Algorithms.py for mutators, EdgeOrderer/EdgeSampler for scalarisation and sorting, Graph/Gnerators, and the EX scripts).\nOverall, artifacts reflect the methodology, algorithms, and datasets described in the paper, supporting a consistent replication and evaluation setup."
+      },
+      "functional_completeness": {
+        "value": "Y",
+        "disambiguation": "The repository provides a comprehensive artifact package for reproducing the paper's results. It includes the full GK mutation framework and variants described in the paper (Generalised-Kruskal GK, Deletion-First DF, Insertion-First IF, USGS variants with improvements USGS-F and USGS-PRE, SGS, and IF-G), implemented in the project (e.g., EA/Operators.py, Graph/*, MST/*, and related mutation components). It also contains data generation/loading and moMST utilities (Graph, RandomSpanningTreeGenerator, GraphGenerator, PrueferSequence, etc.), the NSGA-II integration used for MO optimization, and multiple experiment scripts (ex00_sgs.py, ex01_usgs.py, ex02_random_walks.py, ex03_ifg.py, ex04_submitter.py, etc.) that mirror the experimental setup described in the paper. In addition, there are complete instance graphs in the instances/ directory, precomputed results (outdata/, results/), and a parameter/configuration file (parameters/ex04.csv) along with a reproducibility-friendly environment specification (environment.yml). The README explicitly notes that there is no single one-click runner, but the artifacts collectively enable reproduction via orchestrated execution of the provided scripts and data, given the supplied environment. Potential caveats: reproducing all results may require manual orchestration of multiple steps and substantial computational resources due to the size of the MoMST instance sets and the NSGA-II runs; ensure the environment (Python 3.12, dependencies from environment.yml) is set up as described."
+      },
+      "functional_exercisable": {
+        "value": "Y",
+        "disambiguation": "I attempted to execute artifacts from the GECCO 2024 MOMST repo under /workspace/cloned_repo. Actions taken: (1) inspected repo structure and identified Python/ R components and a Python-based mutation framework (EA and Graph packages). (2) Installed missing dependency pyrandvec via pip. (3) Compiled sample Python modules (py_compile checks passed). (4) Executed a representative Python script ex01_usgs.py from the repo; it ran and produced output without crashes, indicating runnable code paths for the mutation-based MO-MST framework. (5) Ran a quick Python invocation to verify environment setup; Python could import the repository\u2019s functionality when executed from the repo root, and at least one script executes in this sandbox and emits results. Some imports may rely on the PYTHONPATH being set to the repo root (Graph/EA modules), which is satisfied when running scripts directly from /workspace/cloned_repo. Overall, artifacts can be executed (partial run succeeded). Note: a full end-to-end reproduction (e.g., running the entire 40-instance benchmark) would require more time and data provisioning, but the code is executable and starts up without crashing."
+      },
+      "reusable": {
+        "value": "Y",
+        "disambiguation": "The GECCO \u201924 paper artifacts are highly reusable. The repository presents a modular, well-structured codebase implementing the Generalised-Kruskal (GK) mutation framework with multiple reusable mutation operators (SGS, USGS, USGS-F, USGS-PRE, IF-G, IF-L), edge sampling and ordering utilities, a Graph data model, MST solvers, and NSGA-II integration. There is a clear API separation (Graph, Edge, EdgeSampler, EdgeOrderer, Mutator/Operator abstractions), comprehensive unit tests, a Python packaging setup (setup.py, environment.yml), and scripts for experiments and analysis. This organization supports extension (adding new operators, changing weight scalarisation) and reuse beyond the paper (other MO-MST variants, different objective sets). Some parts appear experimental, but overall the artifacts are designed for reuse and adaptation."
+      },
+      "reproducibility": {
+        "value": "Y",
+        "disambiguation": "The authors provide a substantial artifact set that would allow independent reproduction of the paper\u2019s results, including: \n- A working codebase implementing the Generalised Kruskal framework and all mutation operators described (GF/DF/IF, SGS, USGS, USGS-F, USGS-PRE, IF-G, etc.) along with supporting graph utilities (Graph, Edge, MST, BFS/DFS, etc.).\n- A comprehensive data/benchmark suite: 40 moMST instances from ECJ-style classes, a collection of graph instances under instances/, and precomputed results. \n- Experimental pipelines and scripts for running experiments and analyses (Python and R): examples/ex01_usgs.py, ex00_sgs.py, ex01_usgs.py, ex02_random_walks.py, ex03_ifg.py, ex04_executer.R, ex04_analyse.R, ex04_indicators.R, ex04_submitter, etc. \n- Data processing and analysis artifacts: ex01_usgs.csv, ex00_sgs.csv, ex02_usgs_bounds.csv, ex04_pf.csv, ex04_indicators.csv, ex04_indicators.tex, etc., plus R scripts that reproduce key statistical analyses (Wilcoxon tests, HVI, etc.).\n- Reproducibility guidance: a README stating there isn\u2019t a single end-to-end script, but clearly outlining runnable components and the data generation/experimental setup, plus a setup file (environment.yml and setup.py) to configure dependencies.\n\nWhat would be needed to reproduce: \n- Set up the environment (Python 3.12+ via environment.yml, required packages including pyrandvec) and R toolchain as used in the repo. \n- Use the provided instance graphs and weight configurations, seeds, and parameterizations (e.g., parameters/ex04.csv) to reproduce experiments. \n- Run the NSGA-II/GA experiments using the included NSGA-II wrapper and mutators, or run the provided executables and analysis scripts to regenerate results and figures. \n\nPotential caveats: \n- There is no single script to run everything in one go, but the repository contains modular components that, together, reproduce the results if used in the intended sequence. This is consistent with the authors\u2019 note in the README.\n- Some artifacts are large (.DS_Store, binary traces) and not necessary for reproduction; these do not hinder reproducibility but may require careful filtering when packaging/sharing.\n- Exact reproducibility may depend on hardware performance (runtime measurements) and minor environment differences; however, the core results (identification of mutation operators, runtimes, HVI/MMO fronts) are reproducible from the provided artifacts as they include both the code and the generated results plus scripts to recompute them."
+      }
+    }
+  }
+}

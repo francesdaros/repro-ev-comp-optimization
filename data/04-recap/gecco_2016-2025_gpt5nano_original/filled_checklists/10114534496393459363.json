@@ -1,0 +1,170 @@
+{
+  "Evolutionary diversity optimization and the minimum spanning tree problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "University of M\u00fcnster, M\u00fcnster, Nordrhein-Westfalen, Germany; The University of Adelaide, Adelaide, SA, Australia"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2021 Best Paper Nominations page. I scanned the list; there is a paper on Evolutionary Diversity Optimisation for Permutation Problems by Do et al., but no paper titled 'Evolutionary diversity optimization and the minimum spanning tree problem' (MST-related) appears in any track."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "GECCO 2021 Best Paper Awards page does not list this title. The Best Paper Awards page lists eight Best Papers across tracks (Self-Adjusting Population Sizes for Non-Elitist Evolutionary Algorithms: Why Success Rates Matter \u2014 CS Track; Biodiversity in Evolved Voxel-based Soft Robots \u2014 ECOM Track; Genetic Algorithm Niching by (Quasi-)Infinite Memory \u2014 GA Track; Policy Gradient Assisted MAP-Elites \u2014 EML + GECH + NE Tracks; Greedy Approximated Hypervolume Subset Selection for Many-objective Optimization \u2014 EMO Track; A Novel Surrogate-assisted Evolutionary Algorithm Applied to Partition-based Ensemble Learning \u2014 GA Track; A Generalizability Measure for Program Synthesis with Genetic Programming \u2014 GP Track; Evolutionary Minimization of Traffic Congestion \u2014 RWA Track). The paper you provided does not appear in the awards list."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes an explicit pseudocode block labeled Algorithm 1: Diversity maximising (\u00b5 + 1)-EA, with numbered steps (1\u20136) detailing initialization, mutation (1-edge-exchange), selection, population maintenance, and termination criteria."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit natural language descriptions of the combinatorial optimization problem. It defines the Minimum Spanning Tree (MST) problem in prose (e.g., a spanning tree with minimum total edge cost, T* = arg min over spanning trees of sum of c(e)) and discusses related concepts (spanning trees, graph G=(V,E), edge costs). This is presented in the Introduction and Problem Formulation sections, confirming a natural language description of the combinatorial optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper provides a formal mathematical formulation of the combinatorial optimization problem. It defines an undirected connected graph G=(V,E) with edge costs c:E\u2192R+, and uses n=|V|, m=|E|. It states the Minimum Spanning Tree (MST) problem as T* = arg min_{T} sum_{e\u2208E(T)} c(e) and notes MSTs can be found in polynomial time (e.g., Prim). It then formalizes the evolutionary diversity optimization problem for MSTs, introducing a quality constraint c(T) \u2264 (1+\u03b1)\u00b7OPT where OPT is the MST weight, and a diversity measure over a population P of \u00b5 spanning trees: Do(P) = \u00b5(\u00b5\u22121)(n\u22121) \u2212 \u2211_{i\u2260j} o(T_i,T_j) with o(T_i,T_j) = |E(T_i) \u2229 E(T_j)|. It also describes the (\u00b5+1)-EA algorithm operating on these objects and discusses theoretical results (e.g., runtime bounds) and mutation operators (1-edge-exchange)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper reports hardware details for experiments: an HPC cluster with Intel Xeon Gold 6140 (18 cores, 2.30GHz) CPUs and 16 GB RAM. It also notes using R 3.6.0 and batchtools for reproducibility. The operating system is not stated."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments on synthetic graph instances (complete graphs with varying sizes and Euclidean graphs) and uses a fixed OPT to define a quality threshold (1+\u03b1)\u00b7OPT. There is no explicit mention of a separate training (tuning) dataset or train/test split; experiments rely on multiple random runs per configuration (e.g., 30 repetitions) rather than a distinct training set for tuning."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper performs experiments on synthetic graph instances (unconstrained: complete graphs with n in {50,100,200,400}; constrained: Euclidean graphs with n in {50,100,200,400} and varying \u00b5, \u03b1) and does not describe a separate testing/validation dataset distinct from the training data. There is no train/test split or held-out test set; evaluation is performed across generated instance families and runs."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "Explicit statement that code and data are publicly available on GitHub: https://github.com/jakobbossek/GECCO2021-mst-diversity, indicating provision of artifacts (code and data) for reproducibility."
+      },
+      "baselines_documented": {
+        "value": "N",
+        "disambiguation": "The paper conducts experiments by comparing variants of the proposed (\u00b5 + 1)-EA (e.g., different 1-edge-exchange strategies, Uniform vs Poisson sampling) and provides theoretical analysis. However, it does not document or evaluate against external baseline methods or reference implementations for MST diversity optimization. Prim/Kruskal are mentioned as standard MST solvers for computing OPT, but they are not used as baselines for diversity optimization in the experimental section."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "No automated hyperparameter tuning tool is mentioned or used. The paper performs manual experimentation with different algorithm configurations (e.g., population size \u03bc, sampling strategies Uniform/Poisson, and quality parameter \u03b1) and compares them, rather than applying an automated hyperparameter optimization framework (e.g., irace, SMAC, Optuna)."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly enumerates hyperparameter search spaces and options in its experiments: n takes values {50, 100, 200, 400}, \u00b5 ranges 2 \u2264 \u00b5 \u2264 \u230an/2\u230b (and up to \u230an/2\u230b in the constrained/unconstrained experiments), and \u03b1 takes values {0.05, 0.10, 0.50, 1}. It also specifies sampling strategies Uniform[1], Uniform[2], Uniform[3] and Poisson (\u03bb = 1); the number of 1-edge-exchanges per mutation is drawn from {1, ..., l} with l \u2208 {1, 2, 3} (and Poisson offerings). Termination criteria and evaluation budgets are described (e.g., \u00b5n^2 function evaluations). These details constitute documented tuning ranges used in the experiments."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the experimental tuning budget: they stop either when a maximum Do-diversity is reached or when the budget of \u00b5\u00b7n^2 function evaluations (FE) is depleted, and for unconstrained experiments they run experiments over combinations of n, \u00b5 with a fixed FE budget \u00b5n^2, performing 30 repetitions per configuration."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper investigates multiple parameter settings (\u00b5, \u03b1, sampling strategies Uniform[1]/[2]/[3], Poisson with \u03bb=1, and options for 1-edge-exchanges) and reports results across these configurations. It does not provide a single final tuned configuration or list explicit final parameter values; instead it analyzes performance over a range of settings and offers general insights, with code/data available in a repository."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper reports reproducibility details and mentions the RNG used (batchtools) and that experiments were run with various parameter settings across multiple runs, but it does not list a specific random seed used for hyperparameter tuning or tuning experiments."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports performing 30 independent runs per configuration and mentions using the batchtools RNG and providing code/data for reproducibility, but it does not list explicit random seed values or seed ranges for the final evaluation runs."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the number of experimental repetitions. In Section 4.1 'Reproducibility' it states that (\u00b5 + 1)-EA is run 30 times for each (n, \u00b5, sampling) configuration to collect statistics; and in the constrained section it notes that 30 runs are performed per generated instance. Therefore the number of repetitions is specified."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper uses a baseline (\u03bc + 1)-EA and explores parameter settings by manual choice rather than automated tuning. They experiment with \u03bc in {2, ..., \u230an/2\u230b} and several sampling strategies (Uniform[1], Uniform[2], Uniform[3], Poisson with rate \u03bb = 1), plus fixed quality/stop criteria (e.g., stopping when maximum diversity is reached or after \u03bc n^2 function evaluations). There is no mention of automated hyperparameter optimization tools (e.g., irace, SMAC, grid/random search) being used to set these parameters."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the evaluation metric for diversity explicitly. It introduces the edge-overlap based diversity measure Do(P) with a precise formula Do(P) = \u00b5(\u00b5\u22121)(n\u22121) \u2212 \u2211_{i=1}^{\u00b5} \u2211_{j\u2260i} o(T_i,T_j), where o(T_i,T_j) = |E(T_i) \u2229 E(T_j)| (the number of shared edges). It also defines the pairwise overlap o(T1,T2) and uses these definitions throughout experiments to assess diversity. Additionally, the paper uses a quality threshold defined via c(T) \u2264 (1+\u03b1)\u00b7OPT (with OPT the MST weight) and discusses other diversity notions (max degree, number of leaves, diameter) and how diversity is measured (e.g., as a percentage of the maximum or as the fraction of distinct values). Hence metrics used are defined or clearly described."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results. It runs 30 trials per configuration and presents mean and standard deviation for metrics such as Do (diversity), the number of iterations, and other diversity-related statistics in its tables. It also includes statistical test results (Wilcoxon\u2013Mann\u2013Whitney) to compare strategies, indicating use of aggregated summaries rather than only raw results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "Experiments report iteration counts and function-evaluation budgets (e.g., mean iterations, FE limits) and provide theoretical runtime bounds (e.g., O(mn log n) for the case \u00b5=2). However, there are no aggregated timing measurements in standard time units (seconds/minutes/hours) reported. Therefore no timing statistics with units are provided."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper reports statistical comparisons using a non-parametric Wilcoxon\u2013Mann\u2013Whitney test to compare performance of different sampling/mutation strategies (e.g., Uniform vs Poisson) and reports significance indicators (1+ in the stat column) at a 5% level, indicating the use of statistical tests to validate results."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports statistical tests (Wilcoxon\u2013Mann\u2013Whitney) and explicitly states the significance level used: 5% (\u03b1 = 0.05) for rejecting the null hypothesis."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper reports multiple Wilcoxon\u2013Mann\u2013Whitney tests across many experimental settings (different n, \u00b5, sampling strategies, \u03b1, etc.) and declares significance at a 5% level per test. There is no description of any multiple testing correction (e.g., Bonferroni, Holm, FDR) to adjust for the number of tests performed."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/jakobbossek/GECCO2021-mst-diversity']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided link is to a GitHub repository homepage (https://github.com/jakobbossek/GECCO2021-mst-diversity). It is not a DOI and not a link to a specific commit or archival snapshot. Therefore, it is not considered a persistent/archival artifact under the given criteria. If a DOI, Zenodo archive DOI, or a specific commit/archival URL were provided, it could be classified as Y."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "Public repository available: https://github.com/jakobbossek/GECCO2021-mst-diversity. The repo contains the implementation of the evolutionary diversity optimization algorithm for MST (e.g., EAdiversity in src/utils.R, mutation operators in src/mutation.R, runners and data for unconstrained and constrained settings). This aligns with the paper's described (\u00b5 + 1)-EA with one-edge-exchange and diversity measures, indicating that the algorithm code is publicly available."
+      },
+      "pre_post_processing_code": {
+        "value": "Y",
+        "disambiguation": "The repository contains explicit data pre- and post-processing code related to the experiments in the paper. Preprocessing/data generation: ex00_generate_instances.R and the various instance files under instances/ generate graphs (euclidean/random graphs) and prepare inputs for experiments. Core utilities and mutation functions (src/utils.R, src/mutation.R, src/defs.R, etc.) perform data transformations and preparation steps needed by the experiments. Postprocessing/analysis: ex01_run_constrained_overlap_with_fixed_budget.R, ex02_run_overlap_with_fixed_budget.R, ex03_analyse_unconstrained.R, ex04_analyse_constrained.R, plus data/results_*.csv and tables/*.tex show that results are processed, summarized, and presented (plots/tables) after running the experiments. The README even notes that code for reproduction is organized into separate files rather than a single script."
+      },
+      "analysis_code": {
+        "value": "Y",
+        "disambiguation": "Yes. The repository contains explicit code to generate figures and tables for the paper: (i) ex03_analyse_unconstrained.R creates boxplots and saves figures (e.g., figures/boxplots_fevals.pdf) using ggplot2, (ii) ex04_analyse_constrained.R handles constrained diversity experiments, generates plots via ggplot2, and outputs LaTeX tables (e.g., tables/constrained.tex) summarizing results, (iii) visualization.R provides plotting utilities like plotSuperimposedEdges and plotSolutions used by the figures, (iv) there are multiple scripts (e.g., ex01_run_constrained_overlap_with_fixed_budget.R, ex02_run_overlap_with_fixed_budget.R) that drive experiments and tie into the figure/table generation, and (v) data/results CSVs and LaTeX table templates in tables/ illustrate the outputs. This indicates that code to reproduce and generate the paper\u2019s figures and tables is indeed available."
+      },
+      "raw_results_objective": {
+        "value": "Y",
+        "disambiguation": "Per-run raw objective values are provided: the artifacts include per-run results with a column PD representing the Do-diversity (the objective) for each run (e.g., in data/results_unconstrained_overlap_with_fixed_budget.csv and data/results_constrained_overlap_with_fixed_budget.csv). These files also contain run-level metadata (n, m, mu, sampling.fun, alpha, evals, etc.). While full per-edge overlap data is not exported, the per-run raw objective values (PD/Do) are available."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The repository and paper artifacts shown include objective results (e.g., Do, PD, timing, and other statistics) stored in CSVs and LaTeX tables. There is no file containing the raw solution representations (e.g., edge lists or MST edge sets for each instance) or per-solution artifacts. While the code can generate and store raw populations during execution, the available artifacts do not include raw solutions; only aggregated objective values and derived metrics are provided."
+      },
+      "raw_results_time": {
+        "value": "Y",
+        "disambiguation": "Raw per-run timing data is provided. The repository includes per-run wall-clock timings (time.passed) in the results CSVs, e.g. data/results_unconstrained_overlap_with_fixed_budget.csv and data/results_constrained_overlap_with_fixed_budget.csv. The code also measures time via proc.time and stores it as time.passed in the results, enabling raw timing data per run rather than only aggregated timings."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The repository contains multiple R scripts (e.g., ex01/run, ex02/run, ex03 analysis) and a brief README, but it lacks a complete, end-to-end reproduction guide. There is no explicit setup instructions or a dependencies list; users must infer required R packages (e.g., batchtools, mcMST, grapherator, tidyverse, etc.) and environment details, and run several separate scripts rather than a single runnable pipeline. This makes full reproduction and running the code non-trivial based on the provided documentation."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "The repository provides an implementation fully aligned with the paper: (\u00b5 + 1)-EA for evolutionary diversity optimization on the MST, using a one-edge-exchange mutation (1-EX) and a diversity measure based on edge overlap Do(P) as in the paper. The code initializes a \u00b5-population of spanning trees with c(T) \u2264 (1+\u03b1)\u00b7OPT (unconstrained case has all-edges-equal costs, so the quality constraint is trivially satisfied), mutates by 1-EX to produce offspring, accepts offspring when it meets the quality criterion, and maintains a \u00b5-sized population by dropping the individual with minimal contribution to diversity. The Do diversity is computed via edge overlaps (n(e,P) counts) and the Do formula matches the paper\u2019s expression. There are explicit implementations for both unconstrained and constrained settings (alpha parameter), matching the described experiments (\u00b5 up to \u230an/2\u230b, Poisson/uniform mutation variants, etc.). The repository also includes graph instances (instances/), MST utilities, and data/results tables that correspond to the experiments described in the paper (data/results_unconstrained_overlap_with_fixed_budget.csv, data/results_constrained_overlap_with_fixed_budget.csv, and various tables and figures). Therefore, artifacts are consistent with the paper\u2019s methodology and claims."
+      },
+      "functional_completeness": {
+        "value": "Y",
+        "disambiguation": "The provided paper and repository appear sufficient to reproduce the results. The GitHub repo https://github.com/jakobbossek/GECCO2021-mst-diversity contains: (i) code for the evolutionary diversity optimization experiments (e.g., ex02_run_overlap_with_fixed_budget.R, ex01_run_constrained_overlap_with_fixed_budget.R, ex04_analyse_constrained.R, ex03_analyse_unconstrained.R, ex00_generate_instances.R, runners.R, mutation.R, utils.R, visualization.R, defs.R), (ii) data outputs and result tables (e.g., data/results_unconstrained_overlap_with_fixed_budget.csv, data/results_constrained_overlap_with_fixed_budget.csv, data/results_overlap_with_fixed_budget.csv), and (iii) instance graphs in instances/ (random and Euclidean graphs with sizes used in the experiments). The repository includes README notes about execution flow and dependencies; requirements include R (version used in the work, e.g., 3.6.x) and standard packages (mcMST, grapherator, batchtools, ggplot2, etc.). Although there is no single script that runs the entire pipeline in one go, the combination of data generation, experiment scripts, and analysis/plotting scripts provides a complete artifact set for reproducing the reported results, given a similar environment and sufficient compute resources."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "I attempted to verify executability of the artifacts, but could not execute any script to completion in the sandbox. Observations:\n- The repo contains multiple R scripts (e.g., ex00_generate_instances.R, ex01_run_constrained_overlap_with_fixed_budget.R, ex02_run_overlap_with_fixed_budget.R, ex03_analyse_unconstrained.R, ex04_analyse_constrained.R) and no single entry point like main.py or run.py. The README explicitly notes there is no single executable entry point.\n- The R environment is available (Rscript reported), but the scripts depend on external R packages (e.g., mcMST, grapherator, batchtools, and others) and possibly pre-generated data. There is no indication that these dependencies are pre-installed in the sandbox, and internet access exists but was not used to install packages within the session.\n- A number of attempts to run quick checks were inconclusive or failed: pytest (a Python test tool) was not found, main.py does not exist, and attempting to compile a Python script failed because there is no main.py in the repo.\n\nConclusion: The artifacts can in principle be executed given the correct environment (installing the required R packages and providing or generating the necessary data), but in this sandbox they could not be executed to completion due to missing dependencies and a lack of a clear single runnable entry point. Therefore, functional_exercisable = N."
+      },
+      "reusable": {
+        "value": "Y",
+        "disambiguation": "The accompanying repository for the paper exhibits a modular and reusable design: separate components for core algorithm (EAdiversity in src/utils.R, src/mutation.R, src/runners.R, src/visualization.R, and src/defs.R), graph utilities, and experiment orchestration (batchtools-based scripts). This separation supports extension to related problems beyond MST (e.g., different diversity measures or mutation strategies) and reusability of the core EA framework with different graphs or quality constraints. Documentation is present (README outlining structure and reproduction notes), and there are reproducible experiment scripts and data/results to facilitate reuse. While some auxiliary artifacts (backup files, LaTeX tables, and large data tables) could be tidied for production reuse, the core artifacts are well-structured, documented, and modular, yielding high reuse potential."
+      },
+      "reproducibility": {
+        "value": "Y",
+        "disambiguation": "The authors provide a complete artifact set enabling replication of the main results. The public GitHub repository includes: (i) core algorithm code (EAdiversity) and supporting modules (src/mutation.R, src/runners.R, src/visualization.R, src/defs.R, src/utils.R), (ii) scripts to run unconstrained and constrained experiments (ex02_run_overlap_with_fixed_budget.R, ex01_run_constrained_overlap_with_fixed_budget.R, ex00_generate_instances.R, test.R), (iii) a collection of graph instances under instances/, and (iv) data files containing experimental results (data/results_unconstrained_overlap_with_fixed_budget.csv, data/results_constrained_overlap_with_fixed_budget.csv, etc.). The README explicitly notes that there is no single script to execute all code, but multiple scripts and batchtools workflows are provided to reproduce the experiments. Dependencies include R (3.6.x), batchtools, mcMST, grapherator, and related R packages, all of which are accessible in the repo or via CRAN/GitHub as indicated. There are also visualization and plotting utilities to reproduce figures. Although exact numerical replication requires running the experiments (which can be time-consuming) or re-using the provided CSVs, the artifacts are sufficient for independent reproduction of the paper\u2019s empirical results with the stated caveat of potential minor differences due to RNG and hardware specifics."
+      }
+    }
+  }
+}

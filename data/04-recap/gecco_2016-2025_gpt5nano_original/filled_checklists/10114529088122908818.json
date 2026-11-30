@@ -1,0 +1,170 @@
+{
+  "Communities of Local Optima as Funnels in Fitness Landscapes": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Sebastian Herrmann \u2014 Johannes Gutenberg University Mainz (Germany); Gabriela Ochoa \u2014 University of Stirling (Stirling, Scotland, UK); Franz Rothlauf \u2014 Johannes Gutenberg University Mainz (Germany)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in the GECCO 2016 Best Paper Nominations page. I scanned the Best Paper Nominations list (GP, GA, CS, EM, RW, ECOM, EML, DET A, THEORY, etc.) and did not see a paper titled 'Communities of Local Optima as Funnels in Fitness Landscapes' among the nominees."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2016 Best Paper Awards list. The official page lists winners across tracks ACO-SI + CO + THEORY, DETA + PES + SBSE, EMO, GP, ECOM, RWA, CS, GA, and EML; this paper is not among the listed winners."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper includes explicit pseudocode blocks for three algorithms: Algorithm 1 Best-improvement Hill Climbing (hillClimb), Algorithm 2 Iterated Local Search (ILS), and Algorithm 3 Markov Cluster Algorithm (MCL). Each block provides a step-by-step procedure with inputs, loops, conditions, and returns."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper analyzes a combinatorial optimization problem (the NK fitness landscape). It provides a natural-language description of the problem, explaining that there are N binary decision variables with K epistatic interactions, the search space size is 2^N, the fitness function f_NK maps binary strings to [0,1] via N subfunctions fi each depending on K+1 bits, and that the goal is to maximize fitness with a defined global optimum s_opt with f_NK(s_opt)=1. It also describes neighborhoods via Hamming distance and local search, making it a descriptive account of the problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides formal mathematical formulations for a combinatorial optimization problem. It defines fitness landscapes as triplets (S, f, N) with S the search space, f: S \u2192 R\u22650 the fitness function, and N the neighborhood mapping; it defines local optima, basins, and local optima networks (LONs) with directed, weighted edges and escape edges; it introduces a distance measure d and an NK-model fitness f_NK: [0,1]^N \u2192 [0,1] with subfunctions fi: [0,1]^K+1 \u2192 [0,1], |S| = 2^N, and an epistasis parameter K; it presents algorithms (Best-improvement Hill Climbing, Iterated Local Search) and metrics (SRateILS, modularity Q, Q_w) and the Markov Cluster Algorithm for clustering LONs. Collectively, these constitute explicit mathematical formulations of a combinatorial optimization problem (NK landscapes) and its objective/structure."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents experimental hardware and resources: experiments were run on a computing cluster with 64 cores and 256 GB of RAM per node. It also specifies software environments: Java was used to generate NK landscapes and to extract LONs and run ILS; Python was used to implement the Markov Cluster Algorithm; R was used for statistics; Gephi for visualization. OS is not explicitly stated."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The study conducts experiments by generating 300 NK fitness landscapes (N=20, K in {5,10,15}) and evaluating ILS on each instance; there is no documented separation into a training/tuning vs testing/validation dataset. Results are reported as averages over independent runs per instance, with all instances used for evaluation, not a train/test split."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper uses synthetic NK-landscape instances (300 in total: N=20, K in {5,10,15}) and runs experiments (LON extraction, MCL, ILS) on all of them with multiple runs per instance. There is no separate testing/validation dataset or held-out test set described; evaluation is performed on the generated instances without a training/testing split."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to supplementary materials, datasets, or code repositories are provided in the paper. The authors describe the methods (Java for landscape generation, Python for MCL, R for statistics, Gephi for visualization) and experimental setup in detail, but do not share code or data files or provide a supplementary materials repository."
+      },
+      "baselines_documented": {
+        "value": "N",
+        "disambiguation": "The paper analyzes NK fitness landscapes using iterated local search (ILS) and applies Markov Cluster Algorithm (MCL) to detect funnels, reporting results across epistasis levels. It does not document or compare against baseline or reference optimization methods or implementations (no alternative algorithms were benchmarked against ILS; baselines are not provided)."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "No automated hyperparameter tuning tool is mentioned or used. The paper uses fixed, manually chosen experimental parameters (e.g., NK model N=20 with K in {5,10,15}, D=2 for escape distance, and specific ILS/MCL settings) and reports results without employing automated tuning tools (e.g., irace, SMAC, Optuna) for hyperparameter optimization."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform hyperparameter tuning. It analyzes NK landscapes with fixed N=20 and varying K across {5,10,15}, i.e., explores a parameter set rather than tuning algorithm hyperparameters. While it specifies some experimental settings (e.g., hill-climb with dmax=1, perturbation flipping two bits, escape distance D=2) and mentions Markov Clustering parameters (p, r) without giving their values, there is no documented hyperparameter search space or ranges for tuning. Therefore tuning parameter ranges are not documented."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents a clear computational budget for experiments: 300 NK landscapes (N=20; K \u2208 {5,10,15}) with 100 independent ILS runs per problem instance; experiments run on a 64-core cluster with 256 GB RAM per node; running time per landscape is approximately 20 minutes (low epistasis) or 2 hours (high epistasis). These details specify the computational budget and number of evaluations/runs used, indicating hyperparameter tuning/experimental budget is explicitly reported."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning is reported. The paper uses fixed experimental settings (N=20, K in {5,10,15}, D=2 for escape distance, hill-climbing with dmax=1, perturbation of 2 bits) and does not provide a 'best configuration' or final tuned parameter values (MCL parameters p and r are not specified). Therefore, final tuned hyperparameters are not listed."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform hyperparameter tuning or report any tuning seed. It uses fixed experimental settings (e.g., NK parameters N and K, ILS perturbation, and MCL parameters) and randomly generates instances, but does not describe a tuning process that would require or yield a tuning seed."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports the number of independent runs (100 per instance) and the random generation of NK landscapes, but it does not provide the random seeds or a seed list/range for the final performance evaluation runs."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The experimental setup states that results are averaged over 100 independent ILS runs for each problem instance (300 NK landscapes total, 100 instances per K). This specifies the exact number of repetitions per experiment."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly uses fixed parameter settings (e.g., NK landscapes with N=20 and K in {5,10,15}, hill-climbing with dmax=1, perturbation flipping two bits, escape distance D=2, 300 instances with 100 ILS runs each, and specific MCL procedure) and reports results based on these chosen values. There is no mention of automated hyperparameter tuning tools (grid search, random search, Bayesian optimization, irace, SMAC, etc.). Therefore, the parameters appear manually set rather than automated."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the evaluation metrics it uses. Specifically: #lo is defined as the number of local optima (the number of nodes in the local optima network, LON); #c is the number of clusters found by the Markov Cluster Algorithm (MCL); #br is the number of bridges (nodes that lie between clusters); fo is the fraction representing the size of the global optimum\u2019s cluster relative to the total number of local optima; mod and modw are modularity measures (modularity Q with and without edge weights) described as \u201cthe number of edges within groups minus the expected number in a random graph\u201d and its weighted variant; SRateILS is the success rate of ILS to find the global optimum (averaged over 100 runs). The paper also provides definitions and formulas for related constructs (e.g., escape edges, edge weights, distance) that underpin these metrics, confirming explicit metric definitions rather than mere usage."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics (means). It explicitly states that results are averaged over 100 independent ILS runs per instance, and Tables 1 and 2 present average values (e.g., #lo, #c, #br, fo, SRateILS; and average modularity Q and Qw) for different NK settings, indicating aggregated statistics rather than only raw data."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper provides runtime measurements with units: 'The running time per fitness landscape was approx. 20 minutes' for low epistasis and '2 hours' for high epistasis, on a 64-core cluster, across 300 NK landscapes. This represents explicit timing statistics (in minutes/hours) associated with the experiments. While it does not report a single aggregated mean/median across all runs, explicit timing figures are provided."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper performs statistical analyses to relate metrics from the local optima networks to search difficulty. It reports Pearson correlations between the number of clusters (#c) and the success rate of ILS (R^2 \u2248 0.46) and between the relative size of the global optimum\u2019s cluster (fo) and ILS success (R^2 \u2248 0.94). It also discusses modularity measures (Q and Qw). Analyses were performed in R, indicating explicit statistical testing/validation, although p-values are not reported."
+      },
+      "significance_level_reported": {
+        "value": "N",
+        "disambiguation": "The paper uses statistical analyses (e.g., Pearson correlations reporting R^2 values) to relate metrics like the number of clusters and the size of the global-optimum cluster to ILS success, but it does not report a significance level (alpha) for these tests."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "No explicit multiple testing corrections (e.g., Bonferroni, Holm, FDR) are reported. The paper presents descriptive statistics and correlations across NK-landscape instances and epistasis levels without reporting p-values or applying corrections for multiple comparisons."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "Repository URLs found but not accessible: [{'url': 'http://comopt.ifi.uni-heidelberg.de/software/TSPLIB95/', 'error': 'Timeout'}]"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

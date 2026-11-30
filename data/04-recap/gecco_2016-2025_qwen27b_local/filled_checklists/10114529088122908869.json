@@ -1,0 +1,170 @@
+{
+  "Efficient Hill Climber for Constrained Pseudo-Boolean Optimization Problems": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "University of Malaga, Colorado State University, University of S\u00e3o Paulo"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Efficient Hill Climber for Constrained Pseudo-Boolean Optimization Problems' was not found in the list of Best Paper Nominations for GECCO 2016 provided in the source text."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Efficient Hill Climber for Constrained Pseudo-Boolean Optimization Problems' was not found in the GECCO 2016 Best Paper Awards list. The listed winners include papers on black-box complexity, game balancing, multi-objective optimization, geometric semantic GP, CMSA extension, path planning, antimicrobial resistance, real-world optimization, and pipeline optimization, but do not include the queried paper."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicitly formatted pseudocode blocks labeled as Algorithm 1 (Hill Climber), Algorithm 2 (Procedure exploreFeasibleRegion), and Algorithm 3 (Procedure exploreUnfeasibleRegion) on Page 7."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly deals with combinatorial optimization, specifically constrained pseudo-Boolean optimization problems (which include NP-hard problems like MAX-kSAT and Knapsack). In Section 1 (Introduction) and Section 3 (Constrained Problems), the paper provides clear natural language descriptions of these problems. For example, the Introduction states: 'One example that will be revisited later is the knapsack problem [8], whose objective function is an Mk landscape... and its constraint is also based on an Mk landscape'. Furthermore, Theorem 1 in Section 3 describes the knapsack problem in natural language: 'Let\u2019s use the knapsack problem [8], which consists in maximizing the sum of the value of a set of items with the constraint that the sum of the weights of the items does not exceed a maximum capacity'. This satisfies the criteria for a natural language description of the combinatorial optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides mathematical formulations for the constrained pseudo-Boolean optimization problem. Section 2 ('Background') defines the objective function $f: B^n \\rightarrow \\mathbb{R}^d$ and the constraint function $g: B^n \\rightarrow \\mathbb{R}^b$, specifying the feasibility condition $g(x) \\ge 0$ and the set of feasible solutions $X_g = \\{x \\in B^n | g(x) \\ge 0\\}$. It also formally defines the Pareto Optimal Set in Equation (1) and the structure of Vector $M_k$ Landscapes in Equation (2), representing the objective components as sums of subfunctions. These constitute a formal mathematical model of the combinatorial optimization problem being addressed."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the hardware and operating system in Section 5 (Experimental Results). It states: 'The machine used in all the experiments has an Intel Core 2 Quad CPU (Q9400) at 2.7 GHz, 3GB of memory and Ubuntu 14.04 LTS.' It also mentions the software implementation details (Java 1.6)."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "The paper proposes an optimization algorithm (a hill climber) for solving pseudo-Boolean optimization problems. The experiments involve evaluating the runtime and solution quality of this algorithm on generated benchmark instances (MNK Landscapes). There is no machine learning model, parameter tuning, or statistical estimation process that requires a separate training dataset. The term 'training' is not applicable in this context."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper evaluates a heuristic optimization algorithm (a hill climber) on randomly generated benchmark instances (MNK Landscapes). In such algorithmic evaluation studies, there is no distinction between a 'training' and 'testing' dataset; the same generated problem instances are used to measure the performance (runtime and solution quality) of the proposed algorithm. No separate held-out test set is documented or used."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5 (Experimental Results) that 'the source code is publicly available in Github' and provides the link: https://github.com/jfrchicano/EfficientHillClimbers in branch constrained-multiobjective."
+      },
+      "baselines_documented": {
+        "value": "NA",
+        "disambiguation": "The paper presents experimental results in Section 5, but it does not compare the proposed hill climber against any other baseline algorithms or state-of-the-art methods. The experiments focus exclusively on analyzing the performance characteristics of the proposed algorithm itself, specifically measuring 'average time per move' (Figures 3 and 4) and comparing the quality of solutions obtained by varying the internal parameter 'r' (radius of exploration) for the same proposed algorithm (Figures 5 and 6). No external baseline methods (such as standard local search, genetic algorithms, or previous specific hill climbers mentioned in the introduction) are run or compared in the results."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on proposing and theoretically analyzing an efficient hill climber algorithm for constrained pseudo-Boolean optimization. In the experimental section, the authors test the algorithm with fixed parameters (specifically, a Hamming ball radius r of 1, 2, or 3, and fixed problem dimensions) to evaluate runtime and solution quality. There is no mention of using any automated hyperparameter tuning tools (such as irace, SMAC, or Optuna) to optimize the algorithm's settings. The parameters are chosen manually for experimental comparison, and the primary contribution is the algorithmic design and theoretical proof rather than tuned performance via automated search."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper performs experiments to compare the performance of the hill climber under different settings, specifically varying the exploration radius (r) and the size of the subfunction (K). In Section 5, it states that 'K = 3' and 'r varies from 1 to 3'. While the specific values tested are listed, the paper does not document a search space or range of hyperparameters that were tuned to select the best configuration (e.g., it does not state that r was searched over a range [1, 10] to find the optimal value, but rather compares fixed choices of 1, 2, and 3). Furthermore, the weight vector w is mentioned as being provided by a high-level algorithm or chosen randomly, without specifying a tuning range. Thus, tuning/comparison was performed on discrete values, but the ranges of a broader search strategy are not specified as part of a parameter tuning process."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper proposes a deterministic local search algorithm (Hill Climber) based on theoretical properties of pseudo-Boolean functions. It does not employ an automated hyperparameter tuning framework (such as random search, Bayesian optimization, or grid search) to configure the algorithm's parameters. The parameters used in the experiments (e.g., exploration radius r, number of objectives d, number of constraints b) are problem characteristics or fixed settings chosen for specific benchmark instances to demonstrate the algorithm's behavior, not hyperparameters tuned via a budgeted search process. The experiments compare fixed configurations rather than optimizing the algorithm's configuration."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper investigates the parameter 'r' (Hamming ball radius) as a tunable hyperparameter. In Section 5.2, the authors analyze the quality of solutions for different values of r (1, 2, and 3) and state conclusions such as 'r = 2 is the optimal value for these instances' for specific bi-objective cases. However, the paper does not provide a consolidated table or list of final tuned hyperparameter values for the algorithm. Instead, it reports that the optimal setting depends on the specific problem instance (e.g., single-objective vs. multi-objective, slight vs. high constraint), and the experiments are configured with specific fixed values for each test case rather than reporting a single final set of tuned parameters used for a definitive implementation."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes an experimental setup using a 'simple Multi-Start Hill Climber' which involves generating random solutions and weight vectors, implying stochastic behavior. It reports results averaged over 30 independent runs. However, the text does not specify the random seed used for these experiments or for the generation of the benchmark instances. While the source code is available on GitHub, the seed is not reported in the paper itself."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results involving random components (randomly generated subfunctions, random initial solutions, and random weight vectors) and explicitly states that '30 independent runs' were performed for the configurations shown in Figures 3, 5, and 6. However, the text does not specify the random seeds used to generate these instances or initialize the algorithm, nor does it provide a list of seeds in the reproducibility information or supplementary details."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the number of repetitions in Section 5.1 (Runtime) and the caption for Figure 6. Specifically, it mentions: 'We performed 30 independent runs of the algorithm for each configuration' and Figure 6 caption refers to '50%-empirical attainment surfaces of the 30 runs'."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states that parameters were set manually or based on design choices rather than automated tuning. For example, the exploration radius 'r' is manually tested with values 1, 2, and 3, and the authors conclude based on empirical results that 'r = 2 is the optimal value for these instances' (Section 5.2). The problem parameters (like K=3, subfunction ranges) are also manually selected to create specific test cases (slightly vs. highly constrained). No automated parameter tuning tools (like irace, SMAC, or grid search for hyperparameters) are mentioned; the experiments involve running the algorithm with fixed, manually chosen configurations to observe performance."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the evaluation metrics used in the experimental results. Section 5.1 defines 'average time per move' as the total time divided by the number of moves. Section 5.2 defines the '50%-empirical attainment surfaces' (50%-EAS) as a method to visualize the region in objective space dominated by half the runs, referencing prior work for details. It also uses 'average value of the best solution found,' which is a standard description sufficient for definition in this context."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in Section 5 (Experimental Results). Specifically, the text states that \"30 independent runs of the algorithm for each configuration\" were performed, and the results presented in Figures 3, 4, and 5 are explicitly described as \"average time per move\" and \"average value of the best solution found\". Figure 6 uses 50%-empirical attainment surfaces, which is a statistical summary measure for multi-objective optimization results. Therefore, the results are aggregated means and summary surfaces rather than raw individual run data."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "Section 5.1 ('Runtime') explicitly reports timing statistics. Figure 3 and Figure 4 plot the 'Average time per move' in microseconds for various configurations. The text also mentions initialization times in milliseconds (138 to 6,308 ms) and a time limit of 1 minute for the experiments. These are aggregated statistics (averages over 30 runs) with specific time units."
+      },
+      "statistical_test_used": {
+        "value": "NA",
+        "disambiguation": "The paper presents a theoretical analysis (proving complexity bounds like O(n) per move) and empirical experiments measuring runtime (average time per move) and solution quality (average best solution, empirical attainment surfaces). The experiments are descriptive analyses of the proposed algorithm's performance characteristics and scalability. There are no comparisons between different algorithms or methods where statistical significance tests (e.g., t-tests, Wilcoxon) would be required to validate differences. The comparisons are either within the same algorithm under different parameters (r, N, b) or theoretical, and no p-values or statistical test results are reported."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper presents a theoretical analysis and an experimental evaluation of a hill climbing algorithm. The experimental results in Section 5 report performance metrics such as 'average time per move', 'average value of the best solution', and '50%-empirical attainment surfaces'. The authors compare the algorithm under different parameter settings (e.g., radius r, number of constraints) using descriptive analysis and visualizations (Figures 3-6). There is no mention of statistical hypothesis tests (such as t-tests or Wilcoxon tests), p-values, or significance levels (alpha) used to determine if the observed differences are statistically significant."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper is a theoretical and algorithmic study on constrained pseudo-Boolean optimization. It proposes a new hill climber algorithm and analyzes its computational complexity (proving linear time requirements due to constraints). The experimental section evaluates performance using deterministic metrics such as 'average time per move' and 'average quality of the best solution found' across 30 independent runs. It does not perform statistical hypothesis testing (e.g., t-tests, Wilcoxon tests) to compare algorithms against each other or against a null hypothesis. Consequently, there is no multiple testing scenario requiring corrections like Bonferroni or Holm."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/jfrchicanog/EfficientHillClimbers']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The URL provided is a link to the main repository on GitHub (https://github.com/jfrchicanog/EfficientHillClimbers) without a specific commit hash. While GitHub code is often preserved, a link to the default branch or repository root is not considered persistent in the same way as a DOI or a specific commit/archival version. The code can be modified, moved, or the repository deleted over time without a fixed identifier to guarantee the exact version used in the 2016 paper is accessible. Therefore, it is not considered persistent."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "The paper proposes an efficient hill climber for constrained multi-objective pseudo-Boolean problems (Algorithm 1). The paper text explicitly states: 'The algorithm was implemented in Java 1.6 and the source code is publicly available in Github' with a link to `https://github.com/jfrchicanog/EfficientHillClimbers` (specifically mentioning the `constrained-multiobjective` branch in a footnote, though the repository's default `master` branch contains the code). The provided repository files include the specific implementation classes corresponding to the algorithms described in the paper, such as `MultiObjectiveConstrainedHammingBallHillClimber.java`, `MultiObjectiveConstrainedSelector.java`, and the experiment driver `MultiObjectiveConstrainedHammingBallHillClimberExperiment.java`."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "The paper proposes an algorithm for constrained pseudo-Boolean optimization (specifically Mk Landscapes) and evaluates it on randomly generated benchmark instances (MNK Landscapes with random subfunctions). The experimental setup described in Section 5 involves generating these instances programmatically using specified seeds and parameters (e.g., 'The subfunctions f(l)i and g(l)i were randomly generated...'). There is no external dataset that requires cleaning, filtering, or preprocessing before use in the optimization experiments. The repository contains the implementation of the optimizer and the code to generate the synthetic test cases, but no data preprocessing pipeline is required or provided because the data is synthesized on-the-fly."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper contains several experimental results presented as figures (Figures 3, 4, 5, 6) and mentions that the source code is available on GitHub (branch 'constrained-multiobjective'). However, the repository provided (specifically the files inspected from the main/master branch) contains the core algorithm implementations (hill climbers, landscapes, exact solvers) and parsers for processing log files, but it does not contain the specific scripts (e.g., Python, R, or shell scripts) or Java classes used to generate the specific plots and graphs shown in the paper. The parser classes (like `RBallQualityResultsParser`) output data to the console, but the final visualization code that creates the line charts and attainment surfaces is not present in the provided files."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The repository contains the source code for the algorithms described in the paper, including the `MultiObjectiveConstrainedHammingBallHillClimber` class. However, the repository does not contain any raw result files (such as CSVs or logs) with the specific objective function values generated by the experiments in Section 5 of the paper. The experiments use randomly generated instances (MNK Landscapes) with specific seeds, but the output data (the actual fitness values or attainment surfaces) is not stored in the repository. The paper itself only presents aggregated results in the form of plots (averages over 30 runs) and empirical attainment surfaces, not the raw per-run data files."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The repository contains the source code for the algorithms (hill climbers, crossovers) and parsers to process the output logs, but it does not contain the raw solution data (e.g., binary strings or Pareto sets) from the experiments reported in the paper. The paper's experiments (Section 5) used randomly generated problem instances (MNK Landscapes) defined by parameters (N, K, d, b, r) and seeds, rather than fixed static instances stored in files. Therefore, there are no specific 'best-found solutions per instance' files provided in the repository. The user can generate problems and run the algorithms to reproduce results, but the raw solution artifacts from the published runs are not included."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper reports timing data (average time per move in microseconds) in Figures 3 and 4, but only provides aggregated averages over 30 independent runs. The repository contains the source code but no per-run raw timing files or logs."
+      },
+      "functional_documentation": {
+        "value": "Y",
+        "disambiguation": "The repository contains a README.md file that explicitly lists the paper 'Efficient Hill Climber for Constrained Pseudo-Boolean Optimization Problems' (GECCO 2016) among its associated works. The README provides instructions on how to compile and package the code, and provides example command-line invocations for running the algorithms (specifically for the DRILS/LS experiment which utilizes the hill climber components). The `pom.xml` file specifies the dependencies (Apache Commons CLI, etc.) and build configuration. Although the instructions in the provided README snippet are generalized for multiple papers, the repository structure (Maven project with specific experiment classes like `MultiObjectiveConstrainedHammingBallHillClimberExperiment`) aligns with the paper's description of the code, and the README guides the user on how to build and execute the relevant components."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "The repository `https://github.com/jfrchicanog/EfficientHillClimbers` contains the source code for the paper \"Efficient Hill Climber for Constrained Pseudo-Boolean Optimization Problems\" (GECCO 2016). Specifically, the branch mentioned in the paper (`constrained-multiobjective`) or the default master branch includes the key classes described in the paper:\n1. `MultiObjectiveConstrainedHammingBallHillClimber` and its associated `Snapshot` and `ForInstanceOf` classes, which implement Algorithm 1, 2, and 3 described in the paper.\n2. The `ConstrainedMNKLandscape` class, which implements the benchmark problem used in the experiments (constrained MNK Landscapes with vector objective and constraint functions).\n3. The `MultiObjectiveConstrainedSelector` class, which handles the move selection logic based on the theoretical results regarding feasible/unfeasible regions and w-improving moves.\n4. The paper explicitly states the source code is available in the specified GitHub repository, and the code structure aligns with the Java 1.6 implementation mentioned (though the repo has evolved, the core logic for this paper is present in the relevant packages/classes)."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The repository does not contain the specific code version required to reproduce the 2016 paper's results. The paper states the code is in branch 'constrained-multiobjective' and mentions Java 1.6, whereas the provided repository files (from the default/master branch) are version '0.18-LONSUPGRADE', target Java 1.8/1.1, and include features from later papers (e.g., DPX, LON from 2017-2023). The experimental driver class `MultiObjectiveConstrainedHammingBallHillClimberExperiment` present in the current branch likely reflects later updates and may not match the exact implementation (e.g., specific optimization tricks for feasibility tracking) used in the 2016 experiments. Without access to the specific 'constrained-multiobjective' branch or a tagged commit corresponding to the GECCO 2016 publication, full reproduction is not possible."
+      },
+      "functional_exercisable": {
+        "value": "Y",
+        "disambiguation": "Successfully built the Java project using Maven (mvn clean package -DskipTests) after installing Maven. The build completed with BUILD SUCCESS, generating EfficientHillClimbers-0.18-LONSUPGRADE.jar. The jar file runs correctly - when executed without arguments, it lists all available experiments including 'moc-hbhc' (Multi Objective Constrained Hamming Ball Hill Climber) which is the algorithm proposed in this paper. The README confirms that 'moc-hbhc' is the experiment for the GECCO 2016 paper 'Efficient Hill Climber for Constrained Pseudo-Boolean Optimization Problems'. The code compiles and executes without errors."
+      },
+      "reusable": {
+        "value": "Y",
+        "disambiguation": "The repository is highly reusable, well-structured, and well-documented. It features a modular design with clear separation of concerns: core algorithm components (hill climbers, crossovers, problem definitions like NK/MNK landscapes), utility classes, and experimental drivers. The code includes comprehensive JUnit tests for most core components, a robust Maven build configuration, and GitHub Actions for continuous integration. The README provides clear instructions for compiling and running the specific algorithms associated with the paper (and others). The specific artifact for this paper (the constrained multi-objective hill climber) is implemented in the `hillclimbers/mo/constrained` package and is accessible via the command-line interface defined in `MultiObjectiveConstrainedHammingBallHillClimberExperiment`, making it easy for users to reproduce results or integrate the module into other projects."
+      },
+      "reproducibility": {
+        "value": "Y",
+        "disambiguation": "The paper presents an efficient hill climber for constrained pseudo-Boolean optimization and provides experimental results on MNK Landscapes. The authors explicitly state that the source code is publicly available on GitHub (https://github.com/jfrchicanog/EfficientHillClimbers) in the branch 'constrained-multiobjective'. The repository contains the complete Java implementation of the algorithm (Algorithms 1-3) under the package `neo.landscape.theory.apps.pseudoboolean.hillclimbers.mo.constrained` and the specific experiment driver `MultiObjectiveConstrainedHammingBallHillClimberExperiment` which implements the multi-start strategy described in Section 5. The problem generation code (`ConstrainedMNKLandscape`, `NKLandscapes`) allows for the generation of the specific benchmark instances (adjacent model, K=3, specific subfunction value ranges) used in the experiments. The dependencies are managed via Maven (`pom.xml`), and the code structure includes all necessary classes to reproduce the runtime and solution quality experiments (Figures 3-6). Since the instances are generated algorithmically with seeds and the code is fully provided, the results can be independently reproduced."
+      }
+    }
+  }
+}

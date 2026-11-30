@@ -1,0 +1,170 @@
+{
+  "Improving an exact solver for the traveling salesman problem using partition crossover": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Federal Technological University of Paran\u00e1, Colorado State University, University of S\u00e3o Paulo"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Improving an exact solver for the traveling salesman problem using partition crossover' was not found in the list of Best Paper Award Winners or Nominations for GECCO 2017 provided in the context. The GA track nominations include 'Fast Genetic Algorithms' and 'Optimizing One Million Variables NK Landscapes...', but not the specified paper."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Improving an exact solver for the traveling salesman problem using partition crossover' was not found in the list of Best Paper Award winners or nominations for GECCO 2017."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains two explicitly labeled algorithm blocks: 'Algorithm 1 GPX2' on Page 5, which details the steps for the Generalized Partition Crossover operator, and 'Algorithm 2 Proposed Approach' on Page 7, which outlines the experimental procedure involving Chained LK/LKH and GPX2. These constitute pseudocode."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the Traveling Salesman Problem (TSP), which is a classic combinatorial optimization problem. In Section 1 (Introduction), there is a clear natural language description of the problem: 'The Traveling Salesman Problem (TSP) can be defined with respect to a complete weighted graph... The feasible solutions of the TSP are Hamiltonian circuits in the graph G... The objective is to find x in X with the minimum evaluation f(x).' This explicitly describes the problem structure and objective in natural language."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides mathematical formulations for the Traveling Salesman Problem (TSP), which is a combinatorial optimization problem. Specifically, on Page 2 (Section 1), Equation (1) defines the objective function f(x) for minimizing the tour length. On Page 3 (Section 2), Equations (2) and (3) provide formal mathematical definitions for the problem as a pseudo-Boolean optimization problem and a linear programming relaxation, respectively, including the objective function (minimize c^T x) and constraints (x in S, Ax <= b)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the hardware and operating system used in Section 4.1 and 4.2. For the dedicated CPU experiments, it specifies '8 identical HP xw6600 workstations, each equipped with quad-core 3.0 GHz Intel Xeon E5450 processors and 32GB main memory' running 'Fedora Linux, version 24'. For the shared CPU experiments, it specifies 'HP xw6600 workstations equipped with quad-core 3.0 GHz Intel Xeon E5450 processors and 16GB main memory' also running 'Fedora Linux, version 24'."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not use a separate training or tuning dataset. The experiments are conducted directly on a set of 22 benchmark TSP instances (from TSPLIB, National, VLSI, and DIMACS sets) to evaluate the performance improvement (runtime reduction) of the proposed method compared to standard Concorde. There is no process of tuning hyperparameters on a training set and then evaluating on a separate test set; the reported results are the direct outcomes of running the solver on the specific benchmark instances listed in Tables 1 and 2."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not use a separate testing or validation dataset distinct from the training data. It is an experimental study on an exact solver (Concorde) for the Traveling Salesman Problem, which is a combinatorial optimization task rather than a machine learning classification or regression task. The paper evaluates the performance of the proposed method (using Partition Crossover to improve initial solutions) on a set of 22 standard benchmark instances (from TSPLIB, National, VLSI, and DIMACS). There is no process of splitting data into training and test sets; instead, the entire set of benchmark instances is used to demonstrate the runtime improvements of the algorithm."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper presents an algorithmic improvement (integrating Partition Crossover with Concorde) and provides detailed pseudocode (Algorithms 1 and 2) as well as experimental results, making it reproducible in principle. However, the text does not contain any links to a code repository (such as GitHub, GitLab, or Zenodo) or supplementary materials where the specific implementation of the modified Concorde or GPX2 integration can be downloaded. While it references the standard Concorde and TSPLIB data sources, it does not provide the artifact (the specific modified solver) used in the experiments."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly compares the proposed method (Concorde with GPX2 partition crossover or LKH+GPX2) against baseline configurations. Specifically, Table 1 compares 'Concorde Standard' (using Chained LK) against 'CLK+GPX2'. Table 2 compares 'Concorde Standard', 'CLK+GPX2', 'LKH2+IPT', and 'LKH2+GPX2'. The baselines are named, their configurations are described (e.g., standard settings, specific algorithms like Chained LK and LKH-2), and statistical tests are applied to verify significant differences in runtime."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not describe any hyperparameter tuning for the proposed method. The parameter 'T' (runtime limit for Chained LK) is manually set based on the problem instance difficulty (5 seconds for smaller instances, 30 seconds for larger ones) rather than being optimized via an automated tool. Concorde is run with its 'standard parameters... set to their normal default settings'. There is no mention of tools like Optuna, SMAC, or iRACE, nor is there an automated search process for parameters."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents the specific range used for the tuning parameter T (the runtime limit allocated to the Chained LK or LKH algorithm). Section 4.1 and Section 4.2 explicitly state: 'we considered T = 5 seconds for datasets where Concorde normally spends less than 20,000 seconds. Otherwise, we have set T = 30.' This defines the discrete values selected for the parameter based on the problem instance size."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents the computational budget for the hyperparameter (time limit T) by specifying the values used in the experiments. In Section 4.1, it states that the running time T allocated to Chained LK was set to 5 seconds for datasets where Concorde normally spends less than 20,000 seconds, and 30 seconds otherwise. Similarly, Section 4.2 confirms these settings (T = 5 seconds in most cases, T = 30 seconds for difficult problems). While it does not list a grid search of *multiple* budget values to find an optimum, it explicitly documents the specific budget constraint utilized for the algorithm's components."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments where a specific runtime parameter T was tuned/adjusted based on problem difficulty (T=5 seconds for instances with Concorde running time < 20,000 seconds, and T=30 seconds for larger instances). However, the paper does not present a table or list of 'final tuned hyperparameter values' or a 'best configuration' section. The value of T is treated as a fixed experimental condition determined by the benchmark's size rather than an optimized parameter resulting from a search process, and no other algorithmic hyperparameters (like GPX2 merger constants) are reported as final tuned values."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper performs experiments using the Concorde solver and LKH/Chained LK algorithms, which involve stochastic processes. The methodology section (Section 4.1) and Algorithm 2 explicitly state that the experiments were run 30 times with 'random seeds 1 to 30'. However, the question asks if a single tuning seed is reported. In the context of tuning, 'tuning' usually implies a parameter search or configuration optimization process. This paper does not describe a hyperparameter tuning process (e.g., searching for the best mutation rate or population size); rather, it compares fixed configurations (Standard vs. Proposed) over multiple random seeds to assess statistical significance and average performance. The seeds used are for the execution of the solver to ensure robustness/reproducibility of the comparison, not for a tuning loop. Therefore, there is no 'tuning seed' in the sense of a seed used to configure a tuner, but there is a set of seeds used for the experimental runs. However, looking at the strict definition: 'Tuning seed is reported' vs 'Tuning was performed but seed not specified'. If no tuning was performed, the answer is NA. Did they tune? They mention 'standard parameters were set to their normal default settings' and they use a fixed time T (5 or 30 seconds). They do not optimize T or other parameters via a tuning process. They simply apply the method. Thus, no hyperparameter tuning was performed. The seeds are for the final evaluation runs. Therefore, NA is the most appropriate answer because the specific process of 'tuning' (searching for hyperparameters) is not the subject or method; the method is a fixed algorithmic improvement evaluated over multiple seeds."
+      },
+      "final_run_seeds": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the random seeds used for the final experimental runs. In Section 4.1 (Results with Dedicated CPU's), the text states: 'In every case, we ran 30 experiments (with random seeds 1 to 30).' Additionally, Algorithm 2 details the loop 'for \u00a1seed = 1;seed < S;seed + +\u00bf' where S=30, and the command 'Run Concorde with -s seed' confirms the application of these seeds to the solver."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly specifies the number of experimental repetitions in Section 4.1 (Results with Dedicated CPU's) and Section 4.2 (LKH and Results on Shared CPU's). In Section 4.1, it states: \"In every case, we ran 30 experiments (with random seeds 1 to 30).\" Additionally, Algorithm 2 defines \"Set number of experiments S = 30\". Section 4.2 also confirms: \"The experiments were executed 30 times, each time with a different random seed...\""
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states that the parameter settings were determined manually based on heuristics and standard defaults. Specifically, regarding the runtime limit 'T' for the Chained LK algorithm, the authors state: 'we considered T = 5 seconds for datasets where Concorde normally spends less than 20,000 seconds. Otherwise, we have set T = 30.' They also mention that 'Concorde's standard parameters were set to their normal default settings.' There is no mention of automated tuning tools (like grid search or Bayesian optimization) being used to determine these values; they were chosen by the authors based on the scale of the problem instances."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the evaluation metric used in the experiments, which is the running time (or CPU time) of the Concorde solver. In Section 4.1 and 4.2, the authors explicitly state that 'Running times were measured based on CPU times reported by Concorde.' They report the mean and standard deviation of these times and use statistical tests (t-test and Wilcoxon) to compare the variants. While not a custom mathematical formula, the metric is clearly defined by how it is measured and reported."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics in Table 1 and Table 2. These tables provide the mean and standard deviation for the runtime of Concorde under different configurations (Standard, CLK+GPX2, LKH2+GPX2, etc.) across 30 runs for various TSP instances. Additionally, the text discusses statistical significance using t-tests and Wilcoxon statistics, confirming the use of aggregated data."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics in Tables 1 and 2. These tables list the mean and standard deviation of running times (in seconds) for different configurations of the Concorde solver across multiple TSP instances. The text also explicitly mentions CPU hours and seconds as units of measurement."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly uses statistical tests to validate results. In Section 4.1, it states that 'In 9 of 22 cases, the differences are statistically significant (p < 0.05) using a two-tailed t-test.' Additionally, in Section 4.2, it mentions running 'both the Mann-Whitney-Wilcoxon test and a t-test' and reports significant differences based on these tests (indicated by symbols in Table 2 and p-values < 0.05). Table 1 also lists specific p-values for the t-tests."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the significance level used for statistical tests. In Section 4.1, it states: 'In 9 of 22 cases, the differences are statistically significant (p < 0.05) using a two-tailed t-test.' Additionally, Table 1 notes that the asterisk (*) symbol indicates significance at the p \u2264 0.05 level."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs statistical tests (t-tests and Wilcoxon/Mann-Whitney tests) across multiple instances (22 instances in Table 1 and 13 instances in Table 2) to compare the performance of the proposed method against the standard solver. The results report p-values for each individual instance (e.g., 'p < 0.05' for 9 of 22 cases). However, the paper does not mention applying any multiple testing corrections (such as Bonferroni, Holm, or Benjamini-Hochberg) to adjust the significance threshold for the family of tests performed across the different TSP instances."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

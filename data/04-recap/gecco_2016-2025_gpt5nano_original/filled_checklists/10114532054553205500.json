@@ -1,0 +1,170 @@
+{
+  "Iterated greedy algorithms for the hybrid flowshop scheduling with total flow time minimization": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Hande \u00d6ztop - Department of Industrial Engineering, Yasar University, Izmir, Turkey; M. Fatih Tasgetiren - Department of International Logistics Management, Yasar University, Izmir, Turkey; Deniz T\u00fcrsel Eliiyi - Department of Industrial Engineering, Yasar University, Izmir, Turkey; Quan-Ke Pan - State Key Laboratory, Huazhong University of Science and Technology, Wuhan, Hubei, China."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The GECCO 2018 Best Paper Nominations page lists nominated papers across tracks (e.g., RW, EMO, ENUM, CSS, ECOM, CSE, GA, GP, RWA) with the provided titles and authors. The title 'Iterated greedy algorithms for the hybrid flowshop scheduling with total flow time minimization' does not appear in any of the nomination entries, so the paper is not among the nominated best paper candidates."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2018 Best Paper Awards list. The awards page lists the following Best Paper Award winners: CS - Data-efficient Neuroevolution with Kernel-Based Surrogate Models; DETA+THEORY+GECH - Evolving Mario Levels in the Latent Space of a Deep Convolutional Generative Adversarial Network; ECOM - Enhancing Partition Crossover with Articulation Points Analysis; EML - Evolving Bagging Ensembles Using a Spatially-Structured Niching Method; EMO - A New R2 Indicator for Better Hypervolume Approximation; ENUM - PSA-CMA-ES: CMA-ES with Population Size Adaptation; GA - Tunneling Between Plateaus: Improving on a State-of-the-Art MAXSAT Solver using Partition Crossover; GP - Program Synthesis using Uniform Mutation by Addition and Deletion; RWA - Benchmarking Evolutionary Computation Approaches to Insider Threat Detection. The queried paper title does not appear in the list. "
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit pseudocode blocks: NEH heuristic (Fig. 2), RIS local search (Fig. 4), and the IG algorithm (Fig. 5). These provide step-by-step procedural descriptions resembling code. "
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper explicitly describes the combinatorial problem: the hybrid flowshop scheduling problem (HFSP) with the objective to minimize total flow time. The Abstract and Introduction provide a natural-language description of the problem structure (stages, parallel machines) and NP-hardness, and Section 3 presents a narrative problem statement along with a mathematical MIP formulation for HFSP."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical formulation for the HFSP with total flow time minimization. It presents a mixed-integer programming (MIP) model (Section 3) with an objective (Equation 1) to minimize total flow time and constraints (Equations 2\u20137) that define job completion times, machine assignments, sequencing, and timing. It also defines decision variables s_kj (start times), x_ji^k (machine assignment), y_kjr (precedence on a stage), and C_j (completion times). Thus, a complete mathematical formulation of the combinatorial optimization problem is present."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper reports hardware details: runs on a Core i7/i5 desktop with 8 GB RAM, time limits; implemented in C++ in Visual Studio 2013; uses CPLEX 12.6 as MIP solver. OS not specified, but CPU, RAM, and software environment described."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "No separate training (or tuning) dataset reported. The paper uses HFSP benchmark instances for testing and compares against time-limited CPLEX results; parameters (destruction size \u03ba and temperature \u03c4P) are fixed, with no train/validation split or separate tuning dataset described."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper evaluates the proposed IG and IGALL algorithms on existing HFSP benchmark instances and compares results to time-limited CPLEX. There is no explicit separate testing (or validation) dataset distinct from any training/tuning data, nor a held-out test set described."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to code repositories (e.g., GitHub/GitLab), data supplements, or other artifacts are provided in the paper. The article describes the IG and IGALL algorithms and reports results, but does not supply downloadable code, data, or supplementary materials."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents baselines for comparison: the HFSP MIP model solved by CPLEX with a time limit (and the reported optimal gaps where known). IG and IGALL are compared against these time-limited CPLEX results, with tables showing CPLEX, IG, IGALL, and best-of-three (FBEST) performances. No other external baseline heuristics are used for total flow time HFSP beyond the CPLEX benchmark."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper reports using IG and IGALL with fixed parameter values (destruction size \u03ba = 2 and temperature \u03c4P = 0.4) and time-budget settings, but does not mention any automated hyperparameter tuning tools (e.g., IRACE, SMAC, Optuna) or an automated parameter search. Therefore, hyperparameters were manually chosen (no automated tuning tool used)."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper uses fixed parameter values (e.g., destruction size \u03ba = 2 and temperature \u03c4P = 0.4) for the IG and IGALL algorithms and does not describe any hyperparameter tuning or a search over parameter spaces. There is no documentation of parameter search ranges, min/max values, or discrete options."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper uses fixed IG/IGALL parameters (destruction size \u03ba = 2 and acceptance temperature \u03c4P = 0.4) and reports computational budgets for experiments (20 replications; time limits 10nm ms for benchmarks [26], 50nm ms for larger instances [37]), but there is no description of hyperparameter tuning or a tuning budget (e.g., number of configurations evaluated) for these parameters."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly lists final parameter values used in experiments: destruction size \u03ba = 2 and the acceptance temperature \u03c4P = 0.4 for IG and IGALL. While there is no detailed tuning procedure described, these are the final values reported for the conducted experiments."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper uses fixed algorithmic parameters (destruction size \u03ba=2 and temperature \u03c4P=0.4) and reports twenty replications, but there is no hyperparameter tuning process described, nor any random seeds specified for tuning. Therefore, no tuning seed is reported or needed."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports twenty replications per instance and provides timing and parameter settings, but it does not list any random seeds or a seed list for the final performance evaluations; there is no reproducibility section or supplementary material with seeds."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that twenty replications are carried out for each instance in both IG and IGALL (e.g., \u201cIn each algorithm, twenty replications are carried out for each instance\u201d and \u201cBest results in twenty replications are reported.\u201d). It also describes per-replication time budgets for benchmarks ([26]: 10 ms per replication; [37]: 50 ms per replication) and reports results as the best over these twenty replications."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper specifies fixed IG/IGALL parameters: destruction size \u03ba = 2 and acceptance temperature \u03c4P = 0.4, with fixed replication counts and time budgets. There is no report of automated hyperparameter tuning (grid search, random search, Bayesian optimization, IRACE/SMAC, etc.), implying manual parameter selection based on prior work or preliminary experiments."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines and uses explicit metrics: (i) total flow time (TFT) as the objective to minimize, with C_j denoting job completion times and s_j, p_j used to compute TFT (see objective (1) and constraint (2)); (ii) a relative gap RG(H) to quantify how far an algorithm\u2019s TFT is from the time-limited CPLEX solution, with RG(H) defined in (9) as ((TFT) - (F_CPlex)) / (F_CPlex) * 100. Table captions refer to F_CPlex, GOPT, and FBEST, all tied to TFT values. These formulas and definitions are provided in the methodology/results sections."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics. It provides average results (Avg. rows) in Tables 1 and 2, giving mean-like aggregates such as average RG across instances, as well as percentages of improvement. It also states that twenty replications were run per instance, and the best result across those replications is reported, indicating aggregation across multiple runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results in terms of solution quality (TFT and gaps) and uses time limits for solvers (1 hour for CPLEX; per-replication budgets in milliseconds for heuristics), but it does not provide aggregated timing statistics (e.g., mean/median CPU times) for the algorithms."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper conducts computational experiments and compares IG/IGALL against time-limited CPLEX results, reporting relative gaps and averages. However, it does not report any statistical significance tests (no p-values, t-tests, Wilcoxon, ANOVA, etc.). Replications are mentioned (twenty runs), but there is no statistical testing to assess significance of differences."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper conducts computational experiments comparing IG/IGALL with time-limited CPLEX results but does not report any statistical hypothesis tests, p-values, confidence levels, or alpha values. Therefore, no significance level is provided."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper conducts computational experiments comparing IG and IGALL to time-limited CPLEX results across many HFSP instances and replications, but it does not perform statistical hypothesis testing (no p-values, t-tests, etc.) or report multiple pairwise significance tests that would require corrections (Bonferroni, Holm, FDR, etc.). Therefore, no multiple testing correction is applied or applicable."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

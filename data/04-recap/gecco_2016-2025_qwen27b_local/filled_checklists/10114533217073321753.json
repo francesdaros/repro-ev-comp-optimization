@@ -1,0 +1,170 @@
+{
+  "A memetic algorithm approach to network alignment: mapping the classification of mental disorders of DSM-IV with ICD-10": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "The University of Newcastle, University of Technology Sydney"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'A memetic algorithm approach to network alignment: mapping the classification of mental disorders of DSM-IV with ICD-10' was not found in the list of Best Paper Award winners or nominees for GECCO 2019. The nomination list includes papers from tracks such as RWA, GP, ENUM, EMO, EML, GECH, DETA, SBSE, ECOM, GA, Theory, CS, and EMO, but does not contain the specific title or authors associated with the given paper."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'A memetic algorithm approach to network alignment: mapping the classification of mental disorders of DSM-IV with ICD-10' was not found in the list of Best Paper Award winners or nominations for GECCO 2019."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper proposes a specific algorithm (NAMA) and provides detailed descriptions of its components (mutation, recombination, local search, fitness function) in Section 3. However, it does not contain formal pseudocode blocks (such as an 'Algorithm 1' environment or code-style listings) to summarize the procedure. The algorithm is described in natural language and mathematical formulas rather than pseudocode."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly addresses the Network Alignment Problem, which is identified as an NP-hard combinatorial optimization problem. Section 2 ('Preliminaries and Definitions') provides a clear natural language description of the problem, defining an alignment as an 'injective function' between two graphs and describing the goal as finding the best way to 'fit' one graph into another to maximize a specific value (overlap in edges and vertex similarity). Section 1 also describes the problem in natural language, stating the aim to 'maximise the overall similarity (at a global scale) of the networks' and 'achieve the highest total scores for the whole networks'."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical formulation of the Network Alignment Problem, which is identified as an NP-hard combinatorial optimization problem. Specifically, Section 2 defines the alignment function and provides equations for the value of an alignment (Equations 1 and 2). Section 3.4 further defines the fitness function used by the memetic algorithm (Equation 3), which serves as the objective function to maximize the structural similarity (edge overlap and vertex alignment) under the constraints of a bijective mapping (permutation)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the hardware and operating system used for experiments in Section 3.5 (Performance Testing). It states that the tests were performed on a 'Dell Precision T1700 workstation' with an 'Intel Xeon E3-1271 v3 3.60GHz 64-bit 4-core hyperthreaded processor' and '32Gb of DDR3 1866MHz RAM', running 'Ubuntu Linux version 16.04'. Section 4.3 confirms that all algorithms were executed on this same machine."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not use a separate training dataset distinct from the testing/evaluation datasets. The algorithm's hyperparameters (such as population size and iterations) were 'tuned' using randomly generated small-world graphs for performance testing (Section 3.5), but the actual experiments reported in Section 4 were conducted directly on the target datasets (PPI networks and mental disorder classification networks). There is no mention of a specific 'training set' of alignments used to fit model parameters separate from the 'testing set' used for final evaluation; the algorithm is a heuristic (memetic algorithm) that is run on the input data to produce an alignment, rather than a model trained on labeled data."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper applies a network alignment algorithm to specific, static datasets (PPI networks from STRING and mental disorder networks from DSM-IV/ICD-10). There is no process of training a model on a subset of data and then testing it on a separate, held-out dataset. The 'testing' involves running the algorithm on these complete networks to generate alignment scores and compare them against other algorithms. Therefore, no separate testing dataset distinct from the data used for the analysis is documented or applicable in the standard machine learning sense."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper describes a novel algorithm (NAMA) implemented in Java and provides detailed pseudocode and parameter settings (Section 3), making the results reproducible. However, the paper does not provide a link to the source code repository (e.g., GitHub) for the NAMA implementation itself, nor does it link to supplementary data files, although it references public datasets (STRING) and third-party tools (Natalie, HubAlign, NETAL)."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly compares the proposed memetic algorithm (NAMA) against three existing state-of-the-art network alignment tools: Natalie, HubAlign, and NETAL. These baseline methods are named in the text (Section 4.3) and their performance is compared using five structural scores (CIUA, EC, ICS, S3, LCC) in Tables 2 through 5 for both PPI networks and the mental disorder classification networks."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper states that the parameters (number of generations, population size, frequency of deterministic improvement) 'were tuned by the performance testing on small world graphs'. This indicates a manual or ad-hoc tuning process based on empirical testing on synthetic graphs, rather than the use of an automated hyperparameter optimization tool (like irace, SMAC, or Optuna). No specific automated tuning tool is mentioned."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper states in Section 4.3 that parameter values (iterations, population size, local search frequency) were tuned based on performance testing on small world graphs (Section 3.5). While specific values used in the experiments (2000 iterations, population size 10) are provided, the actual ranges or search spaces explored during the tuning process are not documented. The text only refers to the tuning method (performance testing) without listing the specific min/max values or discrete options tested."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents the tuning budget in Section 4.3 (Results). It states: 'we executed the memetic algorithm for 2000 iterations with a population size of 10 and the local search improvement was applied at every 100th iteration (parameter values were tuned by the performance testing on small world graphs [22] in Sect. 3.5).' This specifies the computational limits (iterations, population size) used for the tuning process."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the final hyperparameter settings used for the experiments in Section 4.3. It states: 'we executed the memetic algorithm for 2000 iterations with a population size of 10 and the local search improvement was applied at every 100th iteration'. Additionally, Section 3.2.2 specifies the mutation probability as 0.05, and Section 3.2.4 specifies the tournament selection size t as 3. These values are described as being tuned based on performance testing on small world graphs."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 4.3 that 'parameter values were tuned by the performance testing on small world graphs [22] in Sect. 3.5'. This confirms that hyperparameter tuning was performed. However, the text does not specify any random seed values used during this tuning process or the subsequent experiments. While the algorithm is a memetic algorithm (which relies on randomness), no seed is reported to ensure reproducibility of the tuning or the final results."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results using a stochastic optimization method (a memetic algorithm, NAMA). The text details parameters such as population size (10), iterations (2000), and local search frequency, and mentions averaging over 10 runs for performance testing in Section 3.5. However, it does not specify the random seeds used for these runs or the final evaluation runs on the PPI and mental disorder networks."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper specifies the number of runs in Section 3.5 (Performance Testing) and the captions for Figures 6 and 7. Specifically, Figure 6's caption states: 'Each point represents the average (with standard deviation) of 10 runs at each average degree.' Figure 7's caption states: 'Each data point is the average of 10 runs of the algorithm...' While Section 4.3 mentions executing the algorithm for '2000 iterations' (which refers to generations/runs of the algorithm itself), the explicit statistical reporting of experimental repetitions for the performance tests is 10."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper states in Section 4.3 that 'parameter values were tuned by the performance testing on small world graphs [22] in Sect. 3.5'. Section 3.5 describes running the algorithm on randomly generated graphs to observe performance, which is an informal manual experimentation process rather than an automated optimization tool like grid search or Bayesian optimization. Additionally, specific parameters like mutation probability (0.05) and tournament size (t=3) are set directly by the authors."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines all five evaluation metrics used in the experiments in Section 4.1 ('Alignment Quality Measure'). It provides both descriptive text and mathematical formulas for: Conserved Interaction Under Alignment (CIUA), Edge Correctness (EC), Induced Conserved Structure (ICS), Symmetric Substructure Score (S3), and Size of the Largest Connected Component (LCC)."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for its performance testing results. Specifically, the captions for Figure 6 and Figure 7 explicitly state that the data points represent the 'average (with standard deviation) of 10 runs' and 'average of 10 runs', respectively. This indicates that the authors performed multiple runs and reported the mean and standard deviation (or at least the mean) to summarize the results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics in Section 3.5 (Performance Testing). Figures 4, 5, 6, and 7 explicitly plot running times in units of milliseconds (ms) and seconds (s). Specifically, the captions state that the data points represent the 'average (with standard deviation) of 10 runs' or 'average of 10 runs', indicating aggregated timing statistics with units are provided."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple comparisons between the proposed algorithm (NAMA) and three state-of-the-art tools (Natalie, HubAlign, NETAL) across four different network alignment tasks (cel-mmu, cel-rno, mmu-rno, and DSM-IV-ICD-10). However, the results are presented as single-point estimates in tables (Tables 2-5) without any standard deviations, confidence intervals, or p-values. The text describes the performance using qualitative comparisons (e.g., 'outperformed', 'better') without applying any statistical tests (such as t-tests or Wilcoxon tests) to verify the significance of these differences."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper proposes a memetic algorithm for network alignment and evaluates its performance using structural similarity metrics (CIUA, EC, ICS, S3, LCC) compared against baseline algorithms. The results are presented as deterministic scores in tables, without any use of inferential statistical tests (such as t-tests, ANOVA, or p-values) to assess the significance of the differences between algorithms. Therefore, no significance level (alpha) is reported."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper proposes a heuristic algorithm (memetic algorithm) for network alignment and evaluates its performance using deterministic similarity metrics (CIUA, EC, ICS, S3, LCC) rather than hypothesis testing. There are no p-values, significance tests, or multiple comparisons of statistical significance to correct for."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/ls-cwi/natalie']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL is a link to a GitHub repository's main page ('https://github.com/ls-cwi/natalie'). It is not a DOI or a link to a specific commit hash, making it a mutable reference that can change over time rather than a persistent archival link."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The paper proposes a new algorithm called NAMA (Network Alignment with Memetic Algorithm). However, the only repository URL provided in the paper is `https://github.com/ls-cwi/natalie`, which is the codebase for the 'Natalie' algorithm, one of the baseline tools used for comparison, not the authors' proposed method. The paper does not provide a link to the source code for NAMA. Since the authors' specific algorithm implementation is not available in the provided repository or elsewhere in the paper, the code is considered not available."
+      },
+      "pre_post_processing_code": {
+        "value": "N",
+        "disambiguation": "The paper describes specific data preprocessing steps in Section 3.1 ('Preprocessing'), including padding smaller graphs with dummy vertices to match sizes and caching adjacency results to optimize memory usage. It also details the derivation of the DSM-IV and ICD-10 networks from diagnostic manuals (citing Tio et al.). However, the only repository provided is for the 'Natalie' algorithm, which is a baseline comparison tool, not the authors' proposed 'NAMA' algorithm. The NAMA source code, which would contain the implementation of the described preprocessing (e.g., the padding logic and adjacency caching), is not available in the provided artifacts."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper contains several figures (e.g., Figures 4, 5, 6, 7, 8) and tables (Tables 1-6) generated from experiments. The repository provided (https://github.com/ls-cwi/natalie) is the source code for the 'Natalie' algorithm, which is one of the baseline tools used for comparison in the paper (Reference [6]), but it is not the code for the authors' proposed 'NAMA' (Network Alignment with Memetic Algorithm) method described in Section 3 of the paper. Furthermore, the Natalie repository does not contain scripts for generating the specific plots (runtime analysis, surface plots) or the specific visualization (Gephi community detection in Figure 8) presented in this paper. The code for the proposed method and the analysis/plotting scripts is not provided in the repository."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper provides aggregated results in Tables 2-6, listing average or best scores (CIUA, EC, ICS, S3, LCC) for the proposed algorithm and competitors across different network pairs. While the repository (Natalie) contains input data and software, it does not contain the raw output logs or per-run objective function values generated by the NAMA algorithm described in the paper. Therefore, only aggregated results are available."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper provides objective values (alignment scores like CIUA, EC, ICS, S3, LCC) for the proposed NAMA algorithm and comparisons in Tables 2-6. Figure 8 shows a visualization of the best-found alignment for the DSM-IV Core vs ICD-10 instance, which technically represents a solution, but it is a processed visualization (largest connected subgraph) rather than the full raw solution data (the complete permutation/mapping for all instances). Crucially, the repository provided (`https://github.com/ls-cwi/natalie`) is the source code for the *Natalie* baseline algorithm, not the proposed NAMA algorithm, and it does not contain output files or raw solution permutations for the experiments described in the paper. Therefore, raw solution data is not provided."
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "The provided repository is for 'Natalie', a baseline network alignment tool referenced in the paper, not the proposed 'NAMA' algorithm. The repository contains source code and data inputs (graphs and similarity files) but no output results, timing logs, or execution traces. While the paper itself includes aggregated timing data (averages over 10 runs) in Figure 6 and 7, the raw per-run timing data is not available in the provided artifacts. Therefore, no raw timing data is provided."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The repository provided (Natalie) is a comparison tool cited in the paper, not the code for the proposed NAMA algorithm. While the Natalie repository itself contains a README with setup and running instructions, it does not contain the code for the specific method (Memetic Algorithm) described in the paper. The paper does not provide a link to the NAMA source code repository. Therefore, there is no code repository for the proposed method to evaluate, or if we consider the Natalie repo as the 'code', it is not the code of the paper's contribution and thus lacks documentation for running the paper's specific algorithm."
+      },
+      "functional_consistency": {
+        "value": "N",
+        "disambiguation": "The paper proposes a new algorithm called NAMA (Network Alignment with Memetic Algorithm) implemented in Java. However, the provided repository is the source code for 'Natalie', a different state-of-the-art network alignment tool (based on Lagrangian relaxation/CPLEX) written in C++. The paper cites Natalie as a baseline for comparison, but the repository contains the code for the baseline, not the proposed method. Therefore, the artifacts do not match the paper's primary methodology."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The paper introduces a novel algorithm called NAMA (Network Alignment with Memetic Algorithm) written in Java using the DEAP library. The provided repository is 'natalie', which is a C++ implementation of a different, existing network alignment tool (Natalie 2.0) used for comparison in the paper, not the source code for the proposed NAMA algorithm. Furthermore, the specific datasets used in the primary experiments (PPI networks for cel/rno/mmu from STRING v8.3 and the DSM-IV/ICD-10 mental disorder networks) are not present in the repository. Therefore, the artifacts are insufficient to reproduce the paper's results."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "The repository is not the paper's NAMA code but the third-party 'Natalie' global network alignment tool (github.com/ls-cwi/natalie), which the paper uses only as a baseline for comparison. Attempted to build and run it following the README: Natalie requires LEMON 1.3 (and optionally CPLEX) to be installed via CMake. The LEMON 1.3 download (http://lemon.cs.elte.hu/pub/sources/lemon-1.3.tar.gz) failed - both wget and curl timed out (exit 28/timeout); that server was unreachable despite general internet (github.com) being accessible. The repo's src/externlib/lemon contains only one header (bp_matching.h) and does not bundle LEMON, so the LEMON library (lemon/core.h, smart_graph.h, arg_parser.h, etc.) is missing. Because LEMON could not be installed, `cmake ..`/`make` cannot link and the natalie/natalie-cpx binaries cannot be produced or executed. Additionally, this is the baseline tool, not the authors' memetic algorithm (NAMA) described in the paper; no NAMA source, Java code, or executable entry point for the proposed method is provided. Execution therefore fails (cannot build/run the provided artifact)."
+      },
+      "reusable": {
+        "value": "N",
+        "disambiguation": "The artifact provided is the 'Natalie' network alignment tool (referenced as a comparison baseline in the paper, not the authors' proposed 'NAMA' algorithm which has no public repository link). While the Natalie repository is a well-structured, modular C++ project with comprehensive documentation (README with build/run instructions), extensive header files, and a clear separation of concerns (solvers, parsers, output handlers), it requires a complex build environment involving specific versions of external libraries (LEMON 1.3, optional CPLEX). This makes it less 'easily' reusable for general users without specific C++ optimization library expertise compared to standalone scripts or high-level library packages. Furthermore, it does not contain the code for the main contribution of the paper (the memetic algorithm NAMA), limiting its direct reusability for the specific methods described in the text."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper proposes a novel algorithm called NAMA (Network Alignment with Memetic Algorithm) and presents empirical results comparing it to other tools (Natalie, HubAlign, NETAL) on PPI networks and mental health disorder networks. The only repository provided in the artifacts is for 'Natalie', which is one of the *baseline* comparison tools, not the proposed method. The paper explicitly states that NAMA was built using Java 1.8, but no code for NAMA is provided. Additionally, the data for the DSM-IV and ICD-10 networks, which are central to the paper's unique application and discussion, is not present in the repository (which contains PPI network data for Natalie). Therefore, the core contribution (the NAMA algorithm) and specific data cannot be reproduced from the provided artifacts."
+      }
+    }
+  }
+}

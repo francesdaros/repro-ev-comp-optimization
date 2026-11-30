@@ -1,0 +1,170 @@
+{
+  "Iterated local search with perturbation based on variables interaction for pseudo-boolean optimization": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "University of S\u00e3o Paulo, Wroc\u0142aw University of Science and Technology, Colorado State University"
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Nominated in ECOM track. The paper 'Iterated Local Search with Perturbation based on Variables Interaction for Pseudo-Boolean Optimization' by Renato Tin\u00f3s, Michal Przewozniczek, and Darrell Whitley is listed in the GECCO 2022 Best Paper Nominations under the ECOM (Evolutionary Computation Optimization Methods) track."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Iterated local search with perturbation based on variables interaction for pseudo-boolean optimization' was not found in the list of best paper awards for GECCO 2022."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit pseudocode blocks labeled as 'Algorithm 1' (VIGbP) and 'Algorithm 2' (LSwLL) on pages 4 and 5, respectively. These blocks use standard pseudocode formatting with line numbers and logical steps (e.g., 'if', 'else', 'for', 'return')."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper addresses pseudo-Boolean optimization, which is explicitly identified as a combinatorial optimization problem in the CCS Concepts and Introduction (e.g., 'In combinatorial optimization, local search assumes a neighborhood structure'). The paper contains a natural language description of the problem in the Introduction and Background sections, detailing the search for global optima in a space of binary strings (candidate solutions) by iteratively perturbing local optima to escape basins of attraction. The Introduction specifically describes the mechanism: 'a sequence of optimized and related candidate solutions are iteratively generated... In combinatorial optimization... ILS searches for global optima in a reduced space of solutions composed of local optima.'"
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the pseudo-Boolean optimization problem using mathematical notation. Specifically, Equation (3) provides the polynomial form of the objective function $f(x)$ using Walsh coefficients ($f(x) = \\sum w_i \\psi_i(x)$). Additionally, Equation (6) formalizes the NK landscape model as a combinatorial optimization problem ($f(x) = \\sum f_i(z_i)$). The paper also provides formal definitions for the variable interaction graph and proves theorems related to the interaction of variables within this optimization framework."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents the hardware specifications in Section 6.1 (Experimental Design), stating: 'A server with 2 processors Intel Xeon E5-2620 v2 (15 MB Cache, 2.10 GHz) and 32 GB of RAM was used for running the C++ codes'."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper presents experiments for a combinatorial optimization algorithm (Iterated Local Search) applied to NK landscapes. The experimental setup involves generating specific instances (10 instances for each model and parameter combination) and running the algorithm on them to evaluate performance metrics like fitness and runtime. There is no mention of a separate training or tuning dataset used to adjust the algorithm's parameters or structure distinct from the testing data. The empirical Variable Interaction Graph (VIG) is built *during* the optimization runs on the test instances, not learned from a prior training set. Therefore, no separate training dataset is documented."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper focuses on optimizing pseudo-Boolean functions (specifically NK landscapes) using Iterated Local Search. In this context, there is no distinction between 'training' and 'testing' datasets in the supervised learning sense. The experiments involve running the algorithm on generated instances to evaluate its performance metrics (fitness, runtime, etc.) compared to other perturbation strategies. The 'data' consists of the problem instances themselves, on which the algorithm is applied to find optima, rather than a dataset split into training and testing sets for model evaluation."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides a link to the source code in footnote 3 on page 7 (Section 6.1 Experimental Design), stating: 'The source code for VIGbP and LSwLL is freely available on GitHub (https://github.com/rtinos).' Additionally, footnotes refer to supplementary material (e.g., 'Figure S1 in the supplementary material', 'Algorithm S1 in the supplementary material', 'Tables S1-S8 in the supplementary material')."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares the proposed method (VIGbP) against several baseline perturbation strategies in Section 6.1 and Tables 1-2. The baselines include Standard Random Perturbation (SRP) with various fixed strengths (alpha=5, 10, 20, 40), Random Perturbation with strength dependent on dimension (RPN), and Random Perturbation with random strength (RPR). These methods are clearly named, described, and their results are statistically compared against the proposed method."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not mention the use of any automated hyperparameter tuning tools (such as irace, SMAC, or Optuna). The experiments use fixed parameters or specific heuristic values for the perturbation strength (alpha) (e.g., alpha = 5, 10, 20, 40, or alpha = 0.5N - 1). There is no description of an automated search process to optimize these parameters; they are selected manually based on the problem context or to compare specific strategies."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper explicitly mentions in Section 6.1 that 'Finding suitable values of perturbation strength is difficult' and lists the specific values tested for the perturbation parameter alpha (e.g., fixed strengths alpha=5, 10, 20, 40; random strength 2 <= alpha <= 50; and dimension-dependent alpha=0.1N or 0.5N-1). While the specific discrete values and formulas used are listed, the paper does not document a search space or range over which these hyperparameters were tuned to find the optimal configuration; instead, it compares a set of predefined strategies."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper performs experiments comparing different perturbation strategies, including standard random perturbation (SRP) with fixed strength parameters ($\\alpha \\in \\{5, 10, 20, 40\\}$), dimension-dependent perturbation (RPN, $\\alpha=0.1N$), random perturbation (RPR), and the proposed VIGbP ($\\alpha=0.5N-1$). These represent different hyperparameter configurations or strategies. However, the paper does not document a tuning budget; it lists the specific values used but does not state that a search was performed over a range of values with a defined budget (e.g., number of trials, time limit for tuning). Instead, it compares pre-selected strategies."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper performs experiments using specific perturbation strength parameters (e.g., \u001c = 5, 10, 20, 40 for SRP; \u001c = 0.1N for RPN; \u001c = 0.5N - 1 for VIGbP). While these specific values are listed in the experimental design section and tables to compare different strategies, the paper does not report a 'final tuned' or 'optimal' hyperparameter set resulting from a hyperparameter tuning process (such as grid search or sensitivity analysis leading to a single best configuration for the proposed method). The proposed method (VIGbP) uses a fixed formula (\u001c = 0.5N - 1) rather than a tuned discrete value, and the other strategies are compared at fixed presets. Thus, no final tuned parameter values are reported in the sense of a completed optimization of the algorithm's own hyperparameters."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "Hyperparameter tuning was performed, as evidenced by the comparison of different perturbation strengths (alpha values: 5, 10, 20, 40, 0.1N, random) for the Iterated Local Search algorithm. However, the paper does not report the specific random seed used to initialize the algorithms or generate the NK landscapes in the main text. While a GitHub repository is mentioned in a footnote, the seed is not explicitly listed in the provided paper text."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments involving 100 runs per model and parameter combination (10 instances x 10 runs). While it mentions the use of a specific server and statistical testing (Wilcoxon signed rank test), it does not explicitly report the specific random seed values used for the initialization of the random number generators for these experimental runs. There is no list of seeds or a statement of the seed range in the methodology or supplementary material references."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "In Section 6.1 (Experimental Design), the paper explicitly states: 'Ten instances were generated for each model and combination of N and k. The number of runs for each instance was also ten. Thus, there were 100 runs generated for each model and combination of N and k.'"
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states the parameter values used for the experiments in Section 6.1 without mentioning any automated tuning process (e.g., grid search, irace, Bayesian optimization). For example, it specifies: 'SRP: standard random perturbation with fixed strength \u03b1=5, 10, 20, or 40', 'RPN... with strength \u03b1= 0.1N', 'RPR... with random strength, where a strength, 2 \u2264 \u03b1 \u2264 50, is uniformly randomly generated', and 'VIGbP... and \u03b1= 0.5N\u22121'. These values appear to be set by hand or based on standard conventions/heuristics for the problem size, rather than determined through an automated parameter optimization algorithm."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the metrics used in the experimental section (Section 6.1) with clear textual descriptions. For example, 'FIT' is defined as the 'fitness of the best solution found by ILS', 'PELO' as the 'percentage of escapes from local optimum in ILS', 'HDLO' as the 'Hamming distance between consecutive local optima found in ILS', and 'FHRP' as the 'ratio between FP and HDP'. Additionally, 'HD' (Hamming distance) is a standard metric in binary optimization, and the custom composite metrics are explicitly described in terms of their components."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics, specifically medians, in Table 1 and Table 2 for various measures (fitness, time, iterations, etc.). Additionally, Figure 2 displays the mean percentage of edges in the empirical VIG averaged over all runs. The text also mentions the use of the Wilcoxon signed-rank test for statistical comparison."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports timing statistics. In Section 6.1, 'TIME: runtime (in seconds) of ILS' is listed as a measure. Table 1 presents median values for 'TIME' in seconds (e.g., 30.02, 33.23, etc.) for different algorithms and problem parameters. Additionally, the text in Section 6.3 compares runtimes for gray-box and black-box optimization in seconds (e.g., '16.42 seconds' vs '1,066.99 seconds')."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 6.1 (Experimental Design) that 'The Wilcoxon signed rank test with significance level 0.01 was employed to statistically compare the results.' Additionally, the results tables (e.g., Table 1 and Table 2) include symbols like '(s+)' and '(s-)' which the text defines as indicating that the null hypotheses of no statistical difference can be rejected."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 6.1 (Experimental Design) that 'The Wilcoxon signed rank test with significance level 0.01 was employed to statistically compare the results.' This indicates that a significance level of alpha = 0.01 was used and reported."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple pairwise statistical comparisons (Wilcoxon signed rank tests) to compare the proposed algorithm against six different baseline algorithms (SRP with 4 parameters, RPN, RPR) across multiple problem instances and configurations. The text mentions a significance level of 0.01 but does not report the use of any multiple testing correction (such as Bonferroni, Holm, or Benjamini-Hochberg) to adjust for the family-wise error rate across these numerous comparisons."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/rtinos']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL 'https://github.com/rtinos' is a personal GitHub profile link. It is not a persistent identifier (such as a DOI) nor a link to a specific archival artifact (such as a specific commit hash, release tag, or archived repository snapshot). Personal profiles are mutable and do not guarantee the preservation of specific code artifacts."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The paper states in Section 6.1 that the source code is available at 'https://github.com/rtinos'. However, this URL points to the author's general GitHub profile, not a specific repository containing the algorithm code. Furthermore, the provided repository analysis shows 0 files and no accessible code files, indicating that no specific implementation of the VIGbP or LSwLL algorithms is publicly accessible at the provided link."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "The paper proposes a metaheuristic algorithm (Iterated Local Search) for optimizing synthetic pseudo-Boolean functions (NK Landscapes). The data is generated programmatically within the code (random instances) rather than collected from an external dataset. Therefore, traditional data preprocessing (cleaning, transformation of raw data) is not applicable or required in the sense of handling experimental datasets. Additionally, the provided repository URL points to a user profile rather than a specific project repository, and no files were available to inspect for any code."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper contains figures (Figure 1, Figure 2) and tables (Table 1, Table 2) generated from experimental data. The text on page 8 explicitly states that 'The source code for VIGbP and LSwLL is freely available on GitHub (https://github.com/rtinos)'. However, the repository analysis shows that no specific files were retrieved or analyzed (file_count: 0), likely because 'https://github.com/rtinos' is a user profile page rather than a specific repository link containing the code. Consequently, while the authors claim the code is available, it is not directly accessible or provided in the artifacts linked/analyzed here to generate the specific figures and tables shown in the paper."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper reports only aggregated statistics (medians, statistical test results like Wilcoxon signed rank test indicators, and means in Figure 2). The GitHub repository link provided (https://github.com/rtinos) is a profile URL, not a specific repository containing the data, and no files were accessible in the check. No raw per-run objective values or data files are provided."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper reports only aggregate performance metrics (e.g., median fitness, runtime, number of iterations) in Tables 1 and 2, along with statistical significance markers. It does not provide raw decision variable assignments or solution vectors for the specific instances tested. Furthermore, while the text mentions a GitHub repository, the provided repository data indicates that no files are present in the repository (file_count: 0), so no solution data can be retrieved from artifacts."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper provides aggregated timing data in the form of medians (Table 1) and mentions specific runtime comparisons in the text (Section 6.3). However, the provided repository link (https://github.com/rtinos) is a user profile URL, not a specific repository, and no raw per-run timing files or logs are available in the artifacts provided. Therefore, only aggregated results are accessible."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The paper explicitly provides a URL to a GitHub profile (https://github.com/rtinos) rather than a specific repository, and no specific code files or README content were provided for analysis in the repository contents section. While the paper describes the algorithms in pseudo-code, the lack of a specific repository structure or documentation files prevents verification of sufficient setup instructions and dependencies."
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "The paper cites a GitHub repository (https://github.com/rtinos) as the source for the code, but the provided repository contents contain no files (file_count is 0). Therefore, no artifacts are available to verify against the methodology."
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states in the footnote on page 7 that 'The source code for VIGbP and LSwLL is freely available on GitHub (https://github.com/rtinos)'. However, the provided repository analysis indicates that 0 files were retrieved from the URL. Since no code artifacts (source code, scripts, configurations) were successfully accessed or provided for analysis, it is impossible to verify their completeness or sufficiency for reproduction. Therefore, the artifacts are effectively 'No artifacts provided' in this context."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "The repository at https://github.com/rtinos does not contain any accessible files (file_count: 0). The paper mentions that source code is freely available on GitHub (https://github.com/rtinos), but the cloned repository is empty - no code files, no README, no build system, and no executable artifacts were provided. Since no executable code is available in the artifacts, executability cannot be verified."
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "The paper mentions that source code is available on GitHub (https://github.com/rtinos), but the provided repository file list is empty (file_count: 0). Without access to the actual code files, it is not possible to evaluate the code structure, documentation, or modularity. Therefore, no artifacts could be assessed."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 6.1 that 'The source code for VIGbP and LSwLL is freely available on GitHub (https://github.com/rtinos)'. However, the provided repository analysis shows that the URL points to the user's main profile rather than a specific repository, and crucially, the list of files contained in the repository is empty ('files': {}, 'file_count': 0). Therefore, the actual C++ code required to run the experiments, generate the NK landscapes, or analyze the results is not available in the provided artifacts. Without the code, the results cannot be reproduced."
+      }
+    }
+  }
+}

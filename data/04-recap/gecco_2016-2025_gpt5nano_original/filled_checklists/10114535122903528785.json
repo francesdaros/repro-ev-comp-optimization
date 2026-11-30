@@ -1,0 +1,170 @@
+{
+  "A biased random key genetic algorithm applied to target set selection in viral marketing": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Albert L\u00f3pez Serrano \u2014 Artificial Intelligence Research Institute (IIIA-CSIC), Bellaterra, Barcelona, Spain; Christian Blum \u2014 Artificial Intelligence Research Institute (IIIA-CSIC), Bellaterra, Barcelona, Spain."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2022 Best Paper Nominations list. I checked the GECCO 2022 Best Paper Nominations page (which lists nominated papers across tracks such as SBSE, ECOM, EMO, EML, GA, GP, GECH, RWA, etc.) and could not locate the title \u201cA biased random key genetic algorithm applied to target set selection in viral marketing.\u201d If the title is present under a different wording or translation, please provide additional details for a re-check."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in the GECCO 2022 Best Paper Awards list. The page lists winners by track as follows: CS Track \u2013 Hierarchical Quality-Diversity for Online Damage Recovery; ECOM Track \u2013 Local Ranking Explanation for Genetic Programming Evolved Routing Policies for Uncertain Capacitated Arc Routing Problems; EML Track \u2013 Absumption based on Overgenerality and Condition-Clustering based Specialization for XCS with Continuous-Valued Inputs; EMO Track \u2013 The (1+( , )) Global SEMO Algorithm; ENUM + Theory Tracks \u2013 Crossover for Cardinality Constrained Optimization; GA Track \u2013 Simple Genetic Operators are Universal Approximators of Probability Distributions (and other Advantages of Expressive Encodings); GECH Track \u2013 Theory-inspired Parameter Control Benchmarks for Dynamic Algorithm Configuration; GP Track \u2013 Evolvability Degeneration in Multi-Objective Genetic Programming for Symbolic Regression; NE + SBSE Tracks \u2013 Evolutionary Neural Cascade Search across Supernetworks; RWA Track \u2013 Learning the Characteristics of Engineering Optimization Problems with Applications in Automotive Crash. The given title does not appear among these awards."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit pseudocode blocks: Algorithm 1 Brkga (the BRKGA framework), Algorithm 2 Algorithm by Kempe et al. (the greedy construction for TSS), and Algorithm 3 Maximum Degree Heuristic (Mdg). These are presented as step-by-step algorithm listings rather than only descriptive text."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly describes the Target Set Selection (TSS) problem as an NP-hard combinatorial optimization problem and provides a natural-language description of it. For example, the abstract states that TSS is an NP-hard problem involving finding a smallest subset of vertices whose influence propagates to all nodes under a diffusion model, and Section 3 presents a detailed, readable explanation of the problem (finding a valid target set of minimal size under the Linear Threshold diffusion model) along with a formal diffusion process. This satisfies the criterion for a natural language description of the combinatorial optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical formulation of the Target Set Selection (TSS) problem under the Linear Threshold diffusion model. It defines the underlying graph G=(V,E), a threshold function \u03b8: V\u2192N with \u03b8(v) \u2264 deg(v), and a diffusion recurrence F_\u03b8_t(S) that describes activated nodes over time (including equation (2)). It then defines a valid target set S \u2286 V as one for which there exists t0 with F_\u03b8_t0(S) = V (Definition 1), and states the optimization problem: find a valid target set S of minimal size. These components constitute explicit objective functions, variables, and constraints typical of a combinatorial optimization problem. "
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents hardware details in the Experimental Evaluation section: experiments were run on a cluster of machines with Intel Xeon 5670 CPUs, 12 cores at 2.933 GHz, and a minimum of 32 GB RAM. The code is stated to be in C++. The OS is not specified, and no GPU/accelerator details are given."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper reports explicit hyperparameter tuning using the irace tool on tuning instances graph_CA-AstroPh, socfb-Mich67 and Amazon0302 (Section 6.1). These tuning runs (budget of 2000 algorithm runs) produced parameter values used for the final experimental evaluation on 27 networks, indicating a separate tuning dataset before the main experiments."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "No separate testing (or validation) dataset is documented. The experiments are conducted on 27 real-world networks from SNAP, with hyperparameter tuning (via irace) performed on three graphs that are themselves included in the evaluation set, and there is no held-out test set separate from the training/tuning data."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to artifacts (e.g., GitHub, Zenodo, or supplementary material) are provided in the paper. The article describes BRKGA and a maximum degree heuristic, with experimental results and parameter tables, but does not release code or supplementary data. The datasets cited (SNAP networks) are public references, not artifacts accompanying this paper. Therefore artifacts are not provided; the work offers reproducible methodological details but not shared artifacts."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares against baseline methods. It explicitly evaluates BRKGA against Mts (a state-of-the-art greedy heuristic for Target Set Selection from the literature) and against Mdg (a maximum-degree greedy heuristic). Table 2 reports results for Mts, Mdg, and Brkga, and the text describes these baselines and their roles, including their relation to Kempe et al.'s greedy approach used for decoding."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states it used the irace automatic tuning software to configure BRKGA hyperparameters, reporting a tuning budget (2000 algorithm runs) and the resulting parameter values in Table 1 for Brkga. This indicates automated hyperparameter optimization rather than manual tuning."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "Table 1 in the Experimental Evaluation (Brkga parameters, domains, and tuning results) lists the tuning domains for BRKGA parameters: nind \u2208 {5, \u2026, 50}, pe \u2208 [0.1, 0.25], pm \u2208 [0.1, 0.3], probElite \u2208 [0.51, 0.8], and seed \u2208 {true, false}. The table also provides the tuned values (nind=46, pe=0.24, pm=0.13, probElite=0.69, seed=true) and notes that tuning was performed with irace, confirming that parameter search spaces were documented."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents a tuning budget for hyperparameters: (1) parameter tuning for BRKGA using the irace package with a budget of 2000 algorithm runs, with the resulting values reported in Table 1; (2) a computation time budget for BRKGA runs described as a per-graph time limit (minimum 100 CPU seconds per graph) and a size-dependent maximum (the text states limits that scale with |V|, i.e., a maximum CPU seconds that increases with graph size). These explicit budgets indicate that hyperparameter tuning budget and run-time constraints are reported."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports final tuned BRKGA parameter values in Table 1: nind = 46, pe = 0.24, pm = 0.13, probelite = 0.69, seed = true. The tuning was performed with irace (budget of 2000 runs) and these values are used for the final experimental evaluation."
+      },
+      "tuning_seed": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports a tuning seed parameter in Table 1 (Brkga parameters, domains, and tuning results) with seed set to true. The text explains that when seed=true, the first initial population individual has weight values of 0.5 and is decoded into the Mdg solution, indicating a deliberate seed used during tuning. They also note that irace was used for parameter tuning."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports 10 independent runs for Brkga results, but it does not disclose the actual numerical random seeds used for these final evaluation runs. It describes seed handling (seed parameter and initialization with a fixed first individual corresponding to the MDG solution) but provides no specific seed values or seed list for reproducibility."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper reports experimental results over 10 independent runs (Best over 10 runs and Average over 10 runs) for the BRKGA method, indicating the number of repetitions is specified."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper explicitly states that parameter tuning was performed with the automated tuning tool irace (2000 algorithm runs budget) to obtain well-working BRKGA parameter values, which are then reported in Table 1 (e.g., nind=46, pe=0.24, pm=0.13, probelite=0.69, seed=true) and used in the final experimental evaluation."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal definition of the Target Set Selection problem under the Linear Threshold diffusion model. It defines the target set S, the diffusion operator F_theta and sigma(S) (the set reached by diffusion), and the condition that a valid target set satisfies F_theta_t0(S) = V for some t0. The primary evaluation metric is the size of the target set |S| (smaller is better), which they report as the 'Result' in tables, along with computation time and improvement percentages relative to a baseline. Thus, metric definitions are given (and used in results)."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results across multiple runs. In Table 2, Brkga results include Best (best over 10 runs), Average (average of the best results over 10 runs), and Avg. Time, and Figure 5 uses boxplots to summarize distributions across runs. It also states that Brkga results are averaged over 10 independent runs, indicating aggregated statistics rather than only raw single-run results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports timing statistics in seconds. Table 2 provides per-method run times (Time) in seconds for Mts, Mdg, and Brkga, including best/average times and the average time to reach best solutions. Some entries are given as < 0.01 s, others as explicit second-values (e.g., 0.05, 12.45). The text also mentions a computation-time limit for Brkga, reinforcing the presence of aggregated timing data."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental comparisons (Mdg, Brkga, Mts) and shows results in tables and figures, with averages over multiple runs and times, but it does not report any statistical significance tests (no p-values, no t-tests, Wilcoxon, ANOVA, etc.). Therefore no statistical tests were performed."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No statistical hypothesis tests are reported in the paper. The study uses deterministic diffusion models and compares algorithms via performance metrics (best/average results, times) and boxplots for thresholds, but there is no alpha/P-value significance testing or confidence level reported."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper reports experimental comparisons across multiple networks and algorithms using descriptive statistics (best/average results, times, improvements) and boxplots, but it does not perform statistical hypothesis tests or report p-values. Consequently, there is no multiple testing scenario requiring corrections (e.g., Bonferroni, BH)."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['http://snap.stanford.edu/data']"
+      },
+      "availability_persistent": {
+        "value": "Y",
+        "disambiguation": "The URL points to Stanford's SNAP data repository (http://snap.stanford.edu/data), which is an institutional data archive hosting network datasets. It is not a DOI or a GitHub commit, but it is an archival data repository maintained by an institution, providing persistent hosting for datasets. Therefore, the URL is persistent."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The paper introduces a BRKGA for target set selection, but the provided repository data shows no publicly available code artifacts. The only listed URL is the SNAP data repository (http://snap.stanford.edu/data) with no code files or links to an implementation. Therefore, algorithm code is not publicly available in the given artifacts."
+      },
+      "pre_post_processing_code": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments using SNAP datasets and diffusion-based evaluation, implemented in C++. However, the provided repository snapshot contains no pre/post-processing code or artifacts (only a SNAP data URL). Therefore, preprocessing/postprocessing code is not available in the supplied materials."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper describes and provides algorithms (pseudocode) for BRKGA and decoding, and mentions a C++ implementation used in experiments. However, the provided repository snapshot contains no code files or artifacts (file_count: 0; no accessible files). Therefore, there is no code available in the artifacts to generate the figures/tables, even though the paper discusses methods and results."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated results (Best, Average across 10 runs) for Brkga and other methods (Table 2) and discusses evolution plots, but it does not provide per-run or per-instance raw objective values in the text. The repository contents also show no data artifacts. Therefore raw objective values are not provided."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper reports objective values (target-set sizes) and timings for 27 instances (Best, Average, etc.) but does not provide raw solutions (i.e., the actual target sets or decoded node lists) or per-run solution artifacts. The repository content shows no uploaded solution data or artifacts\u2014only a repository URL to SNAP data and no files\u2014so raw solution data is not provided."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated timing data (e.g., Time per algorithm per instance and aggregate statistics such as Best, Average, and Avg. Time across 10 independent Brkga runs) but does not provide per-run timing files or raw per-run runtimes accessible in the text. There is no evidence of published raw timing artifacts or per-instance, per-run measurements beyond these aggregates."
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No code repository is provided in the materials. The only URL listed is the SNAP data repository (http://snap.stanford.edu/data), which is not a code repository. There are no README files, setup instructions, usage tutorials, or dependency information available to verify any runnable code."
+      },
+      "functional_consistency": {
+        "value": "N",
+        "disambiguation": "The paper describes a BRKGA-based approach for Target Set Selection on LT diffusion, using 27 real-world networks from the SNAP dataset and requiring both code (BRKGA, decoding procedure) and the actual network data. The repository contents provided include only a SNAP data URL and no actual dataset files, nor any source code or 1000-token file samples. There are 0 files in the repo, so datasets (27 SNAP networks) and the BRKGA implementation described in the paper are not present. Therefore artifacts are inconsistent with the paper's methodology and claims."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The provided repository contains no code, data files, or configuration necessary to reproduce the experiments. It only lists a SNAP data URL (http://snap.stanford.edu/data) and contains no BRKGA/TSS implementation, diffusion simulation code, dataset files, or configuration/parameter files. The paper describes a C++ BRKGA implementation with a specific decoding procedure (Mdg), diffusion model for Linear Threshold, and experiments on 27 SNAP networks, including parameter settings (e.g., nind, pe, pm, probElite, seed) and run-time configurations. Without source code, datasets, or runnable scripts, reproduction is not feasible from the provided artifacts. To enable reproduction, the repository would need: (a) the BRKGA/TSS source code and decoding routines, (b) the 27 SNAP network datasets or scripts to download them, and (c) configuration/parameter files and build/run scripts that reproduce the experiments with the stated settings."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "The repository path /workspace/cloned_repo containing the code artifacts from the paper is not present in the sandbox. The available repository contents shown only include external data URLs and an empty file structure. Without executable code or a clearly provided clone at the expected path, there is no artifact to run to verify executability. If you provide the correct path or ensure the repo is cloned to /workspace/cloned_repo, I can attempt installation and execution steps and report Y/N/NA accordingly."
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No artifacts (code, data, or runnable components) are provided in the submission. The repository section shows the SNAP data URL but with 'inaccessible' and zero files, so there is nothing to evaluate for modularity, documentation, or extensibility. The paper text alone cannot determine artifact reusability."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The provided repository contains no source code or data files required to reproduce the results. It only references the SNAP data repository (a public data source) and contains no code for the BRKGA, Mdg, or Mts algorithms, nor any of the 27 SNAP networks used in the experiments. While SNAP datasets are publicly accessible, the absence of runnable code, configuration, and data files means the results cannot be reproduced purely from the authors\u2019 artifacts. Reproduction would require reimplementation guided by the paper (and possibly contacting authors for code) and access to the SNAP networks, but this is not fulfilled by the current artifact set."
+      }
+    }
+  }
+}

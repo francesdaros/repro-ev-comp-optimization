@@ -1,0 +1,170 @@
+{
+  "On the use of quality diversity algorithms for the traveling thief problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Adel Nikfarjam \u2014 The University of Adelaide (School of Computer Science, The University of Adelaide, Adelaide, Australia); Aneta Neumann \u2014 The University of Adelaide (School of Computer Science, The University of Adelaide, Adelaide, Australia); Frank Neumann \u2014 The University of Adelaide (School of Computer Science, The University of Adelaide, Adelaide, Australia)."
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "GECCO 2022 Best Paper Nominations; paper appears in the ECOM track: 'On the Use of Quality Diversity Algorithms for The Traveling Thief Problem' by Adel Nikfarjam, Aneta Neumann, and Frank Neumann."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'On the use of quality diversity algorithms for the traveling thief problem' (2022 GECCO) was not found in the Best Paper Awards list on the GECCO 2022 site. I checked all tracks (CS, ECOM, EML, EMO, ENUM + Theory, GA, GECH, GP, NE + SBSE, RWA) and there is no matching title."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes Algorithm 1 (The MAP-Elites-Based Evolutionary Algorithm) with numbered steps (1-10) and a procedural description. This constitutes pseudocode in the form of an algorithm listing outlining the steps to generate and evaluate MAP-Elites-based TTP solutions."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides a clear natural language description of the combinatorial optimization problem. It introduces the Traveling Thief Problem (TTP) as the integration of the Traveling Salesperson Problem (TSP) and Knapsack Problem (KP), describes the decision variables for a tour and packing list, and states the objective z(x,y) to maximize (profit from items minus rental cost influenced by weight), including explanations of the BD as the TSP and KP scores (f and g). This textual description accompanies formal mathematical definitions and problem formulation in Section 2."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper formally defines the Traveling Thief Problem (TTP) by giving the TSP cost function f(x), the knapsack objective g(y) with a weight constraint, and the overall objective z(x,y) that combines g(y) with a travel-cost term depending on weight. It includes the constraint sum_j w_j y_j \u2264 W and uses f and g as behavioural descriptors. It also outlines the bi-level solution approach (tours via TSP operators and packing lists via DP or EA)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper reports CPU time and average times for different configurations but does not specify hardware/OS details (no CPU model, RAM, OS, or computing platform is described)."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper evaluates the proposed MAP-Elites-based algorithm on multiple benchmark TTP instances with independent runs; there is no explicit training/validation split or separate training dataset described. Hyperparameters (e.g., alpha1/alpha2) are set based on initial exploratory runs rather than a distinct training set."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper uses standard benchmark TTP instances (e.g., eil51_n50_bounded-strongly-corr_01, pr152_n453_bounded-strongly-corr_01, etc.) and compares results to best-known values. There is no separate testing/validation dataset distinct from the training data; experiments are performed on fixed benchmark instances with multiple runs, and no train/test split or held-out test set is described."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No code repositories (GitHub/GitLab) or supplementary materials are linked in the paper. While the manuscript provides detailed descriptions of the BMBEA algorithm, DP, EAX, and experimental setup, there are no downloadable artifacts mentioned (no GitHub, Zenodo, or other repository links)."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares baselines: it evaluates four MAP-Elites configurations (EAX-DP, EAX-EA, 2-OPT-DP, 2-OPT-EA) using well-known TTP components (EAX crossover for TSP, 2-OPT for TSP, DP or (1+1)EA for packing lists) and reports their performance. It also benchmarks against best-known TTP values from prior literature (e.g., Polyakovskiy et al., 2014) in the results tables, with statistical significance tests. This provides explicit baselines and external reference values for comparison."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper details a MAP-Elites based approach (BMBEA) with manually chosen hyperparameters (e.g., \u03b11, \u03b12, \u03b41, \u03b42, termination iterations) and compares configurations. There is no mention of automated hyperparameter tuning tools (e.g., irace, SMAC, Optuna) or automated search of hyperparameters; parameters appear to be set based on preliminary experiments and methodological choices rather than automated tuning."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents hyperparameter ranges used for the MAP-Elites based approach. It defines the discretization thresholds for the behaviour descriptor via alpha1 and alpha2 (\u03b11, \u03b12) and provides their values: for balanced instances \u03b11=5%, \u03b12=20%; for unbalanced instances \u03b11=2%, \u03b12=60%. It also refers to the map grid as \u03b41\u00d7\u03b42 cells and discusses termination criteria (e.g., 10000 iterations for small instances and 100000 iterations for larger ones) and other related operator settings. While it does not report a full sweep over a wide hyperparameter space, it clearly documents the ranges/values used for the tuning of the MAP-Elites configuration. "
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents a tuning/evaluation budget: termination criteria are specified (10,000 iterations for the main run across four operator settings, and 100,000 iterations for larger instance runs), along with reported CPU times and the number of independent runs (e.g., 10 runs for map visualization). It also discusses specific parameter choices (\u03b11, \u03b12) used to define the MAP-Elites map, indicating explicit budgets and configurations used during tuning/evaluation."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the final tuned MAP-Elites tolerance parameters used in experiments. For balanced instances, \u03b11 and \u03b12 are set to 5% and 20%, respectively (i.e., the map cells consider solutions within 5% of f* and 20% of g*). For unbalanced instances, \u03b11 and \u03b12 are reset to 2% and 60%, respectively. These constitute the final tuned hyperparameter values guiding the MAP-Elites map discretization."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes hyperparameters (\u03b11, \u03b12) and reports results over ten independent runs, but it does not provide or report any random seed(s) used for tuning or experiments. There is no seed specification in the tuning methodology or supplementary materials provided."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports using multiple independent runs (e.g., ten runs) for experimental evaluation (see descriptions of results over 10 independent runs in figures). However, it does not specify any random seed values, seed lists, or seed ranges in the experimental methodology or supplementary materials."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper reports results based on ten independent runs. For example, Figure 3 captions state the maps are coloured by the average TTP scores over ten independent runs, and Table 2 presents average values from ten independent runs for the four operator variants (EAX-DP, EAX-EA, 2-OPT-DP, 2-OPT-EA)."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "Alpha1/Alpha2 (the map discretization tolerances) were chosen manually based on initial (preliminary) experiments: alpha1=5, alpha2=20 (and alpha1=2, alpha2=60 for unbalanced instances). There is no mention of automated hyperparameter tuning tools (e.g., irace, SMAC, grid/random search, Bayesian optimization). Other parameters (operators used, map size, termination criteria, mutation rate, etc.) are presented as fixed design choices rather than being tuned with an automated process."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper defines the evaluation metrics it uses: the Traveling Thief Problem (TTP) objective z(x,y) as the fitness (g(y) minus a renting cost term that depends on weight and distance), and two behavioural descriptors (BDs) f and g representing the TSP score (tour length) and the KP score (packing value), respectively. The MAP-Elites framework is described in terms of discretizing the 2D BD space (f,g) and storing high-quality solutions per cell. The results and comparisons are reported in terms of the TTP score (z), along with best/average values and CPU time, and baseline best-known TTP values are used for reference. Hence all metrics used are defined in the methodology/results sections."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The article reports aggregated statistics across multiple runs. It presents average/TTP scores (e.g., \u201cAverage\u201d columns in Table 2, and maps colored by the average TTP score over ten independent runs in Figure 3), discusses best-found values, and includes CPU time averages. It also mentions statistical testing (Kruskal\u2013Wallis) to compare variants, indicating use of aggregated statistics rather than only raw results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "Timing statistics are reported in the paper. They provide aggregated CPU times in seconds (e.g., average CPU time across ten runs for different operator settings; e.g., EAX-EA \u2248263s on small instances and EAX-DP \u224819895s), as shown in Table 2 and the accompanying text."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper includes Statistical comparisons between operator variants and reports that a Kruskal-Wallis test at 5% significance with Bonferroni correction was used to confirm differences in TTP scores (Table 2)."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports the significance level used for statistical tests: a Kruskal-Wallis test at a significance level of 5% with Bonferroni correction, as stated in the discussion of Table 2."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper reports using a Kruskal-Wallis test with Bonferroni correction for multiple pairwise comparisons among operator variants (EAX-DP, EAX-EA, 2-OPT-DP, 2-OPT-EA) in the experimental results (Table 2 notes). This constitutes a multiple testing correction applied to post-hoc comparisons."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

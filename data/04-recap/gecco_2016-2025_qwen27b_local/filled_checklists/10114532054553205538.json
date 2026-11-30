@@ -1,0 +1,170 @@
+{
+  "A merge search algorithm and its application to the constrained pit problem in mining": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "School of Science, RMIT University; School of Mathematical Sciences, Monash University"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'A merge search algorithm and its application to the constrained pit problem in mining' was not found in the GECCO 2018 best paper nominations list provided."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'A merge search algorithm and its application to the constrained pit problem in mining' was not found in the GECCO 2018 Best Paper Awards list provided."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper proposes a new algorithm called 'merge search' and describes its components (initial solution construction, simulated annealing for population generation, and the merge operation). While the algorithm is explained in detail in Sections 3 and 4 using prose, figures (Figures 3, 4, 6), and mathematical formulations, there is no formatted pseudocode block (e.g., 'Algorithm 1') or code listing present in the text."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the Constrained Pit (CPIT) problem in open-pit mining, which is a combinatorial optimization problem (specifically a Mixed-Integer Programming problem). Section 2.2 ('Problem description') provides a clear natural language description of the problem's objective and constraints: 'The objective of the problem is to maximise the net present value (NPV) of the mine, taking into account the following restrictions: (1) Each block is mined at most once. (2) The predecessor blocks must be mined in the same period or earlier. (3) The resource limits consumed in mining blocks must not be violated.' This constitutes a natural language description of the combinatorial optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides a mathematical formulation of the Constrained Pit (CPIT) problem in Section 2.3. It defines the sets (B, T, R, P), parameters (pbt, qbr, Rrt), and binary decision variables (xbt). It then presents a formal optimization model with an objective function to maximize Net Present Value (Equation 1) and specific constraints including precedence constraints (Equation 2), temporal consistency (Equation 3), resource limits (Equation 4), and binary variable constraints (Equation 5)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the hardware and operating system used for experiments in Section 5.2 (Experiments). It states: 'The experiments were run on an Intel\u00ae CoreTM i5-6200U processor (2.30GHz) with 8GB RAM running Linux.' It also specifies the software environment: C++ with GCC-4.8.0, OpenMP, and CPLEX Studio 12.7."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper describes a combinatorial optimization algorithm (Merge Search) applied to the Constrained Pit (CPIT) problem using the Minelib benchmark dataset. The experiments involve running the algorithm on the full problem instances to generate solutions and comparing their quality (NPV) against existing state-of-the-art results. There is no mention of a separate training or tuning dataset, cross-validation splits, or hyperparameter tuning on a specific subset of data. The parameters (such as cone size, probability, and SA settings) are fixed for the experiments or selected based on general algorithm design, not on a distinct training set."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper uses the 'minelib' dataset, which consists of standard benchmark instances in open-pit mining. The experimental design (Section 5.1) explicitly identifies these as 'problem instances used to test the merge search algorithm.' There is no mention of a training or tuning phase where data is used to learn parameters; instead, the algorithm parameters (like SA settings) are fixed or tuned based on general principles, and the results are evaluated against existing published state-of-the-art results on these same benchmark instances. In the context of combinatorial optimization benchmarking, the use of specific test instances from a benchmark suite to evaluate the algorithm's performance constitutes a separate testing dataset."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper presents a novel algorithm (merge search) and reports experimental results, implying that code and data are used/reproducible (it states 'All code was implemented in C++'). However, the text does not provide any links to a code repository (e.g., GitHub, GitLab) or supplementary materials containing the code or specific data files. The minelib dataset is referenced as a standard benchmark with a link in the references, but no artifacts produced by the authors (code, scripts, specific supplementary files) are provided via links in the paper itself."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares its results against the 'state-of-the-art results published on the minelib website' as a baseline. Table 2 in the 'Results and Discussion' section includes a column for 'minelib' results, which are the current best known solutions for the benchmark instances. The authors state that their method outperformed these baselines in five of the six instances tested."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly lists the parameter values used in Section 4.5 ('For this paper rcut = 0.2, nsp = 3 and pc = 0.5', 'ni = 100...', 'Tmin = 0.4, alpha = 0.97'). There is no mention of using automated hyperparameter tuning tools (such as Optuna, SMAC, etc.) or performing an automated search over these parameters. The parameters appear to have been selected manually."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper explicitly defines and uses several hyperparameters for the merge search algorithm and the simulated annealing component (e.g., rcut, nsp, pc, ni, ns, nm, npop, Tmin, alpha, nsa). In Section 4.5 'Parameters', specific values for these parameters are provided (e.g., rcut = 0.2, nsp = 3, pc = 0.5, Tmin = 0.4, alpha = 0.97, etc.). However, the paper does not document the ranges or search spaces from which these values were selected. It presents them as fixed settings used for the experiments, without describing any hyperparameter tuning process or the boundaries within which they were explored."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper explicitly lists specific parameter values used for the algorithm (e.g., in Section 4.5: 'rcut = 0.2, nsp = 3 and pc = 0.5', 'ni = 100... nm = 5', and SA parameters 'Tmin = 0.4, alpha = 0.97 and nsa = 10,000'). The use of specific fixed values for a hybrid meta-heuristic implies that these parameters were selected or tuned. However, the paper does not document the computational budget or process used to find these values (e.g., number of configurations evaluated, grid search ranges, or time limits for tuning). It presents the parameters as fixed choices without a sensitivity analysis or tuning experiment description, thus the tuning budget is not specified."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "Section 4.5 ('Parameters') explicitly lists the specific numeric values used for the algorithm's hyperparameters. It reports values for the initial solution construction (rcut = 0.2, nsp = 3, pc = 0.5), the merge search algorithm (ni, ns, nm, npop for both Serial and Parallel variants), and the Simulated Annealing parameters (Tmin = 0.4, alpha = 0.97, nsa = 10,000). Although the text does not explicitly state that a grid search was used to find 'optimal' settings for each instance, it provides the specific final parameter settings used to generate the reported results."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes a stochastic meta-heuristic (Merge Search) involving RandomSearch, Simulated Annealing, and multiple runs (20-100 runs per instance) to report mean and standard deviation. This constitutes a tuning and experimental process where random seeds are relevant for reproducibility. However, the paper does not specify the random seed used for these experiments or for the selection of initial solutions/populations. The term 'seed' is used in the text to refer to 'initial solutions' or 'seed solutions' for the algorithm's logic, not the random number generator seed."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results from running stochastic algorithms (Merge Search using Simulated Annealing) multiple times (20 or 100 runs per instance) and provides mean and standard deviation values. However, the text does not specify the random seeds used for these runs in the methodology, experimental design, or any other section. While parameters for the Simulated Annealing algorithm are listed, the specific seed values are omitted."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5.2 (Experiments) that 'Each algorithm was run 20 times on each instance, recording the mean and standard deviation of the best produced solution recorded in each run.' It also specifies that the experiments on the initial construction heuristics were run 100 times for RandomSearch and 20 times for ConeSearch."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "Section 4.5 ('Parameters') explicitly lists the specific values used for the algorithm's parameters (e.g., rcut=0.2, nsp=3, pc=0.5 for the heuristic; ni=100/20, nm=5, npop=20/80 for the merge search; Tmin=0.4, alpha=0.97, nsa=10,000 for Simulated Annealing). The text states 'The values used here are...' without referencing any automated tuning tools (like grid search, random search, or Bayesian optimization) or extensive systematic calibration processes for these specific values. They appear to be fixed manually or based on standard defaults/prior experience for the experimental setup."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the objective function used for evaluation, Net Present Value (NPV), in Section 2.3 (Equation 1). This equation explicitly shows how the objective value is calculated based on the profit of mined blocks and the decision variables. Additionally, the paper uses standard statistical metrics (mean and standard deviation) for reporting results, which are implicitly defined by their notation and standard usage in the context of the experimental design described in Section 5.2."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics for its experimental results. Section 5.2 states that each algorithm was run 20 times (or 100 times for specific heuristics) and that 'the mean and standard deviation of the best produced solution recorded in each run' were recorded. Table 2 presents these mean and standard deviation values for all six test instances across different algorithms, and Table 3 reports the mean and standard deviation for CPU time."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics in Table 3, which lists the 'Mean CPU time [sec]' and standard deviation for the ParallelMergeCS algorithm across six different problem instances (e.g., newman1, zuck_small, etc.)."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple comparisons between different algorithm variants (RandomSearch, ConeSearch, SerialMerge, ParallelMerge) and benchmark results. It reports mean and standard deviation values to show performance differences (e.g., 'ParallelMergeCS performed consistently better than it in all six problem instances'). However, it explicitly states that 'no mean or standard deviation data was available for comparison' for the baseline, and it does not report any p-values, confidence intervals, or use specific statistical tests (such as t-tests, Wilcoxon, or Friedman tests) to validate the significance of the observed improvements. The comparisons are based on point estimates and visual inspection of standard deviations rather than formal statistical hypothesis testing."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper describes the development and experimental evaluation of a new meta-heuristic algorithm (Merge Search) for solving the constrained pit problem. The evaluation relies on comparing objective function values (Net Present Value), CPU runtimes, and problem size reductions against benchmark results and other heuristics. The paper does not employ statistical hypothesis testing (such as t-tests, ANOVA, or Wilcoxon signed-rank tests) to determine statistical significance between the compared methods. Therefore, no significance level (alpha) is reported."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper presents a deterministic optimization algorithm (Merge Search) applied to a combinatorial optimization problem (Constrained Pit Problem). The results are reported as mean and standard deviation of objective values over multiple runs to assess algorithm performance and stability, but no statistical hypothesis tests (e.g., t-tests, ANOVA) are performed to compare the algorithms. Therefore, there is no scenario involving multiple statistical comparisons that would require corrections like Bonferroni or FDR."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

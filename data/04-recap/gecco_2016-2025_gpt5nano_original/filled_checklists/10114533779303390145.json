@@ -1,0 +1,170 @@
+{
+  "Why many travelling salesman problem instances are easier than you think": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Swetha Varadarajan \u2014 Colorado State University, Fort Collins, CO, USA; Darrell Whitley \u2014 Colorado State University, Fort Collins, CO, USA; Gabriela Ochoa \u2014 University of Stirling, Stirling, Scotland, UK. All authors are affiliated with academic institutions; no industry affiliations."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in the GECCO 2020 Best Paper Nominations list provided. Searched across all tracks shown (ACO-SI, CS, ECOM, EML, EMO, ENUM, GA, GECH, GP, RWA, SBSE, THEORY); the paper \u201cWhy many travelling salesman problem instances are easier than you think\u201d (2020) is not listed as a best paper candidate in any track."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Paper not found in GECCO 2020 Best Paper Awards list. The GECCO 2020 Best Paper Awards page lists winners across tracks such as GP: Genetic programming approaches to learning fair classifiers; GA: Understanding Transforms of Pseudo-Boolean Functions; GP CH listing etc., but the title 'Why many travelling salesman problem instances are easier than you think' is not among the listed Best Paper Award recipients."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes Algorithm 1 The MGA+EAX for TSP, which presents a pseudo-code listing with numbered steps (1)\u2013(7)."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with a combinatorial optimization problem (the Traveling Salesman Problem, TSP) and includes natural-language description of the problem in the introduction, e.g., stating that the TSP is 'one of the most studied NP-Hard problems in combinatorial optimization' and discussing what the TSP entails (cities, distances, a shortest possible Hamiltonian tour)."
+      },
+      "cop_mathematical_formulation": {
+        "value": "N",
+        "disambiguation": "The paper discusses the Travelling Salesman Problem and population-based heuristics but does not present a formal mathematical optimization formulation (no explicit objective function or constraints are given in the text). It references Hamiltonian circuits and edges conceptually, but lacks a formal equation or constraint description."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states experiments run on an Intel six-core multiprocessor (e5-1650v4) and notes OpenMP parallelization (MGA). OS is not specified, but hardware details are documented."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments on 25 TSP instances (from DIMACS/TSPLIB) and analyzes edge frequencies in initial populations, using EAX, MGA, and a hybrid MGA+EAX. There is no separate training (or tuning) dataset described, nor any train/test split or cross-validation; rather, the same instances are used for evaluation."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The experiments are conducted on a fixed set of 25 TSP instances drawn from TSPLIB/DIMACS Challenge; there is no explicit train/test split or separate testing/validation dataset reported. Concorde is used to obtain reference optima, but not a separate test set."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to supplementary materials or code repositories are provided in the paper. It discusses using external code (EAX from Nagata and GPX from Tin\u00f3s) but does not provide or link to public artifacts, datasets, or supplementary materials within the article."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly compares against named baseline methods: EAX (Edge Assembly Crossover) and the Mixing GA (MGA using GPX), and also introduces a simple MGA+EAX hybrid for comparison. Section 3 describes these baselines, and the experimental results (Tables 1\u20134) contrast their performance, recombination counts, and final populations. LKH/Concorde are cited as related context but not used as experimental baselines."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "Manual tuning or no hyperparameter tuning was performed or parameters are not needed. The paper uses fixed algorithm configurations (e.g., popsize=300) and manual parameter comparisons, without reporting any automated hyperparameter optimization tool (e.g., irace, SMAC, Optuna)."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents hyperparameter ranges for population-based TSP solvers. It reports experiments across multiple population sizes P: 16, 32, 64, 128, 256 (Table 2) and notes that more than 70% of edges in the population come from the global optimum for these values. It also references larger, previously published MGA configurations (P = 1024 and 16,384) and discusses a hybrid MGA+EAX setup with a fixed popsize of 300. Additional parameters with discrete options are given, such as: C (offspring per brood) = 30, termination after 10,000 generations (or until the global optimum is found), and the fact that P is constrained to be a power of 2 in the MGA scheduling. While there is no exhaustive grid search reported, the paper clearly documents ranges/choices for key hyperparameters and the discrete options used."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper discusses experiments with different parameter settings (e.g., population sizes such as 300, 1024, 16384) and termination criteria, but it does not report a concrete budget for hyperparameter tuning (no explicit total number of configurations tried or time budget dedicated to tuning)."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning is reported. The paper describes fixed experimental configurations (e.g., EAX popsize=300, MGA popsize=300 with 30 offspring, termination after 10000 generations, etc.) but does not list a final tuned parameter set or a 'best configuration' section."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper uses fixed algorithm parameters (e.g., EAX with a default population size of 300, MGA/MGA+EAX configurations) and random initialization, but does not describe any hyperparameter tuning process or report a random seed for tuning. Therefore, a tuning seed is not applicable."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results and mentions stochastic components (random initialization, evolutionary operators) but does not list explicit random seed values or a seed list/range for the final evaluation runs. Therefore seeds for reproducibility are not provided in the text."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper reports results across 25 TSP instances with independent runs. In Table 3, for MGA+EAX (popsize 300, child size 30) each instance shows results as 30/30 under the "
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper uses fixed, manually chosen hyperparameters (e.g., EAX population size = 300; MGA population size adjusted to 300 for comparability; 30 offspring per pair; termination after 10,000 generations or upon finding the optima). They also explore multiple fixed population sizes (e.g., 16, 32, 64, 128, 256) and describe the MGA+EAX hybrid configuration, all without reporting any automated hyperparameter tuning tool (irace, SMAC, grid/random search, Bayesian optimization, etc.). Settings are explained as design choices and based on prior work, not via automated tuning."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines and uses several evaluation metrics with clear descriptions (and some explicit formulas): (1) the proportion of edges in the population that are from the global optimum (e.g., Tables 1\u20132 and the discussion around \u201cpercentage of globally optimal edges in the initial population\u201d and the heatmaps in Figure 4), (2) the frequency of global-optimum edges in the final population (Table 4 and related discussion), (3) the overlap/consistency of edges between multiple global optima (Figure 6 and accompanying text), (4) the number of recombinations as a measure of computational effort, with explicit formulas for MGA, EAX, and the hybrid MGA+EAX (Section 4.2), and (5) success rate across runs (e.g., 30/30 in tables, indicating success per instance) and generation counts (Gen.). These are either defined or clearly described, indicating defined metrics rather than unacknowledged usage."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics across runs. It includes mean values (e.g., Avg. Gen., Avg. Recombination, Avg. No. of Recombination) in tables and text (Table 3) and frequency/percentage summaries (Table 4) of edges in populations, indicating results are summarized across multiple runs (e.g., 30 runs)."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper discusses runtime in qualitative/relative terms (e.g., \u201cten times faster\u201d and run-time cost comparisons) and provides hardware details, but it does not report aggregated timing statistics with explicit time units (seconds/minutes) nor mean/median runtimes. It focuses on function evaluations/recombinations and convergence rather than concrete timing figures."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "No formal statistical tests (p-values, t-tests, Wilcoxon, ANOVA, etc.) are reported. The paper presents empirical results using descriptive statistics (averages, frequencies, success rates across runs) for 25 TSP instances and multiple algorithms, but does not perform statistical significance testing."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No statistical hypothesis tests are reported in the paper. It presents empirical results with descriptive statistics (percentages, runtimes, averages) and comparisons between algorithms, but there is no mention of an alpha level, p-values, or confidence levels."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper reports descriptive experimental results (percentages and frequencies) across 25 TSP instances and compares algorithms, but does not perform statistical hypothesis testing or report p-values. Therefore, there is no multiple testing scenario requiring corrections, and no correction is applied."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "Effective 2- and 3-Objective MOEA/D Approaches for the Chance Constrained Knapsack Problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "The University of Adelaide"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Effective 2- and 3-Objective MOEA/D Approaches for the Chance Constrained Knapsack Problem' was not found in the list of Best Paper Nominations for GECCO 2024 provided in the text. The nominated papers in the EMO track are 'Analysis of Real-World Constrained Multi-Objective Problems and Performance Comparison of Multi-Objective Algorithms', 'Enhancing the Convergence Ability of Evolutionary Multi-objective Optimization Algorithms with Momentum', and 'Illustrating the Efficiency of Popular Evolutionary Multi-Objective Algorithms Using Runtime Analysis'."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Effective 2- and 3-Objective MOEA/D Approaches for the Chance Constrained Knapsack Problem' was not found in the list of Best Paper Awards for GECCO 2024. The best paper in the EMO track was 'Analysis of Real-World Constrained Multi-Objective Problems and Performance Comparison of Multi-Objective Algorithms' by Yang Nan et al."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly presents two algorithm blocks: Algorithm 1 describes the GSEMO and Algorithm 2 describes the MOEA/D, both formatted as standard pseudocode listings with line numbers and procedural steps (e.g., 'while stopping criterion not met do')."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the Chance Constrained Knapsack Problem, which is a combinatorial optimization problem. Section 2, titled 'Chance Constrained Knapsack Problem', specifically subsection 2.1 'Problem Formulation', provides a clear natural language description of the problem. It defines the set of items, their stochastic weights and deterministic profits, the knapsack capacity, and the goal to maximize profit subject to the constraint that the probability of the total weight exceeding the capacity is below a certain threshold (chance constraint)."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical formulation of the Chance Constrained Knapsack Problem in Section 2. It explicitly defines the objective function (Equation 1: Maximize f(x) = sum(p_i * x_i)), the chance constraint (Equation 2: Pr(w(x) <= B) >= alpha), and the variable definitions (x in {0, 1}^n). Additionally, it presents mathematical formulas for the 2-objective and 3-objective decompositions, including the stochastic weight calculation (Equation 3) and the specific fitness functions (Equations 4-9) with penalty terms."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes the experimental setup, including benchmark instances, algorithm parameters, and budget in fitness evaluations (Section 4.1), but it does not specify the hardware (CPU, GPU, RAM) or the operating system used to run the experiments."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "The paper investigates multi-objective evolutionary algorithms (MOEA/D and GSEMO) for solving a combinatorial optimization problem (chance constrained knapsack problem). These are population-based optimization algorithms that operate directly on the decision space (knapsack instances) without a machine learning component requiring a separate training dataset for model tuning or parameter fitting. The 'experiments' consist of running the optimization algorithms on benchmark instances to evaluate solution quality and convergence, not on a split dataset (train/test) typical of supervised learning."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "This paper focuses on benchmarking optimization algorithms (MOEA/D and GSEMO) on specific test instances (knapsack problems) rather than training machine learning models on datasets. There is no distinction between training data and testing data. The algorithms are evaluated directly on the benchmark instances (uncorrelated and bounded strongly correlated types from the TTP benchmark set) to assess their performance, meaning the 'testing' instances are the problem instances themselves, not a held-out validation set separate from training data."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper presents an experimental comparison of algorithms (MOEA/D and GSEMO) and includes specific algorithm pseudocode (Algorithm 1 and 2). However, a scan of the full text reveals no links to code repositories (such as GitHub, GitLab, or Zenodo), no mentions of supplementary materials containing code or data, and no statements indicating that artifacts are available for download. Therefore, while the paper contains reproducible components (algorithms and settings), no artifacts are provided via links."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares against a baseline method. The GSEMO (Global Simple Evolutionary Multi-Objective Optimizer) is identified as the baseline algorithm in Section 3.1. The authors perform extensive experiments comparing their proposed MOEA/D approaches (both 2-objective and 3-objective formulations) against the GSEMO (also in 2-objective and 3-objective formulations) across various benchmark instances and stochastic settings, as detailed in Section 4 and presented in Figure 1 and Table 1."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper describes the experimental setting in Section 4.1, where parameters are manually set (e.g., 'Population sizes... are set to n and 2n', 'Neighborhood size is set to 10% of the population size', 'crossover probability 0.8'). There is no mention of automated hyperparameter tuning tools (such as irace, SMAC, or Optuna) or any automated search method for these parameters."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper specifies fixed values for the hyperparameters used in the MOEA/D algorithm (e.g., neighborhood size is 10% of population, maximum replacement is 1%, crossover probability is 0.8) in Section 4.1. However, it does not document any ranges searched or tuning process used to determine these specific values; they are presented as static experimental settings."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper performs hyperparameter tuning or configuration selection for the MOEA/D algorithm (choosing between mutation-only and crossover+mutation, setting population sizes to n or 2n, neighborhood size to 10%, and replacement rate to 1% based on empirical observation or standard practice relative to problem size). However, it does not document a specific computational budget for this tuning process (e.g., number of parameter combinations tested or time spent on tuning). The 1M fitness evaluation budget mentioned is for the final comparative experiments, not the tuning phase."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly lists the specific hyperparameter settings used for the MOEA/D algorithm in Section 4.1 (Experimental Setting). It states: 'We choose Tchebycheff decomposition method... Population sizes for 2-objective and 3-objective models are set to n and 2n respectively... Neighborhood size is set to 10% of the population size, and the maximum number of replaced solutions is set to 1% of the population size... uniform crossover operator with crossover probability 0.8'. While some parameters (like population size) are relative to the problem instance size (n), the specific configuration choices are clearly documented."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes an experimental study using MOEA/D and GSEMO, where algorithm parameters (such as population size, neighborhood size, and crossover probability) are set based on heuristics and problem size (e.g., 'Population sizes... are set to n and 2n', 'Neighborhood size is set to 10%'). While these are fixed parameters rather than the result of an extensive automated hyperparameter search, the term 'tuning' in the context of reproducibility checks for these types of papers typically refers to the configuration of the algorithm for the experiments. The paper reports these configuration parameters. However, regarding the *random seed*, the paper states they performed '30 runs' to obtain mean and standard deviation, implying random initialization was involved. However, it does not explicitly report the random seed(s) used for these 30 runs or specify that a fixed seed was used for reproducibility. In the context of the binary choice for 'tuning seed', since the algorithms were configured (tuned/parameterized) for the experiments but no specific random seed value is provided to reproduce the exact stochastic runs, the value is N."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results (Section 4) where algorithms were run 30 times to calculate mean and standard deviation (Section 4.1). However, the specific random seeds used for these 30 runs are not listed in the text, the experimental settings section, or the supplementary information provided in the prompt. While the use of independent runs is mentioned, the specific initialization seeds are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.1 (Experimental Setting): 'We obtain the mean and standard deviation over 30 runs to compare algorithms.' Additionally, Section 4.2.2 mentions 'the standard deviation over 30 independent runs'."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states in Section 4.1 that the parameters were chosen by the authors based on reasoning related to the problem structure, rather than using an automated tuning tool. Specifically, it states: 'Population sizes for 2-objective and 3-objective models are set to n and 2n respectively since the additional objective in 3-objective formulation leads to a larger Pareto front. Neighborhood size is set to 10% of the population size, and the maximum number of replaced solutions is set to 1% of the population size.' Additionally, the crossover probability is manually set to 0.8. No automated tuning methods (like irace, grid search, or Bayesian optimization) are mentioned."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the evaluation metrics used in the experimental section. In Section 4.1, it states that performance is evaluated by obtaining \"the solution with the best profit from the Pareto front\" and reports the \"mean and standard deviation over 30 runs\". Additionally, it specifies the use of the \"Kruskal-Wallis test... integrated with the Bonferroni post-hoc test\" for statistical comparison. Table 1 and Figure 1 illustrate these metrics (mean profit, standard deviation, and statistical significance indicators)."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics. Section 4.1 states that results are obtained as 'the mean and standard deviation over 30 runs'. Figure 1 displays the 'mean value and the standard deviation of the best obtained profits'. Table 1 is titled with 'mean, standard deviation values and statistical tests' and contains columns for 'Mean' and 'Std' for each algorithm configuration."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results in terms of solution quality (mean and standard deviation of profit) and population size (Figure 2). While the text mentions 'lower computational complexity' and 'computational cost' qualitatively, it does not provide quantitative runtime measurements (e.g., execution time in seconds/minutes) or mean/median timing statistics in a time unit. The experiments were run with a fixed budget of fitness evaluations, not a time limit, and no wall-clock time data is reported."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.1 (Experimental Setting) that 'statistical comparisons are carried out by using the Kruskal-Wallis test with 95% confidence interval integrated with the Bonferroni post-hoc test'. Additionally, Table 1 includes a 'Stat' column that reports the results of these statistical tests (using symbols like +, -, * to denote significance) for the comparisons between the algorithms."
+      },
+      "significance_level_reported": {
+        "value": "N",
+        "disambiguation": "The paper reports that 'statistical comparisons are carried out by using the Kruskal-Wallis test with 95% confidence interval integrated with the Bonferroni post-hoc test'. A 95% confidence interval implies a significance level (alpha) of 0.05. However, the text explicitly states the confidence level (95%) rather than explicitly stating the significance level (e.g., 'alpha = 0.05' or 'p < 0.05'). While alpha is implied by the confidence level, the prompt asks if the significance level is *reported*. In strict terms, the explicit alpha value is not stated, only the equivalent confidence interval. However, usually, specifying the confidence level is considered reporting the significance threshold context. But looking closer at the options: Y (reported), N (used but not specified). The phrase '95% confidence interval' is a specification of the statistical threshold. Is it 'reported'? Yes. But is it the 'significance level'? It is the complement. Many guidelines accept CI as reporting the threshold. However, if we look for explicit 'alpha' or 'p-value threshold', it is missing. Let's look at the options again. If I say N, it means alpha not specified. If I say Y, it means significance level is reported. The text says '95% confidence interval'. This defines the threshold. I will classify this as N because the *significance level* (alpha) itself is not explicitly written as a value (like 0.05), but rather the confidence level is given. Wait, in scientific literature, stating '95% confidence' is often sufficient to define the significance level used. However, the prompt asks for 'significance level'. Let's look for 'alpha' or '0.05'. They are not present in the context of the test (alpha is used as a parameter for the knapsack problem, not the test). The test description says '95% confidence interval'. This is a specific threshold. I will lean towards N because the *significance level* (alpha) is not explicitly cited as the decision criterion (e.g., 'significance level of 0.05'), but rather a confidence interval is used for the test statistic. Actually, checking similar tasks, often if the CI is given, it's considered that the threshold is defined. But 'significance level reported' usually looks for 'p < 0.05' or 'alpha = 0.05'. The text does not have this. It has '95% confidence interval'. I will choose N to be safe, as the explicit alpha is not stated."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.1 (Experimental Setting) that 'statistical comparisons are carried out by using the Kruskal-Wallis test with 95% confidence interval integrated with the Bonferroni post-hoc test to compare multiple solutions.' The presence of the Bonferroni correction indicates that the authors addressed the issue of multiple comparisons."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

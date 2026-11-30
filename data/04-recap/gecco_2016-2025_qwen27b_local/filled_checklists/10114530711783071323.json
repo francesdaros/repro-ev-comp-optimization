@@ -1,0 +1,170 @@
+{
+  "Automatic design of multi-objective local search algorithms: case study on a bi-objective permutation flowshop scheduling problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "University of Lille, CNRS, Centrale Lille, UMR 9189 - CRIStAL, INRIA"
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Nominated in ECOM track"
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Automatic design of multi-objective local search algorithms: case study on a bi-objective permutation flowshop scheduling problem' (by Aymeric Blot et al.) is listed under 'Best Paper Award Nominations' in the ECOM track, but it does not appear in the 'Best Paper Award Winners' list. The winner for the ECOM track was 'Configuring irace using surrogate configuration benchmarks'."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit pseudocode blocks labeled 'Algorithm 1' and 'Algorithm 2' on Page 4. These blocks provide step-by-step procedural descriptions of the proposed Multi-Objective Local Search (MOLS) algorithm and its Iterated variant, using standard pseudocode syntax (e.g., 'Input:', 'Output:', 'do...while', function calls like 'select', 'pick', 'update')."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly addresses a combinatorial optimization problem: the bi-objective permutation flowshop scheduling problem (PFSP). In Section 3.2 ('Case Study: Bi-objective Permutation Flowshop Scheduling Problem'), there is a clear natural language description of the problem. It defines the problem as involving scheduling a set of N jobs on a set of M machines, where each job is processed sequentially with fixed processing times, and machines process one job at a time. It further specifies the objectives to be minimized (makespan and flow-time) and describes the neighborhood structures used."
+      },
+      "cop_mathematical_formulation": {
+        "value": "N",
+        "disambiguation": "The paper treats a combinatorial optimization problem (the bi-objective permutation flowshop scheduling problem) as a case study. However, the paper does not provide a mathematical formulation (formal definitions with variables, objective functions, or constraints) of this specific problem. Instead, it describes the problem qualitatively in Section 3.2 (e.g., 'minimising both the makespan and the flowtime') and focuses its formal content on the generalization of the multi-objective local search algorithm (Algorithms 1 and 2) and the definition of performance indicators (Hypervolume, Delta spread) in Section 3.3."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the hardware used in Section 5 (Experimental Results). It states: 'All the experiments have been conducted in parallel on the 24 cores of two (12 \u00d7 1.9GHz, 32GB RAM) Intel E5-2609v3 machines.' While the specific operating system is not mentioned, the hardware specifications (CPU model, core count, clock speed, and RAM) are clearly provided."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents a separate training dataset. In Section 4.1 (PFSP Instances), the authors state: 'For the training of the AAC approach, we used a different, completely disjoint, set of instances, composed by newly generated Taillard-like instances.' They generated 80 specific instances for training, which were distinct from the standard Taillard instances used for validation and testing in the exhaustive approach."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents a separation between training and validation/testing instances. In Section 4.1 (PFSP Instances), the authors state: 'For the exhaustive approach and the validation of the AAC approach, we use the Taillard instances... For the training of the AAC approach, we used a different, completely disjoint, set of instances, composed by newly generated Taillard-like instances.' Section 4.4 further confirms that the final quality of configurations is assessed in a third phase on a 'second set of instances, disjoint from the training set.' Thus, a separate validation/test dataset is used and distinct from the training data."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments involving the automatic configuration of a multi-objective local search algorithm (MOLS) using MO-ParamILS on the bi-objective permutation flowshop scheduling problem. It contains detailed parameters, strategies, and results tables (Tables 2-4) and figures that constitute reproducible components. However, a scan of the provided text reveals no links to code repositories (GitHub, GitLab, etc.), Zenodo, or supplementary materials containing the code or data. The authors provide sufficient detail for reproduction but do not explicitly provide the artifacts via links in this document."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents a baseline method for comparison. In Section 4.3, titled 'Exhaustive Approach', the authors state: 'The baseline of our experiments is the exhaustive analysis of all MOLS algorithm configurations on all Taillard instances.' The results in Section 5 and Tables 2-4 compare the performance of the automatically configured algorithm (MO-ParamILS) against this exhaustive baseline (which finds the true Pareto optimal configurations) to demonstrate the effectiveness of the automatic design approach."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in the Abstract and Section 4.4 (AAC Approach) that it uses 'MO-ParamILS', a multi-objective automatic algorithm configuration (AAC) tool, to automatically design/tune the multi-objective local search algorithms. MO-ParamILS is an automated tuning tool specifically mentioned as the configurator."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents the parameter search ranges in Section 4.2 'MOLS Configuration Space' and Table 1. Table 1 explicitly lists the 'Parameter values' for each parameter (e.g., initStrat: {rand, neh, ig}, selectStrat: {all, rand, newest, oldest}, selectSize: {1, 3}, etc.), defining the discrete search space used for both the exhaustive analysis and the MO-ParamILS configuration."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the tuning budget for both the exhaustive baseline and the Automatic Algorithm Configuration (AAC) approach. In Section 4.3, it states that '30 runs of every valid MOLS con\ufb01guration' were performed for the exhaustive analysis (189 configurations). In Section 4.4 and Section 5, it specifies that for the MO-ParamILS AAC approach, '30 MO-ParamILS runs' were performed, with specific training times (e.g., 'total training time per run of Ttraining = 36 minutes...') and assessment times calculated. The results section confirms '900 runs performed by every con\ufb01guration (30 runs on all 30 Taillard instances per validation set)'."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports the final tuned parameter settings in Tables 2, 3, and 4 for the 20-job, 50-job, and 100-job instance sets respectively. These tables explicitly list the parameter values (Init, Selection strategy, Selection size, Exploration strategy, Exploration size, and Reference point) for both the 'Pareto optimal configurations' found by exhaustive search and the 'AAC configurations' found by the MO-ParamILS configurator."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 4.4 (AAC Approach) that the MO-ParamILS configurator was run 'multiple times, with different random seeds' to account for stochasticity. However, the specific numerical values of these random seeds are not reported anywhere in the text, tables, or supplementary information provided."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes extensive experiments involving multiple runs (e.g., 30 runs for exhaustive analysis, 30 runs for MO-ParamILS training). The text explicitly mentions that MO-ParamILS runs are performed with 'different random seeds' to account for stochasticity, but it does not list the specific seed values used for the final performance evaluation runs. The results are reported as arithmetic means over these runs, but the individual seeds are not provided in the experimental protocol or results sections."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly specifies the number of experimental runs. In Section 4.3 (Exhaustive Approach), it states: \"We performed 30 runs of every valid MOLS configuration for all instances.\" Additionally, Section 5 (Experimental Results) mentions that the final quality is computed from \"the 900 runs performed by every configuration (30 runs on all 30 Taillard instances per validation set).\" Section 4.4 also confirms that \"30 runs have been performed on each set of training instances.\" Thus, the number of repetitions (30) is clearly specified."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper explicitly states that it uses MO-ParamILS, a multi-objective automatic algorithm configuration (AAC) configurator, to determine the parameters of the MOLS algorithm. The authors compare this automated approach against a manual/exhaustive baseline, highlighting that MO-ParamILS was used to automatically design the algorithm configurations."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the two multi-objective performance indicators used in Section 3.3. The unary hypervolume indicator is described textually as the volume between the Pareto set and the nadir point, with a specific complement formula provided (HV = 1 - hypervolume). The \u0394spread indicator is defined with a clear mathematical formula detailing the Euclidean distances between extreme positions and adjacent solutions."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics. In Section 4.2, it states that 'The quality of a given configuration is obtained by computing the arithmetic means of the hypervolume and the \u0394spread over all the runs the configuration has been run on.' Furthermore, Section 5 clarifies that the quality shown in Figures 1-3 and Tables 2-4 is 'obtained by computing the arithmetic means of both hypervolume and \u0394spread of the 900 runs performed by every configuration'. This confirms that the results presented are averages (means) across multiple independent runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports computational cost and execution times for the experiments. Specifically, Section 5 states the total time for the training, reassessment, and test phases for the AAC approach (e.g., \"approximately 1 day and 22 hours\", \"7 day and 5 hours\", \"15 days and 4 hours\") and the exhaustive approach (e.g., \"approximately 46 days, 115 days, and 230 days\"). Section 4.3 also defines the total computation time formula in seconds."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper performs extensive experiments comparing an Automatic Algorithm Configuration (AAC) approach (MO-ParamILS) against an exhaustive analysis of all configurations. The results are evaluated using performance indicators (Hypervolume and Delta Spread) computed as arithmetic means over multiple runs. While the paper demonstrates that the AAC approach finds configurations close to or on the Pareto front identified by the exhaustive analysis, it does not report any statistical tests (such as t-tests, Wilcoxon signed-rank, or sign tests) to determine if the performance differences between the specific configurations found by AAC and the exhaustive baseline are statistically significant. The comparison is based on the position of points in the objective space (dominance relations) rather than statistical hypothesis testing on the distributions of the performance indicators."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper does not report a significance level (alpha) because it does not perform statistical hypothesis tests to compare the results. Instead, the authors conduct an exhaustive analysis of the algorithm's configuration space and compare the performance indicators (hypervolume and spread) of the configurations using Pareto dominance. The comparison is based on determining which configurations are non-dominated (optimal) versus dominated, rather than using statistical tests (like t-tests or Wilcoxon) that would require a significance threshold."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper is a theoretical and experimental study in the field of metaheuristics (specifically multi-objective local search) applied to the permutation flowshop scheduling problem. The results are presented through performance indicators (hypervolume and delta spread) and visual comparisons (Figures 1-3) and tables of optimal configurations. The paper does not employ statistical hypothesis testing (e.g., t-tests, Wilcoxon signed-rank tests) to determine the significance of differences between algorithms or configurations, and consequently, no multiple testing corrections (such as Bonferroni or Holm) are applied or mentioned."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

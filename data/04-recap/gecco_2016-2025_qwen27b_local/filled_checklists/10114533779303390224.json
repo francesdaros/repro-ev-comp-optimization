@@ -1,0 +1,122 @@
+{
+  "A deep learning approach to predicting solutions in streaming optimisation domains": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "School of Computing, Edinburgh Napier University"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'A deep learning approach to predicting solutions in streaming optimisation domains' was not found in the provided best paper nominations list for GECCO 2020. I searched through all tracks (ACO-SI, CS, ECOM, EML, EMO, ENUM, GA, GECH, GP, RWA, SBSE, THEORY) and their respective nominated papers, and the title does not appear."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'A deep learning approach to predicting solutions in streaming optimisation domains' was not found in the GECCO 2020 Best Paper Awards list. The list includes winners for GECH, ECOM, EMO, EML, GA, GP, RWA, SBSE/ENUM/THEORY, and ACO-SI/CS tracks, but the specified title does not appear in any of these categories."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper proposes a deep learning approach (Encoder-Decoder LSTM) for predicting solutions to bin-packing problems, which constitutes an algorithmic method. However, the full text provided does not contain any formatted pseudocode blocks, algorithm listings, or step-by-step procedural code descriptions. The method is described conceptually and through diagrams (Figure 2 and 3) and prose, but no explicit pseudocode is listed."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly deals with a combinatorial optimization problem, specifically the 'streaming version of a 1-d bin-packing problem.' In Section 3 ('Streaming Data Instances'), the authors provide a natural language description of the problem: 'We consider a streaming version of a 1-d bin-packing problem in which items arrive in fixed-size batches. Items have to be packed into a set of empty bins.' They further detail the instance characteristics (120 items, specific size distributions) and the objective (minimizing bins/maximizing fitness using Falkenauer's metric). This constitutes a clear natural language description of the combinatorial optimization problem being addressed."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper treats a combinatorial optimization problem, specifically a streaming version of the 1-d bin-packing problem. It provides a mathematical formulation for the objective function/fitness metric used to evaluate solutions, defined as the Falkenauer fitness in Equation (1): Fitness = sum_{j=1}^{n} ((fill_j / c)^k) / n. Additionally, the paper defines the validity constraints for the bin-packing problem (all items represented once, bin capacity not exceeded)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper states in Section 5 (Methodology) that 'Experiments are conducted on Google Colab with GPU run-time used to execute the experiments.' This identifies the computational platform (Google Colab) and the type of hardware acceleration used (GPU)."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5 (Methodology) that 'Each dataset was split into a training set (80%) and test set (20%).' It further confirms that solutions from heuristic algorithms were added to a 'training set' and that the trained models were tested on the separate 'test set' and new random datasets."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the separation of data into training and testing sets. In Section 5 (Methodology), it states: 'Each dataset was split into a training set (80%) and test set (20%).' Furthermore, the authors report results on these held-out test sets in Tables 4 and 5, and additionally evaluate generalization on two new random datasets (RDS1, RDS2) in Tables 6 and 7."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper describes a deep learning approach and presents experimental results, but does not provide links to code repositories (e.g., GitHub), supplementary materials, or the datasets used. While the methodology and hyperparameters are detailed, allowing for reproduction, the specific implementation of the Encoder-Decoder LSTM model and the generated datasets are not shared."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares against several baseline methods. Specifically, the proposed Encoder-Decoder LSTM model is evaluated against a set of six greedy heuristics (Best-Fit, First-Fit, Next-Fit, Worst-Fit, Best-Fit-Descending, and First-Fit-Descending). These heuristics serve as the baselines in two ways: 1) They are used to generate the training data (where the 'ground truth' solution is the best solution among these heuristics), and 2) The performance of the LSTM is explicitly compared against the 'Best Solver Solution' (BSS) derived from these heuristics using metrics like 'LSTM > BSS' and 'LSTM < BSS'. Additionally, Figure 4 and Figure 5 visually compare the fitness distributions of the LSTM against the VBS (Valid Best Solution, which represents the best heuristic performance) for different datasets."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper states in Section 5 (Methodology) that a 'preliminary empirical investigation was conducted to tune the Encoder-Decoder LSTM architecture and hyper-parameters'. Table 3 lists the ranges tested and the final 'Best' selected values (e.g., Epochs=100, Batch Size=128). However, the paper does not mention any automated tuning tool (such as Optuna, SMAC, or grid search libraries) or a specific automated search algorithm. The description implies a manual or trial-and-error empirical process to determine the best settings within the specified ranges, rather than an automated optimization tool."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the parameter ranges used for hyperparameter tuning in Table 3 on page 6. The table lists the 'Range' for #Epoch ([50, 200]), Batch Size ([32, 2048]), #Layer (specific architectural combinations), Memory Units ([32, 2048]), and Learning Rate ([0.0001, 0.001])."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper states in Section 5 (Methodology) that 'A preliminary empirical investigation was conducted to tune the Encoder-Decoder LSTM architecture and hyper-parameters using the ranges shown in table 3.' Table 3 lists the ranges explored for parameters like Epochs, Batch Size, Layers, Memory Units, and Learning Rate. However, the paper does not specify the total computational budget (e.g., total time, total number of specific configurations evaluated, or iteration limits) for this tuning process. It only describes the search space and the final selected values, without documenting the cost or extent of the tuning search itself."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "Table 3 in the paper explicitly lists the 'Range' of hyperparameters tested during tuning and the 'Best' (final selected) values used in the experiments, including #Epoch (100), Batch Size (128), #Layer (3_1 + Full-Connect Layer), Memory Unites (1024), Optimiser (adam), LR (0.001), and Loss Function (categ_crossentropy)."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 5 (Methodology) that 'A preliminary empirical investigation was conducted to tune the Encoder-Decoder LSTM architecture and hyper-parameters' and lists the ranges and best selected values in Table 3. However, the paper does not report the specific random seed used for this tuning process or for the subsequent training runs. While it mentions that experiments were repeated five times, no seed value is provided to ensure reproducibility of the random initializations or data splits."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper conducts experiments involving the training of an Encoder-Decoder LSTM model (a stochastic process) and explicitly states that 'All experiments were repeated five times' to report mean and standard deviation. However, the methodology section (Section 5) and the rest of the paper do not specify the random seeds used for these runs (e.g., for weight initialization or shuffling). While hyperparameter ranges and final selected values are provided, the specific random seeds for the final evaluation runs are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The methodology section (Section 5) explicitly states: 'All experiments were repeated five times.' Additionally, the titles of Tables 4 and 5 confirm this by stating 'The mean and std results of repeated five times the approach...'"
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper states in Section 5 (Methodology) that 'A preliminary empirical investigation was conducted to tune the Encoder-Decoder LSTM architecture and hyper-parameters using the ranges shown in table 3.' Table 3 lists the ranges explored (e.g., Epochs [50,200], Batch Size [32,2048]) and the final 'Best' selected values (Epoch 100, Batch Size 128, etc.). This indicates that the authors manually selected or informally tuned these parameters through preliminary experiments rather than using an automated algorithmic tuning tool like irace, SMAC, or Bayesian optimization."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the evaluation metrics in Section 5 (Methodology). It provides clear descriptions for 'Accuracy' (percentage of exactly matching solutions), 'Validity' (checking item representation and bin constraints), 'BLEU' (referenced as a standard NLP metric for overlap), and custom metrics 'LSTM >BSS' and 'LSTM <BSS' (counts of solutions better/worse than the Best Solver Solution based on Falkenauer fitness). Additionally, the Falkenauer fitness function itself is provided as Equation 1 in Section 3."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics for its results. Specifically, Tables 4, 5, 6, and 7 present the 'mean and std' (standard deviation) of the metrics (Accuracy, Validity, BLEU, etc.) obtained from repeating experiments five times. Additionally, the text mentions using a 'paired t-test' to compare performance distributions, which is a statistical test relying on aggregated data."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports extensive experimental results including accuracy, validity, BLEU scores, and solution quality comparisons (Tables 4-7). However, it does not report timing statistics such as execution time, training time, or inference latency in units of seconds, minutes, or hours. While the methodology mentions using GPU run-time on Google Colab, no specific duration values for the experiments are provided."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly mentions using a paired t-test to compare the performance distributions of the VBS (greedy selection) and the Encoder-Decoder LSTM learner. Specifically, on page 7 (Section 6.2), it states: 'A paired t-test confirms that we cannot reject the null hypothesis... (p-value = 0.11), while for DS2, the null hypothesis is rejected (p-value = 6.1 x 10\u221281).' This confirms the use of statistical testing to validate the results."
+      },
+      "significance_level_reported": {
+        "value": "N",
+        "disambiguation": "The paper uses a paired t-test for statistical significance (Page 7, Section 6.2) and reports specific p-values (p-value = 0.11 and p-value = 6.1 x 10^-81). However, it does not explicitly state the significance level (alpha, e.g., alpha = 0.05) used to determine the threshold for rejecting the null hypothesis."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper reports statistical comparisons using paired t-tests to compare the performance of the proposed LSTM model against the Best Solver Solution (VBS) for two different datasets (DS1 and DS2). Specifically, on page 7, it states: 'A paired t-test confirms that we cannot reject the null hypothesis... on DS1 (p-value = 0.11), while for DS2, the null hypothesis is rejected (p-value = 6.1 x 10\u221281).' While these are only two distinct hypothesis tests reported in the text, they are part of a larger experimental suite involving multiple configurations (batch sizes, heuristic sets, datasets). More importantly, there is no mention of any multiple testing correction (such as Bonferroni, Holm, or Benjamini-Hochberg) applied to these tests or the extensive experimental results presented in Tables 4-7. In academic standards, when multiple statistical comparisons are made across datasets or conditions without explicit correction, it is classified as N."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/fchollet/keras']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL (https://github.com/fchollet/keras) points to the main repository of a well-known third-party library (Keras) without a specific commit hash, DOI, or release tag. While the library itself is stable, the specific code artifact referenced by the URL (the default branch) is mutable and not a persistent archival link to the exact version used in the study. Therefore, it is not considered persistent in this context."
+      }
+    }
+  }
+}

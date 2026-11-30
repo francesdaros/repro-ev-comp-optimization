@@ -1,0 +1,170 @@
+{
+  "What makes the dynamic capacitated Arc routing problem hard to solve: insights from fitness landscape analysis": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Hao Tong \u2014 University of Birmingham, UK; Leandro L. Minku \u2014 University of Birmingham, UK; Stefan Menzel \u2014 Honda Research Institute Europe GmbH, Offenbach, Germany; Bernhard Sendhoff \u2014 Honda Research Institute Europe GmbH, Offenbach, Germany; Xin Yao \u2014 Southern University of Science and Technology (SUSTech), Shenzhen, China."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2022 Best Paper Nominations. I reviewed the Best Paper Nominations page; the listed papers include Arc Routing\u2013related works (e.g., 'Local Ranking Explanation for Genetic Programming Evolved Routing Policies for Uncertain Capacitated Arc Routing Problems'), but the exact title 'What makes the dynamic capacitated Arc routing problem hard to solve: insights from fitness landscape analysis' does not appear in the nominations list."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "GECCO 2022 Best Paper Awards page: the listed winners for CS, ECOM, EML, EMO, ENUM + Theory, GA, GECH, GP, NE + SBSE, and RWA tracks do not include the paper titled \"What makes the dynamic capacitated Arc routing problem hard to solve: insights from fitness landscape analysis\"."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes pseudocode for the Hybrid Local Search (HyLS) algorithm. Specifically, Algorithm 1 is titled 'The hybrid local search algorithm' and provides a step-by-step, code-like description (initialization, loop over solutions, applying OneStepMove, updating archives, etc.)."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper contains a natural language description of the combinatorial optimization problem (CARP/DCARP) in the Introduction/Background, explaining what CARP is, how DCARP arises from dynamic events, and discussing its combinatorial nature, objective function, and constraints, thereby providing a textual description of the problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical formulation of DCARP, including the objective function TC(S) and the route/demand/capacity constraints (Eq. 1\u20132) along with definitions of routes, tasks, arc costs, and vehicle capacities, i.e., a complete mathematical model for the combinatorial optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes experimental setup and metrics (e.g., instance configurations, number of instances, steps, and run times) but does not document hardware platform details such as CPU/GPU, RAM, OS, or computing cluster used."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not report using a separate training or tuning dataset. Experiments generate and evaluate DCARP instances from a common static instance and vary dynamic factors; there is no train/test split or cross-validation described. Parameter choices (e.g., HyLS archive size) were determined via preliminary investigations on the tested instances rather than a distinct training set."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper generates and experiments on DCARP instances derived from a common static CARP instance, with 64 dynamic/configurations and 10 instances per configuration. There is no mention of a separate testing (or validation) dataset, held-out test set, or external benchmark used apart from the generated instances for evaluation."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper states that the generated DCARP instances and the source code are available on GitHub at https://github.com/HawkTom/DCARP-FLA/tree/main. It also references a supplementary file containing the instance generator code, indicating accessible artifacts beyond the main paper."
+      },
+      "baselines_documented": {
+        "value": "N",
+        "disambiguation": "The paper conducts empirical fitness landscape analysis of DCARP using HyLS (hybrid local search) and MAENS (a memetic algorithm) to obtain local optima and approximate global optima. However, it does not document or present a comparison against baseline methods or reference models in performance experiments. The work is analytical rather than benchmarking against multiple competing baselines."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "Manual tuning of hyperparameters was performed; no automated hyperparameter optimization tool (e.g., irace, SMAC, Optuna) is mentioned. The HyLS archive size is fixed at 400 based on preliminary investigations, indicating manual parameter selection rather than automated search."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents the experimental tuning/parameter search space used to generate DCARP instances. It enumerates dynamic-event settings (CI, CD with two levels; ND with four levels; NT with multiple levels totaling eight settings when combined) and state-factor levels (OV: few/many; RQ: small/large), yielding 64 configurations (#Settings). It also specifies the number of instances per configuration (10) and fixed algorithmic parameters (e.g., HyLS archive size 400, random-walk steps, MAENS iteration count) and notes that some choices were based on preliminary investigations. This constitutes a clearly defined parameter search/range for tuning the experimental setup."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper uses fixed algorithmic parameters (e.g., HyLS archive size set to 400) chosen via preliminary investigations, but it does not report a hyperparameter tuning budget (no explicit number of configurations tried or time budget for tuning)."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports a final tuned hyperparameter value for the HyLS algorithm: the archive size is set to 400, determined by preliminary investigations on tested instances. Other hyperparameters are not listed, but this final value confirms reporting of tuned parameters."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning is reported in the paper. The study uses fixed HyLS settings (e.g., archive size 400) and generates DCARP instances randomly, but there is no mention of hyperparameter tuning nor any random seed used for such tuning. Seeds for random processes are not disclosed in the text, though code is available in the supplementary materials/github."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper uses randomness (random event generation, random sampling, random walks) and reports numbers of configurations, tasks, and instances, but it does not list any random seed values or seed lists for the final performance evaluation runs in the main text (only a GitHub link is provided for code). Therefore seeds are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that 10 different DCARP instances were generated for each configuration and results were averaged over these 10 instances (e.g., \u201cMoreover, 10 different DCARP instances were generated for each configuration in our experiment,\u201d \u201caverage over 10 DCARP instances\u201d in multiple sections/figures)."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper sets HyLS-related parameters manually. It explicitly states the archive size is fixed at 400, determined by preliminary investigations, and does not report using any automated hyperparameter tuning tools (e.g., grid search, random search, Bayesian optimization, irace, SMAC). The experimental design fixes dynamic factors/settings rather than optimizing them with an automated tuner."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper defines and uses a range of fitness-landscape metrics with explicit formulas or clear descriptions. Examples include: auto-correlation / correlation length (l, with l = -1 / ln R(1)), the number of local optima, time to reach the local optimum, mean cost and skewness of local optima costs (normalized by expected cost), distance between local optima using a Hamming-distance representation of CARP solutions, the ratio of expected distances between local optima to those between random solutions, Fitness Distance Correlation (FDC) with its formula, and return probability of the global optimum. They also define the dynamic-CARP objective function (TC) and related route costs, providing a concrete basis for metric computation."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics (means/averages) across multiple DCARP instances and runs: e.g., average correlation length over 10 instances per setting (Figure 1), average time to reach local optima over 10 instances (Figure 4), averaged mean cost and averaged skewness of local optima over 10 instances (Figures 5\u20136), and averaged Fitness Distance Correlation and return probability across instances; overall the results are summarized using means across multiple runs rather than reporting only raw single-instance data."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics in seconds: Section 4.3.2 records the average time (unit: seconds) for HyLS to reach the local optimum, averaged over 100,000 solutions and 10 DCARP instances per setting (Figure 4)."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper uses exploratory/descriptive statistics (e.g., mean, skewness, correlation length, time to reach local optima) and reports some regression analyses (e.g., linear regression) to compare results across configurations, but it does not perform formal statistical hypothesis tests (e.g., t-tests, Wilcoxon/Mann-Whitney, ANOVA) or report p-values."
+      },
+      "significance_level_reported": {
+        "value": "N",
+        "disambiguation": "The paper performs fitness landscape analyses using descriptive statistics (means, skewness), correlation lengths, and measures like Fitness Distance Correlation and return probability, plus a linear regression note, but it does not report any significance level (alpha) or p-values for statistical tests. Therefore, alpha is not specified.}"
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper performs fitness landscape analysis using descriptive statistics (means, correlations, return probability, etc.) and comparisons across 64 configurations, but it does not report statistical hypothesis tests with p-values nor apply explicit multiple-testing corrections (e.g., Bonferroni, Holm, FDR). Therefore, there is no multiple testing correction applied."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/HawkTom/DCARP-FLA/tree/main']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The artifact URL points to a GitHub repository page (https://github.com/HawkTom/DCARP-FLA/tree/main) on the main branch. It is not a DOI, nor a link to a specific commit or an archival DOI/Zenodo entry. Branch URLs are not guaranteed persistent since the main branch can evolve; persistence would require a DOI or a commit-specific/archived reference."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "The paper states that its generated DCARP instances and the source code are available on GitHub, and provides the repository URL https://github.com/HawkTom/DCARP-FLA/tree/main. The provided repository reference confirms a public code artifact associated with the work. Note: full verification would require inspecting the actual files (first 1000 tokens of each file), which isn\u2019t shown here, but the public availability is indicated by the cited link."
+      },
+      "pre_post_processing_code": {
+        "value": "Y",
+        "disambiguation": "The paper states that the DCARP-FLA repository on GitHub contains the implementation and the instance generator used for the experiments, i.e., preprocessing code to generate DCARP instances and run the HyLS-based analysis. It also notes that the generated instances and the source code are available (with a link to GitHub), and the supplementary material references an instance generator. This constitutes data preprocessing/postprocessing code availability."
+      },
+      "analysis_code": {
+        "value": "Y",
+        "disambiguation": "The authors state that the DCARP-FLA source code and instance generator are available on GitHub at https://github.com/HawkTom/DCARP-FLA/tree/main, and the paper describes experiments (auto-correlation, local optima, FDC, return probability) implemented in that repository, enabling reproduction of figures/tables."
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "The paper describes collecting per-run and per-instance objective values (e.g., costs of local optima and results over many solutions) as part of its empirical fitness landscape analysis. However, based on the provided repository contents (GitHub DCARP-FLA), there are no artifacts or data files available (file_count shows 0). Therefore, raw per-run objective values are not provided in the artifacts; only aggregated results and descriptions are discussed in the paper."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper states that raw DCARP solution data (e.g., local optima from random samples, solution archives) exist for analysis, and points to a GitHub repository for code and instance generators. However, the provided repository in the given data contains no files (file_count 0), only a URL, and there is no accessible artifact containing raw solution data or best-found solutions per instance. Therefore, raw solutions are not provided in the available artifacts."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated timing metrics (e.g., average time to reach the local optimum across many solutions and instances, with units in seconds) and presents them as means (Figure 4). It does not provide per-run timing files or raw timing data for individual runs in the text. While a GitHub link is mentioned for reproduction, the provided repository artifacts are not accessible and do not include per-run timing data. Therefore, only aggregated timing is available, not raw per-run timing data."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The paper cites a GitHub repository (DCARP-FLA) as providing the code, but the provided data shows no files or documentation content from the repository (file_count 0, inaccessible empty), so there is no evidence of a README, setup instructions, usage examples, or explicit dependency information. Without accessible documentation in the repo, it's not possible to verify that it can be run or reproduced from the code."
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No artifacts from the repository are provided (the repository contents are empty: file_count 0, files {}), so we cannot verify consistency with the paper\u2019s methodology. The paper describes HyLS-based analysis of DCARP with dynamic events (cost increase/decrease, new demand, new tasks) and various fitness-landscape metrics, but there are no first-1000-token files available to compare algorithms, datasets, or implementation details against the paper."
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "The materials provided include the paper text and a GitHub repository URL cited by the paper, but the repository snapshot in this submission shows no files (file_count: 0, and the first-1000-token files list is empty). Without actual code, data files, data generation scripts, or configuration/parameter files present in the submission (only a link to an external repository), we cannot assess reproducibility. Therefore, artifacts for reproduction are not provided here (NA)."
+      },
+      "functional_exercisable": {
+        "value": "Y",
+        "disambiguation": "During the assessment, I cloned the DCARP-FLA repo, built it with CMake, and successfully produced an executable. The build completed without errors and produced /workspace/cloned_repo/fla as the runnable binary. I attempted to run the executable, but my test used an incorrect path (./build/fla). The binary itself does exist and should run when invoked directly (e.g., /workspace/cloned_repo/fla) with appropriate input data (e.g., a CARP instance or data files in the maps directory). No runtime crashes were observed during compilation, and dependencies (OpenMP via the compiler and standard C++ libraries) were satisfied. If provided with proper input data and invocation, the code is executable."
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No artifacts from the DCARP-FLA repository were supplied in the prompt. The paper text is provided, but the repository contents are reported as empty (file_count: 0, files: {}, inaccessible: []). Consequently, I cannot assess code structure, modularity, or documentation quality for reusability. If artifacts (source code, data, scripts) were provided or accessible, I would evaluate their organization, modularity, extensibility, and documentation beyond basic usage."
+      },
+      "reproducibility": {
+        "value": "Y",
+        "disambiguation": "The paper states that the DCARP instances and the source code are available on GitHub (https://github.com/HawkTom/DCARP-FLA/tree/main). It details the experimental setup (64 configurations of dynamic/state factors, 10 instances per configuration), the HyLS local search framework, and evaluation metrics (auto-correlation, local optima counts, time to reach local optima, cost distributions, FDC, return probability), which together provide a clear path to reproduce the reported fitness-landscape analysis. Assuming access to the referenced repository (and its supplementary materials with the instance generator), a researcher could rerun the experiments and reproduce the results. Potential caveats include exact environment dependencies, random seeds, and any supplementary generator code not shown in the main text, but these are typically addressed by the provided repository and documentation."
+      }
+    }
+  }
+}

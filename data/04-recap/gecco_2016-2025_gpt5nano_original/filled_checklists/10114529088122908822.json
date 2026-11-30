@@ -1,0 +1,170 @@
+{
+  "Feature Selection in Evolving Job Shop Dispatching Rules with Genetic Programming": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Yi Mei \u2014 Victoria University of Wellington, School of Engineering and CS, Wellington, New Zealand; Mengjie Zhang \u2014 Victoria University of Wellington, School of Engineering and CS, Wellington, New Zealand; Su Nyugen \u2014 Department of Business Administration, Hoa Sen University, Ho Chi Minh City, Vietnam."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2016 Best Paper Nominations list. The nominations page lists various tracks and papers, but the title 'Feature Selection in Evolving Job Shop Dispatching Rules with Genetic Programming' does not appear in the listed nominees."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2016 Best Paper Awards list. The official page lists Best Paper Winners across tracks ACO-SI/CO/THEORY, DETA/PES/SBSE, EMO, GP, ECOM, RWA, CS, GA, EML; the paper 'Feature Selection in Evolving Job Shop Dispatching Rules with Genetic Programming' is not among them."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper presents an algorithmic procedure FS-GP with Step 1-5 describing how to compute feature relevance and run GP with the full and reduced terminal sets; it's an explicit, stepwise algorithmic description even though not formatted as a formal pseudocode block."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper includes a natural language description of the Job Shop Scheduling problem, a combinatorial optimization problem. It explains JSS in terms of jobs, machines, and operations, precedence constraints, non-preemptive processing, and the objective functions (e.g., makespan, total flowtime, and weighted tardiness). It also discusses dispatching rules as priority functions, which are framed within the JSS context."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper provides a formal combinatorial optimization formulation for Job Shop Scheduling (JSS), including: (i) definitions of the JSS elements J (jobs) and M (machines), operations Oij with processing times \u03b4(Oij), and constraints (order of operations, machine assignment, non-preemption); (ii) a schedule X represented as processing sequences P(Mk) with start times \u03c4(Oij); (iii) common objectives such as makespan Cmax, total flowtime, and total weighted tardiness; (iv) a GP-based priority function g(x) defined over a terminal feature vector x, with a fitness \u03c6I(g(x)) computed as an average normalized objective (Eq. 1); (v) a formal procedure for feature removal and calculating the contribution \u03b6I(xi; g(x)) (Eq. 3); and (vi) an offline feature-selection-based GP framework. These constitute explicit mathematical formulations of the combinatorial optimization problem and its GP-based solution approach."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper discusses experimental setup and GP configuration (datasets, instance sets, GP parameters, and the ECJ framework) but does not report hardware/OS details (CPU, RAM, operating system, GPUs, or hardware cloud/cluster specifications) used to run the experiments."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines training/test splits for the experiments: e.g., for static makespan (sjs-ms), Taillard instances are split into training (T-odd) and test (T-even); for dynamic scenarios (djs-mft and djs-mwt), training uses the H2010 set (4 replications) and testing uses multiple replications at various utilization/missing-full configurations. It also describes using a training instance set Itrain to compute feature contributions and to perform offline FS-GP, with separate test sets used to report evaluation results. Therefore a separate training (or tuning) dataset is documented."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly uses separate test sets distinct from training data. For the static makespan scenario (sjs-ms), training is on Taillard T-odd (40 instances) and testing on Taillard T-even (40 instances). For the dynamic scenarios (djs-mft and djs-mwt), training is on the H2010 set (4 replications) and testing on multiple configurations (e.g., 0.95-missing, 0.9-missing, 0.85-missing, 0.8-missing, and full variants, each with 20 replications). Tables 7\u201310 report results on these test sets, indicating held-out evaluation data separate from training data."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper provides a link to a code repository for the tool used (ECJ: https://cs.gmu.edu/~eclab/projects/ecj/), which serves as a code artifact related to reproducing the GP experiments. No explicit supplementary data files are mentioned, but the ECJ repository qualifies as an artifact link."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents baselines and benchmark methods against which the GP-evolved rules are compared. It reports results against several named baseline dispatching rules (e.g., SPT, OPFSLK/PT;FDD, 2PT+LWKR+FDD, 2PT+WINQ+NPT for makespan/flowtime scenarios; WATC and WEDD/WSPT variants for tardiness), listed in Tables 7\u20139. It also defines reference rules (g\u0302) used for fitness benchmarks, such as FDD for makespan/mean flowtime and WATC for mean weighted tardiness, and cites Taillard lower bounds as a further baseline for static makespan. Baselines are clearly named, described, and used for direct comparison to FS-GP and ET-GP."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper uses fixed GP parameter settings (via ECJ) and an offline feature-selection step, with no automated hyperparameter optimization tool (e.g., irace, SMAC, Optuna) mentioned. Parameter choices are made by rule-of-thumb rather than automated search."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper reports fixed GP parameter settings (e.g., population size, generations, depth, crossover/mutation/reproduction rates) in Table 5 and states that standard parameter settings were adopted. It does not describe any hyperparameter tuning or search over parameter ranges, only rule-of-thumb mentions (e.g., lambda=30) without a tuning process over ranges."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents a tuning budget for GP-based feature selection: it performs 30 independent GP runs (\u03bb = 30) to compute feature contributions, and provides GP settings (population size 1024, generations 51, crossover 0.85, mutation 0.1, reproduction 0.05). This specifies the number of configurations evaluated and the resource budget for tuning, though a separate time budget is not stated."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "The paper reports GP parameter settings (Table 5) and states that standard GP settings were adopted; there is no description of a hyperparameter tuning process or final tuned parameter values. They use a single preset configuration rather than reporting multiple tuned configurations."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes using multiple GP runs and changing random seeds (e.g., 30 FS-GP runs, 20 replications for test configurations), but it does not report any explicit seed values or a fixed tuning seed."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes multiple GP runs and test replications (e.g., 30 independent GP runs; 20 replications for test configurations) and mentions varying random seeds across GP runs, but it does not provide the actual random seed values or a seed list for the final evaluation runs."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper reports explicit repetition counts: (i) relevance assessment uses \u03bb = 30 independent GP runs (section 3); (ii) training configurations generally use a single replication per configuration, but dynamic setups (djs-mft/djs-mwt under H2010) use 4 replications for training and 20 replications for testing (Table 3; section 4.1); (iii) for testing, each test configuration is replicated 20 times. Therefore, the number of repetitions is specified."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper states that GP parameters (e.g., population size 1024, generations 51, max depth 8, crossover 0.85, mutation 0.1, reproduction 0.05) use the standard ECJ parameter settings, and that \u03bb (the number of GP runs) is set to 30 as a rule of thumb. There is no indication of automated hyperparameter tuning tools (grid search, random search, irace, SMAC, Bayesian optimization, etc.) being used to determine these values."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines evaluation metrics and how they are computed. It lists the objective types (makespan Cmax, total flowtime PCj, and total weighted tardiness PwjTj) in Section 2.1. It then defines the fitness of a priority function \u03c6I(g(x)) as the average normalized objective value over a set of instances (Eq. 1) with a reference value f\u0302(I). It discusses how f\u0302(I) can be a lower bound, best-known result, or the performance of a reference rule, and uses \u02c6g as reference rules (e.g., FDD for makespan/mean flowtime, WATC for mean weighted tardiness). It defines how test performance is computed as 100 \u00b7 (\u03c6Itest(A) \u2212 1) and explains how reference values are chosen for test evaluation. Additionally, the paper provides formulas and definitions for other metrics used in their feature selection framework (e.g., \u03b6I(xi; g(x)) as feature contribution and \u03a5\u03a9(xi) as feature relevance)."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics (mean and standard deviation) for results across multiple GP runs, e.g., training/test performance with any \u00b1 values (Tables 7\u201311), and references 30 independent runs for FS-GP; statistical significance is assessed (Wilcoxon tests)."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "Experiments were run (Genetic Programming for feature selection in JSS) and multiple performance metrics are reported (training/test performance, comparisons with benchmarks), but there are no timing/runtimes reported in any time units (seconds/minutes/hours)."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper reports a statistical comparison using the Wilcoxon rank-sum test to compare GP-evolved rules (ET-GP vs FS-GP). It notes that results were tested for significance and highlights the significant cases (bolded in tables), across multiple experiment settings and 30 independent GP runs."
+      },
+      "significance_level_reported": {
+        "value": "N",
+        "disambiguation": "The paper uses Wilcoxon rank-sum test to compare ET-GP and FS-GP results and marks significantly better results (bold), but it does not specify a significance level (alpha), p-values, or a confidence level."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper uses Wilcoxon rank-sum tests to compare GP variants (ET-GP vs FS-GP) across different experiments and reports significant differences, but it does not mention or apply any correction for multiple comparisons (e.g., Bonferroni, Holm, FDR). Therefore, multiple tests were performed without correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

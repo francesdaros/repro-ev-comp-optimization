@@ -1,0 +1,170 @@
+{
+  "A Path-Relinking-based Heuristic for the Multiobjective Subgraph Problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "University of Coimbra, University of Wuppertal, Polytechnic Institute of Coimbra (Coimbra Business School - ISCAC)"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'A Path-Relinking-based Heuristic for the Multiobjective Subgraph Problem' was not found in the GECCO 2025 Best Paper Nominations list provided. I searched through all listed tracks (BBSR, CS, ECOM, EML, EMO, ENUM, GA, GECH, GP, L4EC, NE, RWA, SI, THEORY) and confirmed the title does not appear in the nominations."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'A Path-Relinking-based Heuristic for the Multiobjective Subgraph Problem' was not found in the list of best paper awards for GECCO 2025."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly contains pseudocode listings formatted as algorithm blocks. Specifically, 'Algorithm 1' (Path-Relinking-based Algorithm) is presented on Page 5, and 'Algorithms 2' through '5' (PRminD, PRmaxD, minD, maxD) are presented on Pages 6 and 7. These blocks use standard pseudocode syntax with input/output declarations and step-by-step logic."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the Multiobjective Subgraph (MOS) problem, which is a combinatorial optimization problem (specifically multi-objective and NP-hard). In Section 1 (Introduction) and Section 2 (Definitions and Notations), the authors provide a clear natural language description of the problem: 'the Multiobjective Subgraph (MOS) problem aims to identify a subgraph G_S induced by S \u2286 V that simultaneously maximizes the number of edges and minimizes the number of vertices.' This constitutes a natural language description of the problem being treated."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper contains a formal mathematical formulation of the Multiobjective Subgraph (MOS) problem. Specifically, Definition 1 on Page 3 defines the problem as finding a subgraph $G_S$ induced by $S \\subseteq V$ such that $|E(S)|$ is maximized and $|S|$ is minimized. Additionally, the paper provides mathematical definitions for weakly-efficient and efficient subgraphs using inequalities involving the cardinality of edge and vertex sets, and Proposition 1 on Page 4 provides a specific inequality formula for the upper bound on the number of edges."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents the hardware and operating system in Section 6 (Experimental Setup and Results). It states that the computational experiments were conducted on a computer cluster with two Intel Xeon Silver 4210R 2.4G processors with 10 cores each and 251GB of memory, running under DebianGNU/Linux 12 (Bookworm)."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "The paper proposes a combinatorial optimization heuristic (Path-Relinking) for a specific problem (Multiobjective Subgraph) and evaluates it on standard benchmark datasets (synthetic and real-life sparse graphs). The methodology does not involve machine learning or any statistical model that requires a training or tuning phase. Therefore, the concept of a separate training dataset is not applicable."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not use a separate testing or validation dataset distinct from a training dataset. This is because the study focuses on a heuristic for a combinatorial optimization problem (the Multiobjective Subgraph Problem), which is a non-parametric method that does not involve a model training phase. The experiments evaluate the heuristic's performance on a set of benchmark graphs (synthetic and real-life) by comparing the results directly against the exact solution (Three-Phase strategy) for the same instances. There is no concept of 'training' data versus 'testing' data in this context; the 'testing' instances are the benchmarks themselves, and no separate hold-out set for validation is described or necessary for this type of algorithmic comparison."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper provides a link to a GitHub repository containing the code and synthetic graphs. Specifically, footnote 1 on page 7 states: 'available from the authors at https://github.com/danielascherer/MOQC'. This repository likely contains the implementation of the heuristic and the Three-Phase strategy used for comparison, as well as the synthetic graph data."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly compares the proposed Path-Relinking-based heuristic against an exact baseline method known as the 'Three-Phase strategy' (originating from reference [8], dos Santos et al. 2024). Section 6 ('Experimental Setup and Results') details this comparison, using the Three-Phase strategy as the reference for identifying weakly-nondominated points. Table 3 provides a side-by-side comparison of the results (percentage of points, runtime, success rate, and error metrics) between the proposed heuristic and the Three-Phase strategy across various synthetic and real-life graphs."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper describes a deterministic path-relinking heuristic and local search strategies (minD, maxD) that rely on specific graph properties (nestedness of extreme supported subgraphs) and degree-based selection rules. The algorithm does not contain adjustable hyperparameters that require tuning. The experimental setup mentions using the same parameter settings as a previous study for the comparator (Gurobi), but the proposed heuristic itself is implemented with fixed logic without any mention of hyperparameter optimization or tuning tools."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper introduces a deterministic Path-Relinking-based heuristic that does not involve stochastic hyperparameters (such as learning rates, population sizes, or mutation probabilities) requiring tuning. The algorithm's components (PRminD, PRmaxD, minD, maxD) are deterministic strategies based on vertex degrees. While the exact method comparison uses a time limit (950 seconds) and the heuristic is run for 10 iterations to average results, there is no description of a hyperparameter tuning process or search space for the proposed heuristic. The parameters mentioned (like the time limit) are fixed experimental constraints, not tuned hyperparameters."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper proposes a deterministic heuristic algorithm (Path-Relinking-based) that does not involve a randomized search component requiring hyperparameter tuning. The experimental setup explicitly states that for the comparison method, the 'same parameter settings as in [8]' were used. For the proposed heuristic, no hyperparameter tuning procedure (such as grid search, random search, or Bayesian optimization) is described or evaluated, and no budget (number of configurations or time spent on tuning) is reported because no such tuning was performed."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "The paper proposes a Path-Relinking-based heuristic for the Multiobjective Subgraph problem. The algorithm's parameters (such as the choice of trajectory strategies like PRminD/PRmaxD and local search methods minD/maxD) are structural components of the proposed deterministic heuristic rather than hyperparameters that were tuned or optimized. The experimental section reports performance metrics (accuracy, runtime, error) of this specific implementation compared to an exact method, but does not describe a hyperparameter tuning process (e.g., grid search, random search) nor list 'best' or 'final' tuned parameter values."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes running the heuristic 10 times and reporting the mean and standard deviation of the results (e.g., in Section 6 and Table 3), which implies that stochastic runs or variability were involved (or at least multiple executions were performed). However, the text does not specify any random seed used to initialize the algorithm or the random number generator, nor does it mention any specific parameter tuning process that would require a seed. Since reproducibility of the specific 10 runs cannot be guaranteed without a seed, and the field asks if the seed was reported for the process (which involves these runs), the answer is N (process performed, seed not specified)."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports the results of computational experiments, stating that 'The mean of 10 runs of the Path-Relinking-based heuristic was used for comparison purposes.' However, the specific random seeds used for these 10 runs are not listed in the experimental methodology, results, or any other section of the provided text."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper specifies the number of experimental repetitions in Section 6 (Experimental Setup and Results), stating: 'The mean of 10 runs of the Path-Relinking-based heuristic was used for comparison purposes.' Additionally, Section 6.1.2 explicitly mentions the 'average CPU time over 10 runs'."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper does not contain any hyperparameters that require manual or automated tuning. The proposed heuristic (Path-Relinking-based) is deterministic and consists of fixed algorithmic stages (dichotomic search, path-relinking trajectories, and local search) with no adjustable parameters such as learning rates, population sizes, or neighborhood radii mentioned. The only settings discussed are for the baseline exact method (Gurobi solver) and the experimental setup (time limits, number of runs), where the authors state they used 'the same parameter settings as in [8]' for the comparison, which falls under using settings from prior literature. Since there are no free parameters for the proposed method to set, the value is classified as Manual (specifically, no tuning was required for the new method, and the baseline used literature settings)."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the evaluation metrics used in the experiments. Table 2 summarizes the metrics (Identified Points, Correctly Identified Weakly-Nondominated Points, Edge Approximation Error, Runtime Efficiency, etc.) with clear descriptions. Furthermore, Section 6.1.3 provides a specific definition for the 'edge approximation error' metric (average difference between the number of edges found by the heuristic and the exact method for incorrectly identified points), and Section 6.1.5 defines the 'upper bound error' metric. Section 6.1.6 describes how 'upper bound tightness' is calculated."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics across multiple runs. Specifically, Section 6 states that 'The mean of 10 runs of the Path-Relinking-based heuristic was used for comparison purposes.' Table 3 presents these results using the notation 'mean \u00b1 standard deviation' for metrics such as runtime ('t'), edge approximation error ('EA_error'), and upper bound tightness ('ub tightness'). Additionally, Figure 5 includes error bars indicating standard deviation."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics in Table 3 under the column 't (s)' for both the Three-Phase strategy and the Path-Relinking-based heuristic. The text explicitly states this represents the 'total time in seconds spent' and that for the heuristic, it is the 'average of 10 runs' with standard deviations also provided. Additionally, Section 6.1.4 discusses 'Running Time' and compares the average CPU times."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper conducts extensive experimental comparisons between the proposed Path-Relinking-based heuristic and an exact Three-Phase strategy across multiple synthetic and real-life graphs. The results are reported using performance metrics such as runtime, percentage of identified points, and edge approximation error, often including mean and standard deviation. However, the text does not mention any statistical hypothesis tests (e.g., t-tests, Wilcoxon, Mann-Whitney, ANOVA) or p-values to assess the statistical significance of the performance differences between the two methods. The comparisons are based on descriptive statistics and direct metric analysis rather than formal statistical testing."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper describes a heuristic algorithm for a combinatorial optimization problem and evaluates it using deterministic performance metrics (e.g., percentage of points identified, edge approximation error, runtime). While it reports the mean and standard deviation of results over 10 runs to account for algorithmic variability, it does not employ formal statistical hypothesis testing (such as t-tests or Wilcoxon tests) to compare the proposed method against the baseline, and thus does not report a significance level (alpha)."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper presents a heuristic algorithm for a combinatorial optimization problem (Multiobjective Subgraph Problem) and compares it against an exact method using deterministic performance metrics (e.g., accuracy percentage, approximation error, runtime). It does not employ statistical hypothesis testing (such as t-tests or ANOVA) where multiple comparisons would require correction for multiple testing (e.g., Bonferroni or FDR)."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/danielascherer/MOQC']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided link is a GitHub repository root URL (https://github.com/danielascherer/MOQC). It is not a DOI and does not point to a specific, immutable commit hash. Therefore, the content at this URL is mutable and not considered persistent in an archival sense."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The repository https://github.com/danielascherer/MOQC contains only graph datasets (in .mtx and .csv formats) and a README file. It does not contain the algorithm code (Python implementation) for the Path-Relinking-based heuristic described in the paper."
+      },
+      "pre_post_processing_code": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states data preprocessing was performed on the real-life graphs (making them undirected and simple by ignoring arc directions, removing self-loops, and multiple edges). The repository contains the pre-processed graph files (MTX and CSV formats) but does not contain any Python or other script code to perform this transformation. Therefore, the processing was done but the code is not provided."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper contains figures (e.g., Figure 5 showing upper bound error) and tables (e.g., Table 3 comparing results) that require analysis code to generate. The provided repository contains the graph datasets (.mtx and .csv files) used for the experiments and a README, but it does not include the Python scripts or other code necessary to run the heuristic, perform the statistical analysis, or generate the visualizations and tables presented in the paper."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The repository contains only the input graph instances (in .mtx and .csv formats) and code/README files, but no raw output data files (such as CSVs, JSONs, or logs) containing the objective function values (number of edges and vertices) for each run or solution. The paper reports only aggregated metrics in Table 3 (e.g., percentage of successful points, average edge approximation error, average runtime) rather than listing the individual objective values for every found subgraph or every instance's full Pareto set. Therefore, only aggregated results are available."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The repository contains the input graph instances (real-life and synthetic) in various formats (MTX, CSV), but no output solution files (e.g., sets of vertices, edge lists, or objective vectors) are provided. The paper reports objective values and performance metrics (like percentage of success and runtime) in tables, but the raw decision variable values (the specific subgraphs) are not stored in the repository or the paper text."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated timing data in Table 3, specifically the mean and standard deviation of the runtime over 10 runs for each graph instance ('t(s)' column). However, no repository is provided with the paper (the GitHub link points to datasets/instances, not the code or raw execution logs containing individual run times), and the paper text only contains the statistical summaries, not the per-run raw timing files."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The repository contains graph data files (synthetic and real-life) but lacks the actual source code for the heuristic algorithm described in the paper. The README file only contains the title and a brief description ('Multiobjective Quasi-clique problem') without any setup instructions, usage examples, or dependency information. Therefore, it is impossible to run the code from the repository as the code itself is missing or not clearly documented as present and runnable."
+      },
+      "functional_consistency": {
+        "value": "N",
+        "disambiguation": "The paper proposes a 'Path-Relinking-based Heuristic' for the Multiobjective Subgraph problem and describes a specific algorithm (Algorithms 1-5) implemented in Python. However, the provided repository contains only the dataset files (graph instances in .mtx and .csv formats) and a minimal README identifying the project as 'MOQC'. It does not contain the Python source code for the proposed heuristic (PRminD, PRmaxD, local search strategies) or the exact comparison method. Therefore, the core artifact (the heuristic implementation) is missing."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The repository contains the graph data files (synthetic and real-life) used in the experiments. However, it is missing the core source code implementation of the proposed 'Path-Relinking-based Heuristic' (Algorithm 1, including PRminD, PRmaxD, minD, maxD, and the dichotomicSearch stage) as well as the evaluation scripts and the implementation of the exact 'Three-Phase strategy' for comparison. Without the code, the paper's results cannot be reproduced."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "The repository at https://github.com/danielascherer/MOQC contains only data files (15 .mtx MatrixMarket graph files in realLifeGraphs/ and 12 .csv synthetic graph files in syntheticGraphs/) plus three minimal README.md files (one with just the title '# MOQC', and two empty). There is no executable code (no .py, .sh, .java, .c, or any other source files), no requirements.txt, no setup.py, no scripts, and no entry point. Although the paper describes a Python 3.8 implementation of the Path-Relinking-based heuristic with algorithms for dichotomic search, PRminD/PRmaxD trajectories, and minD/maxD local search, none of that code is provided in the repository. Since no executable artifacts are present, executability assessment is Not Applicable (NA)."
+      },
+      "reusable": {
+        "value": "N",
+        "disambiguation": "The repository provides the experimental datasets (real-life and synthetic graphs) used in the paper but lacks the actual implementation of the proposed Path-Relinking-based heuristic. While the data files are well-organized and documented with metadata, the absence of the core code makes the artifacts not reusable for reproducing the method or extending the heuristic."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The repository contains the input data (synthetic and real-life graphs in .csv and .mtx formats) but lacks the source code required to reproduce the results. Specifically, there is no Python implementation of the proposed Path-Relinking-based heuristic (Algorithm 1, PRminD, PRmaxD, minD, maxD) or the comparison method (Three-Phase strategy using Gurobi). Without the algorithm implementation, it is impossible to run the experiments and generate the results presented in Table 3 and Figure 5."
+      }
+    }
+  }
+}

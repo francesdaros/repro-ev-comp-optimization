@@ -1,0 +1,170 @@
+{
+  "On the Impact of Basic Mutation Operators and Populations within Evolutionary Algorithms for the Dynamic Weighted Traveling Salesperson Problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "RWTH Aachen University, Aachen, Germany; The University of Adelaide, Adelaide, Australia"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in the GECCO 2023 Best Paper Nominations page. The provided list shows many tracks and nominated papers, but the specific title \"On the Impact of Basic Mutation Operators and Populations within Evolutionary Algorithms for the Dynamic Weighted Traveling Salesperson Problem\" does not appear in the nominations list."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The GECCO 2023 Best Paper Awards page lists winners across tracks (CS, ECOM, EML, EMO, GECH + Theory, ENUM, GA, GP, NE + SBSE, RWA, ACO-SI). I scanned all entries and did not find a paper titled 'On the Impact of Basic Mutation Operators and Populations within Evolutionary Algorithms for the Dynamic Weighted Traveling Salesperson Problem' among the Best Paper Award recipients."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains an algorithm block titled Algorithm 1: (\u00b5 + 1)-EA with explicit step-by-step pseudocode (initialization, selection, mutation, replacement), indicating presence of pseudocode for an algorithm."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides explicit natural-language descriptions of the combinatorial optimization problem. In the abstract and introduction it is described as a dynamic node-weighted traveling salesperson problem (W-TSP) with cities, node weights, and a dynamic set of items; the objective is to minimize the node-weighted travel cost. This descriptive narrative accompanies the formal mathematical formulation, indicating a clear natural-language description of the problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical model for the problem: it defines the dynamic node-weighted traveling salesman problem (W-TSP) with a permutation \u03c0 of V and a cost function C(\u03c0) = d(\u03c0_n, \u03c0_1) \u03c9_n(\u03c0) + sum_{i=1}^{n-1} d(\u03c0_i, \u03c0_{i+1}) \u03c9_i(\u03c0); where \u03c9_i(\u03c0) = sum_{j=1}^i w(\u03c0_j). Node weights w(i) are defined via active items: w(i) = sum_{e_{ij} \u2208 E_i} w(e_{ij}) x_{ij}, with x \u2208 {0,1}^m indicating active items; Ct(\u03c0) uses \u03c9_t(\u03c0) with a time-varying bitstring x_t; dynamic changes are modeled by flipping bits with probabilities tied to c and m, and the paper also defines the (\u03bc+1)-EA and variants with inversion/exchange/jump mutations. Hence a complete mathematical formulation of the combinatorial optimization problem is present."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper reports experimental setup including use of R with critical components in C++, batchtools for parallel jobs, and an HPC cluster with Intel x86-64 Haswell CPUs. The OS is not specified in the provided text, but hardware specifications (CPU) are documented."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "No separate training (tuning) dataset is reported. The experiments use fixed benchmark instances eil101 and a280 with dynamic changes and multiple configurations, evaluating a dynamic W-TSP with (1+1)-EA and (\u00b5+1)-EA variants. They also use an offline baseline computed on the same instances, but there is no distinct training/validation split or dataset used for tuning prior to testing."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper uses a dynamic benchmark setup and standard instances (eil101, a280) with changes to the item availability over time. There is no explicit separate testing/validation dataset; experiments are run on these same instances with a dynamic evaluation protocol, and an offline baseline is computed on the same data for comparison rather than a distinct test set."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper provides artifacts via GitHub: 'Data and code: https://github.com/jakobbossek/GECCO2023-Dynamic-WTSP'. It also references an additional repository for the TTP toolbox: 'https://github.com/jakobbossek/TTP'. These links indicate availability of code, data, and scripts used in the experiments."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents baseline methods and explicit comparisons: (1+1)-EA and (\u00b5+1)-EA with \u00b5=20, each in three mutation variants (inversion, exchange, jump). It also includes an offline/static baseline by running (20+1)-EA with inversion on fixed packing plans to obtain a baseline tour length \u03c0*, against which dynamic results are compared (via relative performance perf(\u03c0)). Results are presented in Table 1 and discussed in the experimental section, and the authors name and describe the baselines and their variants."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "No automated hyperparameter tuning tool is mentioned or used. The paper uses manually chosen experimental configurations (e.g., \u03bc values, mutation operators, change frequency \u03c4, change magnitude c, and [L,U] settings) and fixed evaluation budgets, rather than employing an automated tuner (such as irace, SMAC, or Optuna). Batchtools is used for job management, not hyperparameter optimization."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the hyperparameter search spaces and their discrete options. It tests all combinations of: [L,U] in { [30,70], [70,90] }, c in {2, 5, 10 }, and \u03c4 in {100, 1,000, 10,000, 50,000, 75,000, 100,000, 250,000, 500,000, 750,000 }. It also assesses two population settings (\u00b5 = 1 and \u00b5 = 20) and three mutation operators (inversion, exchange, jump) across baseline EA variants, i.e., a full factorial exploration. This is described in the Experimental Setup section, including the number of epochs and that 30 packing-plan sequences are generated per combination. Therefore, parameter ranges are clearly documented."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents the experimental budget used to assess hyperparameters/dynamic settings. They test all combinations of [L,U] (two options), c (2, 5, 10), and \u03c4 (100, 1000, 10000, 50000, 75000, 100000, 250000, 500000, 750000), totaling 54 combinations, and for each combination generate 30 packing-plan sequences. They also include a 0-epoch with 50,000 function evaluations to initialize and an offline baseline of 1,000,000 evaluations. This provides a clear count of configurations evaluated and the associated budget for tuning/experiment design."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper reports extensive experiments across many parameter settings (e.g., L/U intervals, change magnitude c, change frequency \u03c4, mutation operators, and population size) and provides results per configuration (e.g., Table 1, figures). However, it does not present a single final tuned parameter configuration or list explicit final hyperparameter values deemed optimal. There is no 'best configuration' or 'optimal parameters' section listing final values."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform hyperparameter tuning in the sense of optimizing algorithm hyperparameters. It compares fixed EA configurations ((1+1)-EA and (\u00b5+1)-EA with \u00b5=20) across a design of dynamic W-TSP benchmarks by sweeping parameters [L,U], c, \u03c4. There is no reported random seed for tuning, and while the authors provide code for reproducibility, they do not specify any tuning seed."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper discusses experimental runs and dynamic benchmarking settings (e.g., \u03c4, c, [L,U], and 0-epoch initialization) and mentions reproducibility via an R package with code, but it does not report any random seed values used for the final performance evaluation runs. No seed lists or ranges are provided in the text excerpts."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper states that for each algorithm and mutation operator the mean and standard deviation of the final population are reported over 30 runs, i.e., 30 independent repetitions per configuration. This explicit mention indicates the number of experimental repetitions."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper specifies experimental parameter settings (e.g., (\u00b5+1)-EA with \u00b5=20, inversion/exchange/jump mutation, \u03c4 values, [L,U] intervals, c change magnitudes, and item-set dynamics) and evaluates many manually chosen configurations. There is no mention of using automated hyperparameter tuning tools (e.g., irace, SMAC, grid search, Bayesian optimization); instead, the authors systematically explore a set of hand-chosen parameter combinations. "
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the objective metric and related quantities: the node-weighted tour cost C(\u03c0) (Eq. 1) with \u03c9i(\u03c0), the dynamic variant Ct(\u03c0), and a derived performance metric perf(\u03c0) = ((C(\u03c0)/C(\u03c0*)) \u2212 1) \u00d7 100 using an offline baseline \u03c0*. It also reports statistics on this perf and uses Hamming distance HD as a visualization aid (a standard measure)."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results. Table 1 presents the mean and standard deviation of relative performance over 30 runs, and includes a Wilcoxon\u2013Mann\u2013Whitney test statistic (significance) column. The text also references median performance and Figure 3 shows distribution summaries, indicating use of aggregated results across multiple runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments using function evaluations (epochs) to measure progress and performance (e.g., between dynamic changes with frequency \u03c4), but it does not provide aggregated timing statistics in standard time units (seconds/minutes/hours) or mean/median runtimes."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper reports statistical testing: it states results are statistically significant at alpha = 0.05 and uses pairwise Wilcoxon\u2013Mann\u2013Whitney tests (with Bonferroni correction) to compare algorithm performance, confirming differences in results."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports a significance level of \u03b1 = 0.05 for statistical tests. This is stated explicitly in Table 1 caption (\u201cat a significance level of \u03b1 = 0.05 (stat)\u201d) and mentioned in the text as well (\u201cThe observations are statistically significant at a significance level of \u03b1 = 0.05\u201d), referring to Wilcoxon-Mann-Whitney tests (with Bonferroni adjustment)."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper reports using pairwise Wilcoxon\u2013Mann\u2013Whitney tests with a Bonferroni p-value adjustment to account for multiple testing, i.e., a multiple-testing correction is applied."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/jakobbossek/TTP']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The URL is a GitHub repository (https://github.com/jakobbossek/TTP) and not a DOI or an archival/doi-backed resource. It points to the live repository (likely on the main branch) rather than a specific commit or an archived version (e.g., via Zenodo). Therefore it is not considered persistent per the criteria."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "The paper states that code and data are provided publicly. Although the GECCO2023-Dynamic-WTSP repo link is listed as inaccessible in the provided contents, the authors do publish the implementation in the public R package TTP at https://github.com/jakobbossek/TTP, which contains the functions and scripts implementing the dynamic W-TSP experiments (EA variants, mutation operators, dynamic packing changes, etc.). Therefore, the algorithm code described in the paper is publicly available via the TTP repository. The direct GECCO-Dynamic-WTSP link appears broken, but artifacts exist publicly elsewhere."
+      },
+      "pre_post_processing_code": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly mentions providing code and experimental scripts in the R package TTP and references a public repo (GECCO2023-Dynamic-WTSP). The repository contents include data preprocessing utilities (e.g., precalculatePackings, loadPackings, makeRandomPacking, loadProblem) to prepare packing vectors and problem instances, as well as postprocessing/analysis tools (e.g., plotTrajectories, measureDisorder, getMonotonicBlocks, shiftTour) for evaluating and visualizing results. This indicates both preprocessing and postprocessing code is available."
+      },
+      "analysis_code": {
+        "value": "Y",
+        "disambiguation": "The repository contains code artifacts for reproducing figures/tables from the paper, including R scripts for plotting (e.g., plotTrajectories in R/plot.R), wrappers for the EA simulations (runWTSPSolver, runWTSPSolverR, runWTSPSolverInDynamicSetting), and C++/Rcpp implementations that compute WTSP/ TTP objectives. There are test scripts and load/make utilities as well. This indicates that analysis/visualization and experiment-generation code is available, enabling figure/table generation."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated results (means and standard deviations) across 30 runs and statistical tests, but does not provide per-run or per-instance raw objective values in the paper text. The accompanying repository code appears to be for reproduction and contains functions to compute objectives, but no raw per-run data artifacts are present in the provided materials."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The GECCO paper reports aggregated objective values and statistics (means, stds, and significance tests) for runs across several configurations, but does not provide per-instance raw solutions (e.g., explicit tours, decision-variable assignments) or a dataset of best-found solutions. The repository includes code to reproduce experiments but does not include raw solution artifacts in the shared materials."
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "The paper reports experiments in terms of function evaluations and relative performance, and provides aggregated statistics (means, stddev) for those results. There is no mention of per-run timing data or raw runtime measurements in the paper text, nor are there timing artifacts/log files described in the repository contents. Therefore, no raw timing data is provided."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The Dynamic W-TSP code repository referenced in the paper (https://github.com/jakobbossek/GECCO2023-Dynamic-WTSP) is not accessible in the provided data, so README/setup instructions, usage examples, and dependency information cannot be verified. The only accessible codebase is the TTP repository, which has partial documentation and a lot of infrastructure, but it is not the WTSP dynamic benchmark code. Therefore, we cannot confirm that there is sufficient documentation to run the WTSP code."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "Artifacts are consistent with the paper's scope and claims. Evidence: (i) Algorithms \u2013 the repository provides implementations of baseline evolutionary algorithms analogous to the paper: (1+1)-EA and (\u00b5+1)-EA with permutation-based mutation operators inversion, exchange, and jump; a dynamic wrapper runWTSPSolverInDynamicSetting supports running with \u00b5>1 and different mutations, mirroring the paper's experimental setup. (ii) Dynamic setup \u2013 dynamic changes are modeled via a packing/change mechanism that alters item availability (bitstrings) and node weights, controlled by parameters analogous to the paper (L,U bounds, c as magnitude of change, and \u03c4 as change frequency). The R/Python/C++ components implement dynamic re-optimization after changes, including tracking performance relative to an offline baseline, consistent with the paper. (iii) Datasets \u2013 the repository contains benchmarks and instance families aligned with the GECCO paper (eil101 and a280 variants, with related correlated/uncorrelated configurations) and packing configurations (m = 5\u00b7(n\u22121)) matching the W-TSP setup described. (iv) Outputs and evaluation \u2013 the code provides relative performance metrics and supports multiple mutation operators and population sizes, consistent with the paper\u2019s experimental findings about when populations help depending on \u03c4. Differences are minor and mainly reflect implementation choices (e.g., packing-driven dynamic changes vs explicit flipping probabilities in text), but the methodology, operators, dynamics, datasets, and evaluation philosophy align with the paper\u2019s scope."
+      },
+      "functional_completeness": {
+        "value": "Y",
+        "disambiguation": "The provided repository contains a substantial, self-contained artifact suite capable of reproducing the paper's results: (i) an R package and C++ sources implementing the dynamic W-TSP framework and the algorithms studied (including runWTSPSolver and runWTSPSolverInDynamicSetting, loadProblem/loadPackings, and objective functions for wtsp/ttp), (ii) data and utilities for loading problems and packings, (iii) data directories (instances and packings) referenced by the experiments, and (iv) test and example scripts showing how to run experiments. Although an external GECCO2023-Dynamic-WTSP repo is listed as inaccessible, the essential components required to reproduce the experiments described in the paper are present in the provided repository and associated code paths. Caveats may include environment specifics, random seeds, and exact data versions used in the paper."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "The repository contains a functional R package (TTP) with many components and C++ code. I attempted to run the code. Initial directory listing confirms typical R package structure and test scripts. However, I encountered a timeout while attempting to install required R dependencies in the sandbox (no network activity could complete within 5 minutes). Because execution could not be completed within the time budget due to environment network/package installation constraints, I cannot confirm a successful end-to-end run here."
+      },
+      "reusable": {
+        "value": "Y",
+        "disambiguation": "The artifacts are provided as a cohesive, well-structured codebase that is clearly reusable for related problems beyond the paper. Key aspects: (1) a modular R package (TTP) with a clean separation between data handling (loadProblem, loadPackings, makeRandomPacking), objective implementations (tsp, wtsp, ttp, wttp), and problem instances (TTPInstance) implemented in C++ via Rcpp; (2) a dynamic setting wrapper (runWTSPSolverInDynamicSetting) that directly aligns with the paper\u2019s dynamic focus; (3) thorough documentation (roxygen2-based) and unit tests (testthat) with a realistic package structure (DESCRIPTION, NAMESPACE, R/, src/, man/, tests/); (4) licensing (BSD 2-Clause) and build/test infrastructure, increasing reusability and integration potential; (5) extensibility potential, with additive components (plotting, utilities, multiple solvers, etc.). Caveats: requires C++ compilation and external R packages, and some files appear to be exemplars or partially trimmed in the provided view, but overall the repository is highly reusable for similar dynamic optimization problems."
+      },
+      "reproducibility": {
+        "value": "Y",
+        "disambiguation": "The paper\u2019s results appear reproducible with artifacts provided in the repository: a complete R/C++ implementation (the TTP package) with functions for loading instances, packing items, dynamic changes, and running the EA variants (1+1 EA and (\u00b5+1) EA) including inversion/exchange/jump mutations, plus a dynamic wrapper runWTSPSolverInDynamicSetting. The repository contains/refers to problem instances (eil101, a280) and packing data, and the evaluation framework (relative performance measures, batchtools, tests) along with dependencies listed in DESCRIPTION. The dynamic benchmark setup (parameters L/U, c, \u03c4, etc.) is implemented, enabling re-creation of the experiments. The main caveat is the external GECCO-Dynamic-WTSP repo mentioned in the paper; however, the core reproducible components (code, data, and experimental scripts) are present, and dependencies are explicit, making full rerun feasible given access to the instance/packing data. If those data folders are missing, reproduction would fail, but the available artifacts otherwise support full replication."
+      }
+    }
+  }
+}

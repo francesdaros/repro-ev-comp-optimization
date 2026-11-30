@@ -1,0 +1,170 @@
+{
+  "A Granular Ball\u2013Ant Colony Optimization Framework Enhanced by Variable Neighborhood Search for the Multi-Depot Half-Open Time-Dependent EVRP": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Babe\u015f-Bolyai University, Zhejiang University of Science and Technology"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'A Granular Ball\u2013Ant Colony Optimization Framework Enhanced by Variable Neighborhood Search for the Multi-Depot Half-Open Time-Dependent EVRP' was not found in the list of Best Paper Nominations for GECCO 2026."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'A Granular Ball\u2013Ant Colony Optimization Framework Enhanced by Variable Neighborhood Search for the Multi-Depot Half-Open Time-Dependent EVRP' was not found in the list of GECCO 2026 Best Paper Awards provided on the official website. The listed winners include papers in tracks such as BBSR + ENUM, CS + NE, ECOM, EML, EMO, GA + SI, GECH + THEORY, GP, L4EC, and RWA, none of which match the title or authors of the submitted paper."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains 'Algorithm 1: VNS-based Improvement Procedure' on Page 4, which provides a step-by-step pseudocode listing for the Variable Neighborhood Search component of the proposed framework."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper addresses the Multi-Depot Half-Open Time-Dependent Electric Vehicle Routing Problem (MDHOTDEVRP), which is a combinatorial optimization problem. Section 3 ('Problem description') provides a clear natural language description of the problem, defining the logistics network (depots, customers, charging stations), the constraints (vehicle capacity, battery energy, time-dependent travel), the operational rules (EVs depart fully charged, may recharge, and return to the nearest depot), and the objective (minimizing total distribution cost including dispatching, travel, service, and charging costs)."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper presents a formal mathematical formulation for the Multi-Depot Half-Open Time-Dependent Electric Vehicle Routing Problem (MDHOTDEVRP). Specifically, Equation (5) in Section 3 defines the objective function to minimize total distribution cost, involving summations over depots, customers, and vehicles with binary decision variables ($x_{ijk}$, $y_{ik}$, $z_{ik}$). Additionally, the paper defines mathematical models for the Range Anxiety component (Equations 1-4), which are integral to the problem's constraints and solution strategy."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the hardware and operating system used for the experiments in Section 5 (Experimental Evaluation). It states: 'all experiments were performed on a computer equipped with an Intel(R) Core(TM) Ultra 7 255HX processor (2.40 GHz) and 32 GB of RAM, running Windows 11 (64-bit).' It also mentions the software implementation language (Python 3.13)."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "The paper proposes a metaheuristic algorithm (GBACO-VNS) for a combinatorial optimization problem (Multi-Depot Half-Open Time-Dependent EVRP). The evaluation is conducted on standard benchmark instances (Solomon benchmark sets) to assess solution quality and computational efficiency. In the context of metaheuristics and combinatorial optimization, 'training' in the sense of supervised machine learning (where a model is fitted on a separate training dataset to predict outputs on a testing dataset) is not applicable. The algorithm parameters were fixed or selected based on standard practices/sensitivity analysis, not by training on a specific labeled dataset distinct from the test instances."
+      },
+      "testing_instances": {
+        "value": "NA",
+        "disambiguation": "The paper addresses a combinatorial optimization problem (Multi-Depot Half-Open Time-Dependent EVRP) using metaheuristic algorithms (Ant Colony Optimization, Variable Neighborhood Search). The experimental evaluation is conducted on benchmark instances (modified Solomon sets) to measure solution quality (cost, distance) and computational efficiency. There is no machine learning component, training phase, or parameter tuning on a separate 'training' set that would necessitate a distinct 'testing' dataset in the supervised learning sense. Therefore, the concept of separating training and testing datasets is not applicable to this study."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper does not provide any links to code repositories (such as GitHub, GitLab, or Zenodo) or supplementary material. While the text mentions that the algorithm was implemented in Python 3.13, no artifact or source code is shared with the reader."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares the proposed GBACO-VNS algorithm against three baseline methods: TSHACA (Two-Stage Hybrid ACO), HGS (Hybrid Genetic Search), and ALNS (Adaptive Large Neighborhood Search). Section 5.3 is titled 'Comparison with Baseline Algorithms' and Table 2 presents the performance metrics (Best, Avg., Std., Gap) for these baselines alongside the proposed method."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not mention the use of any automated hyperparameter tuning tools (such as iRACE, SMAC, or Optuna). In Section 5.1.2 (Parameter Settings), the authors explicitly state that parameters are set to fixed values, often following previous works (e.g., 'following [7]'). Additionally, Section 5.5 presents a manual sensitivity analysis for the Range Anxiety (RA) parameters, where specific values are selected based on observed trends rather than automated optimization. This indicates manual tuning or fixed parameter settings were used."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper performs sensitivity analysis on the Range Anxiety (RA) parameters ($RA_{safe}$ and $RA_{risk}$), stating they are varied with a step size of 0.05 in the feasible region $0 < RA_{safe} < RA_{risk} < 1$ (Section 5.5). However, for the other hyperparameters of the GBACO-VNS algorithm (such as ACO's alpha, beta, rho, iterations, VNS's patience, and removal ratios), the paper simply states the fixed values used (e.g., 'set to 0.5', 'set to 0.3', 'following [7]') without documenting any search ranges or tuning process for them. Since the ranges for the majority of the tuning parameters are not specified, the value is N."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper lists specific hyperparameters in Section 5.1.2 (e.g., number of ants, iterations, alpha/beta/rho for ACO, patience for VNS, RA thresholds) and cites [7] for the source of some settings. However, it does not document the computational budget or search process used to determine these values. It does not state how many configurations were tried, what time budget was allocated for tuning, or how the 'sensitivity analysis' (Section 5.5, which varies RA parameters) was selected as the tuning method without specifying the search space size or computational cost of that search."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "Section 5.1.2 ('Parameter Settings') explicitly lists the specific numeric values used for the hyperparameters of the GBACO-VNS algorithm. These include: upper-level ACO ants (10) and iterations (60); lower-level ACO ants (20) and iterations (100); ACO parameters alpha=1, beta=2, rho=0.1; VNS IterMax=100, patience=20, Smax=20; RelocateSequenceBoundary parameters alpha_LS=0.5 and gamma=0.3; and RA parameters CS_limit=3km, RA_safe=0.1, RA_risk=0.7."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 5.3 that 'Each instance is independently solved 20 times with different random seeds,' confirming that stochastic processes involving random seeds were used in the experiments and tuning/evaluation. However, the specific values of these random seeds are not reported anywhere in the text, making it impossible to reproduce the exact runs based on the seed information provided in the paper."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper states in Section 5 that 'each experiment was executed independently 20 times' and in Section 5.3 that 'Each instance is independently solved 20 times with different random seeds'. However, the specific values of these random seeds are not listed in the methodology, results, or any supplementary section provided."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5 (Experimental Evaluation) that 'each experiment was executed independently 20 times'. Additionally, Section 5.3 mentions that each instance was 'independently solved 20 times', and Section 5.5 notes that each configuration was 'evaluated 20 times'."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states in Section 5.1.2 (Parameter Settings) that specific parameter values were 'set' to fixed numbers (e.g., ants=10, iterations=60, alpha=1, beta=2, rho=0.1, Iter_max=100). It notes that common ACO parameters follow prior work [7], and the RA thresholds were selected as a 'default setting' based on a sensitivity analysis (Section 5.5) where the authors manually observed performance trends and chose a moderate-to-high risk threshold. No automated tuning tools (like irace, SMAC, or grid search for optimization) were used to determine the final hyperparameters."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the primary evaluation metrics. The objective function (total distribution cost) is explicitly formulated in Equation (5) in Section 3, breaking down fixed dispatching, travel, service, and charging costs. Additionally, in Section 5.3, the 'Gap' metric used for comparison is explicitly defined by the formula Gap = (Avg - MinAvg) / MinAvg * 100. Other reported metrics like Total Distance (TD) and Running Time (RT) are standard and clearly labeled in Table 1."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics for its results. In Section 5, it states that experiments were executed independently 20 times. Table 2 presents 'Best', 'Avg.' (average), 'Std.' (standard deviation), and 'Gap' for each algorithm across multiple instances, including an 'AVG' row summarizing the overall performance. The text in Section 5.3 also discusses the standard deviation to compare stability (e.g., 'GBACO-VNS exhibits a relatively small standard deviation (Avg. Std = 6.48)')."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics in multiple tables. Specifically, Table 1 includes a column 'RT: running time (s)' with an average value of 9.83 seconds. Additionally, Table 3 reports running times (RT) for ablation study variants, such as 7.58 seconds for the full model and 24.24 seconds for the variant without the GB module. The text also mentions a '240-second time limit' used for fair comparison with baseline algorithms."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple comparisons between the proposed algorithm (GBACO-VNS) and baseline algorithms (TSHACA, HGS, ALNS) as well as ablation variants. While the experiments are repeated 20 times to calculate averages and standard deviations, there is no mention of formal statistical hypothesis tests (such as t-tests, Wilcoxon signed-rank tests, or ANOVA) to determine the statistical significance of the differences in performance. The conclusions are based on observed differences in mean costs and standard deviations without p-values or confidence intervals."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper evaluates a metaheuristic optimization algorithm (GBACO-VNS) for a combinatorial optimization problem (EVRP). The experimental section reports performance metrics such as average cost, standard deviation, and running time based on multiple runs to ensure statistical reliability. However, the paper does not employ formal statistical hypothesis tests (such as t-tests or Wilcoxon signed-rank tests) to compare algorithm performance, nor does it specify a significance level (alpha) or p-values. Therefore, no statistical tests were used in the sense of hypothesis testing."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "This paper focuses on combinatorial optimization (Electric Vehicle Routing Problem) and evaluates algorithm performance using descriptive statistics (mean, standard deviation) and gap analysis on benchmark instances. It does not employ inferential statistical tests (such as t-tests or ANOVA) to test for significance across groups, which is the context where multiple testing corrections (like Bonferroni or FDR) are required."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

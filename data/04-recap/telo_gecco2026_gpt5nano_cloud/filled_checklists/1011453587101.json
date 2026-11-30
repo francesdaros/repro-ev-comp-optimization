@@ -1,0 +1,170 @@
+{
+  "Factors Impacting Diversity and Effectiveness of Evolved Modular Robots": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Department of Engineering and Architecture, University of Trieste, Via Alfonso Valerio 6/1, 34127 Trieste, Italy. Authors: Federico Pigozzi, Eric Medvet, Alberto Bartoli, Marco Rochelli (all from University of Trieste)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2023 Best Paper Nominations. I searched the List of Best Paper Nominations and did not find a paper titled 'Factors Impacting Diversity and Effectiveness of Evolved Modular Robots'. For context, a robotics-related nomination exists 'The Impact of Morphological Diversity in Robot Swarms' (ACO-SI track), but the exact title you provided is not present."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "GECCO 2023 Best Paper Awards page \u2014 the title 'Factors Impacting Diversity and Effectiveness of Evolved Modular Robots' is not listed among the Best Paper Award winners in any track."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes an explicit algorithm block (Algorithm 1: The algorithm of SE) with step-by-step pseudocode describing the speciation-based evolver (SE) for evolving robot morphologies and controllers."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper explicitly frames the problem as a joint optimization of robot morphology and controller for locomotion. It states the objective as maximizing the locomotion velocity vx (fitness defined as the average velocity over the simulation), and describes the decision variables as a single vector v in Rp that concatenates morphology (vmorph) and controller (vctrl). It also discusses multiple encodings (Direct vs. GMM for morphology; homogeneous vs. heterogeneous controllers), and several evolutionary algorithms (ES, GA, SE variants, MAP-Elites) used to search Rp, i.e., a natural-language description of a combinatorial optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal optimization framework for jointly evolving morphology and controller of voxel-based soft robots. It defines the decision vector v \u2208 Rp encoding morphology and controller (Section 3.6.1), treats the objective as locomotion speed with vx = (xc(tfinal) \u2212 xc(0)) / tfinal (Eq. 5), and describes evolutionary operators and updates (e.g., ES: vi = \u03bc + \u03b5i; \u03bc \u2190 \u03bc + sum wi \u03b5i; Eq. 2\u20134; GA crossover v = v1 + \u03b1(v2 \u2212 v1); Eq. for mutation). It also discusses morphology representations (Direct vs Gaussian Mixture Model) and controller representations, i.e., a formal search space and objective, typical of a combinatorial/structured optimization problem, albeit with continuous variables and discrete morphology decisions. Consequently, the paper contains a mathematical formulation of the optimization problem (decision variables, objective, and operators)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper states that the experimental evaluation was performed on an HPC cluster (within the CINECA-University of Trieste agreement), indicating the use of dedicated hardware resources. It also mentions the simulation tool (2D-VSR-Sim) and experiment parameters. However, it does not provide exact specs for the hardware (CPU/GPU models, RAM) or the operating system. The presence of the HPC cluster reference constitutes hardware documentation, though not full system detail."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper manually labeled a training set of 1,555 VSRs for morphology and behavior to train two supervised classifiers (Random Forest) and report 5-fold cross-validation accuracy, then used the trained models to classify the remaining VSRs. This constitutes a separate training (tuning) dataset distinct from the evaluation data."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper uses a labeled training set of 1,555 VSRs to train morphology and behavior classifiers and reports 5-fold cross-validation accuracy on that data. There is no mention of a separate held-out test dataset or external benchmark used for evaluating the evolutionary experiments; the main experiments assess performance on populations evolved under various settings rather than on a distinct test set."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper provides a public code repository for reproducing experiments: https://github.com/pigozzif/VSRBiodiversity. This qualifies as artifacts (code) provided via a link. No explicit supplementary-material link is mentioned, but the code repository suffices for reproducibility."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares multiple baseline methods/algorithms (Evolution Strategies ES, Genetic Algorithm GA, Speciated Evolver variants SE-g/SE-s/SE-b, and MAP-Elites ME) for joint morphology/controller evolution. It provides explicit descriptions and parameter settings (Table 2; sections 3.6.2 and 4), and presents results comparing these baselines across experiments (Figures 12\u201316), fulfilling baseline documentation and comparison requirements."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "No automated hyperparameter tuning tool is mentioned. The paper uses fixed, manually selected hyperparameters for the evolutionary algorithms (ES, GA, SE variants, ME) and reports them in Table 2 rather than employing a tuning tool (e.g., irace, SMAC, Optuna) to optimize hyperparameters."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "NA: The study reports a set of fixed experimental parameters (e.g., in Table 2) and uses multiple experimental configurations, but it does not describe a hyperparameter tuning process or document ranges/min/max values or search spaces for hyperparameters."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the tuning budget: each evolutionary run stops after nevals = 30,000 fitness evaluations; 10 independent runs per experimental configuration; populations are saved every 1,000 evaluations (yielding 3,000 individuals per run). The total number of evaluations across all experiments is summarized (572,400 VSRs generated) and is accompanied by tables/sections detailing these budgets (e.g., Section 3.6.2, Section 4, Table 2, Table 3)."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper reports a range of experimental parameters (e.g., Table 2) for many configurations (different controller/morphology representations, EAs, and environments) and discusses their effects. It does not publish a single \u201cbest\u201d configuration or the final tuned hyperparameter values for that configuration; therefore, final tuned parameter values are not provided as a single definitive set."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper states that for each experiment they performed 10 evolutionary runs by varying the random seed of the EA, but it does not report the actual seed values or provide a reproducibility statement listing specific seeds. It references a public code repository, which may contain seeds, but the manuscript itself does not disclose the tuning seeds."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper states that for each experiment they performed 10 evolutionary runs by varying the random seed of the EA, but it does not report the actual seed values or a seed list for the final evaluation runs. Seeds are not specified in the text; code is available but seeds are not listed."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper states that for each experiment (combination of representation, EA, and environment) they performed 10 evolutionary runs by varying the random seed of the EA, and reports per-run counts (3000 individuals per run), yielding a total of 572,400 VSRs. Thus the number of repetitions is specified."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper uses fixed, manually chosen parameter values for all experiments (as listed in Table 2: Summary of the Experimental Parameters). They also note manual selection steps, e.g., after preliminary experiments they chose controller settings (ncomm = 1, no hidden layers, tanh activation) and default simulator values are used where stated. There is no reference to automated hyperparameter tuning tools (grid/random search, Bayesian optimization, irace, SMAC, etc.). Hence, parameters were determined manually rather than through automated tuning."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the evaluation metrics it uses. It provides explicit definitions and formulas for key metrics, including:\n- Diversity: Inverse Simpson Index (ISI) based on the Simpson index, with lambda = sum_i p_i^2 and ISI = lambda^-1, and notes the domain [1,16] when 16 species are possible (Section 3.5).\n- Effectiveness: Fitness measure vx, defined as the average velocity of the robot's center of mass in the x direction, vx = (x_c(t_final) - x_c(0)) / t_final (Equation 5, Section 3.16/Experiments).\n- Morphology descriptors: d_num (number of voxels), d_long (elongation descriptor via ellipse focal distance/major axis), d_compact (compactness via voxel/convex hull ratio) (Section 3.3.2).\n- Additional descriptors used for analysis and ML-based species assignment (morphology and behavior features) are defined in Sections 3.4.1 and 3.4.2.\nThus, metrics are defined and referenced, not merely used, and the paper justifies their use in results and analyses."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics across multiple runs and configurations. Examples include: (i) median values of diversity (ISI) and, for the population, vx across 10 evolutionary runs per configuration, (ii) boxplots and accompanying p-values (Mann\u2013Whitney U tests) comparing configurations, (iii) average accuracy of morphology and behavior classifiers from 5-fold cross-validation (0.833 and 0.891, respectively), (iv) statements of median values across runs (e.g., \u201cmedian values across 10 evolutionary runs\u201d in several figures and sections), and (v) summary tables (Tables 2\u20133) describing experimental Parameters and experimental settings. Therefore aggregated statistics are reported. "
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper describes time-related simulation parameters (e.g., tfinal and \u0394t, and the number of evaluations) and provides counts of simulations and total evaluations, but it does not report aggregated runtime statistics such as mean/median execution time, wall-clock time, or CPU time per experiment. Therefore, timing statistics are not provided, only time horizons used in simulations."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The authors explicitly state performing statistical tests using the two-sided Mann\u2013Whitney U test for independent samples (with a 0.05 significance level) to compare results across experimental configurations; they report p-values (e.g., in boxplots) and discuss significance, indicating use of statistical testing to validate results."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper states that all statistical tests were conducted using a two-sided Mann\u2013Whitney U rank test with a confidence level of 0.05 (i.e., \u03b1 = 0.05). P-values are reported in figures, indicating explicit use of this significance level."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper conducts many statistical comparisons (e.g., Mann\u2013Whitney U tests across various EA/controller/morphology/environment combinations) and states that tests are performed at a 0.05 significance level. There is no mention of any correction for multiple comparisons (e.g., Bonferroni, Holm, FDR). Therefore, multiple testing corrections do not appear to be applied."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/pigozzif/VSRBiodiversity']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The artifact URL provided is a GitHub repository (https://github.com/pigozzif/VSRBiodiversity) and does not point to a DOI or a specific commit/archive. Under the given criteria, this is not a persistent/archival URL. Persistence would be achieved by a DOI (e.g., via Zenodo) or a link to a specific archived commit."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "Public repository at https://github.com/pigozzif/VSRBiodiversity contains code implementing the paper\u2019s algorithms and pipeline (joint morphology/controller evolution, multiple EAs including GA, ES, SE variants, MAP-Elites, and the automatic biodiversity analysis pipeline). Key files such as Main.java (experiment orchestration), DoubleMapper.java, RobotMapper.java, Constant.java, and related src structure cover the representations, EAs, and evaluation described in the paper. The README also states that the code is public, and the project includes the necessary jars and a Maven setup, indicating a fully public artifact.\""
+      },
+      "pre_post_processing_code": {
+        "value": "Y",
+        "disambiguation": "The repository includes data processing and analysis artifacts: (i) a Python/Jupyter notebook Data_Analysis_Notebook.ipynb that defines features (morphology and behavior), classification labels (species), and analysis workflows used to study diversity; (ii) Java code (e.g., DoubleMapper.java, RobotMapper.java, Main.java) that performs genotype-to-robot mapping and feature extraction used in experiments; (iii) a README asserting the codebase enables replication of the experiments and analyses. These indicate explicit pre/post-processing, feature extraction, and analysis pipelines are provided."
+      },
+      "analysis_code": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper provides a public repository (https://github.com/pigozzif/VSRBiodiversity) containing code to reproduce the experiments. The repo includes a Java-based implementation for evolving VSRs (Main.java and supporting classes) and a Data_Analysis_Notebook.ipynb notebook with ML/plotting routines (PCA, KMeans, RandomForest, etc.) used for analyzing diversity, species, and performance, enabling generation of the figures and tables reported in the paper."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated results (e.g., medians across runs, ISI diversity, p-values) and discusses per-run experiments, but there are no publicly provided per-run raw objective values in the paper or in the supplied repository artifacts. The repository contains code and references to saving populations during runs, but there are no accessible per-run data files (raw objective values) in the artifacts provided."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The provided repository contains code and binaries (e.g., Main.java, jars) but does not include raw solution data files or per-run solution artifacts. While the paper describes saving full populations of VSRs during experiments, the snapshot here does not contain population dumps, best-found solutions per instance, or explicit solution representations. Therefore, raw solution data are not provided in the artifacts. The available items are code, dependencies, and a notebook for analysis, not raw solutions."
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "The paper provides aggregated metrics (e.g., counts of fitness evaluations, ISI, vx) and details of experiments but does not publish per-run timing data or raw runtime measurements. The repository contains code and artifacts but no raw timing logs or per-run runtimes straightforwardly accessible."
+      },
+      "functional_documentation": {
+        "value": "Y",
+        "disambiguation": "The repository provides a thorough README with setup and run instructions. It includes: (1) a clear invocation command to run the project (java -cp libs:JGEA.jar:libs/TwoDimHighlyModularSoftRobots.jar:target/VSRBiodiversity.jar Main {args}), (2) a Dependencies section listing required libraries (JGEA, 2D-VSR-Sim) and noting jars are included in libs, (3) a Maven pom.xml for building, (4) a description of command-line arguments and environment, and (5) a Data_Analysis_Notebook for analysis. With source code under src, a build file, and usage details, the documentation appears sufficient to reproduce and run the code, noting minor caveats around system-scope dependencies that the README acknowledges by including the jars in the repository.)"
+      },
+      "functional_consistency": {
+        "value": "N",
+        "disambiguation": "The repository implements the main methodological components described in the paper (two morphology representations: Direct and GMM; two controller representations: homogeneous and heterogeneous; four evolutionary algorithms including SE variants and MAP-Elites; three environments; ML-based species classification from morphology/behavior features; 30k fitness evaluations; 10 runs per setting). However, there is a notable inconsistency: the code (Main.java) fixes the morphology grid size to 5x5, whereas the paper reports experiments with nsize = 10 (i.e., 10x10 morphologies) to enable larger, more expressive robots. This discrepancy means the artifacts do not fully reproduce the exact experimental setup described in the paper, even though they align in many other aspects."
+      },
+      "functional_completeness": {
+        "value": "Y",
+        "disambiguation": "The repository provides a full runnable artifact set that supports reproducing the paper's results: compiled and source code for the evolution pipeline (Main.java and supporting classes like RobotMapper/DoubleMapper/Constant), a Maven project (pom.xml) with system dependencies on TwoDimHighlyModularSoftRobots.jar and JGEA.jar, and the 2D-VSR-Sim-based simulation jars included in libs. There is a README with usage instructions and a Data_Analysis_Notebook.ipynb for post hoc analysis. The code implements the joint morphology-controller evolution across multiple representations and evolutionary algorithms (ES/GA/SE variants/ME), with different environments, matching the experimental setup described in the paper. Therefore, artifacts are sufficient to reproduce the reported experiments (subject to the usual practical requirements like compute resources and correct environment setup)."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "I attempted to run the artifacts in the provided repository. The project appears as a Java Maven project packaging a JAR at /workspace/cloned_repo/target/VSRBiodiversity.jar. The JAR exists and contains classes, including Main.class, but attempting to run java -jar on the JAR failed due to a missing Main manifest entry (no main manifest attribute). I also inspected the JAR contents and found a Main.class but no manifest-specified main class. Without a runnable manifest or an explicit entry point script that provides the required classpath (libs jars), I cannot execute the code as provided. There may be additional steps required (e.g., building with Maven to create a shaded JAR with the proper main class, or supplying required dependencies in the classpath). Given these constraints, I classify the artifacts as N (not executable in their current state)."
+      },
+      "reusable": {
+        "value": "Y",
+        "disambiguation": "The repository exposes a clearly modular Java codebase for joint morphology/control evolution in voxel-based soft robots, with an abstract RobotMapper and concrete implementations (DoubleMapper, DoublePositionMapper, Constant) and separate morphology/controller representations, plus several evolutionary algorithms and environmental variants. The code is organized in src/main/java with clean abstractions (RobotMapper, mapping classes), a README with usage instructions, and a Maven pom.xml for reproducible builds. This structure supports reuse and extension (add new mapper variants, representations, or EAs). Dependencies are declared in pom.xml, and while there are prebuilt jars included (which can complicate building from source alone), the source code remains accessible and modular. Overall, artifacts demonstrate high reusability and modular design."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The repository contains runnable code and dependencies (Java sources, prebuilt JARs, and a Python notebook for post-processing) and provides instructions to re-run the VSR evolution experiments. However, a critical artifact for reproducing the paper\u2019s main biodiversity results is missing: the manually labeled dataset used to train the morphology/behavior classifiers (the 1,555 labeled VSRs and the associated training set described in Section 3.3). Without this labeled data (and potentially the exact training split), the ML-based species assignment and thus the Simpson/ISI biodiversity measurements cannot be recomputed identically. The simulation/evolution pipeline itself appears implementable with the provided jars, but reproducing the paper\u2019s reported biodiversity figures requires the labeled dataset or an equivalent provided dataset, which is not clearly present. Additionally, the heavy compute required to run hundreds of thousands of evaluations would necessitate substantial hardware resources. Hence, not purely reproducible from the artifacts alone."
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "Heuristic Initialization and Knowledge-based Mutation for Large-Scale Multi-Objective 0-1 Knapsack Problems": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: City University of Hong Kong (Department of Computer Science); City University of Hong Kong Shenzhen Research Institute; Southern University of Science and Technology (Shenzhen, Guangdong, China)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in the GECCO 2024 Best Paper Nominations list. I scanned the Best Paper Nominations page, which includes tracks such as SIM (Markov Chain-based Optimization Time Analysis...), ECOM, EML, EMO, GPL, GA, etc., but the title 'Heuristic Initialization and Knowledge-based Mutation for Large-Scale Multi-Objective 0-1 Knapsack Problems' did not appear in any track."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The GECCO 2024 Best Paper Awards page lists nine papers across tracks; none match 'Heuristic Initialization and Knowledge-based Mutation for Large-Scale Multi-Objective 0-1 Knapsack Problems', so the paper did not win a best paper award."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes two algorithm blocks labeled Algorithm 1 (Heuristic Initialization) and Algorithm 2 (Knowledge-based Mutation) with step-by-step pseudocode style descriptions, including inputs, steps, and outputs."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper includes natural-language descriptions of the combinatorial optimization problem. It discusses large-scale multi-objective 0-1 knapsack problems in prose (e.g., "
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper includes a formal multi-objective 0-1 knapsack formulation with n binary decision variables x_j, m objectives f_i(x) = sum_j a_ij(1\u2212x_j), L capacity constraints sum_j b_lj x_j \u2264 c_l, and x_j \u2208 {0,1}, as shown in Eqs. (2)\u2013(6). It also discusses LP relaxation (Eq. 10) and repair, confirming a rigorous mathematical formulation of the combinatorial optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The experimental setup section states: 'All experiments were conducted on a machine with AMD Ryzen Threadripper 3990X 64-Core Processor 2.90 GHz running Windows 10 Pro.'"
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "No separate training (or tuning) dataset is used. The paper evaluates HKM integrated with EMOAs on synthetic large-scale multi-objective 0-1 knapsack problem instances generated with random parameters. There is no train/validation/test split or dataset used for tuning; parameter choices are described but not tuned on a separate dataset."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments on generated 2- and 3-objective large-scale knapsack problem instances used for evaluation. There is no explicit separate testing/validation dataset partition; no training vs testing split or external benchmark is used\u2014the same problem instances are used to compare variants."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper references supplementary material (e.g., mentions of Figure S1\u2013S10 and other supplementary figures) and provides a PDF link, indicating accessible additional files accompanying the article. There is no explicit GitHub/Zenodo repository link shown in the provided text, but the existence of supplementary materials suggests artifacts are provided via links."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents baseline algorithms for comparison: NSGA-II, NSGA-III, and MOEA/D with three scalarization options (WS, PBI, and Tchebycheff). It presents HKM-enhanced variants (e.g., NSGA-II-HKM-m, NSGA-II-HKM-N, and analogous MOEA/D-HKM variants) and compares them against the corresponding original EMOAs, reporting results (hypervolume) in the tables. The baselines are clearly named and described. "
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper uses manually specified hyperparameters (e.g., number of heuristic solutions, mutation rate, crossover, termination criteria) and LP-based heuristics, but does not mention or employ any automated hyperparameter tuning tool (e.g., irace, SMAC, Optuna) for hyperparameter optimization."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning ranges are documented. The paper fixes several HKM parameters (e.g., population size N=91, mutation percentage c=1%, crossover probability 1) and analyzes two variants for the number of heuristic solutions (eN = m or N). It describes the weight-vector generation via Das\u2013Dennis with parameter H, but does not report a tunable search over ranges or provide min/max values for hyperparameters. Therefore, tuning parameter ranges are not documented."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents a clear experimental budget: each algorithm variant is terminated after 91,000 solution evaluations (equivalent to 1000 generations), with 21 independent runs per test problem. The population size is fixed at 91, and the HKM variants are evaluated under two settings for the number of heuristic solutions (m or N). This provides an explicit budget for tuning/evaluation in the experiments."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly lists the experimental hyperparameters used for HKM integration with EMOAs, e.g.: population size N = 91, number of heuristic solutions e_N with two variants (e_N = m for HKM-m and e_N = N for HKM-N), mutation percentage c = 1%, one-point crossover with probability 1, termination after 91,000 evaluations, and the use of weight-vector decomposition (Das\u2013Dennis) for generating heuristic solutions. These fixed settings constitute the final tuned parameter values reported for the experiments (not a single \u201cbest configuration\u201d table, but explicit final parameter values used in the study)."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "No random seed is reported for hyperparameter tuning because the paper does not perform hyperparameter tuning. The experimental setup uses fixed algorithmic parameters (e.g., population size N=91, eN options, mutation percentage c=1%, crossover probability 1, termination after 91,000 evaluations) and reports results over 21 independent runs, but does not disclose seeds or a tuning process."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports 21 independent runs for each algorithm and describes the evaluation setup (HV, time termination, etc.), but it does not provide any specific random seed values for the final performance evaluation runs in the main text. No seeds are found in the provided methodology or supplementary material excerpt."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the number of experimental repetitions: 21 independent runs for each algorithm on each test problem (as stated in the experimental settings)."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper specifies concrete parameter values and configurations (e.g., population size N = 91, number of heuristic solutions eN with eN \u2208 {m, N}, mutation percentage c = 1%, crossover probability = 1, termination after 91,000 solution evaluations) and describes fixed solver settings for LP-based heuristic generation. There is no indication of automated hyperparameter tuning tools being used (e.g., irace, SMAC, grid/search, Bayesian optimization). Weight-vector generation uses the Das\u2013Dennis method with a fixed parameter H, not tuned automatically. Therefore, parameters were set manually."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines and uses evaluation metrics for multi-objective optimization. It explicitly defines the hypervolume (HV) indicator, including how solutions are normalized to the unit hypercube using the estimated ideal and nadir points, the reference point (1.1,...,1.1), and how HV is computed. It also defines a derived metric, Relative HV, as (HV \u2212 HV_min)/(HV_max \u2212 HV_min). In addition, the paper mentions statistical comparison (Wilcoxon rank-sum test) but HV and Relative HV definitions are provided for evaluation."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics: it presents the average hypervolume (HV) over 21 independent runs (Table 1) and uses a Wilcoxon rank-sum test for significance; supplementary materials provide full results. Thus mean HV across runs is reported."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper discusses computation time as a termination condition and presents anytime performance plots with time as the x-axis, but it does not report aggregated timing statistics (e.g., mean/median runtimes in seconds/minutes) or provide numeric timing data in the text provided."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper reports average hypervolume (HV) over 21 independent runs and performs a Wilcoxon rank-sum test at the 5% significance level to compare HKM variants against baseline EMOAs, with significance indicated by +/\u2212/\u2248 in the results."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that statistical comparisons are conducted using the Wilcoxon rank-sum test at the 5% significance level (alpha = 0.05), and significance markers are used in the results (e.g., (+/-/\u2248))."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper uses Wilcoxon rank-sum tests at a 5% significance level to compare HKM variants against baselines across multiple test problems, but it does not report any correction for multiple comparisons (e.g., Bonferroni, Holm, or FDR). Therefore, multiple testing corrections are not applied."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

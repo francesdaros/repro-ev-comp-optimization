@@ -1,0 +1,170 @@
+{
+  "Understanding the cost of fitness evaluation for subset selection: Markov chain analysis of stochastic local search": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Mixed",
+        "notes": "Affiliations found: Ole Jakob Mengshoel \u2014 Norwegian University of Science and Technology (NTNU), Trondheim, Norway; Eirik Lund Flogard \u2014 Norwegian Labour Inspection Authority, Trondheim, Norway; Tong Yu \u2014 Carnegie Mellon University, Pittsburgh, PA, USA; Jon Riege \u2014 Boston Consulting Group Inc., Boston, MA, USA."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2022 Best Paper Nominations page. I scanned the List of Best Paper Nominations across all tracks (SBSE, ECOM, EMO, EML, GA, GP, CSE, NE, etc.). No entry matching 'Understanding the cost of fitness evaluation for subset selection: Markov chain analysis of stochastic local search'."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2022 Best Paper Awards list; the official page lists winning papers by track and none match the given title."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes Algorithm 1: SLS4CFF Algorithm which presents explicit pseudocode (inputs, loop, conditional Restart/Noise/Greedy steps, updates, and termination). This constitutes a pseudocode listing rather than prose."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly describes a combinatorial optimization problem in natural language: subset selection over binary vectors B = {0,1}^n, with a fitness function f: B -> R\u22650 that is to be maximized (b* = arg max f(b)), and a cost function g for evaluating f, along with problem instances (cosine trap, hurdle) to illustrate the space. It also discusses how costs influence search and its Markov-chain analysis. The problem description is presented in the Problem Statement section as prose in addition to formal definitions."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "Paper defines the combinatorial optimization problem: B = {0,1}^n, f: B \u2192 R\u22650, maximize f(b) to obtain b*, i.e., b* = arg max_{b\u2208B} f(b). It also introduces a cost function g(b) for evaluating f and builds a Markov chain model of the search process (transitions T_{b,b'}, first passage/hitting time m(b)) and lumped representations (super states by Hamming weight and distance). These constitute formal objective and cost formulations with explicit equations (e.g., (1), (4), (5), (6), Definitions 5.1\u20135.2, Proposition 6.1)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents hardware details used in experiments: experiments in NTNU\u2019s IDUN cluster environment, with one CPU and 24 GB of memory per run. It also notes the software stack (Python with NumPy, SciPy, and Scikit-learn). The operating system is not explicitly stated, but hardware details are clearly provided, yielding a Y."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper conducts experiments on synthetic cosine trap and hurdle problems and ML experiments on three datasets (bioresponse, CIFAR-10, gas-drift). In the ML experiments, classifiers are trained on 100 randomly chosen feature subsets and training time is recorded. There is no explicit report of a separate training (tuning) dataset that is distinct from a testing/validation dataset; there is no described train/test split or held-out evaluation dataset. The discussion of offline hyperparameter tuning refers to tuning SLS4CFF parameters before/run-time, not a separate dataset for training vs. testing in the experiments.\""
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments on synthetic cosine trap and hurdle problems and real-world datasets (bioresponse, CIFAR-10, gas-drift) focusing on Markov chain hitting times and training time costs. There is no explicit mention of a separate testing/validation dataset or hold-out test set, nor a train/test split; evaluation is about cost metrics rather than predictive performance on a distinct test set."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to supplementary materials or code repositories are provided in the paper as given. The text notes that experiments were implemented in Python using NumPy, SciPy, and scikit-learn and discusses datasets and methods, but there are no GitHub/Zenodo links or referenced supplementary files included in the provided content."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents a baseline method: SoftSLS\u2019s constant-cost model is used as a baseline for comparison with SLS4CFF variants (e.g., different Greedy/Noise/Restart configurations and linear cost g). It also references related baselines in the literature (SoftSLS, SLS4FS), and explicitly discusses comparing against the SoftSLS baseline in the experiments."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper discusses hyperparameters (Pr, Pn, F, X) and notes that they can be controlled online or tuned offline, and that Bayesian optimization could be used for tuning. However, in their experiments they use offline tuning with fixed hyperparameters during runs and do not report using an automated hyperparameter optimization tool (e.g., Optuna/SMAC/BOHB) to search the space."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper defines explicit hyperparameters in Algorithm 1 (Pr, Pn, F, X) and states offline tuning. It reports experimental ranges/values used for these parameters: restart probability Pr (e.g., 0 in some variants and 1/14 in another), noise probability Pn (varied to identify near-optimal values, with discussion of Pn* across cosine-trap and hurdle problems), the greedy type X (strict 0 or soft 1), and the restart filter F (F_U, uniform random). It also discusses cost model parameters for the cost function g (linear form g(b) = \u03b1 w(b) + \u03b2 with \u03b1=1, \u03b2=0 and a baseline g(b)=1), and even explores quadratic and exponential cost variants. These details provide explicit parameter-search ranges used in the tuning and experiments, confirming documentation of tuning ranges."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper discusses offline hyperparameter tuning and reports experiments across a range of hyperparameter settings (Pr, Pn, F, X) but does not provide a concrete tuning budget (e.g., number of configurations tested, time allotted for tuning, or iteration limits). Hence the tuning budget is not documented."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper conducts offline hyperparameter tuning and reports results across multiple configurations (e.g., Pr values such as 0 and 1/14, varying Pn, choice between strict/soft Greedy, and linear cost model parameters). However, it does not present a single, explicit final set of tuned hyperparameter values or a dedicated 'best configuration' table listing final parameters. Instead, it discusses context-dependent optimal values (e.g., arrows indicating optimal Pn for certain tasks) and shows results for several configurations."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper discusses offline tuning of hyperparameters (Pr, Pn, F, X) for SLS4CFF, but does not report any random seed used for tuning or experiments. While the methodology involves randomness (tie-breaking in Greedy, etc.), no seed is disclosed."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes randomized procedures (e.g., randomRestart, Noise steps, and random feature subset selection) and reports running experiments over multiple random subsets/datasets, but it does not list any explicit random seed values or a seed list for the final performance evaluation runs. There is no reproducibility section or supplementary material providing seeds."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper states in Section 7.2 that for each dataset and classifier, they train on 100 different feature subsets and record the training time for each subset, i.e., 100 repetitions per configuration."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper discusses SLS4CFF hyperparameters (Pr, Pn, F, X) and states that they can be controlled online or tuned offline, explicitly saying: 'We use in SLS4CFF offline tuning; hyperparameters are fixed while the algorithm is running.' Although they do not detail a specific automated tool used in their experiments, the use of 'offline tuning' indicates a prior tuning process (as opposed to ad-hoc manual tweaking during execution). They also mention Bayesian optimization as a possible method for hyperparameter tuning, reinforcing the automated-tuning interpretation."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines its evaluation metrics and provides explicit formulas: fitness f(b) to maximize (Eq. 1); distance d(b) = H(b*, b) to the optimum; Hamming weight w(b); cost g(b) as a cost model (linear g(b) = \u03b1 w(b) + \u03b2, quadratic g(b) = w(b)^2, exponential g(b) = 2^{w(b)}); the Markov chain first passage time m(b) and the expected hitting time h (the latter equated with E[Q], the expected runtime); and Q as the runtime random variable. It also discusses synthetic problem landscapes (cosine trap, hurdle) where f and g are instantiated. Therefore, metrics are defined."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in its experiments, notably R^2 values for linear-cost model fits across multiple datasets (Section 7.2, Figure 5) and uses 100 random feature-subset samples to assess training time, indicating results are aggregated rather than solely raw per-run data."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports timing data in seconds: Section 7.2 records training times for 100 feature-subset experiments across three real-world datasets and presents aggregated timing statistics (Figure 5 shows training time in seconds with regression fits, i.e., summarized timing results across experiments)."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper relies on Markov chain analysis and numerical experiments to compare cost models and hyperparameters, but does not report statistical hypothesis tests (no p-values or tests like t-test, Wilcoxon, or ANOVA). Results are presented as expected hitting times, comparisons across scenarios, and regression R^2 values rather than statistical significance testing."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper does not report any significance level \u03b1. It presents a Markov chain analysis of stochastic local search with cost models and reports expected hitting times and empirical runtimes; there is no mention of statistical hypothesis testing or confidence levels that would require an alpha specification."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "No statistical hypothesis tests with p-values are reported in the paper; it develops a Markov chain model and conducts simulations/experiments without reporting multiple statistical tests that would require corrections (e.g., Bonferroni, Holm, FDR)."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

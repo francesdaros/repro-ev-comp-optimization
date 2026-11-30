@@ -1,0 +1,170 @@
+{
+  "Investigation of the traveling thief problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Rogier Hans Wuijts \u2014 Utrecht University, Utrecht, The Netherlands; Dirk Thierens \u2014 Utrecht University, Utrecht, The Netherlands. All authors are affiliated with Utrecht University (academic)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "GECCO 2019 Best Paper Awards nominations page; the Nominations section lists papers by track (CS/GECH, DETA/SBSE/THEORY, ECOM, EML, EMO, ENUM, GA, GP, RWA) and the title 'Investigation of the traveling thief problem' does not appear in any track."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "GECCO 2019 Best Paper Awards page: the paper 'Investigation of the traveling thief problem' is not listed among the Best Paper Award winners; the page lists winners across CS+GECH, DETA+SBSE+Theory, ECOM, EML, EMO, ENUM, GA, GP, and RWA without this title."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes a clearly labeled pseudocode block 'Algorithm 1 Local Search' that presents a step-by-step procedure for a First Improvement Hill Climbing, including initialization, a while-improving loop, and sequential application of 2-opt, Insertion, BitFlip, and Exchange neighborhoods."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper contains a clear natural-language and formal description of the combinatorial optimization problem (the Traveling Thief Problem). It explains the problem in words, identifies the interdependent subproblems (the Knapsack Problem and the Traveling Salesman Problem), and provides a formal objective Z(\u03a0,Y) with the variables (cities, items, profits, weights, distances, speeds, capacity, renting rate) and the description of the packing plan and tour permutation."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical definition of the Traveling Thief Problem, including explicit equations: (1) the objective Z(\u03a0,Y) = sum over cities and items of profits minus renting cost, (2) the speed Vi = vmax \u2212 (vmax\u2212vmin)\u00b7(C/Wi), (3) collected weight Wi = sum of item weights for taken items, and (4) the capacity constraint Wn \u2264 C. It also defines variables such as the city permutation \u03a0 and the packing plan Y and states that TTP combines two NP-hard problems (Knapsack and TSP), confirming a concrete mathematical formulation of a combinatorial optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit hardware/OS details for experiments: '5C#, i7-2600K 3.40 GHz, 8G RAM, running on Windows 10' (Section 5). This confirms both the CPU/RAM and OS are documented; computation times for experiments are also reported."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments on a fixed set of benchmark TTP instances (e.g., 9 small instances from eil51 with various knapsack types and capacities; later experiments on larger instances) and does not describe any separate training or tuning dataset. There is no explicit train/test split or cross-validation; parameter choices (e.g., perturbation sizes, crossovers) are evaluated on the same benchmark instances, not on a distinct training set."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper conducts experiments using predefined benchmark instances (e.g., 9 small instances from Polyakovskiy et al. and larger instances such as eil51, berlin52, pr76, kroA100, bier127, ch130, rat195, a280). There is no explicit separate testing (or validation) dataset or train/test split; evaluation is performed across these benchmark instances and comparisons to literature."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to code repositories, supplementary materials, or data downloads are provided in the paper. The article includes methodological details and experimental results but does not mention or link to any artifacts (GitHub/GitLab/Zenodo, supplementary files, or datasets beyond standard references) for reproducibility."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares against multiple baseline methods and existing results. It evaluates various baseline approaches such as multi-start local search and iterated local search (MLS/ILS), several genetic algorithm configurations with different crossovers (EAX, CX, MPX, OX, PMX, and combinations with packing-plan crossovers), and steady-state genetic local search. It also explicitly compares its best results to the best-known solutions reported in the literature (Wagner et al., 2017). Results are presented in Tables and sections dedicated to comparing against competing methods, confirming documented baselines and direct comparisons. "
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper conducts manual experiments comparing different heuristic configurations (e.g., perturbation sizes, crossover operators, packing plan strategies) and uses fixed algorithmic parameters (population size, generations, number of local searches) rather than employing an automated hyperparameter optimization tool (e.g., irace, SMAC, Optuna). No automated hyperparameter tuning tool is mentioned. "
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents the hyperparameter search spaces and ranges. They explicitly vary perturbation size k over {1, 2, 3, 4, 5, 10, 20} (Table 3) and test multiple genetic operators and packing-plan strategies (e.g., crossovers: CX, MPX, OX, PMX, EAX, and combinations like 2PX with various packing-plan strategies; Greedy+\u2026), as well as GA settings (population size 50, generations 50). They also state the ILS termination criterion (2500 non-improving moves). These discrete options and ranges are reported in the text and tables, indicating documented tuning parameter ranges."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper documents explicit tuning budgets: Iterated Local Search experiments use perturbation sizes k in {1,2,3,4,5,10,20} with 100 independent runs per size and the ILS stops after 2500 non-improving moves (iterations). In Genetic Local Search, the GA uses a population size of 50 and a maximum of 50 generations, yielding about 2500 local searches per run; they report results for 10 runs with a fixed budget of 2500 local searches. They also provide runtime figures for the budget, noting ~9 seconds to generate 2500 local optima on the smallest instance (eil51) and under 23 minutes for the largest instance (a280). Additionally, they describe a landscape analysis using 1,000,000 local optima, further illustrating the experimental budgets."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports a final tuned configuration for the metaheuristics studied. It identifies the steady-state genetic algorithm with edge assembly crossover (EAX) as the best performing GA, pairing it with a two-point crossover on the packing plan (2PX). The tuned hyperparameters explicitly used in the reported results include: population size 50, maximum generations 50, and 2500 local searches (for the GA/ILS experiments). For iterated local search (ILS), a perturbation size of k = 5 (five random 2-opt swaps and five random bit flips) is reported as the best. These final parameter choices are described in the results sections and demonstrated in Tables 5 and 6, indicating the final configured parameters that led to the reported outcomes."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper reports extensive experiments comparing different operators and metaheuristics (e.g., various crossovers, packing strategies, and perturbation sizes) but does not provide or mention any random seed used for those experiments. There is no seed or reproducibility statement in the main text or accompanying materials based on the provided content."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes multiple experiments (e.g., 100 runs per perturbation size, 1000 non-improving perturbations, 2500 local searches) but does not list random seed values or a seed selection protocol in the methods or supplementary materials."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports repetition counts in multiple places. For example, it states that 1,000,000 local optima were produced to study local optima (Section 2.1). In Iterated Local Search experiments, each perturbation size was run 100 times per instance (Section 3.1), and the ILS was run 1,000 times with different termination criteria (Section 3.3). The genetic algorithms are described with 50-population, 50-generations and 2,500 local searches total (Section 4), and results are presented over 100 runs per configuration (Table 5). The paper also mentions evaluating multiple runs for comparison and quality of solutions (e.g., 10 runs for some comparisons in Section 9). These provisions show explicit repetition counts. "
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper describes manual exploration of parameter settings (e.g., perturbation sizes k in {1,2,3,4,5,10,20}, ILS stopping after 2500 non-improving moves; GA with population size 50 and up to 50 generations; various crossover strategies). There is no mention of automated hyperparameter tuning tools (e.g., irace, SMAC, grid search, Bayesian optimization) or a formal automatic tuning procedure, nor reliance on default values, indicating manual/preliminary-experiment-driven parameter selection."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the objective and related metrics used in evaluation. Specifically, it provides the objective Z(\u03a0,Y) with its components (Eq. 1), the speed Vi (Eq. 2), collected weight Wi (Eq. 3), and the capacity constraint Wxn \u2264 C (Eq. 4). It also defines how solution distance is measured (Hamming distance between packing plans plus tour edge distances). It discusses Fitness Distance Correlation (FDC) as a metric to analyze landscape, describing its interpretation and citing the original work (Jones & Forrest), indicating that FDC is used as a metric (the explicit FDC formula is not repeated in the paper but is referenced). Thus the metrics used are defined or clearly referenced."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics across multiple runs and aggregated metrics. Examples include: Table 1 showing counts (e.g., 1,000,000 local optima) and diversity metrics; Table 2 presenting fitness-distance correlation coefficients; Table 3 showing the number of runs (out of 100) in which the global optimum was found; Figure captions and accompanying text refer to medians and averages (e.g., median of local optima, average performance across runs), and Tables 4\u20136 report results aggregated over many trials (e.g., 100 or 900 runs). These constitute aggregated statistics (means/medians/percentages) rather than only raw results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper reports runtime measurements with units. It states that producing all 2500 local optima on the smallest instance eil51 took around 9 seconds and less than 23 minutes for the largest instance a280, and mentions running 10 experiments with 2500 local searches. While it does not provide a full set of aggregated mean/median runtimes across all runs, explicit timing values are given for specific experiments."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper conducts comparative experiments across several algorithms (MLS, ILS, GA with various crossovers) and reports results such as counts, percentages, and best-found solutions across multiple runs. However, it does not document any statistical significance testing (no p-values, no t-tests, Wilcoxon, ANOVA, etc.). Therefore, no statistical tests were used to validate the results."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No statistical hypothesis tests are described in the paper, and there is no mention of an alpha level or confidence levels. Results are reported descriptively (counts, percentages, correlations) rather than through formal significance testing."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper reports experimental comparisons of optimization algorithms and provides counts/percentages over multiple runs but does not perform statistical hypothesis testing, report p-values, or apply corrections for multiple comparisons (e.g., Bonferroni, Holm, FDR). There is no evidence of a multiple-testing correction in the analyses described."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

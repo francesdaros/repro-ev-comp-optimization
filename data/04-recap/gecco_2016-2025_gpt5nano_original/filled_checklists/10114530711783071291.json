@@ -1,0 +1,170 @@
+{
+  "Heuristic rope team: a parallel algorithm for graph coloring": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Laurent Moalic \u2014 Univ. Bourgogne Franche-Comt\u00e9, UTBM, OPERA, Belfort, France; Alexandre Gondran \u2014 MAIAA, ENAC, French Civil Aviation University, Toulouse, France."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in the GECCO 2017 Best Paper Nominations page; the paper 'Heuristic rope team: a parallel algorithm for graph coloring' does not appear among the Best Paper nominations (nominated papers span tracks such as ACO-SI, GA, GP, RWA, ECOM, CS, ENUM, EML, EMO, DETA, THEORY, SBSE, etc.)."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2017 Best Paper Awards list (winners or nominations) on the official site; the Best Paper Nominations section lists the papers, none named 'Heuristic rope team: a parallel algorithm for graph coloring'."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes a formal algorithm block labeled 'Algorithm 1 Climbing in rope: PRTCol' with numbered steps (lines 1\u201334) detailing initialization, iterative loop, crossovers, local search calls, and return. It references functions GPX, TabuCol, init, saveBest, nbConflits, etc., i.e., a pseudocode listing rather than prose."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper includes a natural-language description of the Graph Coloring Problem (GCP): defines coloring of vertices so adjacent vertices have different colors, and states that the objective is to minimize the number of colors (the chromatic number \u03c7(G)); it also discusses applications and NP-hardness, indicating a clear natural-language description of the combinatorial optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper presents a formal description of the Graph Coloring Problem: given a graph G=(V,E), assign colors to vertices so that adjacent vertices have different colors. It also defines the chromatic number \u03c7(G) as the minimum number of colors required. This constitutes a formal combinatorial optimization formulation (objective and constraints), even though it mainly uses a penalty-based local-search variant rather than a full algebraic model."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents the hardware: Intel Xeon 3.10 GHz processor with 4 cores and 8 GB RAM, and notes parallelization via OpenMP. It does not specify the operating system."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results on DIMACS benchmark graphs and compares PRTCol with other algorithms. There is no explicit mention of a separate training/tuning dataset distinct from the evaluation set; no train/test split or cross-validation is described. Parameter settings (IterLS, Rl, GPX) are chosen for experiments but not via a separate training dataset."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper evaluates the algorithm on standard DIMACS benchmark graphs (DSJC and FLAT families). There is no explicit training/validation split or separate testing dataset; thus no distinct testing dataset is documented."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No artifacts (code, data, supplementary materials) are provided; the paper describes the PRTCol algorithm and experimental setup, including parameter settings, but does not include any links to repositories or supplementary files. Therefore artifacts are not provided, though components are reproducible from the description."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper provides a results table (Table 1) comparing PRTCol against multiple baseline methods (e.g., TabuCol, HEA, HEAD, AmaCol, MACOL, EXTRACOL, IE2COL, QA-col) and discusses the relative performance on DIMACS graphs. The baselines are explicitly named and cited, and the text explains how PRTCol compares to these prior methods, indicating documented baselines and direct comparisons."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper describes the Parallel Rope Team Coloration (PRTCol) and discusses parameter settings (IterLS, Rl, n, stopCriterion) and their impact through experiments, but there is no mention of automated hyperparameter optimization tools (e.g., irace, SMAC, Optuna). Hyperparameters appear to be manually chosen and varied for study rather than tuned automatically by a tool."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents hyperparameter-like values used in experiments: IterLS (the number of TabuCol iterations) and the rope length Rl, with explicit discrete values listed per instance (e.g., IterLS values such as 6000, 8000, 25000, 40000, 30000, 500000, etc., and rope lengths including 10, 30, 40, 60, 80, 10000, etc.). It also discusses examining the effects of varying Rl (including extreme cases like very large or infinite rope length). This indicates that the ranges/search space for tuning these parameters are reported in the results tables and text."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents tuning budget through explicit experimental budgets: IterLS (iterations of the TabuCol local search) and computed Steps, the rope length (Rl) and number of climbers, and most importantly actual run times (Time in minutes) for successful runs. It also notes that the stopCriterion can be a time limit, indicating a configurable budget. Therefore, tuning budget is documented."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper provides per-instance final parameter settings in Table 1 (IterLS, Rl, GPX) used to obtain results, i.e., it reports the final tuned hyperparameters for each graph instance."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes stochastic initialization (init() initializes randomly) and reports results over multiple runs (e.g., 100 runs) but does not provide or mention any random seed used for tuning or reproducibility statements listing seeds. It also does not reference a code repository or supplementary material where seeds are specified. Therefore, tuning seeds are not reported."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports results over 100 runs and describes random initialization, but it does not provide specific random seed values, a seed list, or a seed range, nor a reproducibility section or supplementary materials listing seeds."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper states that results are given for 100 runs of the algorithm (Section 4.1), indicating a specified number of repetitions for experimental runs."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper discusses several tunable parameters (IterLS for TabuCol iterations, rope length Rl, and the GPX crossover usage) and reports results across different fixed settings for these values. There is no mention of using automated hyperparameter tuning tools (e.g., irace, SMAC, grid/random search, Bayesian optimization) or deriving defaults from prior literature. Thus, parameters appear to be set manually via preliminary experiments and experimental design."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines and uses several evaluation metrics. It explicitly defines the problem\u2019s target metric \u03c7(G) (chromatic number) in the introduction. In the Results section and Tables 1\u20132 it reports: \n- k: the number of colors used in a coloring, with the text noting that for each graph they report the lowest number of colors found by each algorithm. This is the primary performance metric for graph coloring.\n- Time (min): the average run time in minutes for successful runs.\n- Success: the success rate, defined as the number of successful runs divided by the total runs.\n- Steps: the average number of steps to reach a legal coloring, with a precise definition: one Step = 2 \u00d7 n \u00d7 IterLS iterations of the TabuCol local search.\n- Falls: the average number of falls (retreats) that trigger the rope-team diversification mechanism.\nThe paper also discusses IterLS and GPX as algorithmic parameters or operators, but these are not metrics themselves. Overall, the evaluation metrics used are defined or clearly described."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results. It states results are based on 100 runs and provides averaged metrics in tables: e.g., Table 2 lists Steps (average number of steps), Time (average run time in minutes) for successful runs, Falls (average number of falls), and Success (success rate as a ratio of successful runs to total runs), as well as other averaged values across graphs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated runtime statistics with units (minutes) for each instance (Table 2 Time column). It also explicitly states that the times are run time (not CPU time) and discusses the relation between wall-clock time and CPU time when using multiple cores (OpenMP)."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results (e.g., 100 runs, average steps, times, and success rates) and compares against other graph-coloring algorithms, but it does not include any statistical significance tests (no p-values, t-tests, Wilcoxon, ANOVA, etc.). Hence no formal statistical testing was used."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper reports experimental results with success rates and timings across multiple runs but does not perform or report any statistical hypothesis tests, p-values, alpha levels, or confidence levels."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform statistical hypothesis testing or report multiple p-values that would require correction. It presents algorithmic performance metrics (colors found, steps, falls, success rate, times) and compares against other methods, but there is no evidence of multiple statistical tests or the use of multiple testing corrections (e.g., Bonferroni, Holm, FDR)."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

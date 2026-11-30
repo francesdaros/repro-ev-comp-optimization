@@ -1,0 +1,170 @@
+{
+  "Exploring the feature space of TSP instances using quality diversity": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "University of M\u00fcnster, The University of Adelaide"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Exploring the feature space of TSP instances using quality diversity' was not found in the GECCO 2022 Best Paper Nominations list provided."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Exploring the feature space of TSP instances using quality diversity' was not found in the list of GECCO 2022 Best Paper Awards. The best paper in the CS Track (which typically covers Quality Diversity topics) was 'Hierarchical Quality-Diversity for Online Damage Recovery'."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly contains pseudocode in formatted algorithm blocks. Specifically, 'Algorithm 1' (Classical (\u03bc+1) EA for instance generation), 'Algorithm 2' (QD approach for instance generation), and 'Algorithm 3' ((\u03bc+1) EA with archive) are presented with numbered steps and input definitions on pages 3 and 5."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the Traveling Salesperson Problem (TSP), which is a classical combinatorial optimization problem. In Section 1 (Introduction), the paper provides a natural language description of the TSP: 'The problem is to find a round-trip tour of minimal costs through n cities where the cities are given by coordinates in the 2D Euclidean space and pairwise distances correspond to the Euclidean distances of the points.'"
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper treats a combinatorial optimization problem (specifically, the generation of TSP instances and the TSP problem itself). It provides mathematical formulations for the problem components, including the feature mapping function $F: I \\rightarrow F \\subseteq \\mathbb{R}^p$, the algorithm selector $S: F \\rightarrow A$, the objective functions for instance generation (e.g., minimizing the tour length ratio $FI(I)/NI(I)$ or PAR10 scores), and the diversity constraint in evolutionary diversity optimization ($f(I) \\le (1 + \\alpha) \\cdot OPT$)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes extensive experiments involving evolutionary algorithms and TSP solvers, including specific budgets (e.g., 48h wall-time, 1,000,000 function evaluations) and implementation details (R programming language). However, it does not specify the hardware (CPU, RAM, GPU) or the operating system used to conduct these experiments."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not use a separate training and testing dataset split. The experiments involve evolutionary algorithms (QD, EA) that generate and evaluate TSP instances directly. The 'training' process is the evolutionary search itself, where instances are mutated and selected based on an objective function (performance ratio) calculated in real-time. There is no pre-defined dataset divided into training and testing partitions; rather, the algorithm explores the instance space to produce diverse and difficult instances. The generated instances are the output of the experiment, not a test set applied to a pre-trained model."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper focuses on generating synthetic TSP instances to explore feature spaces and compare evolutionary algorithms (QD vs. classical EAs). The experiments are conducted on these generated instances, evaluating them based on the performance of TSP solvers (heuristic and exact). There is no separate 'test' or 'validation' dataset used to train or test a predictive model; rather, the instances are generated and analyzed directly. The concept of 'training' in the algorithm selection context mentioned is theoretical, not experimental in this paper's setup. No held-out test set or external benchmark is used for validation."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.1 (footnote 6) that 'Code and data will be publicly available in a GitHub repository upon acceptance' and provides the specific link: https://github.com/jakobbossek/GECCO2022-QD-TSP."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares the proposed Quality Diversity (QD) approach against several baseline methods. In Section 4.1, the authors state they compare QD against 'classic evolutionary algorithms (1 + 1) EA and (50 + 1) EA as well as EDO-focused EAs (50 + 1) ED-IGD and (50 + 1) EA-HV from [25]'. These baselines are described in Algorithm 1 and Algorithm 3, and their results are compared against the QD approach in Tables 1 and 2 and Figures 2, 3, 5, 8, and 9."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper proposes and evaluates a new Quality Diversity (QD) algorithm (based on Map-Elites) for generating TSP instances. The experimental setup details specific parameters such as population sizes ($\\mu=1, 50$), mutation operator choices (simple vs. all), and computational budgets (number of evaluations or time limits), but it does not describe the process of optimizing the hyperparameters of the QD algorithm itself. No automated hyperparameter tuning tools (e.g., irace, SMAC, Optuna) are mentioned, nor is there any indication that the algorithm's internal settings were tuned automatically. The focus is on comparing the proposed method against baselines with fixed, specified settings."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform hyperparameter tuning for its algorithm configuration. The authors fix specific values for the algorithm parameters (e.g., population size $\u0005=50$ for $(\u0005+1)$-EA, fixed mutation operators, fixed budget of 1,000,000 function evaluations) based on prior literature or fixed settings. There is no description of a search process or ranges (min/max/discrete sets) used to optimize these parameters."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the computational budget for the experimental runs. In Section 4.1 (Experiments on Simple Heuristics), it states that each experiment was run with 'a budget of 1,000,000 function evaluations'. In Section 5.1 (Experiments on State-of-the-Art Inexact TSP Solvers), it states that each evolving algorithm was run with '48h wall-time' and mentions a cutoff time T=180s for the solver runs. Although the 'tuning' in the strict sense of hyperparameter optimization for a machine learning model is not the primary focus, the paper describes the budget for the evolutionary optimization process used to generate the instances, which is the core computational task documented."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "The paper does not describe a hyperparameter tuning process (such as grid search or random search) to determine the optimal configuration for the proposed algorithm. The authors compare different algorithmic variants (e.g., population size 1 vs 50, different mutation sets) as part of their benchmarking experiments, but they do not present a 'best configuration' found via tuning that is then used for the main results or reported as final tuned parameters. The algorithmic parameters used in the comparison (like population size $\u001c$) are fixed experimental settings, not the result of a tuning procedure."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper mentions that experiments were repeated 30 times with different random number generator seeds (Section 4.1) and that a GitHub repository with code is available (Footnote 6). However, it does not report the specific seed values or a range of seeds used for the tuning or experimental runs within the text of the paper."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments where algorithms were run multiple times (e.g., 'Each experiment was repeated 30 times with different random numbers generators seeds' in Section 4.1), but it does not list the specific seed values used for these runs in the main text or the provided references."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly specifies the number of repetitions in Section 4.1 (Experimental setup on simple heuristics), stating: 'Each experiment was repeated 30 times with different random numbers generators seeds'. Additionally, Figure 4 caption mentions 'all 30 independent runs' and the text in Section 4.2 refers to 'all instances of all 30 algorithm runs'."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states that parameter values were set based on prior literature and preliminary observations rather than an automated tuning process. Specifically, for the expensive experiments, the text states: 'In line with [5] we evolve instances with n= 500 nodes... We set R= 3 and T= 180 [s] and run each evolving algorithm with 48h wall-time.' Additionally, the choice of mutation operators and feature combinations is justified by referencing previous studies (e.g., '[29]', '[5]') and 'preliminary experiments' which showed EDO-based algorithms performed worse, leading to the manual selection of (1+1) EA, (50+1) EA, and QD for the expensive setting. No automated tuning tools (like irace or SMAC) or systematic search procedures for hyperparameters are mentioned."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the evaluation metrics and objective functions used. In Section 4.1, the objective for simple heuristics is defined as the 'tour length ratio' (e.g., FI(I)/NI(I)), with an explanation that values below 1 indicate a performance advantage. In Section 5.1, for state-of-the-art solvers, the objective is defined as the 'ratio of the penalized average runtime (PAR10) scores', and the PAR10 metric itself is defined in the text: 'the mean of the runtimes of R runs of A on I where failure runs are penalized with 10 * T, T being the cutoff-time'. Additionally, the feature coverage metric ('number of boxes covered') is clearly described as the load of the map or number of distinct feature combinations hit."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics across multiple runs. Specifically, Table 1 and Table 2 provide mean, standard deviation, and median values for the number of covered cells, box update statistics, and objective values. Additionally, Figure 2 is captioned as showing the 'Mean number (\u00b1 standard deviation) of boxes covered', and the text mentions that experiments were repeated 30 times."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports extensive experimental results (number of boxes covered, objective values, PAR10 scores) but does not report the runtime or execution time of the proposed algorithms in units like seconds, minutes, or hours. While a time budget (48h) and time limit (180s) are mentioned as parameters for the expensive experiments, the actual computational cost or elapsed time of the evolutionary runs themselves is not provided in the results or tables."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.2 that 'A Kruskal-Wallis test with Bonferroni-correction rejects the zero hypothesis... at significance level \u03b1 = 0.0001'. This confirms the use of a non-parametric statistical test to compare the results of the different algorithms."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports the significance level used for statistical tests. Specifically, on Page 5, Section 4.2, the text states: 'A Kruskal-Wallis test with Bonferroni-correction rejects the zero hypothesis... at significance level \ud835\udefc= 0.0001 for all settings...'"
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.2 (Results on Simple Heuristics) that 'A Kruskal-Wallis test with Bonferroni-correction rejects the zero hypothesis... at significance level \u03b1=0.0001'. This confirms that multiple comparisons were made among several algorithms and that a Bonferroni correction was applied to adjust for multiple testing."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/jakobbossek/GECCO2022-QD-TSP']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL (https://github.com/jakobbossek/GECCO2022-QD-TSP) is a link to a GitHub repository's default (main/master) branch. It is not a DOI, a Zenodo archival link, or a pinned commit hash. While the repository exists, it is mutable and not guaranteed to be persistent in an archival sense without a specific DOI or commit reference."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "The repository 'https://github.com/jakobbossek/GECCO2022-QD-TSP' contains the implementation of the algorithm described in the paper. Specifically, the file 'experiments/src/algorithms.R' contains the R code for the Quality Diversity (QD) approach (Map-Elites style) and the modified (mu+1) EA with archive, which correspond to Algorithm 2 and Algorithm 3 in the paper. The repository also includes scripts for running the experiments ('ex00_evolve.R') and analyzing the results, as well as the raw data."
+      },
+      "pre_post_processing_code": {
+        "value": "Y",
+        "disambiguation": "The repository contains explicit data preprocessing and post-processing code within the analysis scripts. Specifically, files such as `experiments/study01_cheap/ex01_analyse.R` and `experiments/study02_expensive/ex01_analyse.R` include sections labeled '# DATA PREPROCESSING' where raw experimental results are cleaned and transformed. This involves recoding algorithm names for readability, creating derived columns (e.g., `algo.pair`, `evolver`), removing unnecessary columns, and filtering data for analysis before generating plots and tables. Additionally, utility functions in `defs.R` perform data transformation tasks like calculating PAR scores and normalizing features."
+      },
+      "analysis_code": {
+        "value": "Y",
+        "disambiguation": "The repository contains R scripts specifically for generating the figures and tables in the paper. The file `experiments/study01_cheap/ex01_analyse.R` uses `ggplot2` to create plots such as Figure 6 (scatterplot of hits vs objective) and calculates statistics for Table 1. The file `experiments/study02_expensive/ex01_analyse.R` generates Figure 8 (tile plots of feature space coverage) and statistics for Table 2. Additionally, `experiments/src/ploting.R` contains helper functions for creating the specific visualizations used in the paper (e.g., `plot_tiles`, `plot_objective`)."
+      },
+      "raw_results_objective": {
+        "value": "Y",
+        "disambiguation": "The repository contains raw data files (`study01_cheap_data.rds` and `study01_expensive_data.rds`) which store the per-instance results for all experimental runs. The analysis scripts (e.g., `ex01_analyse.R`) load these data frames which contain columns for the objective value (`obj`) for each individual instance generated by the algorithms, allowing for verification of raw objective function values."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The repository provides code and compressed RDS data files containing aggregated experimental results (objective values, feature vectors, and box statistics) for the evolved TSP instances. However, the raw TSP instances (the specific city coordinates or tour definitions) are not directly included in the repository files provided. The code references an `STORAGE.DIR` for instances, but these specific instance files are not present in the cloned repository structure shown, nor are they embedded in the RDS data in a way that allows direct reconstruction of the solution instances (cities) without running the generation process or having access to the local storage paths which are likely excluded or large. Thus, only the objective values and features are available, not the raw solution data (the instances themselves)."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The repository contains the source code and aggregated results (`.rds` files and LaTeX tables) presented in the paper (mean/std of objective values, number of covered cells). However, it does not contain per-run or per-instance raw timing data. Specifically, for the 'expensive' experiments involving EAX and LKH, the data files store the aggregated PAR10 scores, but the raw individual runtimes for each solver execution on each instance are not provided. The data files (`study01_cheap_data.rds`, `study01_expensive_data.rds`) are compressed RData objects containing summary statistics or the final map of instances with their final objective values, not a log of every time measurement taken during the evolutionary process or individual solver runs."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The repository contains code and data, but lacks a README file with setup instructions. While an installation script for dependencies exists, there is no documentation on how to run the experiments or use the code."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "The repository artifacts are consistent with the paper. The code structure implements the described Quality Diversity (QD) approach (Algorithm 2) and the comparison baselines (Classical EA with archive, Algorithm 3). The 'design.csv' files specify the exact experimental parameters mentioned in the paper: instance sizes (n=100 for cheap/insertion heuristics, n=500 for expensive/EAX/LKH), algorithm pairs (FI/NI, EAX/LKH), and feature combinations (FC1: nng_3_strong_components_max, nng_3_n_weak; FC2: nng_5_n_strong, mst_depth_median). The data files (study01_cheap_data.rds, study01_expensive_data.rds) are present, corresponding to the results reported in the paper. The objective functions and mutation operators (simple vs. sophisticated) align with the methodology described in Section 4 and 5."
+      },
+      "functional_completeness": {
+        "value": "Y",
+        "disambiguation": "The artifacts are sufficient for reproduction. The repository contains all necessary components: (1) Data files (`study01_cheap_data.rds`, `study01_expensive_data.rds`, `study01_cheap_jt.rds`) required to regenerate all figures and tables without re-running the computationally expensive evolutionary algorithms; (2) Analysis scripts (`ex01_analyse.R`) that load the data and produce the plots/tables presented in the paper; (3) Algorithm implementations (`algorithms.R` containing the QD and EA variants) and experiment runners (`ex00_evolve.R`, `defs.R`, `design.csv`) that allow for the re-execution of the experiments from scratch; and (4) Installation scripts specifying the required dependencies and external solver paths."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "The repository (https://github.com/jakobbossek/GECCO2022-QD-TSP) contains R code for the QD-TSP experiments (study01_cheap and study02_expensive), along with result data files (study01_cheap_data.rds, study01_cheap_jt.rds, study01_expensive_data.rds). The scripts require numerous external R packages: tidyverse, ggplot2, scales, data.table, batchtools, BBmisc, and critically the author's own custom packages 'salesperson', 're', and 'tspgen' installed from GitHub, plus 'netgen', 'checkmate', 'datastructures'. R 4.5.0 was available in the sandbox. I checked that none of the required analysis packages (tidyverse, ggplot2, scales, data.table) are currently installed. The main entry scripts ex00_evolve.R hard-code an absolute scratch path '/scratch/tmp/bossek/...' and require a batchtools HPC cluster registry plus external TSP solver binaries (EAX, LKH, concorde) installed under ~/.config/salesperson/solvers, which are not provided and would require 48h wall-time runs to produce any results \u2014 clearly not executable in this environment. The custom dependency packages (salesperson, tspgen, re) are author-specific GitHub repos that would need to be built/installed, and the expensive study additionally requires compiled external solvers that are not shipped. Because the code cannot be executed without these unresolved proprietary/cluster-dependent dependencies (custom R packages, HPC batchtools registry, external TSP solver binaries, hard-coded absolute paths) and none could be resolved, the artifacts cannot be successfully run in this sandbox. Note that pre-computed result .rds data files are provided, but no executable self-contained script that can be run without the missing custom dependencies and cluster/solver setup. Hence execution fails."
+      },
+      "reusable": {
+        "value": "N",
+        "disambiguation": "The repository contains functional code that reproduces the paper's experiments, but it is not easily reusable. The code is structured as a collection of experiment scripts rather than a reusable library. Key issues include: 1) Hardcoded absolute file paths (e.g., '/scratch/tmp/bossek/...') and cluster-specific submission settings (batchtools) that require significant modification to run on a standard machine. 2) Heavy reliance on external, unpublished dependencies (GitHub packages 'tspgen', 'salesperson', 're') which complicates setup and integration. 3) The core algorithms are defined in experiment-specific scripts (src/algorithms.R) without clear modularization or a package structure, making it difficult to import the QD instance generation method into other projects. While the code is documented via roxygen-style comments, the lack of modularity and environment-specific hardcoding limits its reusability."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The repository provides the code for the evolutionary algorithms (QD, EA), data files for the cheap experiments (RDS), and analysis scripts. However, it is missing critical dependencies and setup instructions required for full reproduction. Specifically, the code relies on external binaries for the TSP solvers (LKH, Concorde, EAX) and specific GitHub versions of R packages (`tspgen`, `salesperson`) that manage these binaries. The paper mentions a time budget of 48h for the expensive experiments, but the provided `defs.R` sets `MAX.TIME` to 40h. Without the specific solver binaries and potentially the exact version of the `salesperson` package to ensure deterministic behavior or correct path handling, the empirical results, especially for the state-of-the-art solvers, cannot be fully reproduced."
+      }
+    }
+  }
+}

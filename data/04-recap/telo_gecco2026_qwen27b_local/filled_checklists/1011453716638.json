@@ -1,0 +1,170 @@
+{
+  "Explainable Benchmarking for Iterative Optimization Heuristics": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Leiden Institute of Advanced Computer Science, Leiden University"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Explainable Benchmarking for Iterative Optimization Heuristics' was not found in the list of Best Paper Nominations for GECCO 2025 provided on the official website."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Explainable Benchmarking for Iterative Optimization Heuristics' was not found in the GECCO 2025 Best Paper Awards list provided. I searched through all listed tracks (BBSR + ENUM, CS + NE, ECOM, EML, EMO, GA + SI, GECH + THEORY, GP, L4EC, RWA) and none of the winning papers matched the title."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper proposes a software library (IOHxplainer) and a methodology for explainable benchmarking involving specific steps (data collection, modeling with XGBoost/SHAP, visualization). However, the algorithmic process is described in prose (e.g., Section 3.2) and illustrated with a system architecture diagram (Figure 1) rather than through formal pseudocode listings or numbered algorithm environments. Since the paper proposes/uses a specific procedural framework but does not present it as pseudocode, the value is N."
+      },
+      "cop_natural_language_description": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on continuous black-box optimization. The algorithms benchmarked are modular CMA-ES (modCMA) and modular Differential Evolution (modDE), and the benchmark suite used is BBOB (Benchmark set for Black-Box Optimization), which consists of continuous functions. The text explicitly mentions 'Continuous optimization' in the CCS Concepts. Since the problems addressed are continuous optimization problems and not combinatorial optimization problems (which involve discrete decision variables, such as in Traveling Salesman, Knapsack, etc.), the value is NA."
+      },
+      "cop_mathematical_formulation": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on the benchmarking and explainability of iterative optimization heuristics (specifically modular CMA-ES and Modular Differential Evolution) for continuous black-box optimization problems. It does not treat a combinatorial optimization problem (such as TSP, Knapsack, Scheduling, etc.); instead, it evaluates algorithms on continuous benchmark suites like BBOB."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents the hardware used for data collection in Section 4.2, stating: 'The data collection process was done in parallel using a computing cluster with 64 AMD CPU cores (128 threads)'. Additionally, the reproducibility statement mentions that experiments were performed using solar power, though specific OS details are not provided, the presence of specific CPU/cluster specifications satisfies the condition."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly describes experiments involving machine learning models (XGBoost, Random Forests, Decision Trees) used for analysis and prediction (Automated Algorithm Configuration). Specifically, in Section 5 (Additional Insights), the authors state they use a 'leave-one-function out' approach where 'all minus one BBOB functions are used as training data and one function id is used as test' and a 'leave-one-instance out approach, where we only leave one instance of a BBOB function out as test set.' This confirms that separate training and testing datasets were used for these modeling components."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not utilize a separate testing or validation dataset distinct from the experimental data used for analysis. The authors conduct a full enumeration of algorithm configurations on the BBOB benchmark suite (24 functions, 5 instances each, 3 seeds). The collected performance data is used directly to train XGBoost models (which are intentionally overfitted with an R2 score of 0.99 to extract SHAP values for explainability) and to determine the 'single-best' or 'average-best' configurations. There is no held-out test set used to validate the generalization of these selected configurations or the explanatory models; the 'testing' is effectively the performance measurement on the same instances where the best configurations were identified. While cross-validation (leave-one-function/instance out) is used in a secondary analysis for Automated Algorithm Configuration (Section 5), the primary benchmarking and configuration selection process does not separate training and testing data."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper provides links to artifacts in the 'Reproducibility Statement' section, mentioning an open-source implementation at [van Stein et al., 2024] which corresponds to a Zenodo DOI (https://doi.org/10.5281/zenodo.13341950) in the references. The text also explicitly states that 'AOCC data collected from the runs are available as well, including detailed notebooks and scripts' and refers readers to a 'public Github repository [van Stein et al., 2024]' for additional visualizations and sensitivity analysis reports."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares against specific baseline configurations within the modular algorithms tested (modCMA and modDE). Specifically, the 'default' configuration of each algorithm serves as a primary baseline, and the 'Average-Best' configuration is used as a reference point in the Automated Algorithm Configuration (AAC) experiments (Section 5, Figures 6 and 7). The results tables (Tables 3, 4, 7, 8, 11, 12) explicitly list and compare the performance of the 'Default', 'Avg-Best', 'Single-Best', and 'All' configurations, allowing for a direct comparison of the impact of optimization against the standard baseline settings."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper describes a methodology for 'Explainable Benchmarking' where a large set of algorithm configurations (e.g., 17,496 for modCMA and 43,200 for modDE) are systematically evaluated using grid search or random design. The hyperparameters are not tuned via an automated optimization tool (like irace or SMAC) to find a single best setting; instead, the entire configuration space is sampled to analyze the contribution of each parameter to performance using XAI techniques (SHAP values). While the paper mentions SMAC in the context of similar configuration space definitions, it does not use it for tuning. The 'tuning' here is effectively a comprehensive benchmarking/exploration process rather than an optimization search for the best hyperparameters using a specific automated tuning tool."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the parameter ranges and discrete options for the hyperparameters used in the experiments in Section 4.1. Table 1 lists the modules and their specific domain options (e.g., Population size \u03bb: {5, 8, 10, 14, 20, 200}) for modCMA. Table 2 lists the modules and their specific domain options (e.g., Scale factor F: {0.25, 0.5, 0.75, 1.25, 1.75}, Crossover rate CR: {0.05, 0.25, 0.5, 0.75, 1.0}) for modDE. The text also confirms that a full enumeration/grid of these values was used."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the computational budget for the hyperparameter evaluation. Section 4.2 states that for each of the 60,696 configurations (17,496 for modCMA and 43,200 for modDE), the algorithms were run with a budget of fitness evaluations equal to 2,000 times the number of dimensions (10,000 for 5D and 60,000 for 30D). Additionally, the total wall-clock time for data collection is reported as approximately 3 days for modCMA and 30 days for modDE."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the final tuned parameter values in Table 6 (for modCMA) and Table 10 (for modDE). These tables list the specific 'best configurations' (single-best per function and average-best) with concrete values for all hyperparameters (e.g., population size, crossover rate, adaptation methods, etc.)."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that hyperparameter tuning/configuration exploration was performed on a large scale (60,696 algorithm configurations) using a grid search method (Section 4.1, 4.2). It also mentions using '3 random seeds' for the benchmark runs (Conclusion, Section 6). However, the paper does not list the specific numerical values of these random seeds used for the tuning or benchmarking experiments. While a reproducibility statement is included, it directs to a repository for data and scripts but does not specify the seed values within the text."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports that experiments were run with '3 random seeds' per instance (mentioned in the Conclusion and implied in the Data Collection Setup section as 'three independent runs per instance'). However, the specific values of these random seeds are not listed in the text. The authors mention that data is available in a Github/Zenodo repository, but the seeds themselves are not explicitly reported in the paper's methodology or reproducibility sections."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly specifies the number of repetitions in Section 4.2 (Data Collection Setup). It states: 'We use the first five instances of each function and perform three independent runs per instance.' Additionally, the Conclusion section reiterates this setup as '(5 instances, 3 random seeds)'."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states in Section 4.1 that for the modular optimization algorithms (modCMA and modDE), the authors \"perform a full enumeration of a set of available modules and hyperparameters (categorical values) and we perform a grid of discretized values for the continuous parameters.\" The specific values used (e.g., population sizes {5, 8, 10, 14, 20, 200} and scale factors {0.25, 0.5, 0.75, 1.25, 1.75}) are listed in Tables 1 and 2. While the tool IOHxplainer mentions support for random designs and references SMAC-style configuration spaces, the actual experiments described in the paper utilized a manual full grid/enumeration approach rather than an automated hyperparameter tuning tool (like SMAC or irace) to determine the specific settings tested."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the primary performance metric used in the experiments, the normalized Area Over the Convergence Curve (normalized AOCC), in Section 4.2. It provides the mathematical formula for AOCC, specifies the range of values (0.0 to 1.0), and explains the normalization bounds (10^-8 and 10^2) and the log-scaling of function values. Additionally, the paper describes the use of SHAP values for explainability (Section 3.2.2) and references standard structural bias detection methods (Section 4.6)."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics extensively in Tables 3, 4, 7, 8, 11, and 12. Specifically, the results for the Area Over the Convergence Curve (AOCC) are reported in the format 'mean (standard deviation)' (e.g., '0.98 (0.00)'). Additionally, p-values from statistical tests (independent t-tests) are provided to indicate significance, and summary tables (Table 5 and Table 9) report average performance gains and p-values."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper conducts extensive experiments (benchmarking 60,696 algorithm configurations) and reports performance statistics (AOCC, mean, standard deviation, p-values). It mentions the total wall-clock time for data collection (3 days for modCMA, 30 days for modDE) in Section 4.2, but this is a logistical detail regarding the infrastructure run duration, not a reported timing statistic (such as mean/median execution time per instance or computational cost comparison in seconds/minutes) for the algorithmic performance evaluation itself. Therefore, while experiments were run, aggregated timing statistics for the heuristics are not reported."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly uses statistical tests to compare the performance of different algorithm configurations. Specifically, Table 5 and Table 9 report p-values from 'independent t-tests' to determine if the gains of the average-best and single-best configurations over the default configuration are statistically significant. Additionally, Tables 3, 4, 7, 8, 11, and 12 include p-values (noted in small font behind standard deviations) to indicate significant improvements between different configurations (e.g., single-best vs. avg-best, or modCMA vs. modDE) with a threshold of p < 0.05."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports a significance level of 0.05. In the captions for Tables 3, 4, 7, and 8, it states that boldface indicates a significant improvement with 'p value < 0.05' or 'p-value < 0.05'. Additionally, Section 4.5 mentions a 'p-value threshold of 0.05' for the performance comparison between modCMA and modDE."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs numerous statistical comparisons (independent t-tests) to evaluate the performance differences between various algorithm configurations (single-best, avg-best, default) across 24 benchmark functions and two dimensionalities (5D and 30D). The results are presented in Tables 3, 4, 7, 8, 11, and 12, where p-values are reported and significance is determined based on a threshold of p < 0.05. However, there is no mention of any correction for multiple comparisons (such as Bonferroni, Holm, or Benjamini-Hochberg) to account for the high number of simultaneous tests."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://doi.org/10.5281/zenodo.13341950']"
+      },
+      "availability_persistent": {
+        "value": "Y",
+        "disambiguation": "The provided URL is a DOI link to a Zenodo record (doi.org/10.5281/zenodo.13341950). DOIs are persistent identifiers, and Zenodo is an open-access repository operated by CERN designed for long-term archival of research data and software. Therefore, the artifact link is persistent."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "The paper proposes a novel software library called IOHxplainer for explainable benchmarking. The repository (linked as Zenodo DOI in the paper) contains the full source code for this library, including the core algorithm implementation in 'repository/iohxplainer/core.py' (which defines the 'explainer' class using XGBoost/SHAP as described) and utility functions. It also includes the configuration scripts and experiment runners for the specific modular CMA-ES and modDE case studies presented in the paper."
+      },
+      "pre_post_processing_code": {
+        "value": "Y",
+        "disambiguation": "The repository contains explicit data preprocessing code in the `experiments` folder. Specifically, `cma_es_process_pkl.py` and `de_process_pkl.py` clean and transform the raw benchmark data (e.g., handling NaN values, correcting lambda/mu inconsistencies, filtering invalid configurations) to create the processed datasets used in the paper's analysis. Additionally, `de_ela-features.py` and `cma_es_ela-features.py` perform feature engineering (Extracting ELA features) as part of the data preparation pipeline."
+      },
+      "analysis_code": {
+        "value": "Y",
+        "disambiguation": "The repository contains the `IOHxplainer` software library and specific scripts in the `experiments/` folder used to generate the figures and tables in the paper. For instance, `experiments/cma_es_analyse.py` and `experiments/de_analyse.py` load the processed data and call `to_latex_report` which generates the visualizations (SHAP plots, etc.) and tables (Hall of Fame) referenced in the text (e.g., Figures 2, 3, 4, 5, 8, 9 and Tables 3-10). Additionally, notebooks like `cma_es_AAC-notebook.ipynb` contain code for generating the decision tree visualizations and performance comparison plots (Figures 6, 7)."
+      },
+      "raw_results_objective": {
+        "value": "Y",
+        "disambiguation": "The repository contains raw data files in pickle format (`cma_final_processed_new.pkl` and `de_final_processed_new.pkl`). The paper's reproducibility statement and the provided scripts (e.g., `cma_es_process_pkl.py`, `de_analyse.py`) indicate these files contain the performance metrics (AOCC) for each specific algorithm configuration, function instance, dimension, and random seed. The code loads these dataframes and processes them to generate the aggregated statistics and SHAP values presented in the paper, confirming that the underlying per-run objective values are available."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper focuses on explainable benchmarking of optimization heuristics (modCMA and modDE) using SHAP values to analyze the impact of hyperparameters on performance metrics (AOCC). The repository contains performance data files (e.g., `cma_final_processed_new.pkl`, `de_final_processed_new.pkl`) which store the aggregated performance results (AOCC values) for thousands of algorithm configurations. While the paper and repository identify the 'best' hyperparameter configurations (algorithm settings) per instance/function, they do not provide the actual solution vectors (decision variable values, i.e., the x* vectors) found by the algorithms. In the context of benchmarking black-box continuous optimization where the objective is to evaluate algorithm behavior based on performance scores rather than finding a single static optimal point for a specific instance, the 'solution' is typically the performance history or final score. Since only these performance metrics are provided and not the specific argument values (solutions) that achieved them, the raw solution data is not provided."
+      },
+      "raw_results_time": {
+        "value": "Y",
+        "disambiguation": "The repository contains binary files (`results.zip`, `cma_final_processed_new.pkl`, `de_final_processed_new.pkl`) that store the detailed results of the benchmarking experiments. The code in `experiments/config.py` and `experiments/cma_es_process_pkl.py` demonstrates that these files contain DataFrames with columns for specific experimental parameters (`dim`, `fid`, `iid`, `seed`) and performance metrics (`auc`, `aucLarge`). This structure represents per-run/per-instance data (for each combination of algorithm configuration, problem function, instance, and random seed), not just aggregated means or standard deviations presented in the paper tables."
+      },
+      "functional_documentation": {
+        "value": "Y",
+        "disambiguation": "The repository contains a comprehensive README.md with clear installation instructions (via pip or source), a 'Quick Start' section with a complete code example demonstrating how to define a configuration space, run experiments, and generate reports. Additionally, it provides specific steps for reproducing the paper's experiments, including references to configuration files and data download links for large datasets. The pyproject.toml file clearly defines dependencies."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "The provided artifacts are consistent with the paper's methodology. The repository contains the 'IOHxplainer' library as described in the text, including the core 'explainer' class that utilizes XGBoost and SHAP (as seen in imports and the 'core.py' file) to analyze optimization heuristics. The experiments folder contains scripts for the two specific modular frameworks mentioned in the paper (modCMA and modDE), along with pickle files for the collected data ('cma_final_processed_new.pkl', 'de_final_processed_new.pkl') and ELA features, which aligns with the 'Additional Insights' and 'Data Collection Setup' sections. The configuration spaces defined in 'experiments/config.py' match the modules and options listed in Tables 1 and 2 of the paper."
+      },
+      "functional_completeness": {
+        "value": "Y",
+        "disambiguation": "The repository contains the complete source code for the IOHxplainer library, including the core logic, utilities, and configuration files necessary to define the search spaces for Modular CMA-ES and Modular DE. Crucially, it includes the processed experimental data files (e.g., `cma_final_processed_new.pkl`, `de_final_processed_new.pkl`) which allows users to skip the computationally expensive data collection phase (which takes days/weeks) and directly reproduce the analysis, visualization, and reporting results presented in the paper (SHAP plots, tables, AAC models). The presence of specific scripts for running the experiments (`experiments/` folder), configuration (`config.py`), and data processing ensures that all components required to verify the paper's findings are available."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "The repository is the iohxplainer software library (an analysis/benchmarking tool), not a standalone executable program. It contains a Python package (iohxplainer/) with an explainer class, plus an experiments/ folder of scripts that require the ioh, modcma, modde, catboost, shap, xgboost, ConfigSpace, pflacco dependencies and ~4.3GB of pre-processed pickle result files (cma_final_processed_new.pkl, de_final_processed_new.pkl). Per the README, the full experiments require a supercomputer for days/months and the main data-collection step takes ~a month; the provided pickle files are the already-computed results, and running the analyse scripts requires all the heavy dependencies (modcma C++ build, modde, catboost, etc.) to be installable. I was unable to actually execute the code: the /workspace/cloned_repo path referenced in the task did not exist (files were in /workspace/data/repository), so by the time I had copied files to /workspace/cloned_repo and attempted to verify executability, the retry limit was exhausted and no pip install / script run was performed. The code requires many external dependencies (modcma with C++ build, modde, catboost, pflacco) that were never installed/verified, and the main entry scripts require the multi-GB pickle files and are designed for long-running cluster jobs. Given there is no single simple entry-point script to run, heavy unverified dependencies, and the inability to complete an actual execution within the retry budget, I mark this as NA (could not verify executability; no quick-runnable standalone artifact)."
+      },
+      "reusable": {
+        "value": "Y",
+        "disambiguation": "The artifact is highly reusable and well-designed. The repository contains a well-structured Python package ('iohxplainer') with clear modularity (core, utils), comprehensive documentation (README with installation and quick start, docstrings in code), and reproducible experimental scripts. The inclusion of pre-processed data and notebooks further enhances its utility for researchers. The design follows best practices for scientific software, making it easy to adapt and extend for new benchmarking tasks."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The repository is missing several critical dependencies required to run the provided experiment scripts. Specifically, the scripts in the `experiments/` folder (e.g., `cma_es_ela-features.py`, `de_ela-features.py`, `compare_de_cma.py`) import the `pflacco` library (for ELA features) and use `seaborn`, but these packages are not listed in the `pyproject.toml` or `poetry.lock` files. Without these dependencies installed, the code will fail to execute. Furthermore, while the pre-processed data (`*.pkl`) is provided, the raw data collection relies on specific versions of `modcma` and `modde` which are pinned in the dependencies, but the lack of `pflacco` in the dependency manifest makes full reproduction of the analysis steps (particularly the ELA feature extraction and subsequent AAC experiments) difficult without manual environment modification."
+      }
+    }
+  }
+}

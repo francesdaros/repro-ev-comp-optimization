@@ -1,0 +1,170 @@
+{
+  "Drils revisited: on the combination of perturbation with graybox optimization techniques": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Univ. Lille; Inria; CNRS; Centrale Lille; UMR 9189 CRIStAL (F-59000 Lille, France)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The GECCO 2022 Best Paper Nominations page was consulted; the list of nominated papers did not include a paper titled 'Drils revisited: on the combination of perturbation with graybox optimization techniques'. No matching paper found in the provided nominations list."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "GECCO 2022 Best Paper Awards page lists winners across CS Track, ECOM Track, EML Track, EMO Track, ENUM + Theory Tracks, GA Track, GECH Track, GP Track, NE + SBSE Tracks, and RWA Track. The paper titled 'Drils revisited: on the combination of perturbation with graybox optimization techniques' does not appear among the listed Best Paper Award recipients."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit pseudocode blocks: Algorithm 1 (Drils), Algorithm 2 (Drils+), and Algorithm 3 (Drils++), showing step-by-step procedures and formalized algorithmic flows."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper clearly describes the combinatorial optimization problem class in natural language (k-bounded pseudo-Boolean optimization, NKQ-landscapes). It defines the objective as f(x) = sum_{l=1}^m f(l)(x_{i_l,1},\u2026,x_{i_l,k}) over binary variables x \u2208 {0,1}^n, with a graybox setting via the Variable Interaction Graph, and discusses the goal to maximize f. This constitutes a natural language description of the combinatorial optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit mathematical formulations of the optimization problem: it models the objective as a k-bounded pseudo-Boolean function f: {0,1}^n -> R written as f(x) = sum_{l=1}^m f(l)(x_{i_l,1}, ..., x_{i_l,k}) (Eq. 1), defines NKQ landscapes with subfunctions depending on at most k variables, domain and variable indexing, the notion of a Variable Interaction Graph (VIG), and references to algorithmic operators with complexity expressions (e.g., O((3^k c)^r)). These constitute a formal mathematical formulation of a combinatorial optimization problem (maximize f over {0,1}^n)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "Experiments were run and the paper documents hardware: Intel Xeon Gold 5220 CPU with 96 GiB RAM. The implementation is in C++. The operating system is not specified in the text."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The experiments are conducted on synthetic NKQ-landscape instances with varying problem sizes and ruggedness. There is no explicit train/test split or separate tuning dataset described; while the authors optimize perturbation parameters (\u03b1, \u03b2, \u03b3) per instance, this constitutes hyperparameter exploration on the same evaluation data rather than a separate training dataset."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments on NKQ-landscape benchmarks with varying k and n, using 10 independent runs and not describing any train/test split, hold-out test set, or external benchmarking dataset. There is no separate testing/validation dataset documented; evaluation is performed on the same class of instances (random NKQ landscapes) with different seeds and configurations."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No artifacts (e.g., no GitHub/Zenodo links, no supplementary materials) are provided in the paper. It describes experiments and provides parameter settings (e.g., NKQ landscape configurations, perturbation strengths, and gamma values) but does not supply code, data, or supplementary files or external repositories."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines and analyzes baseline variants of the Drils framework: Drils (original), Drilselite (elitist variant), and Ils (non-elitist local search). It presents experiments comparing these baselines against the proposed designs (Drils+, Drils++), with results summarized in tables and discussed in the text. While it references HiReLS and GB-P3 as prior state-of-the-art in the intro, the empirical comparisons focus on the named baseline variants, which confirms documentation and use of baselines for comparison."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper analyzes and tunes hyperparameters (alpha, beta, gamma) of the Drils variants through manual, factorial experimental design and grid searches, reporting per-instance and per-group best settings. There is no mention of an automated hyperparameter-tuning tool (e.g., irace, SMAC, Optuna) being used; authors discuss adaptive tuning as future work. Thus, hyperparameter tuning is manual rather than automated."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents hyperparameter tuning ranges for perturbation design. They vary alpha and beta over eight values each: \u03b1 \u2208 {0.001, 0.0025, 0.005, 0.01, 0.025, 0.05, 0.10, 0.15} (i.e., r\u00d710^-2 with r \u2208 {0.1,0.25,0.5,1,2.5,5,10,15}); gamma \u2208 {0.25, 0.5, 0.75}. They report the best per-instance and per-configuration settings (Tables 2) and discuss how tuning these parameters affects performance, indicating explicit ranges were used and documented."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper specifies tuning budget details: a factorial design with 3 algorithms \u00d7 5 k \u00d7 4 n \u00d7 8 \u03b1 (480 configurations) requiring 50 CPU days; an additional 5120 configurations for extended experiments totaling 533.3 CPU days; a per-run time budget (termination condition) of 15 minutes; 10 independent runs per configuration; and exploration of hyperparameters \u03b1, \u03b2, \u03b3 with reported best settings. Therefore, tuning budget is clearly documented."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports final tuned hyperparameter values. In Section 4.5 and Table 2, it provides the \u03b1 (perturbation for crossover), \u03b2 (perturbation for diversification), and \u03b3 (probability of applying the \u03b2-perturbation) values that yield the best average relative fitness deviation for each algorithm and for groups of instances (varying k and n). This includes per-instance best settings as well as aggregated configurations, indicating concrete final parameter values used in the experiments."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper reports 10 independent runs per configuration for the experiments but does not provide explicit random seed values or seed initialization details in the methodology or supplementary materials. Therefore, the tuning seed is not reported."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper states that each algorithm is executed for 10 independent runs (section 3.2.2), but it does not report the actual random seed values, a seed list, or a seed range for these runs in the text provided (no seeds are described in the methodology or supplementary materials shown)."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in section 3.2.2 that each algorithm is executed for 10 independent runs, indicating the number of repetitions per configuration."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper uses a factorial experimental design to systematically vary perturbation-related parameters (alpha, beta, gamma) across predefined ranges and reports per-instance best settings, i.e., an automated, grid-search style tuning rather than manual hand-tuning. They also discuss the tuning burden and the potential for adaptive strategies in practice."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines and uses explicit evaluation metrics. It defines the relative fitness deviation (rfd) as a percentage: 100 \u00b7 (f(\u015d\u2605) \u2212 f(s)) / f(\u015d\u2605), where \u015d\u2605 is the best solution found by any run for a given instance and s is the algorithm\u2019s solution in a run. It also discusses per-instance best references, reports ranks of algorithms, and uses Wilcoxon tests to assess significance. Therefore, metrics are defined and used. "
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results: it runs each configuration 10 times and reports averages (e.g., average relative fitness deviation, rfd) across runs/instances, includes tables (Table 1) and figures with mean-based summaries, and mentions statistical tests (Wilcoxon) to assess significance."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports timing data in seconds (Figure 2 shows CPU time (s)) and provides an aggregate runtime figure of 50 CPU-days to run all configurations (480 configurations across parameter settings) on Intel Xeon hardware, in addition to per-run termination conditions (15 minutes). Therefore aggregated timing statistics are reported."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper reports an empirical evaluation and explicitly uses a statistical test to compare results: a Wilcoxon test at significance level 0.05 is employed to assess statistical differences, and results are presented with significance markers (e.g., in Table 1)."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper states in the experimental setup: \"For each setting, we use a Wilcoxon test at significance level 0.05 for assessing statistical differences.\" This explicitly reports the alpha value (0.05)."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper reports using Wilcoxon tests (significance level 0.05) to assess statistical differences across many configurations, and presents significance with symbols in a table. However, it does not mention any correction for multiple comparisons (e.g., Bonferroni, Holm, FDR). Therefore, multiple tests are performed without a reported correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

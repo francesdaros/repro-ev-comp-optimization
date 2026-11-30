@@ -1,0 +1,170 @@
+{
+  "Efficient heuristics and metaheuristics for the unrelated parallel machine scheduling problem with release dates and setup times": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Unique affiliations found: University of Technology of Troyes, France; \u00c9cole nationale Sup\u00e9rieure d\u2019Informatique Algiers, Algeria. Younes Mimene is listed with both affiliations."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The GECCO 2022 Best Paper Nominations page lists tracks and papers; after reviewing the nominations, there is no entry matching the title 'Efficient heuristics and metaheuristics for the unrelated parallel machine scheduling problem with release dates and setup times'."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Efficient heuristics and metaheuristics for the unrelated parallel machine scheduling problem with release dates and setup times' (2022) does not appear in the GECCO 2022 Best Paper Awards list; the official awards page lists winners for CS, ECOM, EML, EMO, ENUM + Theory Tracks, GA, GECH, GP, NE + SBSE Tracks, and RWA, and none match this title."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit pseudocode/algorithm listings, including Algorithm 1 Best-Insertion-Based Approach, Algorithm 2 GRASP, Algorithm 3 Meta-RaPS, Algorithm 4 Late Acceptance Hill Climbing, Algorithm 5 Neighbour_1, Algorithm 6 Neighbour_2, and Algorithm 7 Simulated Annealing, with function definitions and stepwise procedures."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper includes a natural language description of the combinatorial optimization problem. In Section 2 Problem Description, it introduces the unrelated parallel machine scheduling problem with release dates and machine- and sequence-dependent setup times, stating that the objective is to minimize the makespan (R|r_j, s_ijk|C_max). It defines the key terms in natural language (e.g., release dates r_j, processing times p_jk, setup times s_ijk) and explains the problem setup, including an example schedule. This provides a clear, prose description of the optimization problem beyond purely formal notation."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical formulation of the combinatorial optimization problem. It defines the unrelated parallel machine scheduling problem with release dates and machine- and sequence-dependent setup times (notation R|r_j, s_ijk|C_max), introduces variables such as p_jk (processing times per machine), r_j (release dates), s_ijk (setup times), and presents the objective (minimize makespan C_max) along with constraints and even an explicit equation (1) governing feasible moves. This constitutes a formal, equation-based description of the problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "Hardware specifications are provided: the experiments ran on a dedicated server with an Intel Xeon Gold 5120 CPU @ 2.20GHz and 96 GB RAM, using Python 3.9 and PyPy. The operating system is not explicitly stated."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper reports using ParamILS to tune algorithm parameters on a reduced benchmark of 32 instances, split into 24 training instances and 8 test instances, separate from the main 1620-instance evaluation benchmark. This constitutes a separate training (tuning) dataset."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper mentions using ParamILS to tune parameters on a reduced benchmark of 32 instances that is split into 24 training and 8 test instances, providing a separate testing dataset for parameter configuration."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper provides access to a benchmark (1620-instance dataset) and detailed results via a linked site (www.scheduling.cc), indicating supplementary data available online. No explicit code repository is mentioned in the provided text."
+      },
+      "baselines_documented": {
+        "value": "N",
+        "disambiguation": "The paper compares three heuristics and three metaheuristics and evaluates them on a new 1620-instance benchmark, but it does not document or compare against external baseline methods from the literature. No baseline/reference implementations are named or described for direct comparison."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper states that ParamILS was used to tune hyperparameters. It describes using ParamILS to fix the only parameter for LAHC (the history length LH) with a range {10,20,30,40,50} (default 20, with 30 chosen by ParamILS), and using ParamILS to tune SA parameters for two variants (initial temperature T0, final temperature Tf, and cooling factor b). This constitutes automated hyperparameter optimization using an automated tuning tool."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents hyperparameter tuning via ParamILS. It specifies the search spaces for tuning and the resulting configuration: for LAHC, the tunable parameter is the history length LH with a fixed range {10, 20, 30, 40, 50} (default 20, ParamILS suggested 30); for SA, tuning covers initial temperature T0 in {1.1, 1.2, 1.3, 1.4, 1.5}, final temperature Tf in {0.01, 0.02, 0.03, 0.04, 0.05}, and cooling factor b in {0.99, 0.98, 0.97, 0.96, 0.95} (total 220 configurations). It also states the tuned values obtained: T0 = 1.4, Tf = 0.01, b = 0.99, and notes that ParamILS was run on a reduced benchmark."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper includes a dedicated parameter-tuning section (3.3.3). It uses ParamILS to tune hyperparameters for LAHC and SA, reports the tuning procedure and parameter ranges, and states that 220 configurations are generated (for SA) and SA runs with 500 iterations. It also notes the LAHC parameter (history length LH) tuning with a fixed range and a recommended value, indicating an explicit tuning budget and process."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports final tuned hyperparameter values. For LAHC, ParamILS was used to tune the history length LH (with options {10,20,30,40,50}), and the best value is LH = 30. For the Simulated Annealing variants, ParamILS searched initial temperature T0, final temperature Tf, and cooling factor b, returning T0 = 1.4, Tf = 0.01, b = 0.99 (SA runs with these settings for 500 iterations). The paper also notes fixed/default values for other parameters (e.g., n_iter = 20, k = 0.1). Therefore final tuned hyperparameters are explicitly reported."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "Tuning was performed using ParamILS to configure the metaheuristics (e.g., LH for LAHC and parameters for SA), and the final configurations are reported. However, the paper does not mention any random seed used for the tuning process, nor seeds for the five evaluation runs; no tuning seed is disclosed."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper states that all methods were run 5 times and the median of the results was used, but it does not report any random seed values, seed lists, or ranges for these final evaluation runs. No seeds are mentioned in the experimental methodology or supplementary materials."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that each method was run 5 times and the median of the resulting Cmax values was used for reporting results (see Results section: 'All the algorithms presented in this work were coded... All the methods are run 5 times and the median of the returned Cmax is considered for each instance.' )."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper uses ParamILS, an automated algorithm configuration tool, to tune hyperparameters. LAHC's only parameter (the LH list length) was optimized with ParamILS (range 10\u201350; best 30). For Simulated Annealing (SA), ParamILS was used to tune the first variant's parameters (T0, Tf, b) and the same values were used for the second variant; ParamILS returned T0=1.4, Tf=0.01, b=0.99. The authors note additional defaults for some heuristics (e.g., GRASP X=0.2, Meta-RaPS p=0.2), but the primary parameter tuning was automated via ParamILS."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines multiple evaluation metrics used in experiments. It states the objective makespan Cmax and provides the formula Cmax(\u00b7) as the completion time on machines. It also defines and uses: (i) Relative Percentage Deviation (RPD) for a method h, with RPD_h = (C_hmax \u2212 C_bestmax) / C_bestmax (reported as a percentage); (ii) Time to Best Ratio, the time to reach the best solution as a percentage of the total runtime; and (iii) Best Count, the number of instances for which an approach yields the best solution among the compared methods. The definitions are given in the Results/Benchmark sections (e.g., introduction of RPD, description of time-to-best and best-count, and the use of Cmax as the makespan objective)."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper reports aggregated statistics. It runs each configuration on a benchmark of 1620 instances with 5 repetitions per instance and uses the median Cmax per instance. It then presents aggregated results in tables (e.g., Avg rows for RPD, Best count, and Time to best ratio) across instance sets (small, medium, large), indicating usage of aggregated statistics (means/averages and medians) for results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "Experiments were run and timing-like data is presented (time-to-best ratio as a percentage of total runtime), but the paper does not report aggregated timings in concrete time units (seconds/minutes). It provides hardware details and a runtime limit formula, but no mean/median execution times with unit measurements."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper compares methods using descriptive statistics (RPD, median makespan, best counts, time to best) across 3 instance sets and reports results over 5 runs. There is no mention of statistical hypothesis testing or p-values (e.g., t-tests, Wilcoxon, ANOVA) to assess significance of the differences. Thus, no statistical tests are used for comparisons."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No significance level (alpha) is reported and no statistical hypothesis tests with p-values or confidence levels are described. The paper presents experimental results (medians, RPD, best count, time-to-best) and benchmark comparisons, but does not indicate any statistical tests requiring an alpha value."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper reports results using descriptive metrics (RPD, best count, time to best) and medians over 5 runs on 1620 instances. There is no statistical hypothesis testing, p-values, or multiple testing corrections (Bonferroni/Holm/FDR) reported."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

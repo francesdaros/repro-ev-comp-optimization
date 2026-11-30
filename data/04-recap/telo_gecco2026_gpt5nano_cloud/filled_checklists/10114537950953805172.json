@@ -1,0 +1,170 @@
+{
+  "Obtaining Partition Crossover masks using Statistical Linkage Learning for solving noised optimization problems with hidden variable dependency structure": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Wroclaw Univ. of Science and Techn., Wroclaw, Poland; University of S\u00e3o Paulo, Ribeir\u00e3o Preto, Brazil."
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "GECCO 2026 Best Paper Nominations: ECOM track lists the paper 'Obtaining Partition Crossover masks using Statistical Linkage Learning for solving noised optimization problems with hidden variable dependency structure' by Michal Witold Przewozniczek, Bartosz Frej, Marcin Micha\u0142 Komarnicki, Micha\u0142 Prusik, Renato Tin\u00f3s."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in the GECCO 2026 Best Paper Awards list. The Best Paper Awards page lists winners across tracks (BBSR + ENUM, CS + NE, ECOM, EML, EMO, GA + SI, GECH + THEORY, GP, L4EC, RWA); the provided paper title does not appear among the listed winners."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit pseudocode blocks: Pseudocode 1 PX-like Linkage Tree construction algorithm and Pseudocode 2 PX-like Optimal Mixing, detailing steps for constructing LT with DSM and for performing PX-like OM."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper discusses a combinatorial optimization problem and provides a natural language description of it. It describes optimizing a pseudo-Boolean function f(x) over binary vectors, decomposing it into subfunctions, and the role of variable dependencies and masks (PX) in solving noisy, overlapping problems. The Introduction and Background sections articulate in words the nature of the optimization task, the objective function, and the presence of noise, making a clear natural-language description of the combinatorial problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides formal mathematical formulations of the combinatorial optimization problem. It defines the objective function in additive form f(x) = sum_s f_s(x_{I_s}), introduces the Variable Interaction Graph (VIG) and Dependency Structure Matrix (DSM), and gives explicit equations such as the mutual information I(X,Y) and its normalization D(X,Y) = I(X,Y)/H(X,Y). It also defines noise models f_noised(x) = f_true(x) + f_noise(x) with detailed form for f_noise, and presents precise constructs for Partition Crossover (PX), PX-like Linkage Trees (PX-LTs), and PX-OM, including Theorem proofs and algorithmic pseudocode. These together constitute a formal, mathematical treatment of the optimization problem and its structure."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes experimental setup and results and mentions a C++ project on GitHub, but it does not list any hardware specifications (CPU/GPU/RAM), operating system, cloud/platform details, or machine configurations used to run the experiments."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "No separate training (or tuning) dataset is described. The paper conducts experiments on benchmark optimization problems with added noise and uses Statistical Linkage Learning within the optimization runs (online) rather than training on a separate dataset. There is no explicit train/validation/test split or cross-validation described."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "No explicit separate testing (or validation) dataset is documented. The paper evaluates performance on multiple benchmark problem sets (NK-landscapes, Ising spin glasses, max-k-SAT, and deceptive function concatenations) with varying noise levels, using a fixed stop condition and fitness evaluations as the core evaluation metric. There is no mention of a held-out test set separate from the training/evaluation runs."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper provides a GitHub repository link (https://github.com/przewooz/PXwithDSM) containing the code/artifacts for the experiments. Supplementary materials are referenced in text (e.g., supplementary material sections) but no additional linked artifacts are provided beyond the GitHub page."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents baselines and compares against them. It analyzes P3 and LT-GOMEA (including FIHCwLL variants) as baseline comparators and shows results for these baselines vs. the proposed PX-OM-LTopWS (and PX-OM-All) across multiple problem types and noise levels. Tables 4\u20135 and Fig. 3 present these comparisons, and the text discusses when PX-OM improves over the baselines. The work also mentions a GitHub reference implementation for reproducing these baselines."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "No automated hyperparameter tuning tool is mentioned or used. The paper presents algorithmic components (e.g., PX-LT, SLL, FIHCwLL, PX-OM-LTopWS) and uses fixed, manually chosen experimental settings; there is no reference to external tuning tools (e.g., irace, SMAC, Optuna) for hyperparameter optimization."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents hyperparameter tuning ranges for noise settings. Specifically, it enumerates Nsize as a discrete set of values (0%, 30%, 50%, 70%, 100% of problem size) used to evaluate performance under varying noise. It also mentions a fixed stop condition (20\u00b710^7 fitness evaluations). This constitutes a documented tuning parameter space; other parameters are described in context but not exhaustively enumerated with ranges in the provided excerpt."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents a tuning budget: the experimental setup uses a stop condition of 20 \u00b7 10^7 FFE (fitness-function evaluations); it also reports per-run FFE counts, indicating a defined budget for tuning/evaluations."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper discusses multiple configurations (e.g., P3, PX-OM-LTopWS, LT-GOMEA-FIHCwLL), noise levels, and stopping criteria used in experiments, but it does not provide a single, explicitly listed final tuned hyperparameter configuration or a table of final parameter values. Therefore, final tuned parameter values are not reported."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning seed is reported. The paper presents methodological framework and fixed experimental setups for comparing PX-OM-LTopWS with other optimizers and mentions a GitHub repository for reproducibility, but there is no stated seed for hyperparameter tuning or randomness in the tuning process."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental setup and results (e.g., stopping condition, problem sets, and optimization strategies) but does not list or specify random seed values for the final performance runs in the main text or in the provided supplementary material."
+      },
+      "number_of_repetitions": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments and reports medians across runs, but it does not specify the number of independent repetitions (no explicit repetition count (e.g., how many runs) is stated in the text; supplementary materials might contain details)."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper describes experimental and algorithmic parameters as fixed design choices (e.g., stop condition of 20\u00b710^7 fitness evaluations, noise sizes at 0%, 30%, 50%, 70%, 100%, and the use of PX-OM-LTopWS vs. other variants) and does not mention any automated hyperparameter tuning tools (e.g., irace, SMAC, grid/random/bayesian search). Therefore, parameters appear to be set manually based on design choices rather than automated optimization."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines/uses explicit evaluation metrics in the methodology and experiments. It uses FFE (fitness-function evaluations) as a budget and stopping criterion (20\u00b710^7 FFE), discusses success rate and selects instance sizes based on achieving at least 80% success, and reports size-related metrics (size, median size) and performance summaries (best result, median). It also defines and reports PX-mask related metrics, such as the percentage of PX-like masks covered by PX-LT nodes. These metrics are described and/or defined in the text (even when standard metrics are used, their application is explained)."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics across multiple runs, including medians. Evidence includes Table 4 showing Med Size (%) and Table 5 reporting the median of the average percentage of PX masks across PX-OM-LTopWS runs. They also present aggregated results such as total function evaluations (FFE) and rankings across problems, indicating results are summarized over multiple runs rather than only raw single-run data."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results using function evaluations (FFE) as the primary performance metric (e.g., stopping condition 20\u00b710^7 FFE) and includes problem sizes and median sizes in tables, but it does not provide timing measurements in standard time units (seconds/minutes) or aggregated runtime statistics."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper reports empirical comparisons across optimizers and problem instances using metrics like FFE, success rates, and medians, but provides no p-values, confidence intervals, or explicit statistical tests (e.g., t-tests, Wilcoxon, ANOVA). The use of terms like 'significantly better' appears without accompanying statistical testing, so no formal statistical tests are used in the evaluations."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "NA because the paper does not perform statistical hypothesis tests requiring a significance level. The authors state that their experimental protocol does not require statistical test confirmation (e.g., no p-values or alpha are reported) and use criteria like largest solvable problem size and median results to compare optimizers."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform statistical hypothesis testing or report p-values; it describes an experimental protocol using a fixed stop condition and an 80% success threshold and states that the evaluation does not require statistical test confirmation. Consequently, no multiple testing corrections (e.g., Bonferroni, Holm, FDR) are applied, and there is no explicit multiple testing scenario requiring correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/przewooz/PXwithDSM']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided artifact URL is a link to a GitHub repository (https://github.com/przewooz/PXwithDSM) without a DOI or a specific commit hash. Since it points to the repository root (main branch) rather than a persistent archival object or a fixed commit, it is not a persistent artifact URL."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "The paper states that the algorithm is implemented and made publicly available, and provides the GitHub URL https://github.com/przewooz/PXwithDSM as the code repository. While the current data dump shows no accessible file contents (file_count 0), the existence of the public repository URL in the paper indicates that the code artifacts are publicly available. If needed, one can verify by visiting the repository to access the implementation."
+      },
+      "pre_post_processing_code": {
+        "value": "Y",
+        "disambiguation": "The paper states that code for preprocessing/postprocessing is available and provides a GitHub repo (https://github.com/przewooz/PXwithDSM) containing the implementation used for data generation, noise injection, DSM construction, PX-like treatments, and experimental pipelines. Although the provided artifact listing for the repo shows no files, the stated repository link indicates accessible code for data preparation and post-processing."
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "The paper references a GitHub repository (https://github.com/przewooz/PXwithDSM) as the location for code related to the experiments, but the provided artifacts show no accessible repository contents (file_count 0, files inaccessible). No first-1000-token previews of any repository files are available to inspect for visualization/plotting or figure/table generation scripts. Therefore, we cannot confirm the presence of code that generates figures/tables from the artifacts alone."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated performance metrics (e.g., fitness-evaluations counts, success rates, and medians of PX-mask usage) across problems and noise levels, rather than per-run or per-instance raw objective values. No per-run objective values are shown in the text, and while a GitHub repository is referenced for code, there is no evidence of raw objective data artifacts in the provided materials."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The provided paper text includes only aggregated objective values and performance metrics (e.g., FFE, success rates) for various solvers and strategies. There are no raw solution vectors, per-instance best solutions, or explicit solution storage artifacts evident in the text. The repository URL is listed, but the given data shows no artifacts (file_count 0), so raw solution data is not provided."
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "The paper reports results using fitness-function evaluations (FFE) and does not provide per-run timing or raw runtime measurements. The stop condition is given in FFE (20 * 10^7 FFE), not wall-clock time, and there is no mention of per-run runtimes in the text. Additionally, the provided repository content shows 0 files (no artifacts), so no raw timing data is available."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The paper cites a GitHub repository (https://github.com/przewooz/PXwithDSM) as the source of executable code. However, the provided repository snapshot shows zero files and no README, setup instructions, usage examples, or dependency information (file_count: 0; inaccessible: []). Consequently, there is no verifiable documentation in the artifact to run the code, indicating insufficient documentation for running the code."
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository artifacts were provided to verify against the paper. The given payload lists a repository URL but reports file_count 0 and no file contents (files: {}). Without the first 1000 tokens of each file (or any files), we cannot check whether the repository implements the PX/DSM/SLL methodologies described (e.g., PX-LT construction, PX-OM with LTopWS, FIHCwLL integration, DSM generation, or the reported noisy-instance benchmarks). If artifacts are uploaded or the first-1000-token extracts for each file are provided, I can assess consistency with the paper\u2019s methodology and datasets."
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No reproducibility artifacts are provided. The paper references a GitHub repository (https://github.com/przewooz/PXwithDSM) as the code source, but the submission here only includes the URL and no actual files, data, or configuration instructions. Therefore, we cannot verify the presence of necessary code components, data generation scripts, datasets, or parameter/configuration files needed to reproduce the results. To enable reproduction, the submission would need: (a) the complete codebase implementing PX-LT/DSM/SLL, PX-OM-LTopWS, and the experimental harness; (b) data generation or benchmark scripts (or the exact benchmark instances) used to create test problems; (c) configuration/parameter files (population sizes, stopping conditions, NsizE values, seeds, etc.); and (d) a README with build/run instructions and dependencies."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "No runnable executable artifact could be verified. The repository contains large archives (e.g., OptFrame.zip, exp_PXwithDSM_P3.zip, exp_PXwithDSM_nastyNoise10.zip) that include code (C++, possibly other languages) and configuration files, but there is no clear, platform-agnostic entry point (no run.py, no Makefile, and no clearly documented Linux build script). A requirements.txt is not present at /workspace/cloned_repo, and attempts to install dependencies failed due to its absence. Building and running the code would require extracting the archives, resolving language-specific build systems (some components appear to target Windows projects via .vcxproj, others may require Linux make/CMake workflows), and providing suitable datasets for execution. Given the current sandbox setup and the absence of a ready-to-run entry point or sample data, I cannot execute the artifacts to verify success. Therefore the executability check yields N (failure to execute)."
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No artifacts were provided for reuse assessment. The submission includes the paper text and a repository URL (https://github.com/przewooz/PXwithDSM), but the repository contents are listed as inaccessible with file_count 0, and no first-1000-token samples are provided. Without usable code or data artifacts, reusability cannot be evaluated."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The provided artifact snapshot contains no code, data, or runnable material, despite the paper citing a GitHub repository (https://github.com/przewooz/PXwithDSM) as the source of the implementation. Without access to the authors\u2019 code, datasets for NK-landscapes/isings/max-3sat, experiment scripts, random seeds, and environment/dependency specifications, it is not possible to reproduce the results from the artifacts given here. If the linked repository actually contains a complete, runnable bundle (code, data, and run/configuration scripts) with explicit environment requirements, then reproduction would be feasible; however, the current artifacts do not demonstrate that."
+      }
+    }
+  }
+}

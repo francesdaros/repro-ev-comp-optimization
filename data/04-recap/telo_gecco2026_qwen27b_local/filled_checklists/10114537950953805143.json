@@ -1,0 +1,122 @@
+{
+  "GRASP-RVND Metaheuristic for the Traveling Salesman Problem with Drone Launch Station Location": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Federal University of Vi\u00e7osa (UFV), Department of Computer Science"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'GRASP-RVND Metaheuristic for the Traveling Salesman Problem with Drone Launch Station Location' was not found in the list of Best Paper Nominations provided in the context. I reviewed the list of nominated papers across all tracks (EMO, RWA, BBSR, ECOM, ENUM, CS, SI, GP, THEORY, L4EC, NE, EM) and the title does not appear."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'GRASP-RVND Metaheuristic for the Traveling Salesman Problem with Drone Launch Station Location' was not found in the list of Best Paper Awards for GECCO 2026 provided in the context."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper proposes a GRASP-RVND metaheuristic and a MILP model, but it does not contain formal pseudocode blocks (e.g., Algorithm 1, Step 1, Step 2 listings). Instead, the algorithm's logic is described in prose in Section 4 and visualized in a flowchart (Figure 3). While the flowchart and text describe the procedure step-by-step, they do not constitute formatted pseudocode."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the Traveling Salesman Problem with Drone Launch Station Location (TSP-DLSL), which is a combinatorial optimization problem. In Section 2 ('Problem Definition'), the authors provide a detailed natural language description of the problem, explaining the decision variables (which stations to open, which customers are served by drones vs. trucks), the constraints (energy capacity, exclusive drone customers), and the objective (minimizing total cost including transportation and opening costs). This description precedes the formal mathematical formulation in Section 3."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides a mathematical formulation of the combinatorial optimization problem in Section 3 ('Problem Formulation'). It defines a Mixed-Integer Linear Programming (MILP) model with specific decision variables (x, y, z, u), an objective function (Equation 2) to minimize total costs, and a set of constraints (Equations 3-12) covering customer service, flow balance, subtour elimination, station opening, and energy capacity."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the hardware and operating system used for the experiments in Section 5 (Computational Experiments). It states: 'The experiments were conducted on a computer equipped with an AMD Ryzen 7 5700U processor, 16 GB of RAM, running Linux Mint 22 (64-bit).'"
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper presents a metaheuristic algorithm (GRASP-RVND) for a combinatorial optimization problem (TSP-DLSL). The experimental setup uses a single set of 30 TSPLIB-derived instances to evaluate the performance of the MILP and the metaheuristic. There is no mention of a separate training or tuning dataset used to calibrate the algorithm parameters distinct from the evaluation set. While parameter tuning was mentioned, it was done 'experimentally after performing several computational tests' without specifying a hold-out training set separate from the final reported benchmark instances."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper evaluates a metaheuristic (GRASP-RVND) and a MILP model on 30 benchmark instances from TSPLIB. In the context of combinatorial optimization and metaheuristic research, there is no concept of 'training' and 'testing' data separation as seen in machine learning. The parameters for the algorithm (such as the number of iterations and the randomness parameter alpha) were defined 'experimentally after performing several computational tests,' but no specific hold-out validation set or separate testing dataset distinct from the evaluation benchmark set is documented or used to tune the model. The 30 instances serve as the evaluation set for all reported results."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper proposes a new MILP model and a GRASP-RVND metaheuristic algorithm, which are reproducible components. However, no links to code repositories (GitHub, GitLab, etc.), supplementary materials, or the specific generated instances are provided in the text. The only external link found is a citation to a third-party library (jorlib) used for data, not the authors' own artifacts."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares two specific baseline/reference approaches against the proposed GRASP-RVND metaheuristic: (1) a Mixed-Integer Linear Programming (MILP) model without preprocessing (labeled MILP1 in Table 1), and (2) the same MILP model with an energy feasibility preprocessing step (labeled MILP2 in Table 1). Table 1 explicitly lists the objective function values and gaps for these methods alongside the GRASP-RVND results, and the text in Section 5 analyzes the comparative performance."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper states that the parameters of the GRASP\u2013RVND algorithm (such as the number of iterations and the randomness parameter alpha) were 'defined experimentally after performing several computational tests.' Additionally, the DBSCAN parameters were tuned using an 'adaptive grid search' where specific ranges were manually defined. No automated hyperparameter optimization tools (like Optuna, SMAC, or irace) are mentioned. The description indicates a manual or semi-automated grid search approach rather than the use of a specialized automated tuning tool, falling under the category of manual tuning or no specific tool usage."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the parameter ranges used for the GRASP-RVND metaheuristic and the DBSCAN initialization in Section 5 (Computational Experiments) and Section 4.1. Specifically, it states that 'min_samples varies, in the computational experiments, within the interval from 5 to 11' for DBSCAN. For the GRASP parameter $\u007f\u0002\u0000\u0001$, it lists discrete sets of values depending on the problem size (e.g., '\u007f\u0002\u0000\u0001 \u0002\u0003 \u00040.1, 0.2, 0.3, 0.4, 0.5, 0.6\u0005 for |\u0006\u0007| \b\t 20'), which defines the search space for this parameter."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "Hyperparameter tuning was performed for the DBSCAN algorithm (specifically for 'eps' and 'min_samples'), as stated in Section 4.1 ('The parameters of DBSCAN are tuned through an adaptive grid search... min_samples varies... within the interval from 5 to 11'). Additionally, the GRASP parameters were defined 'experimentally after performing several computational tests' (Section 5). However, the paper does not specify the computational budget for this tuning process, such as the number of configurations evaluated in the grid search or the time spent on parameter selection. Therefore, tuning was done, but the budget is not documented."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the final tuned hyperparameter values in Section 5 (Computational Experiments). It states that the number of GRASP iterations was set to 20 ('it_GRASP was set to 20'). It also details the specific sets of values for the randomness parameter alpha (\u03b1) used in the Restricted Candidate List (RCL) based on the number of candidate stations: {0.1, 0.2, 0.3, 0.4, 0.5, 0.6} for |VS| \u2264 20, {0.1, 0.2, 0.3, 0.4} for 21 \u2264 |VS| \u2264 40, and {0.1, 0.15, 0.2, 0.25, 0.3} for |VS| > 40. Additionally, Section 4.1 mentions that DBSCAN's min_samples varies within the interval from 5 to 11 during the computational experiments, and eps is estimated based on the distance to the fourth nearest neighbor. While the exact single 'best' value for min_samples isn't isolated in a table, the specific ranges and fixed values used for the final experiments are clearly reported."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that the parameters of the GRASP\u2013RVND algorithm were 'defined experimentally after performing several computational tests' (Section 5), which indicates that hyperparameter tuning was performed. However, the text does not report the specific random seed(s) used during this tuning process or for the final experimental runs, making it impossible to reproduce the exact random choices made during the algorithm's execution or parameter selection."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results for the GRASP-RVND metaheuristic, including average values and standard deviations over 20 runs (Table 1). However, the random seeds used to initialize these runs are not specified in the methodology, results, or any supplementary section. The paper describes the parameters (iterations, alpha values) but omits the specific random seed values or range used for reproducibility."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5 (Computational Experiments) that for the GRASP-RVND metaheuristic, 'the average F over 20 runs' are reported. Additionally, Table 1 reports the average and standard deviation of the objective function values, implying multiple independent executions. The text confirms this number: 'For GRASP\u2013RVND the best F value, the average F over 20 runs... are presented.'"
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper states in Section 5 that 'The parameters of the GRASP\u2013RVND algorithm were defined experimentally after performing several computational tests.' Specifically, the number of iterations was set to 20, and the randomness parameter alpha was selected from predefined sets based on the number of stations. For the DBSCAN initialization, the paper mentions an 'adaptive grid search' for tuning eps and min_samples, but describes it as a heuristic estimation (using 4-NN distance) with specific manual constraints (min_samples from 5 to 11, discarding poor configurations) rather than a fully automated tuning tool like irace or SMAC. The overall setting process is described as manual experimental tuning."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the evaluation metrics used in the computational experiments. Specifically, in Section 5, it explicitly defines 'GAP' (Gap%) as the 'difference between the best bound and the best integer solution'. It also describes the metrics for the metaheuristic results: 'Best F' (best objective function value), 'Avg F' (average objective function value over 20 runs), '\u03c3' (standard deviation), and 't(s)' (computational time). The objective function F is defined in Section 3 (Eq. 2). Since these are standard metrics for optimization papers (objective value, gap, time) and the specific non-standard ones (like the Gap definition in the context of MILP vs metaheuristic comparison) are clearly described, the metrics are considered defined."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in Table 1. Specifically, for the GRASP-RVND metaheuristic, the table includes columns for 'Avg F' (average objective function value over 20 runs) and '\u03c3' (standard deviation). Additionally, Figure 6 presents boxplots, which summarize the distribution (median, quartiles) of the percentage improvements for each neighborhood structure across instances."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports timing statistics in Table 1, specifically in the column labeled 't(s)' for the GRASP-RVND metaheuristic, listing computational times in seconds for each of the 30 instances. Additionally, the text mentions a time limit of 3600 s for the MILP model."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper compares the performance of the MILP model and the GRASP-RVND metaheuristic on 30 instances. However, the results are presented in a table with best/average values, gaps, and times, and analyzed via descriptive statistics (e.g., percentage improvements, boxplots of contributions) without the application of formal statistical hypothesis tests (such as t-tests, Wilcoxon signed-rank tests, or ANOVA) to determine the statistical significance of the differences between the methods."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper evaluates two optimization methods (MILP and GRASP-RVND) by comparing objective function values, computational times, and convergence behavior on 30 TSPLIB instances. The results are presented in tables and figures showing best/average values and standard deviations. There is no mention of statistical hypothesis testing (e.g., t-tests, Wilcoxon signed-rank tests), significance levels (alpha, p-values), or confidence intervals to determine if the performance differences are statistically significant."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper presents a computational optimization study comparing a Mixed-Integer Linear Programming (MILP) model and a GRASP-RVND metaheuristic on 30 TSPLIB instances. The evaluation is based on deterministic optimization metrics such as objective function values (total cost), optimality gaps, and computational runtime. There are no hypothesis tests, p-values, or statistical comparisons of means between groups that would necessitate multiple testing corrections (e.g., Bonferroni, Holm, or FDR)."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/coin-or/jorlib']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL is a link to the root of a GitHub repository ('https://github.com/coin-or/jorlib') without a specific commit hash or version tag. While GitHub is a code hosting platform, links to the main branch or repository root are considered mutable and non-persistent for archival purposes because the code can change over time. A persistent link would require a specific commit SHA or a DOI/DOI-like resolver from an archival service."
+      }
+    }
+  }
+}

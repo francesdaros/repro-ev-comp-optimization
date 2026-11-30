@@ -1,0 +1,170 @@
+{
+  "Escaping large deceptive basins of attraction with heavy-tailed mutation operators": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Tobias Friedrich (Hasso Plattner Institute for Digital Engineering gGmbH), Francesco Quinzan (Hasso Plattner Institute for Digital Engineering gGmbH), Markus Wagner (The University of Adelaide). Hasso Plattner Institute is an independent research institute/university."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Escaping large deceptive basins of attraction with heavy-tailed mutation operators' was not found in the list of best paper nominations or winners provided in the GECCO 2018 official website content. The list includes papers from tracks such as RWA, EMO, ENUM, CS, ECOM, GA, GP, EML, DETA, THEORY, and GECH, but this specific title is not present."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Escaping large deceptive basins of attraction with heavy-tailed mutation operators' was not found in the list of Best Paper Awards for GECCO 2018. The awarded papers are listed with their titles and authors, and this specific title does not appear among them."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly presents pseudocode for three algorithms in Section 2 ('Algorithms and Setting'). Specifically, Algorithm 1 outlines the general framework for the (1+1) EA, Algorithm 2 describes the power-law mutation operator (fmut), and Algorithm 3 defines the proposed heavy-tailed mutation operator (cMutp). These are formatted as standard algorithm blocks with lines of procedural logic."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly deals with combinatorial optimization problems, specifically the Minimum Vertex Cover (MVC) and Maximum Cut (MaxCut), as stated in the Abstract and Section 4. In Section 4.1, there is a clear natural language description of the MVC problem: 'Given a graph G = (V, E) of order n find a minimal subset U \u2286 V s.t. each edge in E is adjacent to at least one vertex.' Similarly, in Section 4.2, the MaxCut problem is described: 'Given a (directed) graph G = (V, E) find a subset of vertices U \u2286 V s.t. the sum of the weights edges leaving U is maximal.' These descriptions constitute natural language definitions of the combinatorial optimization problems treated in the paper."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly treats combinatorial optimization problems, specifically the Minimum Vertex Cover (MVC) and Maximum Cut (maxCut). It provides mathematical formulations for these problems. For MVC, it defines the problem on a graph G=(V,E) and represents the solution as a pseudo-Boolean array x=(x_1,...,x_n) with specific constraints (edges covered). For maxCut, it defines a flow function f(U) := |\u0394(U)| where \u0394(U) is a set of edges defined mathematically, and analyzes the properties of this function (e.g., submodularity). It also provides formal theorems with mathematical objective functions and complexity bounds for solving these combinatorial instances using the proposed mutation operator."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents the hardware used for the experiments in Section 5. Specifically, Section 5.1 states that experiments were performed on a 'Lenovo compute cluster with Intel(R) Xeon(R) CPU E5-2698 v3 @ 2.30GHz and 128GB RAM'. Section 5.2 states that experiments were performed on a 'MacBook Pro wit Intel Core i7, 3.1 GHz, 16 GB RAM'."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "The paper investigates the performance of evolutionary algorithms (specifically mutation operators) on synthetic pseudo-Boolean functions (OneMax, TwoMax, Jump) and specific combinatorial optimization instances (Minimum Vertex Cover on complete bipartite graphs, Maximum Cut on directed weighted graphs). These are single-instance optimization benchmarks where the goal is to find the global optimum or a specific approximation on a fixed problem definition. There is no dataset splitting into training and testing/validation sets; the same specific instance is used for both theoretical analysis and experimental evaluation."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not document a separate testing dataset distinct from the training or tuning data in the standard sense of machine learning. The experiments consist of two types: 1) Theoretical analysis on artificial landscapes (OneMax, TwoMax, Jump functions) which do not involve datasets. 2) Experimental evaluation on combinatorial problems (Minimum Vertex Cover, Maximum Cut) using specific, small instances (e.g., n=100 graphs). In the 'Evolving the Probability Distribution' experiment, the authors use an automated configuration tool (irace) to tune parameters. While irace uses a 'final testing phase' to validate the best configurations found during the race, this is part of the algorithmic configuration process and is performed on the same class of problem instances (or the same specific instance if the search space is small/fixed) used for the tuning. The 'Run Time Comparison' experiments (Tables 2-4) evaluate the algorithms on fixed test instances, but these are not described as a held-out set separate from a 'training' set because no supervised training or parameter fitting was performed for those specific runs other than the initial theoretical setup or the irace tuning on the previous instance. There is no explicit mention of a train/test split or a distinct external benchmark dataset for validation separate from the experimental instances."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5.1 that 'all code and results are available at https://cs.adelaide.edu.au/optlog/research/combinatorial.php'."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares the proposed mutation operator (cMutp) against two specific baseline mutation strategies: 'uniform mutation' (the standard 1/n mutation rate) and 'power-law mutation' (fmut_beta, based on Doerr et al.). These baselines are explicitly named in Section 2, theoretically compared in Section 3 (with lemmas comparing run times), and experimentally compared in Section 5 (Tables 2, 3, and 4 display results for uniform, fmut_beta, and cMutp)."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly mentions using the automated algorithm configurator 'irace' (specifically version 2.3) to optimize the mutation rate distribution. Section 5.1 states: 'For our experiments, we use irace 2.3' and Table 1 is titled 'irace results of optimising the probability distribution...'. This confirms the use of an automated tuning tool."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper performs hyperparameter tuning using the automated algorithm configuration tool 'irace' in Section 5.1 to optimize the probability distribution for mutations on the Jump(m,n) function. While the paper states the budget (100,000 runs) and shows the resulting optimal configurations in Table 1, it does not explicitly document the search space or ranges (min/max values or discrete options) from which irace sampled the initial candidate configurations. Therefore, tuning was performed but the specific parameter ranges were not specified."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents the tuning budget in Section 5.1. It states: 'We give irace a budget of 100,000 (1+1) EA runs.' Additionally, it mentions that in the final testing phase, the best configurations are run 10,000 times. This specifies the computational budget for the hyperparameter tuning (algorithm configuration) performed using the irace tool."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports the final tuned hyperparameter values in Section 5.1 and Table 1. The authors used the 'irace' automated algorithm configurator to evolve the probability distribution for mutations on Jump(m,n). Table 1 lists the top 5 elite configurations found by irace, providing specific numeric values for the probabilities p1 through p10 (e.g., Configuration 5599 has p1=0.70, p2=0.03, etc.). This constitutes a report of the final tuned parameter values resulting from the hyperparameter tuning process."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes using the automated algorithm configuration tool 'irace' (Section 5.1) to tune the mutation probability distribution. It reports the budget (100,000 runs), the implementation language (Java), and a link to the code repository. However, it does not specify the random seed used for the irace tuning process itself, nor for the subsequent experimental runs, which prevents full reproducibility of the tuning results."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results (Tables 1-4 and Figure 2) based on multiple runs (e.g., 'sample mean of 100 runs', '10,000 times'). However, the text does not specify the random seeds used for these runs. It mentions that edges are removed 'u.a.r.' (uniformly at random) in some experiments but does not provide the seed values or a range of seeds to reproduce the specific instances or results."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly specifies the number of experimental repetitions in multiple sections. In Section 3.3, it states: 'take the sample mean of 100 runs'. In Section 5.1, it mentions running configurations '10,000 times' for the final testing phase and notes an implementation detail where the EA is run '100 times' to reduce noise. In Section 5.2, for the run time comparisons, it repeatedly states: 'We compare performance by considering the sample mean of 100 such runs' and 'we consider 100 independent runs'."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper explicitly states in Section 5.1 that 'automated algorithm configuration' (AAC) was used to evolve the optimal mutation probability distribution. Specifically, the authors used the tool 'irace 2.3' with a budget of 100,000 runs to determine the parameters for the mutation operator on the maxCut problem instance. While some parameters (like p=0.1 for comparisons) were set manually for specific experiments, the core contribution of finding the optimal distribution relied on an automated tuning process."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the metrics used in the experiments clearly. In Section 5.1, it states that '(1+1) EA performance is measured in the number of iterations it takes to find the global optimum, capped at 1000 iterations per run.' In Section 5.2, it specifies that performance is compared by looking at 'the solution quality' (which implies the fitness value or cut size) and displays 'the sample mean of the solution quality found in each run' over 100 independent runs. Additionally, theoretical sections define 'run time' in terms of 'fitness evaluations'. Thus, the metrics (time to convergence/iterations and final solution quality/fitness) are explicitly described."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics for its experimental results. In Section 3.3, the authors state they 'take the sample mean of 100 runs'. In Section 5.1, regarding the irace configuration, they mention running the best configurations '10,000 times to achieve stable average performance values with a standard error of the mean of 1%'. Furthermore, Tables 2, 3, and 4 in Section 5.2 explicitly state in their captions that the displayed values are the 'sample mean' of 100 independent runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports performance in terms of 'fitness evaluations' (or 'steps/iterations') rather than wall-clock time (seconds/minutes). Specifically, Table 2, Table 3, and Table 4 compare algorithms based on solution quality after a fixed budget of fitness evaluations (100, 1000, 10000). While the text mentions hardware specifications (e.g., 'Intel(R) Xeon(R) CPU...', 'MacBook Pro...'), it does not provide aggregated runtime statistics (mean/median execution time in time units) for the experiments."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper performs experimental comparisons between different mutation operators (uniform, power-law, and the proposed cMutp) across various problem instances (Jump function, MaxCut). The results are presented as sample means of 100 runs (e.g., in Table 2, Table 3, and Table 4) and qualitative observations about which operator outperforms others. However, the paper does not apply any statistical hypothesis tests (such as t-tests, Wilcoxon, or ANOVA) to determine if the observed differences are statistically significant. It mentions the Friedman test only in the context of explaining how the 'irace' algorithm configurator works internally, not as a method used by the authors to validate their experimental findings."
+      },
+      "significance_level_reported": {
+        "value": "N",
+        "disambiguation": "The paper mentions using statistical methods for algorithm configuration, specifically stating that 'the particular statistical test used in the f-race is the rank-based Friedman test' (Page 7). It also discusses 'stable average performance values with a standard error of the mean of 1%' to determine when a setting is sub-optimal. However, the paper does not explicitly report a significance level (alpha value) used for these tests, nor does it state a confidence level or p-value threshold for rejecting configurations in the experimental results sections."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper primarily employs theoretical analysis (deriving expected run-time bounds) and experimental comparisons presented as sample means from repeated runs (100 runs). There are no hypothesis tests (e.g., t-tests, ANOVA, Wilcoxon) reported to compare the performance of the different mutation operators, and consequently, no multiple testing corrections (such as Bonferroni or FDR) are applied or mentioned. The use of 'irace' involves internal statistical testing for parameter tuning, but this is a configuration method rather than a statistical comparison of multiple hypotheses in the sense requiring multiple testing correction for a final scientific claim."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "Repository URLs found but not accessible: [{'url': 'https://cs.adelaide.edu.au/ optlog/research/combinatorial.php', 'error': 'Not accessible'}]"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

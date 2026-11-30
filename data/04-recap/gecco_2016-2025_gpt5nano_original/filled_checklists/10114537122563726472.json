@@ -1,0 +1,170 @@
+{
+  "Elitist Evolutionary Algorithm for Optimization on Sets of Points": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations: Yokohama National University, Yokohama, Kanagawa, Japan (Takumi Matsuo; Kento Uchida; Shinichi Shirakawa)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Elitist Evolutionary Algorithm for Optimization on Sets of Points' was not found in the GECCO 2025 Best Paper Nominations list. Searched across all tracks (BBSR, CS, ECOM, EMLE, ENUM, GA, GECH, GP, L4EC, THEORY) and found no matching title."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in the GECCO 2025 Best Paper Awards list on the official site. I checked all tracks (BBSR + ENUM, CS + NE, ECOM, EML, EMO, GA + SI, GECH + THEORY, GP, L4EC, RWA) and did not see a paper titled 'Elitist Evolutionary Algorithm for Optimization on Sets of Points' among the winners."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit pseudocode blocks: (i) Algorithm 1 (1+1)-EA-SoP, detailing initialization, mutation choices, and elitist update logic, and (ii) Algorithm 2 Generation of Midpoint-Proximity Graph, detailing steps to construct the graph from a set of points. These are presented with numbered steps and clearly resemble pseudocode listings."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The Introduction describes the optimization problem on sets of points (SoP) in natural language: the search space X is the Cartesian product of n disjoint subspaces S1, ..., Sn, each Sk contains Lk finite points; a solution is a choice of one point from each subspace (x = (x1, ..., xn) with xk \u2208 Sk), and an objective f: X \u2192 R is minimized. It explains that acceptable solutions are constructed by selecting points from subspaces and that the optimizer seeks the best combination across subspaces. It also cites real-world contextualizations (e.g., location optimization) and discusses the combinatorial, discrete nature of the problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical formulation of the optimization problem on sets of points (SoP). The search space is X = S1 \u00d7 ... \u00d7 Sn, where each subspace Sk is a finite set Sk = {sk,1, ..., sk,Lk} \u2282 R^{Nk}. The total dimension is Ntotal = \u03a3k Nk and X \u2282 R^{Ntotal}. The objective is a function f: X \u2192 R to be minimized (Algorithm 1 states a minimization problem). A solution is x = (x1, ..., xn) with xk \u2208 Sk for all k, which constitutes a combinatorial optimization problem (finite choices per subspace). The paper further develops an elitist mutation-based method (1+1)-EA-SoP and a graph structure on the points for mutation, but the formal problem formulation is present as described."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes experimental settings and results but does not report any hardware/operating system details (no CPU/GPU/RAM specs, OS, or machine configurations are mentioned in the provided text)."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not use a separate training/tuning dataset. Experiments evaluate the elitist EA on synthetic benchmark functions (Sphere, Rosenbrock, Rastrigin) and a router-location optimization task with multiple trials. Hyperparameters (graph structure, adaptive alpha) are explored within the same experimental setup rather than using a distinct training vs. testing split."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments using synthetic benchmark functions (Sphere, Rosenbrock, Rastrigin) and a router-location optimization problem with multiple trials, but there is no mention of a separate testing (or validation) dataset held out from training data. No train/test split or external benchmark dataset is described; evaluation relies on generated problem instances and repeated trials rather than a distinct test set."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No external artifacts links (GitHub/GitLab/Zenodo) or supplementary materials are provided in the paper (abstract, footnotes, conclusion). The paper includes algorithms with pseudo-code and detailed descriptions, enabling replication, but does not share code, data, or supplementary files via a repository or download."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper explicitly documents and compares against baseline methods CMA-ES-SoP and ccGA (in Section 4.3 and Table 3), and also includes an exhaustive search as a reference baseline in Figure 2. Both baselines are named and described (CMA-ES-SoP: CMA-ES for discrete sets of points; ccGA: categorical compact GA). The experiments compare the proposed (1+1)-EA-SoP against these baselines."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not mention or employ any automated hyperparameter tuning tool (e.g., irace, SMAC, Optuna). It uses internal adaptive mechanisms (adaptive selection probability alpha) and manual exploration of parameter settings (Nk, Lk, n) across experiments, without an external automated hyperparameter optimization workflow."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly lists the hyperparameter ranges/settings used in experiments: Nk \u2208 {2, 5}, Lk \u2208 {40, 100}, and n \u2208 {10/Nk, 30/Nk} (defining the per-subspace dimensions, points per subspace, and number of subspaces). They report the maximum evaluations (50,000) and 25 trials. They also discuss tuning-related parameters such as the mutation-selection probability alpha, including an adaptive scheme with initial alpha = 1 and an update rule, as well as a fixed-alpha variant with alpha = 0.9. Hence the paper documents the tuning parameter ranges."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states experimental budgets: e.g., maximum evaluations set to 50,000 for the benchmark experiments in Section 4.1, and 1,000 evaluations for the router location optimization in Section 5, along with details about the number of trials. These concrete budgets document the tuning/evaluation budget used for hyperparameter exploration and algorithm evaluation."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper performs extensive experiments across multiple hyperparameter settings (e.g., n, N_k, L_k, \u03b1 adaptation vs fixed \u03b1, Delaunay vs midpoint-proximity graph) and reports results for several configurations. However, it does not present a single final or best-tuned parameter configuration nor list a definitive set of final numeric hyperparameter values."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments across multiple hyperparameter settings (e.g., Nk, Lk, n, graph type, adaptive vs fixed alpha) and mentions using the same random seeds for each method in some experiments. However, it does not disclose the actual numeric random seed values used for tuning/evaluation runs."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports that 25Trials were conducted per setting and states that the same random seeds were used for each method (e.g., in the router location optimization and benchmark experiments). However, it does not provide the actual seed values or a seed list/range, so the final run seeds are not reported. "
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the number of experimental repetitions: 25 trials per setting for the benchmark experiments (Section 4.1) and in subsequent sections (4.2\u20134.4) as well as the router-location experiment, indicating the repetition count is specified."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper does not report using automated hyperparameter tuning tools (e.g., irace, SMAC, grid search, Bayesian optimization). The experimental settings list explicit parameter choices (Nk \u2208 {2,5}, Lk \u2208 {40,100}, n values, max evaluations = 50,000, 25 trials, etc.) and note that some settings (e.g., fixed alpha = 0.9 in a baseline) are manually chosen for comparison. The only adaptive parameter (alpha) is updated via an internal rule, not via external automated tuning. Therefore, parameters were determined manually or through informal preliminary experiments rather than automated tuning."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "N",
+        "disambiguation": "The paper uses metrics such as SR (success rate) and SP1 in its results tables but does not provide explicit definitions or formulas for these metrics in the excerpts. SR is described verbally as a success rate, but no precise definition or computation method is given; SP1 is used without a formal definition. Therefore the metrics are used without explicit definitions in the provided content."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics across multiple trials. Tables 2 and 3 present SR (success rate) and SP1 averages across settings, Table 4 reports medians and interquartile ranges for the router-location experiment, and a Mann-Whitney U test is provided. They also state that 25 trials were run per setting, indicating results are summarized rather than only raw per-run data."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "Experiments were conducted (benchmark functions and router location problem) with metrics such as success rate and SP1 and with a cap on the number of evaluations (e.g., 50,000). However, the paper does not report wall-clock timing statistics (no execution times in seconds/minutes, no mean/median runtimes). It discusses algorithmic complexity and number of evaluations but not aggregated timing measurements."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper performs statistical hypothesis testing. In the router location optimization experiment (Table 4), it uses the Mann-Whitney U test (with Bonferroni correction for two comparisons) to compare methods, reporting medians and interquartile ranges and annotating significance with +, =, or -."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "Significance level (alpha) is stated: Mann-Whitney U test conducted at 5% significance level; p-values are Bonferroni-corrected for two comparisons."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper reports statistical comparisons (Mann-Whitney U tests) in Table 4 for router location optimization and explicitly states that p-values were modified according to Bonferroni correction for two comparisons, indicating a multiple-testing correction was applied."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

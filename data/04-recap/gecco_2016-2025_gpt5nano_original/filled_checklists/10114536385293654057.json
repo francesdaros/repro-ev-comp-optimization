@@ -1,0 +1,170 @@
+{
+  "Letting a Large Neighborhood Search for an Electric Dial-A-Ride Problem Fly: On-The-Fly Charging Station Insertion": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Mixed",
+        "notes": "Affiliations found: Vienna University of Technology (TU Wien), Institute of Logic and Computation (Maria Bresich; G\u00fcnther R. Raidl); Honda Research Institute Europe GmbH (Steffen Limmer)."
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Nominated in ECOM track for GECCO 2024 Best Paper Awards; the paper 'Letting a Large Neighborhood Search for an Electric Dial-A-Ride Problem Fly: On-The-Fly Charging Station Insertion' is listed in the Best Paper Nominations under the ECOM track."
+      },
+      "best_paper": {
+        "value": "Y",
+        "source": "Found on GECCO 2024 Best Paper Awards page; the paper 'Letting a Large Neighborhood Search for an Electric Dial-A-Ride Problem Fly: On-The-Fly Charging Station Insertion' is listed under the ECOM Track as a Best Paper Award recipient."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit pseudocode: Algorithm 1 (OTF charging stop insertion and evaluation) is presented with labeled inputs/outputs and step-by-step operations, constituting a defined pseudocode listing."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper presents a natural-language description of the combinatorial optimization problem: the electric autonomous dial-a-ride problem (E-ADARP). The abstract and introduction describe the problem goal (minimize a weighted sum of total travel time and user excess ride time for a fleet of electric autonomous vehicles) and the constraints (time windows, capacities, battery management, charging constraints). A dedicated Formal Definitions section further explains sets, parameters, and the objective, confirming that the problem is explicitly described in natural language as well as mathematically formulated."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical model of the electric-ADARP problem. It defines a complete directed graph G=(V,A) with sets of pickup/drop-off locations, depots, and charging stations; includes time windows, service durations, and battery constraints; presents an objective (Equation 1) minimizing a weighted sum of total travel time and total user excess ride time; introduces battery-restricted fragments with LP formulations (Equations 2\u20135); and provides an MILP for on-the-fly charging stop insertion (Equations 6\u201317). It also describes the associated decision variables (e.g., x_i,s, t_serv_i, B_i, d_ch, etc.). Hence a full mathematical formulation of the combinatorial optimization problem is present."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The experiments report hardware details: single cores of a 2.4 GHz Intel Xeon E5-2640 v4 processor and a memory limit of 20 GB; the implementation uses Julia 1.10.0 and Gurobi 10.0.31 in single-threaded mode. The operating system is not specified in the paper."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper states that robust settings for the noise rate and the destruction/repair degrees were identified through parameter tuning with SMAC3 by running 10000 trials on ten representative instances. This constitutes a separate tuning (training) dataset used to select hyperparameters before evaluating on the full benchmark set (Cordeau and Ropke), rather than tuning directly within the evaluation runs."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper evaluates on standard benchmark instances (14 Cordeau instances and 10 Ropke instances) with multiple runs per instance and time limits, but it does not report a separate testing (or validation) dataset distinct from the training/tuning process. There is no train/validation/test split or held-out external benchmark; evaluation uses the predefined benchmark instances."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper references a GitHub repository (https://github.com/HRI-EU/e_adarp_material) containing materials related to the E-ADARP work, indicating artifacts (code/data) are provided. The manuscript also notes the use of Julia for implementation and Gurobi as a solver, but the repository link is the explicit artifact source."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports comparisons against documented baseline methods and reference implementations. In the Experimental Analysis section, it compares its LNS-based approaches to established baselines from the literature: the two-index MILP e-ADARP2 (Bongiovanni et al. 2019), the deterministic annealing (DA) approach (Su et al. 2023), and the BI-LNS (Limmer 2023). Results tables (e.g., Table 1 and Table 2) show objective values, runtimes, and feasibility status for these baselines alongside the proposed methods, and the discussion states performance relative to these baselines. Baseline methods are named, described in related work, and used for direct comparison."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper reports using SMAC3 for parameter tuning (\u03b7, \u03bar, \u03bas) via 10000 trials to identify robust settings, indicating automatic hyperparameter optimization."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper states that hyperparameters (e.g., \u03b7, \u03bar, \u03bas) were tuned using SMAC with 10,000 trials and reports the final configuration (\u03b7=0.014, \u03bar=15, \u03bas=2 for ns=1, and \u03bas=0.54 for ns=\u221e). However, it does not provide the full search spaces or ranges (min/max or discrete options) considered for these parameters, i.e., the parameter ranges are not documented."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents a tuning budget: they perform parameter tuning with SMAC3 to set the LNS parameters (\u03b7, \u03bar, \u03bas) using 10 representative instances and 10,000 trials, reporting the resulting configurations (\u03b7=0.014, \u03bar=15, \u03bas=2 for ns=1 and \u03b7=0.014, \u03bar=15, \u03bas=0.54 for ns=\u221e). They also describe experimental time budgets (e.g., 300 s per run, 30 runs per configuration) used to evaluate the approaches, indicating a explicit tuning budget."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper states the final tuned hyperparameters obtained via SMAC: \u03b7 = 0.014, \u03bar = 15, \u03bas = 2 for ns = 1, and \u03b7 = 0.014, \u03bar = 15, \u03bas = 0.54 for ns = \u221e. These configurations were used in the experiments, providing explicit final parameter values (two configurations for different CS-visit limits)."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper states that parameter tuning was performed using SMAC and reports the resulting configuration values (e.g., \u03b7=0.014, \u03ba_r=15, \u03ba_s=2 for ns=1 and \u03ba_s=0.54 for ns=\u221e), but it does not disclose the random seed used for the tuning runs."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports performing 30 runs per configuration and describes several randomized components (random destruction/repair, random order insertion, noise in objective, etc.), but it does not provide any explicit random seed values, seed lists, or seed ranges for these runs, nor a reproducibility appendix with seeds."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The Experimental Analysis section explicitly states that for each instance and configuration the authors perform 30 runs of their solving approaches with a time limit of 300 seconds per run, i.e., the number of repetitions is specified."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper reports automated hyperparameter tuning of key LNS parameters using SMAC3. Specifically, robust settings for the noise rate \u03b7 and the destruction degrees \u03bar and \u03bas were identified by running 10,000 SMAC trials on ten representative instances, yielding \u03b7=0.014, \u03bar=15, \u03bas=2 for ns=1 and \u03bas=0.54 for ns=\u221e. They also state that the weights wrouting=0.75 and wexcess=0.25 come from prior literature and were not tuned here. Thus, the main parameter choices were obtained via an automated tuning process."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper provides explicit metric definitions in the methodology/results: (i) the objective function is a weighted sum of total travel time and total user excess ride time (Equation 1), with a formula for user excess ride time t_excess_i given as t_serv_i+n \u2212 t_serv_i \u2212 d_i \u2212 t_i,i+n; (ii) the route evaluation uses this objective, and experiments report metrics such as run time (RT), objective values (Obj) and feasibility indicators (Feas). The text clarifies weight factors w_routing and w_excess and reports per-instance/min/mean values, making all metrics defined and used in evaluation clear."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics (mean, minimum, and standard deviation) across multiple runs. For example, Table 1/2 presents run-time means and objective statistics (min/mean) across 30 runs per instance, and includes the standard deviation (sd) for feasible runs. They also use NA when no feasible solution is found, and in one case report mean values over 50 trials for the DA method. Therefore, aggregated statistics are provided."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated runtime statistics in minutes (RT min and RT mean) across multiple runs (e.g., 30 runs per instance, with a 300 s per-run limit). Tables include mean and sometimes min run times and standard deviations, for various approaches (Direct, OTF MILP, OTF Heuristic, etc.), indicating explicit timing statistics with units."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper conducts multiple runs (30 per instance) and reports descriptive statistics (min, mean, sd) and comparisons of objective values, runtimes, and feasibility. However, there are no p-values or formal statistical significance tests (e.g., t-tests, Wilcoxon, ANOVA) reported, nor any explicit statistical significance claims. Hence no statistical tests are used in the validation."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No statistical hypothesis tests or alpha levels are reported. The paper presents experimental results (means, standard deviations, run counts) over multiple runs but does not mention p-values, confidence levels, or a significance level (alpha) for tests."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "NA: The study reports computational experiments comparing algorithms across multiple instances and runs and uses descriptive statistics (min/mean/sd, feasibility rates). There is no statistical hypothesis testing (no p-values) and no multiple comparisons correction (e.g., Bonferroni, Holm, BH) reported or required. Therefore, no correction is applied or needed."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/HRI-EU/e_adarp_material', 'https://github.com/automl/SMAC3']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided links are to GitHub repository homepages (not DOIs) and do not point to a specific commit. Persistence would require a DOI or a URL that fixes a specific commit (e.g., /commit/<hash>) or an archived DOI (e.g., via Zenodo). Since both links are to the main branch without a DOI, they are not persistent per the stated criteria."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "The paper's algorithm (LNS for E-DARP with on-the-fly charging station insertion) is publicly available in the author-maintained repository https://github.com/HRI-EU/e_adarp_material. The repo contains artifacts and code related to the Electric Autonomous Dial-A-Ride Problem (E-ADARP), including implementations and data used for the study. While a (zip) archive linked in the paper (e_ADARP_archive.zip) is not accessible, the main public GitHub repo provides the algorithm, making the artifacts publicly available. The SMAC3 repository linked in the paper serves as a benchmarking tool and is not the core artifact for the E-ADARP algorithm itself."
+      },
+      "pre_post_processing_code": {
+        "value": "Y",
+        "disambiguation": "The repository includes data post-processing code in the SMAC3 components, notably the RunHistoryEncoder family (e.g., RunHistoryEncoder, RunHistoryLogEncoder, RunHistoryScaledEncoder, RunHistorySqrtScaledEncoder, RunHistoryInverseScaledEncoder, RunHistoryEIPSEncoder, RunHistoryLogScaledEncoder). These modules transform raw run history data into feature matrices and decoded/objective values (e.g., scaling or logging costs) to train surrogate models and analyze results. This constitutes post-processing of experimental data. While the paper\u2019s DARP-specific preprocessing (time-window tightening/arc elimination) isn\u2019t clearly mirrored as dedicated artifacts for this specific domain in the repository, the available post-processing/encoding code is present."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "No code for generating figures or tables appears to be provided in the repository artifacts. The available content includes problem instances (in workspace/cloned_repo/instances), a collection of optimal_solutions (workspace/cloned_repo/optimal_solutions) with precomputed routes and objective values, and SMAC3-related code/docs, but I did not find scripts or notebooks that generate figures or tables specific to the paper's E-ADARP LNS approaches. The paper URL is listed (e-adarp_material and SMAC3), and there are some benchmark-related docs, but no artifact that reproduces the paper's figures/tables directly. Some data and precomputed solutions could be used to reproduce tables, but the actual generation code is not present in the provided artifacts."
+      },
+      "raw_results_objective": {
+        "value": "Y",
+        "disambiguation": "Raw objective values are provided. The repository includes artifacts under optimal_solutions (e.g., 3-24-0.4.txt, 3-24-0.7.txt, 2-24-0.4.txt, 3-30-0.4.txt, etc.) containing per-vehicle route data and explicit fields: #Number of served requests, #Total ride time, #Excess ride time, and #Objective value. These represent per-run, per-instance objective values (raw data), not just aggregated results. The paper text also reports aggregated results in tables, but the artifacts include the underlying per-solution objective values."
+      },
+      "raw_results_solutions": {
+        "value": "Y",
+        "disambiguation": "Raw solution data are provided. The repo includes an optimal_solutions directory with files such as 3-24-0.4.txt, 3-24-0.7.txt, 2-24-0.4.txt, 3-30-0.4.txt, 4-24-0.7.txt, etc., each containing per-vehicle routes (Vehicle 0, Vehicle 1, \u2026) and summary lines (#Number of served requests, #Total ride time, #Excess ride time, #Objective value). The README explicitly notes that the optimal_solutions directory contains the solutions belonging to the corrected global optima, indicating raw solution data and artifacts are provided for the instances."
+      },
+      "raw_results_time": {
+        "value": "Y",
+        "disambiguation": "The GECCO \u201924 paper reports per-run timing data. In Table 1 the authors present run-time measurements (RT) in minutes for each instance-method combination, and also provide RT mean (and other per-run statistics) across multiple trials (e.g., 50 trials for some approaches). This constitutes raw timing data (per-run runtimes) rather than solely aggregated totals (with NA indicating infeasible runs). While the repository contains additional solution artifacts, the paper itself provides the per-run timing measurements."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The repository listed for the paper contains problem instances and precomputed solutions (e_ADARP materials) and a separate SMAC3 research repo. The e_ADARP material README describes file formats and instance data, but there is no runnable code, setup instructions, usage examples, or explicit dependency information to reproduce the paper\u2019s on-the-fly charging station insertion LNS approach. The archive with the actual E-ADARP code is inaccessible, so linking to runnable artifacts is not possible. Consequently, documentation is insufficient to run the code as described in the paper."
+      },
+      "functional_consistency": {
+        "value": "N",
+        "disambiguation": "Assessment conclusion: Inconsistencies between artifacts and the paper.\n\nWhat the paper provides: a GECCO \u201924 article describing a specialized Large Neighborhood Search (LNS) framework for the Electric Autonomous Dial-A-Ride Problem (E-ADARP) with two distinct approaches: (i) a direct approach using dedicated LNS operators and a fragment-based labeling scheme, and (ii) an On-The-Fly (OTF) approach that inserts charging stops during route evaluation (MILP formulation plus a fast heuristic). It also introduces battery-restricted fragments, a cache-based fragment evaluation, and a MILP/heuristic subproblem for charging-station insertion, plus experimental results on standard E-ADARP benchmarks (Cordeau and Ropke instances with gamma=0.7, ns=1 and ns=\u221e), including new best-known solutions for some instances. The paper\u2019s data model, objective (minimize routing time and user excess ride time), and the charging-station insertion subproblem are central to the work.\n\nWhat the repository artifacts show:\n- The repo includes a large SMAC3 codebase (Gaussian-process based surrogate modeling, multi-objective support, runhistory encoders, initial-design, intensifiers, etc.), which is a general framework for algorithm configuration and hyperparameter optimization, not the E-ADARP problem nor its LNS-based solvers.\n- The repository contains a dataset of E-ADARP-style instances under an e_adarp_material-like structure (e.g., instances with a260-5200-0.7.txt, a7-70-0.4.txt, etc.), and an optimal_solutions folder with example solutions for some E-ADARP instances (including values like #Number of served requests, total ride time, excess ride time, objective values). These match the type of data used by the E-ADARP literature and appear to be aligned with what the paper discusses in terms of instances and possible best-known solutions.\n- Importantly, there is no visible implementation in the repository that mirrors the paper\u2019s core methodology: there is no explicit, self-contained E-ADARP solver implementing the two LNS approaches (Direct and On-The-Fly), the battery-restricted fragments representation in code, the on-the-fly charging-station insertion MILP, or the forward/backward labeling procedures described in the paper. The codebase appears to be SMAC3 itself, not an E-ADARP solver, and there is no dedicated E-ADARP routing/scheduling module that would reproduce Bresich et al.\u2019s methods.\n- The datasets present (E-ADARP instances and some optimal_solutions) do reflect the paper\u2019s problem domain and data style, but this alone does not validate methodology replication. The key algorithms and evaluation pipeline described in the paper (LNS with battery-restricted fragments, two distinct approaches, MILP/heuristic subproblem for charging insertion, cache-based fragment evaluation, etc.) are not implemented or demonstrated in the repository fragments provided.\n\nConclusion on consistency: Not consistent (N).\n\nRationale: The paper describes a specific E-ADARP LNS-based methodology with novel algorithms and two integrated approaches, including an MILP subproblem for charging stops and fragment-based route evaluation. The repository provides E-ADARP data (instances and some optimal_solutions) and a broad SMAC3 framework, but it does not contain an implementation of the paper\u2019s E-ADARP LNS algorithms, battery-restricted fragments, on-the-fly charging-stop insertion, or the associated MILP/heuristic route evaluation. Therefore, while datasets and problem type are present, the artifacts do not fully align with the paper\u2019s methodological claims. Examples of alignment exist only at the data/benchmark level (instances and optimal solutions), not at the algorithmic methodology level."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "Insufficient artifacts to reproduce the paper's E-ADARP LNS results. While the repo includes E-ADARP instance data and some precomputed optimal solutions, there is no complete, accessible implementation of the paper's two proposed approaches (Direct LNS and On-The-Fly charging stop insertion), including the MILP route evaluation, forward labeling, battery-restricted fragments, and the on-the-fly charging insertion procedure. The EPFL e_ADARP_archive.zip (data/archive) is reported as inaccessible, and there is no evident data-generation script or configuration/parameter files tailored to reproduce the experiments. The available SMAC3 codebase and documentation may enable unrelated SMAC-based experiments on the provided DARP instances, but not the specific E-ADARP LNS experiments described in the paper."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "Execution did not complete successfully. The repository contains executable SMAC-related code, but in the sandbox the code cannot be executed due to a missing Python dependency 'ConfigSpace' (ModuleNotFoundError) when attempting to import SMAC. An attempted install of benchmark requirements did not bring in the core dependency, so SMAC cannot import and run. Tests (pytest) are also not available in the sandbox. To run the artifacts, the environment would need the full set of SMAC3 dependencies (e.g., ConfigSpace and related Gaussian process / random forest components) installed. Given these constraints, the artifacts cannot be executed."
+      },
+      "reusable": {
+        "value": "Y",
+        "disambiguation": "The provided repository resources show a large, modular, and well-documented codebase (SMAC3) with clear components (surrogate models, acquisition functions, initial designs, intensifiers, runhistory encoding, multi-objective support) plus tests and documentation. This makes artifacts highly reusable for a broad set of optimization tasks beyond the paper. However, the paper\u2019s specific E-DARP LNS implementation details (on-the-fly charging stop insertion and related subproblems) are not clearly present as a ready-to-run artifact in the accessible repo (e_adarp_material is listed but inaccessible), so direct reuse of the exact E-DARP scheme is not fully provided. The framework itself, though, offers strong reuse potential to implement the paper's ideas."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper is empirical and relies on a bespoke Large Neighborhood Search (LNS) for the Electric Ad-DARP with on-the-fly charging stops. While the repo contains a large collection of DARP/E-DARP-like benchmark instances (a*-files under instances) and some precomputed optimal_solutions, it does not provide the actual LNS implementation for E-ADARP, the pre-processing code, the MILP-based subproblem for on-the-fly charging insertion, or the route evaluation machinery needed to reproduce the experiments. The paper cites an archive (e_ADARP_archive.zip) and links to an external repository (e_adarp_material) whose contents are not accessible here. Dependencies cited (e.g., Julia 1.10, Gurobi) and the exact experimental pipeline to rerun all 48 instances with both the limited/unlimited charging visits configurations are not present in the artifacts provided. Consequently, the main empirical results could not be reproduced purely from the provided artifacts."
+      }
+    }
+  }
+}

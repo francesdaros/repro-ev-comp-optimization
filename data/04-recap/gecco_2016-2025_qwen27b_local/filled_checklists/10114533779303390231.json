@@ -1,0 +1,170 @@
+{
+  "A robust experimental evaluation of automated multi-label classification methods": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Federal University of Minas Gerais, University of Kent"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'A robust experimental evaluation of automated multi-label classification methods' was not found in the provided list of best paper nominations for GECCO 2020."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'A robust experimental evaluation of automated multi-label classification methods' was not found in the GECCO 2020 Best Paper Awards list."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper proposes and evaluates five automated multi-label classification methods (Auto-MEKAGGP, Auto-MEKAspGGP, Auto-MEKABO, Auto-MEKARS, and Auto-MEKA-GS). While the paper provides detailed textual descriptions of the procedural steps for each method (e.g., initialization, iteration, evaluation, and termination conditions) and includes Figure 2 which illustrates the evaluation process of an individual in the GGP method, it does not contain any formal pseudocode blocks, algorithm listings (e.g., 'Algorithm 1'), or code-like step-by-step formalizations typically classified as pseudocode."
+      },
+      "cop_natural_language_description": {
+        "value": "NA",
+        "disambiguation": "The paper deals with Automated Machine Learning (AutoML) for Multi-Label Classification (MLC). The problem described is finding the best algorithm and hyper-parameter configuration to maximize predictive performance metrics (like Hamming Loss, Ranking Loss, etc.). This is a continuous/mixed-variable optimization problem in the context of algorithm configuration (often treated as black-box optimization), not a combinatorial optimization problem (such as the Traveling Salesman Problem, Knapsack Problem, or Graph Coloring). Therefore, it does not deal with combinatorial optimization in the standard academic sense."
+      },
+      "cop_mathematical_formulation": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on Automated Machine Learning (AutoML) for Multi-Label Classification. While it defines a fitness function (Equation 1) to evaluate classifier configurations and discusses search spaces (which can be viewed as optimization problems), the core task addressed is supervised learning/classification, not a combinatorial optimization problem (such as Traveling Salesman, Knapsack, Graph Coloring, etc.). The 'optimization' refers to hyperparameter tuning and algorithm selection within a machine learning framework, which is generally categorized under hyperparameter optimization or model selection, distinct from the specific field of combinatorial optimization problems typically treated in that domain."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes extensive experiments comparing five automated multi-label classification methods on 14 datasets. However, in the 'Experimental Analysis' section (Section 5), while it specifies time budgets, memory limits for individual algorithms (2GB RAM), and cross-validation procedures, it does not specify the hardware (e.g., CPU model, GPU) or the operating system used to run these experiments. No mention of the specific computational environment or cluster specifications is provided."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the use of separate datasets for training/tuning and testing. In Section 4.2 (and illustrated in Figure 2), it states that the search methods evaluate candidate configurations using a 'fitness' calculated on 'Validation Data' (or 'Training Data' in the GGP context for evolution). Crucially, it states: 'At the end, the best MLC algorithm configuration... is returned and assessed in the test set.' Section 5 confirms this protocol, noting that 'The best individual... is returned and assessed in the test set' and that Table 2 shows results 'in the test set'. The use of cross-validation implies that the training/validation sets are subsets of the data distinct from the test folds."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that the experiments were conducted using a 'stratified five-fold cross-validation procedure'. In a k-fold cross-validation setup, the data is partitioned into k subsets, and each subset is used once for validation while the remaining subsets are used for training. This method does not involve a separate, distinct testing dataset held out from the tuning/validation data; rather, the training and validation sets change with each fold, and performance is averaged over all folds. While Figure 2 mentions 'Test Set' in the context of the individual's evaluation process (likely referring to the validation fold in the cross-validation loop), the overall experimental design relies on cross-validation rather than a fixed, separate test set distinct from the tuning data."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper does not provide links to source code repositories (e.g., GitHub) for the proposed methods (Auto-MEKA_GGP, Auto-MEKA_spGGP, etc.). While it references a link to supplementary material in footnote 1 (\"see the supplementary material\") and a link to the KDIS repository for the datasets used (footnote 3), it does not explicitly state that the experimental code or results are available for download. Given the nature of the work (proposing new search algorithms and conducting extensive experiments), code artifacts are expected for reproducibility, but they are not linked in the provided text."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares five baseline/reference methods: Auto-MEKAGGP (a previously proposed method), Auto-MEKARS (Random Search), Auto-MEKAGS (Greedy Search), and the newly proposed Auto-MEKASpGGP and Auto-MEKABO. The results tables (Table 2) present a direct comparison of the performance (Hamming Loss, Ranking Loss, Fitness) and statistical significance among all five methods."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly mentions and uses SMAC (Sequential Model-based Algorithm Configuration) as one of the automated multi-label classification methods (Auto-MEKABO). The text states: 'The second search method is a Bayesian optimization (BO) method, namely Sequential Model-based Algorithm Configuration (SMAC) [12]' and later 'This proposed Bayesian Optimization (BO) AutoMLC method employs the Sequential Model-based Algorithm Configuration (SMAC) [12] as a procedure to search for suitable MLC configurations.'"
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper explicitly performs hyperparameter tuning (automated configuration of MLC algorithms) using various search methods (GGP, spGGP, BO, Random Search, Greedy Search). It defines the search spaces and mentions that real-valued hyper-parameters are discretized into 100 values (footnote 2). However, the specific ranges (minimum and maximum values) for these hyperparameters are not listed in the main text; the authors refer to supplementary material for details about the algorithms and components composing the search spaces, but the actual numerical bounds or discrete option sets for the hyperparameters are not provided in the document."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the computational budget for the hyperparameter tuning (search) process. In Section 5, it states that the evolutionary methods were run considering a 'time budget of five hours' and that the other methods (BO, RS, GS) also used a 'time budget' (specifically five hours for fair comparison). Additionally, it specifies a per-evaluation budget of 'three minutes and 2GB of RAM' for each generated MLC algorithm. The number of individuals (80 for evolutionary methods and p=80 for random/greedy search) is also defined."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper describes the experimental setup and reports the performance metrics (Hamming Loss, Ranking Loss, Fitness) of the best configurations found by various search methods in Table 2. It also analyzes the frequency of selected MLC algorithms in Figure 3. However, it does not list the specific final hyperparameter values (e.g., exact values for regularization, thresholds, or other algorithm-specific parameters) for the best-performing configurations on the datasets."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper performs extensive hyperparameter tuning using five different AutoML methods (Auto-MEKAGGP, Auto-MEKAspGGP, Auto-MEKABO, Auto-MEKARS, Auto-MEKAGS) across multiple datasets and search spaces. While the experimental setup details parameters like population size, crossover/mutation rates, and time budgets, it does not specify a fixed random seed used to initialize the search algorithms or the random number generators. It only mentions restarting the evolutionary process with 'another pseudo-random seed' in case of convergence, implying the use of non-deterministic or unspecified seeds, but no specific seed value is reported for reproducibility."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results from running five AutoMLC methods on 14 datasets with stratified five-fold cross-validation. While Section 5 mentions that the evolutionary methods use a convergence criterion to restart with another 'pseudo-random seed', the specific random seed values used for the final evaluation runs are not listed in the text, tables, or supplementary material descriptions provided."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper specifies in Section 5.2 that the analysis is based on '70 runs: 14 datasets times five independent runs per dataset'. Additionally, Section 5 mentions that experiments were run using a 'stratified five-fold cross-validation procedure', which implies 5 repetitions per dataset."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper describes an AutoML benchmarking study where the search methods (e.g., GGP, SMAC, Random Search) are the subject of evaluation. The hyperparameters for these search methods themselves (such as population size of 80, time budget of 5 hours, tournament size of 2, crossover/mutation probabilities of 0.8/0.2, and specific species definitions for spGGP) were set manually by the authors for the experimental setup. There is no indication that a meta-tuning tool was used to optimize the settings of the AutoML methods themselves; rather, they were configured to allow fair comparison."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the four evaluation metrics used in the fitness function (Exact Match, Hamming Loss, F1 Macro, and Ranking Loss) in Section 4.2. Specifically, the text states: 'EM is a very strict metric, as it only takes the value one when the predicted label set is an exact match... HL, in turn, calculates how many example-label pairs are misclassified. Furthermore, FM is the harmonic mean between precision and recall... Finally, RL measures the number of times that irrelevant labels are ranked higher than relevant labels'. Additionally, the composite fitness measure is defined mathematically in Equation 1."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for its experimental results. Table 2 presents 'Avg. Values' (means) and 'Avg. Ranks' calculated over 14 datasets and multiple runs (5-fold cross-validation). Additionally, the paper uses Friedman test and Nemenyi post-hoc test to assess statistical significance, which are forms of statistical aggregation and comparison across multiple datasets and runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments with a defined time budget (five hours) for the search methods, but it does not report the actual aggregated execution times (e.g., mean or median runtime in seconds/minutes) of the algorithms. The results presented in Table 2 are performance metrics (Hamming Loss, Ranking Loss, Fitness), not timing statistics. No tables or text report the computational cost (runtime) comparisons with units."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5 (Experimental Analysis) that 'results are evaluated using an adapted Friedman test followed by a Nemenyi post-hoc test with the usual significance level of 0.05'. Additionally, Table 2 includes a 'Stat. Comparison' row for each metric and search space, reporting specific statistical differences (e.g., '{GGP} \u227b {spGGP}'), confirming the use of statistical tests to validate the comparisons."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5 (Experimental Analysis) that results are evaluated using an adapted Friedman test followed by a Nemenyi post-hoc test with the usual significance level of 0.05."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple statistical comparisons (5 methods across 3 search spaces and 3 measures, resulting in 15 distinct Friedman tests). However, the text states that the 'Nemenyi post-hoc test with the usual significance level of 0.05' was used. It does not mention any correction for multiple comparisons (such as Bonferroni or Holm) to adjust the significance level for the number of tests performed or the number of post-hoc comparisons. Therefore, multiple tests were performed without explicit correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

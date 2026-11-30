@@ -1,0 +1,170 @@
+{
+  "Min-conflicts heuristic for multi-mode resource-constrained projects scheduling": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Arben Ahmeti: Institute of Logic and Computation, DBAI, TU Wien (Vienna University of Technology); Nysret Musliu: Christian Doppler Laboratory for Artificial Intelligence and Optimization for Planning and Scheduling, Institute of Logic and Computation, DBAI, TU Wien (Vienna University of Technology)"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Min-conflicts heuristic for multi-mode resource-constrained projects scheduling' was not found in the list of Best Paper Winners or Nominees for GECCO 2018 provided in the text. The list contains papers on topics such as Neuroevolution, GANs, Partition Crossover, R2 Indicator, CMA-ES, MAXSAT Solvers, Symbolic Regression, and others, but does not include the specific paper in question."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Min-conflicts heuristic for multi-mode resource-constrained projects scheduling' was not found in the list of Best Paper Awards for GECCO 2018."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains two explicit pseudocode blocks labeled 'Algorithm 1 - Initial solution construction' on page 4 and 'Algorithm 2 - The overall algorithm' on page 6. These blocks use numbered steps, loops (Repeat/Until, For/Do), and conditional logic to describe the proposed heuristic method."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the Multi-Mode Resource-Constrained Multiple Projects Scheduling Problem (MMRCMPSP) in Section 2 ('PROBLEM DESCRIPTION'). This section provides a detailed natural language description of the problem's components, including the set of projects, activities, modes, resources (renewable and non-renewable), constraints (precedence, release dates, resource capacities), and the objective function (minimizing total project delay and makespan). The text clearly outlines the combinatorial nature of the problem, stating it is NP-hard and describing the decision variables (start times and modes) and constraints in prose."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides mathematical formulations for the Multi-Mode Resource-Constrained Multiple Projects Scheduling Problem (MMRCMPSP) in Section 2 (Problem Description). It defines the objective function combining Total Project Delay (TPD) and Total Makespan (TMS) as F = a * TPD + TMS (Equation 5). It also formally defines the constituent parts such as Project Delay (Equation 1), Makespan (Equation 2), TPD (Equation 3), and TMS (Equation 4). Additionally, it lists specific mathematical inequalities for the hard constraints, including resource capacity limits for renewable and non-renewable resources and precedence constraints (e.g., s_ij + d_ijm <= s_ij')."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the hardware and operating system used for the experiments in Section 4 (Computational Results). It states: 'All our experiments were executed on a machine with 64-bit Intel Core i5 processor (3.3 GHz) CPU of four cores, 8GB RAM, running Microsoft Windows operating system.' It also mentions the implementation language (C#) and IDE (Visual Studio 2012)."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the use of a separate training dataset for parameter tuning. In Section 3.6 ('Parameter tuning'), the authors state that they used the SMAC tool to optimize parameters. They specify that 'Training instances consist of sets A and B of instances from MISTA challenge (20 instances)' and 'Testing instances consist of set X of instances from MISTA challenge (10 instances)'. This constitutes a clear separation between a training/tuning set and a testing/validation set."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the separation of datasets for parameter tuning and testing. In Section 3.6 (Parameter tuning), the authors state that they used the SMAC tool with 'Training instances consist of sets A and B of instances from MISTA challenge (20 instances)' and 'Testing instances consist of set X of instances from MISTA challenge (10 instances)'. This confirms that a separate testing set (Set X) was used, distinct from the training/tuning set (Sets A and B)."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4 (Computational Results) that 'The executables and the source code of our algorithm can downloaded in this web page: http://dbai.tuwien.ac.at/user/aahmeti/.' This constitutes providing artifacts via a link."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares its proposed Min-Conflicts heuristic against several state-of-the-art baseline methods. Specifically, Table 4 and Table 5 present detailed performance comparisons (in terms of Total Project Delay and Total Makespan) between the authors' algorithm and five competing approaches identified by their citations: [4] (Asta et al., Hyper-heuristics/MCTS), [6] (Geiger, Iterated Local Search), [5] (Toffolo et al., Integer Programming/Local Search), [9] (Hebrard/Artigues, MIP relaxation/LNS), and [10] (Alonso-Pecina et al., Three-phases algorithm). The text further contextualizes these baselines in the introduction and results sections, noting rankings from the MISTA challenge and specific instances where the proposed method outperformed or matched these references."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 3.6 ('Parameter tuning') that 'We used the SMAC tool [14, 15] for optimizing the parameters of our algorithm.' It further details the input parameters and the resulting configuration obtained from SMAC."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "Section 3.6 'Parameter tuning' explicitly documents the search spaces used with the SMAC tool. It lists the following parameters and their domains: ModeOp-Tabu-list-length \u2208{3, .., 40}, SeqOp-Tabu-list-length \u2208{3, .., 40}, VarSetSize \u2208{3, .., 20}, and OpExecTime \u2208{1, .., 10}. Additionally, Table 2 lists the final parameter values used in tests, including PertSizeThres (10%). The text also mentions specific ranges for perturbation sizes (1% to 10%) in Section 3.5."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the tuning budget in Section 3.6 'Parameter tuning'. It states that the SMAC tool was used with a 'CPUTIME_LIMIT was set to 172800 seconds (2 days)' and specifies the training instances used for the optimization."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports final tuned hyperparameter values in Section 3.6 and Section 4. Specifically, Table 1 lists the output from the SMAC tuning tool (e.g., ModeOp-Tabu-list-length: 32%, VarSetSize: 13), and Table 2 lists the final parameters used for the main experiments (e.g., ModeOp-Tabu-list-length: 30%, VarSetSize: 11, OpExecTime: 6, PertSizeThres: 10%). The text confirms that the values in Table 2 were obtained after extended experiments and were used in the subsequent tests."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly describes a hyperparameter tuning process in Section 3.6 using the SMAC tool, detailing the parameters tuned (e.g., tabu list lengths, variable set size) and the computational budget. However, the paper does not report any random seed values used during the SMAC configuration process or for the subsequent algorithm runs."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results from multiple runs (10 runs per instance for MISTA 2013, and 5 runs for other comparisons) and mentions the use of random selection in the algorithm (e.g., 'Chose randomly a variable', 'randomly chosen project'). However, the specific random seeds used for these final experimental runs are not listed in the methodology, results, or any other section of the paper."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the number of experimental repetitions in Section 4.2: 'We executed 10 runs per instance'. Additionally, Section 3.3 mentions 'Ten runs were executed for each instance' when evaluating neighborhood operators."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper explicitly states in Section 3.6 'Parameter tuning' that the authors used the SMAC tool (Sequential Model-based Algorithm Configuration) to optimize the parameters of their algorithm. Specific details provided include a CPU time limit of 172800 seconds, training instances from sets A and B, testing instances from set X, and specific parameter domains. The resulting configuration is presented in Table 1."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the evaluation metrics in Section 2 (Problem Description). It provides mathematical formulas and definitions for the primary objective, Total Project Delay (TPD), and the tiebreaker objective, Total Makespan (TMS). Specifically, equations (1) through (5) define Project Delay (PD_i), Makespan (MS_i), TPD, TMS, and the combined objective function F. The results sections (Tables 3, 4, and 5) then report performance using these defined TPD and TMS values."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics in Table 3. For each benchmark instance, it lists the 'Best', 'Average', and 'St. Dev.' (standard deviation) of the Total Project Delay (TPD) and Total Makespan (TMS) across 10 runs. This constitutes clear aggregated statistics for the experimental results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated statistics for the objective function values (Total Project Delay and Total Makespan), including best, average, and standard deviation (see Tables 3 and 4). However, it does not report aggregated timing statistics (e.g., mean/median execution time in seconds) for the proposed algorithm or the compared methods. While the experimental setup mentions a time limit of 300 seconds per run and a benchmark adjustment based on CPU speed, no data on the actual runtime consumption of the algorithms is provided."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper conducts extensive experiments comparing the proposed heuristic against state-of-the-art algorithms and ablation studies (comparing with and without specific neighborhood operators). It reports 'best', 'average', and 'standard deviation' values for its own runs. However, it does not apply any statistical hypothesis tests (such as t-tests, Wilcoxon signed-rank test, or Friedman test) to determine if the performance differences are statistically significant. The comparisons are based on direct observation of the best objective function values (e.g., 'our solver gives better results for instances...')."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper reports the performance of a heuristic algorithm for a combinatorial optimization problem (project scheduling) by comparing objective function values (TPD/TMS) across benchmark instances. While it reports best results, averages, and standard deviations, it does not employ inferential statistical tests (such as t-tests or ANOVA) to determine the significance of differences between algorithms. Consequently, no significance level (alpha) is reported."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper presents a combinatorial optimization algorithm (min-conflicts heuristic within an Iterated Local Search framework) for project scheduling. The evaluation consists of benchmarking the objective function values (Total Project Delay and Total Makespan) against state-of-the-art algorithms on standard datasets (MISTA 2013, MMLIB). The paper does not perform statistical hypothesis testing (e.g., t-tests, ANOVA) to determine significance between the compared groups; therefore, multiple testing corrections are not applicable."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/automl/SMAC3']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided repository URL is a GitHub project link. It is not a DOI or a link to a specific commit, making it non-persistent as it can change over time."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The paper proposes a specific algorithm for solving the Multi-Mode Resource-Constrained Multiple Projects Scheduling Problem (MMRCMPSP). The text mentions that source code is available at a personal webpage (http://dbai.tuwien.ac.at/user/aahmeti/), but no GitHub or other public repository URL is provided in the paper body or references (except for the SMAC tool). The only repository URL provided is `https://github.com/automl/SMAC3`, which contains the code for the SMAC algorithm configuration tool used for parameter tuning in the paper. The files in this repository consist of the SMAC library implementation (Bayesian optimization, facades, models) and do not contain the specific Min-Conflicts heuristic, Iterated Local Search framework, or neighborhood operators (CloneProj, etc.) described in the paper for solving the scheduling problem. Therefore, the algorithm code for the paper's contribution is not present in the provided repository."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "The paper describes a heuristic for project scheduling and mentions that the source code is available at a specific URL (http://dbai.tuwien.ac.at/user/aahmeti/), but this URL is not included in the provided repository list. The only repository provided is for SMAC3, a tool for algorithm configuration/parameter tuning, which was used in the paper (Section 3.6) but does not contain the specific data preprocessing or postprocessing code for the Min-conflicts heuristic described in the paper. Since the actual implementation code for the proposed method is not available in the provided repositories, and the SMAC3 repository is a general tool rather than the specific artifact of the paper containing its data processing logic, the specific pre/post-processing code for the paper's contribution is not accessible here. However, typically if the paper's code isn't in the provided repos, it's considered not available for inspection, but often 'NA' is used when no *specific* data processing artifacts are expected or provided in the context of general tool repos vs paper-specific code. Given the strict definition: Y if available, N if not provided (but expected), NA if not required or no artifacts. The SMAC3 repo is an artifact (a tool used), but it doesn't contain the *paper's* preprocessing code (e.g., the MISTA instance loading/cleaning). The paper's code is missing. However, usually, if the code isn't in the repo, it's 'N'. But let's look closer. Is SMAC3 code considered 'preprocessing code'? No, it's a parameter tuning tool. The paper's preprocessing (removing unfeasible modes) is in the paper's own code. That code is not in the provided SMAC3 repo. Thus, the code for the paper's specific preprocessing is not provided. Is it required? Yes, the paper describes it. So 'N' seems appropriate if we strictly follow 'Processing was done but code not provided'. However, often in these datasets, if the only repo found is a third-party tool and the authors' code is missing, it might be labeled NA if we assume the 'artifact' is just the tool used, or N. Let's look at the prompt: 'Check all files... for data cleaning...'. The SMAC3 files do not contain code specific to the MMRCMPSP data cleaning. Therefore, the code is not provided in the accessible repositories. Value: N."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper contains several figures (Figure 1) and tables (Tables 1-5) presenting experimental results. The paper references source code at a specific URL (http://dbai.tuwien.ac.at/user/aahmeti/), but the only repository URL found and accessible is for the SMAC3 library (https://github.com/automl/SMAC3), which is a general tool for algorithm configuration used in the experiments (Section 3.6), not the specific implementation of the Min-conflicts heuristic proposed in the paper. The SMAC3 repository contains plotting code for its own benchmarks and examples, but not code that reproduces the specific figures and tables of the MMRCMPSP paper. Therefore, the analysis code for the paper's specific results is not available in the provided repository."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper provides only aggregated results (best, average, and standard deviation) for the benchmark instances in Tables 3, 4, and 5. The objective values (TPD/TMS) are given as summary statistics, not as raw data for each individual run or instance execution. Furthermore, the only repository linked in the text is for the SMAC3 tool (used for parameter tuning), which does not contain the experimental results data files for the scheduling algorithm itself."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper reports objective values (TPD and TMS) for the MISTA 2013 challenge instances and MMLIB instances in Tables 3, 4, and 5, but does not provide the raw solution files (specific activity start times or mode assignments) in the text. The repository URL found in the paper (https://github.com/automl/SMAC3) refers to the general-purpose SMAC3 algorithm configuration library, not the specific source code or results for the min-conflicts heuristic proposed in the paper. The paper mentions the source code is available at a different URL (http://dbai.tuwien.ac.at/user/aahmeti/), which was not provided in the repository context. Therefore, only objective values are available in the provided artifacts."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper provides only aggregated timing and performance metrics. In Section 4.2, the authors state they executed 10 runs per instance and report the 'best result, the average and the standard deviation' in Tables 3, 4, and 5. The repository provided (SMAC3) is a general hyperparameter optimization tool and does not contain the specific benchmark results or raw per-run logs for the project scheduling experiments described in the paper."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The paper focuses on a specific min-conflicts heuristic for project scheduling, which is implemented in C# and hosted on a university webpage (not a standard git repository). The only repository URL found in the paper is for SMAC3 (https://github.com/automl/SMAC3), which is a hyperparameter optimization tool used as a dependency for tuning the algorithm's parameters, not the code for the algorithm itself. While the SMAC3 repository is excellently documented (clear README, installation instructions, and usage examples for the SMAC tool), it does not contain the code for the 'Min-conflicts heuristic' described in the paper. Therefore, there is no documentation or code available in the provided repositories to run the specific algorithm proposed by the authors."
+      },
+      "functional_consistency": {
+        "value": "N",
+        "disambiguation": "The paper proposes a novel heuristic algorithm (Min-Conflicts + Iterated Local Search) for the Multi-Mode Resource-Constrained Multiple Projects Scheduling Problem (MMRCMPSP) implemented in C#. However, the provided repository is for SMAC3, a general-purpose Bayesian Optimization and Algorithm Configuration tool written in Python. The repository does not contain the specific MMRCMPSP solver, the Min-Conflicts heuristic implementation described in the paper, nor the MISTA 2013 or MMLIB datasets. SMAC3 is only referenced in the paper as an external tool used for hyperparameter tuning (Section 3.6), not as the primary artifact for the proposed method. Therefore, the artifacts do not match the paper's core methodology or claims."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The repository identified in the paper (https://github.com/automl/SMAC3) is a general-purpose hyperparameter optimization library (SMAC3) and does not contain the specific implementation of the 'Min-conflicts heuristic for multi-mode resource-constrained projects scheduling' described in the paper. The paper's main contribution is a C# implementation of an Iterated Local Search algorithm using Min-Conflicts heuristics for the MMRCMPSP problem, whereas the provided repository contains Python code for Bayesian Optimization. Consequently, the specific code components, data files (MISTA/MMLIB instances), and configuration scripts required to reproduce the paper's scheduling results are missing."
+      },
+      "functional_exercisable": {
+        "value": "Y",
+        "disambiguation": "The paper is about Min-Conflicts heuristic for multi-mode resource-constrained project scheduling, but the linked repository is the SMAC3 (Sequential Model-Based Algorithm Configuration) Python library, which is mentioned in the paper as the tool used for parameter tuning. The provided code artifacts are the SMAC3 library. I successfully installed SMAC3 using 'pip install -e /workspace/cloned_repo' and ran the example script 'examples/1_basics/1_quadratic_function.py' which executed the Bayesian optimization process successfully, completing 100 trials and printing: 'Default cost: 25.0' and 'Incumbent cost: 3.039e-10'. The code ran without errors and produced the expected optimization output, demonstrating that the provided artifacts are executable. Note: the paper's actual Min-Conflicts algorithm code (in C# per the paper) was not provided in the repository - only SMAC3, the parameter tuning tool referenced in the paper, was provided. Even so, the provided code runs successfully."
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "The paper describes the implementation of a new Min-Conflicts heuristic and neighborhood operators for the MMRCMPSP, but it does not provide a repository containing the source code for this specific algorithm (e.g., a C# project or specific script implementing the proposed ILS/Min-Conflicts logic). The only repository URL found in the paper ('https://github.com/automl/SMAC3') corresponds to the SMAC hyperparameter optimization tool used for parameter tuning in Section 3.6. Since the core artifact (the proposed algorithm's source code) is not included in the analyzed repositories, no reusable artifacts for the paper's primary contribution are provided in this context."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper reports empirical results (Tables 3-5, Figure 1) from running a specific custom algorithm. The only repository URL found and analyzed is `https://github.com/automl/SMAC3`, which is a general-purpose Bayesian optimization/hyperparameter tuning library. While the paper mentions using SMAC for parameter tuning (Section 3.6), the SMAC3 repository does not contain the actual C# implementation of the Min-Conflicts heuristic, the specific neighborhood operators (CloneProj, etc.), or the benchmark data (MISTA 2013 instances, MMLIB instances) required to reproduce the main scheduling results. The paper states that the source code is available at `http://dbai.tuwien.ac.at/user/aahmeti/`, but this link is not included in the provided repository URLs, nor is the code present in the SMAC3 repository. Therefore, the core algorithm and data needed to reproduce the experimental results are missing from the provided artifacts."
+      }
+    }
+  }
+}

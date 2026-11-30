@@ -1,0 +1,170 @@
+{
+  "Evolutionary algorithms for the design of orthogonal latin squares based on cellular automata": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "University of Milan, Delft University of Technology, University of Zagreb"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Evolutionary algorithms for the design of orthogonal latin squares based on cellular automata' was not found in the list of Best Paper Award Winners or Nominations for GECCO 2017 provided in the official website content."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Evolutionary algorithms for the design of orthogonal latin squares based on cellular automata' was not found in the list of Best Paper Award Winners or Nominations for GECCO 2017."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains a step-by-step procedural description of a custom crossover operator for balanced quaternary strings in Section 3.4. The text lists steps (1) through (5) with nested conditions (a, b, c), which functions as pseudocode for the algorithm."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly treats a combinatorial optimization problem, formalized in Section 2.3 as 'Problem 1'. The authors provide a clear natural language description of this problem: 'Maximize the nonlinearity Nl(f) and Nl(g) of two bipermutive Boolean functions f, g... such that the Latin squares... are orthogonal.' Additionally, the abstract and introduction describe the goal as the 'search of pairs of Boolean functions that give rise to OLS', confirming the presence of a natural language description of the combinatorial optimization task."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines a combinatorial optimization problem in Section 2.3 (Problem 1), stating to 'Maximize the nonlinearity... of two bipermutive Boolean functions... such that the Latin squares... are orthogonal'. Furthermore, Section 3.1 provides detailed mathematical formulations for the objective functions (fitness functions), specifically defining `fit1` and `fit2` with equations (12), (13), (14), and (15) that quantify the number of repeated pairs and penalties for linearity. The constraints (orthogonality and nonlinearity) are also mathematically described via the definitions of Latin squares and Boolean function properties."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments in Section 4, detailing the parameters for the Genetic Algorithms (GA) and Genetic Programming (GP), such as population sizes, mutation/crossover rates, and termination conditions (300,000 fitness evaluations). However, the text does not specify the hardware (CPU, GPU, RAM) or the operating system used to run these experiments. It only mentions the problem sizes (search spaces of 2^64 and 2^128) and the algorithms used."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not use a separate training or tuning dataset in the machine learning sense (e.g., training vs. testing split). Instead, it applies evolutionary algorithms to a combinatorial optimization problem (designing orthogonal Latin squares). The 'experiments' involve searching a specific problem instance space (n=7 and n=8 variables) to find optimal solutions. While the authors mention using 'preliminary experiments' for parameter tuning (e.g., setting crossover/mutation probabilities and termination conditions), this is hyperparameter tuning on the search algorithm itself, not the use of a distinct labeled training dataset separate from the testing/evaluation instances. The evaluation is based on the quality of the solutions (fitness values) found in the search space, not on predictive performance against a held-out test set."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper presents experiments on combinatorial optimization (designing Orthogonal Latin Squares using Evolutionary Algorithms) rather than machine learning or classification tasks where 'training' and 'testing' datasets are standard. The authors define specific problem instances (spaces of Boolean functions with n=7 and n=8 variables) and test the algorithms on these instances directly. There is no mention of a separate training set used to tune parameters distinct from the test set used for final evaluation; instead, the same problem instances are used for all reported performance metrics (fitness values, success rates). While they mention 'preliminary experiments' for parameter tuning, this is standard hyperparameter tuning for metaheuristics on the problem definition itself, not a separation of training and testing data in the machine learning sense."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper presents results from experiments involving Genetic Algorithms and Genetic Programming, which are reproducible components. However, a scan of the full text reveals no links to code repositories (GitHub, GitLab, Zenodo, etc.), supplementary materials, or data sets. There are no footnotes or statements indicating where the code or data can be obtained."
+      },
+      "baselines_documented": {
+        "value": "N",
+        "disambiguation": "The paper performs extensive experiments comparing two metaheuristics (GA and GP) across different encodings and problem sizes. However, it does not compare these methods against any external baseline methods or reference implementations from the literature for the specific problem of designing orthogonal Latin squares (OLS). The authors explicitly state in the Conclusion: 'We emphasize that, as far as we know, there are no other works in the literature concerning the design of orthogonal Latin squares by means of evolutionary algorithms to compare our results with.' While they mention that their results set a 'first baseline' for future work, they do not provide a comparative analysis against established non-evolutionary methods (such as exhaustive search for smaller sizes where possible, or other known constructions) in the results tables. The comparison is purely internal (GA vs. GP)."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper describes manual hyperparameter tuning. In Section 4.1 (Experimental Settings), the authors explicitly state: 'In fact, the preliminary experiments that we performed for parameter tuning showed that bigger populations do not produce better results with GA' and 'after an initial phase of parameter tuning we observed that setting the crossover and mutation probabilities respectively to 0.95 and 0.2 yielded the best results.' This indicates that parameters were adjusted based on manual observation of preliminary runs, not by using an automated tuning tool."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper states that parameter tuning was performed, specifically mentioning 'preliminary experiments that we performed for parameter tuning' for GA population size and 'an initial phase of parameter tuning' for GA crossover and mutation probabilities. However, the paper only reports the final values selected after this process (e.g., crossover probability 0.95, mutation probability 0.2) and does not document the specific ranges or search spaces explored during the tuning process."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that parameter tuning was performed (e.g., 'preliminary experiments that we performed for parameter tuning', 'after an initial phase of parameter tuning we observed that setting the crossover and mutation probabilities respectively to 0.95 and 0.2 yielded the best results'). However, the paper does not document the computational budget for this tuning phase (e.g., number of configurations tried, time spent, or iterations run during the tuning process). It only reports the final parameters used."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the final hyperparameter settings in Section 4.1 (Experimental Settings). It states: 'In the GA experiments, after an initial phase of parameter tuning we observed that setting the crossover and mutation probabilities respectively to 0.95 and 0.2 yielded the best results.' It also specifies other parameters such as population size (500 for GP, 30 for GA), maximum tree depth (5), and termination condition (300,000 fitness evaluations)."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly mentions that parameter tuning was performed (e.g., 'In the GA experiments, after an initial phase of parameter tuning we observed that setting the crossover and mutation probabilities respectively to 0.95 and 0.2 yielded the best results' and 'preliminary experiments that we performed for parameter tuning showed that bigger populations do not produce better results'). However, the paper does not report the specific random seed(s) used during this tuning process or the main experiments. While it states that experiments were repeated 50 times to compute averages, it does not specify the seed initialization strategy or values for reproducibility."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results for Genetic Algorithms and Genetic Programming, stating that 'each experiment is repeated 50 times'. However, the text does not specify the random seeds used for these runs, nor does it provide a list of seeds in the methodology or supplementary sections. Therefore, while experiments were run, the seeds are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.1 (Experimental Settings) that 'each experiment is repeated 50 times'. This is further confirmed in Section 4.2 where results are reported as fractions out of 50 runs (e.g., '12/50', '50/50')."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper states in Section 4.1 that parameters were set based on 'preliminary experiments' and 'an initial phase of parameter tuning' (e.g., population size set to 30 for GA because bigger populations didn't work, and crossover/mutation probabilities set to 0.95/0.2 based on observed best results). This describes an informal manual tuning process rather than the use of an automated hyperparameter optimization tool (like irace, SMAC, or grid search over a large space)."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the evaluation metrics used in the experiments. Specifically, in Section 3.1 (Fitness Functions), the authors provide formal mathematical definitions for the two fitness functions, fit1 (Equation 12 and 13) and fit2 (Equation 14 and 15). Additionally, the nonlinearity metric used in the penalty term of fit2 is defined earlier in Section 2.1 (Equation 2) using the Walsh transform. The results in Section 4.2 are based on these defined fitness values (average fitness, standard deviation, and count of optimal solutions where fitness is 0)."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in Table 3. Specifically, for each experimental setup, the table includes the 'avg' (average fitness) and 'std' (standard deviation) computed over the best solutions generated across 50 runs. This constitutes mean and standard deviation summaries of the results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results in Table 3, including average fitness values, standard deviations, and the number of optimal solutions found out of 50 runs. It specifies a termination condition of 300,000 fitness evaluations. However, there are no reported runtime measurements (e.g., seconds, minutes) or aggregated timing statistics for the computational cost of the experiments."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper conducts multiple experiments comparing the performance of Genetic Algorithms (GA) and Genetic Programming (GP) using different encodings and fitness functions (Table 3). While the results are presented with average fitness values and standard deviations, and success rates are given as counts (e.g., 12/50, 50/50), the text does not mention any formal statistical tests (such as t-tests, Mann-Whitney, Wilcoxon, or ANOVA) or p-values to validate the significance of the observed differences between the algorithms or configurations. The authors state they are 'setting a first baseline' and note that 'as far as we know, there are no other works... to compare our results with', but they do not perform statistical hypothesis testing on their own comparative experimental results."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper presents experimental results using evolutionary algorithms (Genetic Algorithms and Genetic Programming) to solve an optimization problem. The results are reported in Table 3, showing average fitness, standard deviation, and the count of optimal solutions found out of 50 runs. The paper does not employ inferential statistical tests (such as t-tests, ANOVA, or Wilcoxon rank-sum tests) to compare the significance of differences between the algorithms or configurations. Therefore, no significance level (alpha) is reported because no statistical hypothesis testing was performed."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper presents a study on the application of evolutionary algorithms (Genetic Algorithms and Genetic Programming) to a combinatorial optimization problem (designing orthogonal Latin squares). The evaluation metrics reported are deterministic counts of optimal solutions found, average fitness values, and standard deviations across multiple runs. No statistical hypothesis testing (e.g., t-tests, ANOVA) was performed to compare the algorithms or parameters, and therefore no multiple testing correction was necessary or applied."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

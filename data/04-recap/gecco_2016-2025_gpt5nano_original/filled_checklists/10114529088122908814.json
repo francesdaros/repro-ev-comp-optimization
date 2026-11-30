@@ -1,0 +1,170 @@
+{
+  "Multi-hard Problems in Uncertain Environment": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Polish-Japanese Academy of Information Technology, Warsaw, Poland; The University of Adelaide (School of Computer Science), Adelaide, Australia."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "GECCO 2016 Best Paper Nominations page (official). I scanned the nominated papers across tracks (GP, GA, CS, EM, RWA, EMO, EML, ECOM, SBSE, DET, THEORY, GPA) and did not find a paper titled 'Multi-hard Problems in Uncertain Environment'."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The GECCO 2016 Best Paper Awards page does not list 'Multi-hard Problems in Uncertain Environment'; the winners listed are the nine papers across tracks (The (1+1) Elitist Black-Box Complexity of LeadingOnes is \u0398(n^2); Demonstrating the Feasibility of Automatic Game Balancing; A Multi-Objective Evolutionary Algorithm based on Parallel Coordinates; A Dispersion Operator for Geometric Semantic Genetic Programming; Extension of the CMSA Algorithm: An LP-based Way for Reducing Sub-instances; Planning Inspection Paths through Evolutionary Multi-objective Optimization; Quantifying Deception: A Case Study in the Evolution of Antimicrobial Resistance; Breaking the Billion Variable Barrier in Real-World Optimization Using a Customized Evolutionary Algorithm; Evaluation of a Tree-based Pipeline Optimization Tool for Automating Data Science). The requested paper is not listed as a winner."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper presents explicit pseudocode blocks for two algorithms: Algorithm 1 (Monte-Carlo Tree Search for TTP-PROB) and Algorithm 2 (CoSolver for TTP-PROB). Each block is labeled and provides step-by-step, numbered instructions resembling pseudocode."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper provides a natural-language description of the combinatorial optimization problem. It discusses the Traveling Thief Problem (a combination of TSP and Knapsack) in prose, outlining the task (visit each city exactly once and select items so that total weight \u2264 W while maximizing profit minus travel costs), the interdependencies between components, and the overall objective, before formal equations are presented."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper formally defines the Traveling Thief Problem (TTP) and its probabilistic extension (TTP-PROB) with explicit mathematical formulations. It presents an objective function P combining item profits and travel-time costs (Eq. 1), and a travel-time expression ti,j dependent on weight (Eq. 2). It also introduces the item availability function a(i) and probabilistic version, and uses Ordered Weighted Averaging (OWA) operators (Eq. 3). Furthermore, it specifies decomposed subproblems (TSKP and KRP) with their objective forms (Eq. 4 and Eq. 5). Variables and parameters (e.g., xi, W, d(i,j), R, vmax, vmin) are clearly defined. Thus, there is an explicit mathematical formulation of a combinatorial optimization problem in the paper."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper discusses experiments and reports results (tables of performance, benchmarks, etc.), but does not specify any hardware or operating system used to run the experiments. It only mentions algorithmic time limits (e.g., one minute per scenario) and benchmark details."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "No separate training (or tuning) dataset is documented. The paper conducts experiments on benchmark instances for the Traveling Thief Problem with uncertainty (TTP-PROB) using public TSP/TTP benchmark sets and generated scenarios. There is no explicit train/test split or separate tuning dataset; hyperparameters (e.g., number of scenarios c, time limits) are chosen for the evaluation rather than trained on a separate dataset."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper introduces and uses a large publicly available benchmark dataset of TTP-Problems (TTP-PROB) for evaluation, and reports results across multiple instances. There is no explicit separation into a training/validation/testing split or a held-out test set; experiments are conducted on the benchmark instances with consistent evaluation across methods."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper states that all benchmark instances used for TTP-PROB and the corresponding results are publicly available at the authors\u2019 website (reference [19], https://sites.google.com/site/travellingthief). This provides data artifacts via a link (benchmark data and results)."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper documents baselines by comparing two competing methods: Monte-Carlo Tree Search (MCTS) and the decomposition-based CoSolver for the probabilistic Traveling Thief Problem (TTP-PROB). Both algorithms are named and described (Algorithm 1 for MCTS and Algorithm 2 for CoSolver), and results tables (Tables 1\u20134) present their comparative performance. The discussion states that CoSolver outperforms MCTS on most instances."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "No automated hyperparameter tuning tool is used or referenced in the paper. The experimental setup employs manual parameter selection and sweeps (e.g., MCTS c values, time limits, and component settings) rather than an automated hyperparameter optimization tool (such as irace, SMAC, Optuna)."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper clearly documents parameter ranges used to generate benchmark instances and configure algorithms. It specifies experimental parameter spaces and discrete options, including: vmin/vmax (1.0/2.0) for uniform items, W (knapsack capacity set to total item weight divided by 4), R (rent rate balanced against path length), wmin/wmax (1/100), \u03b4 (scaling factor) and \u03b3 (0.4) in item generation (Eq. 6), a/b values (1/1 for the base case, and a=8, b=1 for parabolic variants), the number of items (between 2n and 8n, with n cities), and MCTS-specific settings (c between 8 and 16). It also describes multiple benchmark classes (uniform, parabolic, uniform few items, parabolic few items, KP Centric) and notes public availability of the benchmark set. This constitutes documented search spaces and tuning ranges."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper specifies explicit experimental budgets: (1) a per-scenario time limit of one minute; (2) algorithmic budgets such as maxIter (iteration cap) in Monte-Carlo Tree Search and a chosen number of random scenarios c (8 \u2264 c \u2264 16) for C\u03a0; (3) five runs per scenario with the best and worst excluded and the rest averaged; (4) the benchmarks are built from these budgets. Therefore, a tuning budget is documented."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper does not provide a single final tuned hyperparameter configuration. It discusses experimental settings and parameter ranges (e.g., Monte-Carlo Tree Search c in 8\u201316, per-scenario time limit of 1 minute, item weight bounds wmin=1, wmax=100, \u03b3=0.4, \u03b4=1.0, a=b=1, etc.) and reports results across several benchmark classes, but there is no explicit 'best configuration' table or a final set of numeric hyperparameter values listed."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper does not report any hyperparameter tuning or a tuning seed. It describes fixed experimental settings and compares two algorithms (CoSolver and MCTS) with predefined parameters and run-time constraints, but there is no mention of seeds used for tuning or reproducibility of tuning procedures."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes stochastic experiments (MCTS and CoSolver) and states that each algorithm was run five times per scenario, but it does not provide any explicit random seed values, seed lists, or seed ranges in the main text or supplementary materials for the final runs."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The Experimental Results section states that each algorithm was run five times on a single scenario; after removing the best and worst solutions, the average of the remaining three is used as the result (Tables 1-4). This indicates a specified repetition count of 5 per scenario."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper describes how parameters are chosen for experiments and benchmarks (e.g., knapsack capacity W set to total item weight / 4, rent rate R, vmin/vmax, item generation parameters \u03b4 and \u03b3, a and b for rescaling, MCTS scenario count c in 8\u201316 with justification, time per scenario limited to one minute, etc.). There is no mention of using automated tuning tools (e.g., grid search, random search, irace, SMAC, Bayesian optimization). Parameters are set based on design considerations and prior literature rather than an automated tuning process."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the metrics it uses. The main objective profit P is given by P = sum_i pi[x_i \u2260 0] \u2212 R sum_i t_{i,i+1} (Eq. 1), with the travel time t_{i,j} defined in Eq. (2). It also describes subproblem objectives, e.g., T (time) in the Traveling Salesman with Knapsack Problem and the KRP objective in Eq. (5). Additionally, the paper introduces Ordered Weighted Averaging (OWA) operators to aggregate outcomes under uncertainty (Eq. 3) and discusses how results are reported (e.g., average, typical, risk-avoiding/seeking) in terms of P and OWAs. Therefore, metric definitions are provided for the evaluation used."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper provides aggregated statistics: it includes tables labeled 'Typical performance' and 'Average performance' and explains that each algorithm was run five times per scenario, discarding the best and worst results and averaging the remaining three (rounded to the nearest integer). This yields mean-based aggregates, though standard deviations or confidence intervals are not reported."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results using objective values (P) and OWAs in tables, and mentions a per-scenario time limit of one minute, but there are no aggregated timing statistics (no execution times in seconds/minutes, no mean/median runtimes, and no cost-time comparisons)."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results with multiple runs and presents averages (and OWAs) for comparing CoSolver and MCTS, but there is no mention of any statistical hypothesis tests (no p-values, t-tests, Wilcoxon/Mann-Whitney, ANOVA, etc.) to assess significance. The evaluation relies on average values across runs rather than formal statistical testing."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper reports experimental results and uses averages/OWA operators to compare algorithms but does not mention any statistical significance tests, p-values, or alpha (\u03b1) levels. No alpha threshold or confidence level is stated in the provided text."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper performs computational experiments comparing two algorithms (CoSolver and Monte-Carlo Tree Search) on the Traveling Thief Problem under uncertainty and reports metrics (profits, averages, etc.) across instances and scenarios. It does not present statistical hypothesis tests with p-values, nor apply any multiple testing correction (e.g., Bonferroni, Holm, FDR). Therefore, there is no multiple testing correction scenario to apply."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['http://www.math.uwaterloo.ca/tsp/concorde.html', 'https://sites.google.com/site/travellingthief']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "Neither repository URL is a DOI nor linked to an archival repository. The first URL (University of Waterloo Concorde page) and the second (Travelling Thief Google Sites page) are general project homepages without a specific commit or DOI, so they are not guaranteed persistent."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "No author-provided code for the paper\u2019s CoSolver/MCTS algorithms is present in the given repository contents. The repository only includes external links to a general TSP solver (Concorde) and a Travelling Thief project site, plus an inaccessible TSPLIB95 URL. There is no first-party implementation or public code artifacts from the authors for the Traveling Thief Problem under uncertainty (TTP-PROB) within the supplied materials."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No data preprocessing or postprocessing code artifacts are provided in the repository. The paper discusses benchmarks and references external solvers (e.g., Concorde) and a Travelling Thief Problem framework, but there are no code files or artifacts included in the repository snapshot. The TSPLIB95 link is listed but inaccessible, and thus no preprocessing/postprocessing code is available for inspection."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper discusses experiments and presents figures/tables, but no source code or scripts for generating those figures/tables are provided in the paper or in the given repository artifacts. The repository contents include only external links (Concorde and Traveling Thief sites) and an inaccessible TSPLIB95 URL, with no downloadable code. Therefore, analysis/generation code for figures/tables is not available in the provided artifacts."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated results (e.g., tables of average performance) and explains that multiple runs were performed (five per scenario, with best and worst removed, then averaged). It does not provide per-run or per-instance raw objective values in the text. The provided repository links contain no raw-data artifacts or files, and no per-run objective values are accessible. Therefore raw objective values are not available; only aggregated results are presented."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper reports results as tables of objective values (profits, runtimes) and discusses comparisons between CoSolver and MCTS. There is no attached raw solution data, decision variable values, or per-instance best-known solutions in the paper or the provided repository. The repository contains only external URLs and no artifacts (file_count: 0), with TSPLIB access timing out, so no raw solution artifacts are provided here."
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "The paper reports results (objective values) and mentions a time cap (one minute per scenario) but does not publish per-run runtime measurements or any raw timing data. No timing files or per-instance runtimes are provided in the paper or in the repository; benchmark results are available externally."
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No code repository is provided in the submission. The paper cites external resources (Concorde TSP and Travelling Thief project) and mentions public benchmark sources, but the repository contents shown contain no code files, README, setup instructions, usage examples, or dependency information to run any code. Therefore documentation sufficiency cannot be assessed from the given data."
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No artifacts (code, data, or runnable materials) were provided in the repository to assess functional consistency with the paper. The repository only lists external URLs (Concorde for TSP, the Travelling Thief site) that are referenced in the paper, and an inaccessible TSPLIB95 link. Without actual files or datasets, we cannot verify implementations of CoSolver/MCTS or the TTP-PROB datasets described in the paper."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "No artifacts are provided in the repository to reproduce the paper. The paper describes CoSolver and Monte-Carlo Tree Search for TTP-PROB and references external resources (TSPLIB95, Concorde, the Travelling Thief website) and a public benchmark dataset, but the repository contains no files (file_count: 0) and there are no data, configuration, or code artifacts included. Reproducibility would require source code for the two algorithms, benchmark generators/datasets, config files, and integration with external solvers (and access to the referenced external datasets), none of which are present. Some external links may be accessible, but TSPLIB95 was inaccessible in the provided metadata, indicating additional dependency risk."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No executable artifacts found in the provided repository snapshot. The workspace indicates /workspace/cloned_repo is missing; accessible materials include only general repo references and a non-populated data directory. Without runnable code, tests, or installation scripts, execution cannot be performed. Consequently, functional_exercisable is Not Applicable (NA)."
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No artifacts (code, data, or files) were provided in the repository to assess reusability. The paper describes methods (CoSolver, MCTS) and benchmarking, and provides external links, but there are no accessible artifacts (first-1000-token snippets, source files, or data) to evaluate modularity, documentation, or extensibility."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The provided artifacts do not include the necessary code, data, or runnable artifacts to fully reproduce the results. The repository contents are empty (no code or data), and while the paper describes two algorithms (CoSolver and Monte-Carlo Tree Search) and a public dataset of TTP-PROB instances, those artifacts are only referenced via external links. Critical resources such as TSPLIB95 (used for TSP instances) are inaccessible (timeout) in the given links, and there is no downloadable dataset or implementation included in the materials to rerun experiments. Therefore, full reproducibility is not achievable from the provided artifacts alone."
+      }
+    }
+  }
+}

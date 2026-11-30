@@ -1,0 +1,170 @@
+{
+  "A Learning-assisted Discrete Differential Evolution for Resource Constrained Project Scheduling": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Yun Dong \u2013 Northeastern University, Shenyang, Liaoning, China; National Frontiers Science Center for Industrial Intelligence and Systems Optimization, Northeastern University, Shenyang, China; Lixin Tang \u2013 National Frontiers Science Center for Industrial Intelligence and Systems Optimization, Northeastern University, Shenyang, China; Weiyan Jia \u2013 Key Laboratory of Data Analytics and Optimization for Smart Industry (Northeastern University), Ministry of Education, Shenyang, China; Engineering Laboratory of Operations Analytics and Optimization for Smart Industry, Liaoning Province, Northeastern University, Shenyang, China."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper titled 'A Learning-assisted Discrete Differential Evolution for Resource Constrained Project Scheduling' does not appear in the GECCO 2025 Best Paper Nominations list provided above. I scanned all tracks (e.g., BBSR, CS, ECOM, EMLE, ENUM, GA, GECH, GP, L4EC, NE, RWA, RW A, etc.) and did not find a matching entry."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2025 Best Paper Awards list. Searched across all tracks (BBSR + ENUM, CS + NE, ECOM, EML, EMO, GA + SI, GECH + THEORY, GP, L4EC, RWA). The paper 'A Learning-assisted Discrete Differential Evolution for Resource Constrained Project Scheduling' is not listed as a Best Paper Award recipient."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes multiple explicit pseudocode blocks: Algorithm 1 (APDE - Adaptive Pointer-based discrete DE), Algorithm 2 (SP-ALNS - Sequential Pattern-based Adaptive Large Neighborhood Search), Algorithm 3 (PDS - Precedence Decomposition-based Selection), and Algorithm 4 (HkNN - Hamming distances-based kNN). It also references a complete RL-PDE pseudocode in supplementary material (Algorithm 5 is mentioned in complexity discussion). These constitute concrete algorithmic pseudocode within the main text (and supplementary files)."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides a clear natural language description of the combinatorial optimization problem (Resource-Constrained Project Scheduling Problem, RCPSP). It states that RCPSP schedules project activities under precedence and resource constraints to minimize the makespan, defines the project with D activities and K renewable resources, and explains the precedence constraints, resource availabilities, and the objective in prose."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly formulates the combinatorial optimization problem (RCPSP) and provides mathematical definitions and objectives, including: (i) problem specification with D activities, K renewable resources, production horizon T, resource requirements r_jk, durations p_j, and precedence constraints P_j, plus start times s_j, aiming to minimize makespan; (ii) variable definitions and resource/precedence feasibility constraints; (iii) discrete DE operators with formulas (e.g., mutations \u2295, \u229d and crossover \u2297 in equations (1)-(2)); (iv) adaptive mutation, neighborhood search, and sub-schedule evaluation formulas (e.g., equations (3)-(6) and related notation). Overall, the paper contains formal mathematical formulations of the RCPSP as well as detailed operator-level equations for the proposed algorithm."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper reports that RL-PDE was coded in Python 3.9 and run on a laptop with a Core i7-13700H 2.40 GHz CPU and 32 GB RAM, documenting hardware details (CPU/RAM). The operating system is not specified, so OS is not documented, but hardware specifications are."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "No separate training (or tuning) dataset was used. The paper uses online learning components (e.g., HkNN surrogate, PrefixSpan-based SPg, adaptive mutation strategies) that are trained or updated during the evolutionary runs, and evaluation is performed on PSPLIB RCPSP benchmark instances without a distinct train/test split or a separate training dataset."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper uses the PSPLIB benchmark dataset (J30, J60, J120) for experiments and does not report a training/validation split or a separate held-out test set. Results are reported on benchmark instances and compared against other algorithms, which indicates no separate testing dataset beyond the benchmark instances."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to code repositories (GitHub/GitLab) or downloadable supplementary artifacts are present in the provided text. The paper mentions supplementary material but does not provide any URL or repository link. It does include detailed algorithm descriptions and pseudocode, which support reproducibility, but there are no accessible artifacts via links."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares against multiple baselines. It reports results comparing RL-PDE to 11 state-of-the-art RCPSP algorithms (e.g., COA, PRSS, MA+LSENINSERT, D-GA-MBX, PSO-HH, MAOA, ELDRA*(GA), MJPSO, DS-DJ, PSA, P-ALNP) in Tables II\u2013IV, with citations to the respective works. It also includes internal baseline variants PDE0\u2013PDE3 as ablations to validate component contributions. The baselines are named, described in the text, and used for performance comparisons."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper employs automated parameter adaptation (e.g., adaptive pointer-based DE APDE, Fi-based updates, SP-ALNS, PDS, HkNN surrogate) to adjust algorithm parameters online, but it does not mention or use an external automated hyperparameter-tuning tool (such as irace, SMAC, or Optuna). Hence automated tuning is used, but no tuning tool is specified."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "Tuning appears in the study (ablation and sensitivity analyses are described), but the paper does not enumerate explicit hyperparameter search ranges or min/max values tested (e.g., for mutation/crossover probabilities, adaptive weights, SP-ALNS parameters, qg, kn, NP, etc.). It provides adaptive rules and update formulas rather than a reported search space."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper uses fixed experimental budgets (e.g., 50,000 fitness evaluations per run and 20 runs per instance) and reports ablation studies, but it does not specify a separate budget for hyperparameter tuning (no explicit number of configurations tried or a time budget for tuning)."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper reports extensive ablation and sensitivity analyses and describes multiple experimental settings (e.g., NPmax/NPmin values for different datasets, stopping criteria, and various component parameters), but it does not publish a single final, explicit vector of tuned hyperparameter values. It discusses several variants (PDE0\u2013PDE3) and the roles of APDE, SP-ALNS, PDS, and HkNN, yet an explicit final configuration (final numeric values for all hyperparameters) is not provided."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes multiple runs (e.g., 20 runs per instance) and stopping criteria, but it does not report any random seed values used for hyperparameter tuning or experimentation. There is no explicit reproducibility statement mentioning seeds, and while supplementary materials are referenced, no seeds or code repositories with seeds are provided in the text excerpt."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The Experimental Results section states that each instance was run 20 times to obtain mean and variance, but there is no mention of specific random seeds, seed lists, or seed ranges for these final evaluation runs in the main text (and no seeds appear in the provided supplementary materials). Therefore, final run seeds are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.1 (Experiment Design) that for each instance, RL-PDE and its variants are independently run 20 times to obtain mean and variance, indicating 20 repetitions per instance."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper employs automated parameter control rather than manual tuning. It introduces adaptive mechanisms: APDE adaptively selects among four mutation operators using probabilities pk updated by performance (Eq. 6); per-individual Fi values are drawn from a normal distribution with mean \u03bcP,g that is updated each generation based on successful offspring (Eq. 9); population size NP is adjusted via linear population size reduction (Eq. 10); and the selection between evaluation strategies uses a Hamming-distance-based surrogate with pei probabilities (Eq. 11). These components automate parameter adaptation during search, rather than relies on hand-tuned values. Some fixed design choices (e.g., min_spt for PrefixSpan, discrete k in [3, NP]) are used as defaults, but the core parameter settings are automated.\"} } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } } }"
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines its evaluation metrics and how they are computed. It introduces Devo as the average percentage deviation from the optimal makespan (for J30) and Devl as the average percentage deviation from the lower bound (for J60/J120), and states that these deviations are used to evaluate performance. It also uses other metrics and notions such as makespan, FEs (function evaluations), NP (population size), Gmax (generations), average rank, and Wilcoxon rank-sum tests for significance. While explicit formulas for Devo/Devl are not always shown, the definitions and usage are clearly described in the experimental design and results sections."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics: experiments are run 20 times to obtain mean and variance for performance metrics. It presents average deviations (Devo/Devl) in tables, provides average ranks, includes significance tests (Wilcoxon), and shows aggregated results like mean makespans and box plots, indicating use of aggregated statistics across runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental design details (e.g., 50,000 fitness evaluations, running on a specific CPU) and provides a time complexity analysis (O(NP\u00b7D^2)), but it does not present aggregated timing statistics in standard time units (seconds/minutes) or other runtime measurements."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports a Wilcoxon rank-sum test (significance level 5%) to analyze the difference between RL-PDE and its variants, indicating the use of statistical testing to validate results. It also describes how significance is marked with +/=/\u2212 in the comparisons, and mentions 20 independent runs per instance."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports a Wilcoxon rank-sum test with a significance level of 5% (\u03b1 = 0.05) to analyze differences between RL-PDE and its variants."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The study performs multiple pairwise Wilcoxon rank-sum tests (RL-PDE vs PDE0, PDE1, PDE2, PDE3) across several datasets (J30, J60, J120) and reports significance counts, but it does not mention or apply any correction for multiple testing (e.g., Bonferroni, Holm, FDR). Hence, no multiple testing correction is applied."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

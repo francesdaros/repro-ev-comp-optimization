@@ -1,0 +1,170 @@
+{
+  "Solving the single row facility layout problem by differential evolution": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Department of Computer Science, VSB \u2013 Technical University of Ostrava, Ostrava, Czech Republic, for Pavel Kr\u00f3mer; Jan Plato\u0161; V\u00e1clav Sn\u00e1\u0161el."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Paper not found in Best Paper Nominations for GECCO 2020. Searched the official nominations list across all tracks (ACO-SI, CS, ECOM, EML, Neuroevolution, EMO, ENUM, GA, GECH, GP, RWA, SBSE, THEORY); no matching title: 'Solving the single row facility layout problem by differential evolution'."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "GECCO 2020 Best Paper Awards page: the listed Best Paper Award recipients across tracks (GP, GA, EMO, EML, ECOM, SBSE-ENUM-THEORY, RWA, ACO-SI+CS, etc.) do not include 'Solving the single row facility layout problem by differential evolution'. Therefore, the paper did not win a Best Paper award."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper uses mathematical equations (e.g., mutation, crossover, and random-key encoding) and descriptive text to convey the algorithmic ideas, but it does not present any explicit pseudocode blocks or Algorithm environments (no lines labeled like Algorithm 1 or Procedure with step-by-step code-style formatting)."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper contains a natural language description of the combinatorial optimization problem: it defines the single row facility layout problem (SRFLP) as a linear placement problem that seeks an optimal linear ordering of facility elements to minimize the sum of weighted distances between every pair of elements, including the problem notation (permutation \u03c0, fSRFLP(\u03c0)) and NP-hardness context."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal SRFLP definition: elements F = {1,...,n}, lengths L = (l1,...,ln), and a symmetric cost matrix C = {cij}. The objective is min over permutations \u03c0 \u2208 Sn of fSRFLP(\u03c0), where fSRFLP(\u03c0) = sum_{1\u2264i<j\u2264n} c_{\u03c0i \u03c0j} \u00b7 d(\u03c0i, \u03c0j), and d(\u03c0i, \u03c0j) = (l_{\u03c0i} + l_{\u03c0j})/2 + sum_{\u03c0k with i<k<j} l_{\u03c0k}. This provides a formal optimization problem (with \u03c0 as the decision variable) and concrete objective/constraint structure. The paper also describes a random-key encoding rk to map real-valued solutions to permutations and uses F(xi) = fSRFLP(rk(xi)) to evaluate fitness, reinforcing the mathematical formulation of the combinatorial problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper mentions that the DE variants were implemented in C++ and ran 31 independent runs on a set of SRFLP instances, with details on generations and parameters. However, there is no explicit hardware or operating system information (no CPU, RAM, OS, or machine/cluster specifications) provided."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The authors performed an extensive grid search to tune DE parameters (F and C) on a selected SRFLP instance (60dept_01) before solving the broader set of test SRFLP instances, i.e., they used a separate training/tuning dataset for parameter calibration."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The experiments use 43 SRFLP benchmark instances from OPTSICOM as test data, with no explicit training/validation split reported. Parameter tuning is performed via grid search on a single test instance (60dept_01) using the same dataset, and evaluation is conducted on the test instances, not on a separate held-out testing or validation set."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No code repository or supplementary materials are provided with the paper. The text mentions that experiments were implemented in C++ and that SRFLP instances were downloaded from the OPTSICOM page (footnote with the link), but there are no links to any code, data supplements, or other repositories."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines and discusses multiple baseline algorithms and compares them: /DE/rand/1 (baseline DE), /DE/rand/1/opt (tuned basic DE), SHADE (self-adaptive DE), and MGBBDE (Gaussian bare-bones DE). It reports comparative results (Tables 1\u20133) and significance tests against these baselines, and also references best-known SRFLP solutions as external baselines. Baseline methods are named, described, and used for comparison."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper uses an automated grid search to tune the /DE/rand/1 parameters F and C (section 5.1), but it does not mention any external hyperparameter-tuning tool (e.g., IRACE, SMAC, Optuna)."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents hyperparameter tuning ranges for DE. In section 5.1, it describes a two-round grid search over F (scaling factor) and C (crossover). Round 1 tests F1 = C1 = {0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.99}, and Round 2 tests F2 = C2 = {0.01, 0.02, 0.03, ..., 0.08, 0.09, 0.1} (i.e., 0.01 to 0.1 in steps of 0.01). They ran 31 independent runs per configuration, selected the best in Round 1 (F=0.1, C=0.1), then the best in Round 2 (F=0.07, C=0.03), and used this tuned configuration (/DE/rand/1/opt) for the main experiments."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents a tuning budget via a two-round grid search over DE parameters F and C. In round 1, F1 = C1 = (0.1, 0.2, ..., 0.99) (10 values) yields 100 parameter combinations, each run 31 times, for a total of 3,100 tuning runs. In round 2, F2 = C2 = (0.01, 0.02, ..., 0.10) (10 values) with the same 31 repetitions per combination, another 3,100 tuning runs. The best combination (F = 0.07, C = 0.03) is then used to solve all SRFLP instances as /DE/rand/1/opt. The experiments also specify a maximum of 10,000 DE generations per run and a population size of M = 100. This constitutes the documented tuning budget."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports final tuned hyperparameters for the /DE/rand/1 variant. After two rounds of grid search, the best average results were found with F = 0.07 and C = 0.03, which the authors designate as /DE/rand/1/opt and use to solve all SRFLP instances."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper performs hyperparameter tuning via grid search for /DE/rand/1/opt (F1/C1 rounds and F2/C2 rounds, with 31 independent repetitions). There is no mention of random seed values used for these tuning runs, nor a reproducibility statement referencing seeds. No seeds are provided in the main text or indicated supplementary materials/repositories."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports that experiments were conducted with 31 independent runs and mentions tuned parameters, but it does not provide any random seed values, seed lists, or seed ranges for the final evaluation runs, nor a reproducibility section detailing seeds."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "Experiments were run multiple times: the paper states that, due to stochasticity, all experiments were conducted 31 times independently (e.g., for grid-search parameter tuning and for comparing DE variants)."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper performs an automated parameter tuning via an extensive grid search over the DE parameters for /DE/rand/1. It first tests combinations of F and C in two rounds, then selects the best pair (F=0.07, C=0.03) and designates this tuned configuration as /DE/rand/1/opt. This grid-search tuning constitutes an automated process (even though some other variants use literature-recommended values)."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the SRFLP objective function fSRFLP(\u03c0) explicitly, including its components: fSRFLP(\u03c0) = sum_{i<j} c_{\u03c0_i \u03c0_j} \u00b7 d(\u03c0_i, \u03c0_j) with d(\u03c0_i, \u03c0_j) = (l_{\u03c0_i} + l_{\u03c0_j})/2 + sum_{i<k<j} l_{\u03c0_k}. This provides a clear metric for evaluation. The results also discuss performance statistics (min/mean/max fitness) and a percent error relative to best-known solutions, though the explicit formula for the percent-error calculation isn\u2019t stated verbatim, the primary metric is definitively defined."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results. It provides min, mean, and max fitness values across 31 independent runs (Table 1) for each SRFLP instance, and discusses mean results and confidence intervals (boxplots in Figure 3) as part of the evaluation. This clearly constitutes aggregated statistics beyond raw per-run results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results (generations, population size, number of runs, and fitness statistics) but does not provide runtime measurements in time units (seconds/minutes) or any aggregated timing statistics."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper reports a statistical comparison of the DE variants using Student\u2019s t-test across the SRFLP test instances, stating that results were significantly different (lower fitness) for /DE/rand/1/opt versus other algorithms, and references \u03b1 = 0.001. It also presents 95% confidence intervals in figures, indicating formal statistical testing of results."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports a significance level of \u03b1 = 0.001 in Table 2 caption (comparing algorithm fitness via t-tests), indicating that the significance level used is stated."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper uses Student\u2019s t-test to compare performance across four DE variants over 43 SRFLP instances, but there is no mention of any correction for multiple hypothesis testing (e.g., Bonferroni, Holm, or FDR). Therefore, multiple tests are performed without correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

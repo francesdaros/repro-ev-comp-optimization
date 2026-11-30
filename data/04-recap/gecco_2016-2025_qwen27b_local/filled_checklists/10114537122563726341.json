@@ -1,0 +1,170 @@
+{
+  "Ant Colony Optimization for Tourist Route Planning": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Nanjing University of Information Science & Technology, Hanyang University, Nankai University, ZheJiang Normal University, ChaoYang University of Technology"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Ant Colony Optimization for Tourist Route Planning' was not found in the list of Best Paper Nominations for GECCO 2025 provided in the text."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Ant Colony Optimization for Tourist Route Planning' was not found in the list of GECCO 2025 Best Paper Awards. The awarded papers across all tracks (BBSR + ENUM, CS + NE, ECOM, EML, EMO, GA + SI, GECH + THEORY, GP, L4EC, RWA) do not include this title or authors matching this specific work."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains two explicit algorithm blocks presented as pseudocode: 'Algorithm 1: The pseudocode of ACO for TSP' on page 3 and 'Algorithm 2: Adapted ACO for the new TRP' on page 5."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the Tourist Route Planning (TRP) problem, which is a combinatorial optimization problem. In Section 3.1 ('New TRP Model'), there is a clear natural language description of the problem: 'The objective of the new TRP model herein is to find an optimal route by maximizing the total experience value for the tourist, ... the following constraint with respect to the budget of the tourist should be satisfied'. The text describes the variables (scenic spots, travel costs, entrance fees) and the goal (maximizing experience value under a budget constraint) in natural language before and alongside the mathematical formulations."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the Tourist Route Planning (TRP) problem using mathematical notation. Specifically, in Section 3.1, it presents the objective function (Equation 2) to maximize the total experience value and the budget constraint (Equation 3) ensuring total costs do not exceed the budget. It also defines the cost calculation (Equation 1) and heuristic information (Equation 6) using formal mathematical symbols and variables."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper contains an 'Experiments' section (Section 4) describing the execution of algorithms on various Tourist Route Planning (TRP) instances, including parameter settings and performance metrics. However, the text does not specify the hardware (e.g., CPU, GPU, RAM) or the operating system used to run these experiments."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper describes the use of parameter fine-tuning experiments across all instances to determine optimal settings for the five ACO algorithms. It states: 'parameter fine-tuning experiments are conducted for each adapted ACO across all instances to ensure that it gets the best overall performance.' The results of these settings are then applied to the same set of instances (small, medium, and large scale TRP instances) for the final comparative experiments. There is no mention of a separate training set distinct from the testing/validation set; rather, the hyperparameters are tuned on the same pool of instances used for evaluation."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper is a study on combinatorial optimization (Ant Colony Optimization for Tourist Route Planning), not a machine learning study involving supervised training and testing. The experiments use a set of benchmark TRP instances (small, medium, large scale). While the authors perform 'parameter fine-tuning' to determine optimal settings for the algorithms, they do not separate the dataset into distinct training and testing partitions for the purpose of evaluating generalization performance. The algorithms are run on the instances, and the results (best, worst, mean, standard deviation) are reported directly on those instances. There is no separate held-out test set distinct from the set used for tuning or the set used for final evaluation in the ML sense."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper presents a novel algorithm (adapted Ant Colony Optimization) and experimental results, which constitute reproducible components. However, a scan of the abstract, introduction, methodology, and conclusion sections reveals no links to code repositories (e.g., GitHub, GitLab) or supplementary material files. The paper is open access, but it does not explicitly provide artifacts for the reader to download or use."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares five baseline algorithms within the Ant Colony Optimization family: Ant System (AS), Elitist AS (EAS), Rank-Based AS (RAS), Max-Min AS (MMAS), and Ant Colony System (ACS). These methods are named in the abstract and introduction, their specific parameter settings are provided in Table 1, and their performance is compared against each other in Tables 2, 3, and 4 using metrics such as Best, Mean, Worst, and Standard Deviation."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 4 (Experiments) that 'parameter fine-tuning experiments are conducted for each adapted ACO across all instances to ensure that it gets the best overall performance.' Table 1 lists the specific 'optimal parameter settings' found for each algorithm. However, the paper does not mention using any automated hyperparameter optimization tool (such as irace, SMAC, Optuna, etc.) to find these settings. It describes the process as 'fine-tuning experiments,' which implies a manual or simple grid search approach rather than an automated black-box optimizer tool."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 4 (Experiments) that 'parameter fine-tuning experiments are conducted for each adapted ACO across all instances to ensure that it gets the best overall performance.' However, Table 1 only lists the final 'optimal parameter settings' (specific values) for the five ACO variants (MMAS, AS, ACS, EAS, RAS). It does not provide the search spaces, ranges (min/max), or discrete sets of values from which these optimal parameters were selected."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that 'parameter fine-tuning experiments are conducted for each adapted ACO across all instances' and provides Table 1 with the resulting optimal parameter settings. However, it does not document the computational budget used for this tuning process (e.g., the number of configurations evaluated, the search space size, or the time/iteration limits allocated for the tuning phase). It only specifies the fixed budget (30,000 fitness evaluations) for the final comparative runs after tuning."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4 (Experiments) that 'parameter fine-tuning experiments are conducted' and refers to 'Table 1' which provides the 'optimal parameter settings for the five adapted ACOs'. Table 1 lists specific numerical values for parameters such as NP (number of ants), alpha, beta, rho, q0, q1, q2, and rs for each algorithm (MMAS, AS, ACS, EAS, RAS)."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 4 (Experiments) that 'parameter fine-tuning experiments are conducted for each adapted ACO across all instances to ensure that it gets the best overall performance' and presents the resulting optimal settings in Table 1. This confirms that hyperparameter tuning was performed. However, after reviewing the entire document, there is no mention of a random seed value used for this tuning process or the subsequent experiments. The paper mentions executing the algorithms for '30 independent times' but does not report the specific random seed used to initialize these runs or the tuning process."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports extensive experimental results, stating that the algorithms were 'executed 30 independent times' (Page 7). However, the experimental section (Section 4) and the rest of the paper do not specify the random seeds used for these runs, nor do they provide a list of seeds or a range. Therefore, the final run seeds are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4 (Experiments) that 'all the five adapted ACOs are allocated the same number of fitness evaluations, namely 30000 and are executed 30 independent times.' Additionally, the tables describing results (Tables 2, 3, and 4) indicate that the statistics (Best, Mean, Worst, Std) are calculated over these 30 independent runs."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper states in Section 4 (Experiments) that 'parameter fine-tuning experiments are conducted for each adapted ACO across all instances to ensure that it gets the best overall performance.' Table 1 then lists the specific 'Optimal parameter settings' resulting from this process. The term 'fine-tuning' in this context, combined with the presentation of a single set of values per algorithm without mention of an automated black-box optimizer (like irace or SMAC), indicates that the parameters were determined manually by the authors through experimental trials (grid search or manual adjustment) rather than by an automated tool."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the metrics used in the experimental results. In Section 4 (Experiments), the text explicitly describes what the columns in Tables 2, 3, and 4 represent: 'Best' and 'Worst' are defined as the best and worst results over 30 independent runs; 'Mean' and 'Std' are defined as the mean and standard deviation of the results; 'RestBudget' is defined as the average of the remaining budgets (calculated by subtracting the total cost of the found route from the given budget); and 'Rank' is defined as the average ranking derived from the Friedman test. Additionally, the objective function (total experience value) is formally defined in Equation (2) in Section 3.1."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics in its experimental results. Tables 2, 3, and 4 provide 'Mean' and 'Std' (standard deviation) values for each algorithm across 30 independent runs for various TRP instances. Additionally, the text mentions that 'Rank' displays the average ranking derived from the Friedman test."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports extensive experimental results regarding optimization performance (Best, Mean, Worst, Standard Deviation of objective function values) in Tables 2, 3, and 4. It states that the algorithms were executed 30 independent times with 30,000 fitness evaluations. However, there is no reporting of execution time, runtime, or computational cost in time units (seconds, minutes, etc.)."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4 (Experiments) that the ranking of the algorithms was derived from the 'Friedman test'. Additionally, the results tables (Tables 2, 3, and 4) include a 'Rank' row which represents the average ranking from this non-parametric statistical test used to compare the performance of the five ACO variants across multiple instances."
+      },
+      "significance_level_reported": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results using the Friedman test to compare the performance of the five ACO variants (mentioned on page 8: 'Rank displays the average ranking of every algorithm derived from the Friedman test'). However, the paper does not specify the significance level (alpha) used for this statistical test."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper conducts multiple statistical tests (Friedman tests) to compare five ACO algorithms across three sets of instances (small, medium, large scale). The text explicitly states on Page 8 that the 'Rank' displayed is derived from the Friedman test. However, the paper does not mention any post-hoc multiple comparison corrections (such as Nemenyi, Holm, or Bonferroni) to adjust for the multiple comparisons involved in analyzing the Friedman test results. In evolutionary computation literature, it is standard to apply post-hoc tests (like Nemenyi) following the Friedman test to determine which specific pairs of algorithms differ significantly, but this paper only reports the overall rank from the Friedman test without specifying or applying a correction for the multiple pairwise comparisons that would logically follow from such a ranking, or at least fails to document the correction procedure for the multiple hypothesis testing inherent in comparing 5 algorithms across 30 instances per scale."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

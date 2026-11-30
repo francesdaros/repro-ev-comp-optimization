@@ -1,0 +1,170 @@
+{
+  "Route planning for cooperative air-ground robots with fuel constraints: an approach based on CMSA": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Indraprastha Institute of Information Technology Delhi, University of Concepci\u00f3n, Artificial Intelligence Research Institute (IIIA-CSIC)"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Route planning for cooperative air-ground robots with fuel constraints: an approach based on CMSA' was not found in the GECCO 2019 Best Paper Awards or Nominations list provided. The list includes nominated papers from tracks such as RWA, GP, ENUM, EMO, EML, GECH, DETA, SBSE, ECOM, GA, Theory, and CS, but the specific title and authors of the query paper do not appear in any of these lists."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Route planning for cooperative air-ground robots with fuel constraints: an approach based on CMSA' was not found in the list of Best Paper Award winners or nominations for GECCO 2019. The awarded papers included titles such as 'POET', 'A Tight Runtime Analysis for the cGA...', 'Algorithm Selection Using Deep Learning...', 'NSGA-Net', 'Challenges of Convex Quadratic Bi-objective Benchmark Problems', 'A Global Surrogate Assisted CMA-ES', 'Multi-heap Constraint Handling...', 'Lexicase Selection of Specialists', and 'A Hybrid Evolutionary Algorithm Framework...'. None of these match the target paper."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly presents three algorithms in pseudocode format: Algorithm 1 (Construct, Merge, Solve & Adapt), Algorithm 2 (Probabilistic Tour Generation), and Algorithm 3 (Adapt). These are clearly labeled and formatted as step-by-step procedural code within the text."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly addresses the Cooperative Air-ground Vehicle Route Planning Problem with Fuel Limitations (CRPP-FL), which it identifies as an NP-hard combinatorial optimization problem. In Section 2 ('Problem Statement'), the authors provide a clear natural language description of the problem: 'Given (1) an environment... (2) a UAV... and (3) a GV... the objective is to plan routes... such that the UAV does not run out of fuel and the total distance traveled by the UAV is minimized.' This constitutes a natural language description of the combinatorial optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper presents a detailed mathematical formulation of the Cooperative Air-Ground Vehicle Route Planning Problem with Fuel Limitations (CRPP-FL). Specifically, Section 3.2 provides a Mixed Integer Linear Programming (MILP) formulation, including decision variables ($x_{ij}, u_i, y_{ts}$), an objective function (Equation 1), and numerous constraints such as degree constraints (Equations 2-3), sub-tour elimination constraints (Equation 4), fuel constraints (Equations 5-11), and refueling site constraints (Equations 12-17)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper specifies in Section 5 (Simulation Results) that the simulations were carried out on a 'High Performance Computing Cluster node with 20 cores.' It also mentions the software environment used: C++ with the STL library, IBM ILOG CPLEX 12.7, the LEMON graph library, and a Matlab based simulation platform."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents a separate training (tuning) dataset used for parameter tuning. In Section 5.1 (Parameter Tuning), the authors state that they used '12 training instances' to tune the parameters of the CMSA algorithm using the 'irace' tool. These tuning instances were distinct from the 1680 instances used for the final simulation results and comparative analysis in Section 5.2."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the separation of datasets for parameter tuning and final evaluation. In Section 5.1, the authors state that parameter tuning was conducted using '12 training instances for each scale parameter value'. In Section 5.2, they report the final experimental results ('Results') on the full set of 1680 instances (or the subset used for comparison). The use of specific 'training instances' for the tuning process (via irace) distinct from the broader set of instances used for the comparative analysis of algorithm performance confirms the use of a separate training/tuning dataset."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper describes a metaheuristic algorithm (CMSA) implemented in C++ using specific libraries (IBM ILOG CPLEX, LEMON) and a MATLAB visualization platform. It presents reproducible components (algorithms, parameter settings, and simulation results). However, the text does not contain any links to code repositories (GitHub, GitLab, Zenodo, etc.) or supplementary materials where the implementation can be downloaded. Therefore, no artifacts are provided via links, but the work involves code that could be shared."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares the proposed CMSA approach against three baseline methods: 1) the branch-and-cut procedure to the original/complete MILP formulations from [15], 2) the TSP-based Heuristic from [15], and 3) the Greedy Heuristic from [14]. These baselines are named in Section 5 (Simulation Results) and their performance is compared in Figures 2 and 3 using relative gaps and objective function values."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5.1 (Parameter Tuning) that 'irace' was used to find well-working parameter values for the CMSA algorithm. It details the configuration ranges for parameters (Na, lsize, drate, Adapt_max) and presents the results obtained by irace in Table 1."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the parameter ranges searched during the tuning process in Section 5.1 (Parameter Tuning). It lists the specific domains for each parameter: Na (integral values from {1, ..., 100}), lsize (integral values from {1, ..., 100}), drate (real values from the range [0,1]), and AdMax (integral values from {1, ..., 100})."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the tuning budget in Section 5.1. It states that the tuning process (using irace) was given a budget of '1000 CMSA experiments with 3600 seconds or 400 iterations (whatever got exhausted first) for each experiment.' It also specifies the time limit for the exact solver within those experiments (200 seconds)."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the final tuned hyperparameter values in Table 1 (Page 7). The table lists specific numeric values for the parameters `drate`, `A_gmax`, `Na`, and `lsize` for both small-scale and large-scale instances, obtained via the irace tuning procedure."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly reports that hyperparameter tuning was performed using the tool 'irace' (Section 5.1). It lists the parameters tuned (Na, lsize, drate, Agemax) and the resulting values in Table 1. However, the paper does not specify the random seed used for the tuning process or for the probabilistic tour generation during the tuning runs. While random numbers are generated during the algorithm (e.g., 'rand(0,1)' in Algorithm 2), no seed is mentioned to ensure reproducibility of the tuning process."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes stochastic experiments (using a probabilistic construction heuristic and parameter tuning with irace) and presents results from 1680 instances. However, the text does not specify the random seeds used for these runs, nor does it state if a fixed seed was used or if multiple runs were averaged. It only mentions that a 'small standard deviation' was observed, implying multiple runs or stability, but the specific seed values are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "N",
+        "disambiguation": "The paper presents extensive simulation results comparing the proposed CMSA algorithm against other heuristics and an exact solver across 1680 problem instances. It mentions statistical measures such as 'standard deviation' in Figure 3 captions, implying multiple runs were performed to calculate these statistics. However, the specific number of independent experimental repetitions (or 'runs') per instance is not explicitly stated in the text or tables. The text mentions 'a run' (singular) in the context of best solutions, but does not define how many times the stochastic algorithm was executed to obtain the reported mean or deviation."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper explicitly states in Section 5.1 (Parameter Tuning) that 'irace', a well-known tool for automatic algorithm configuration, was used to determine the parameter values. The text details the search ranges for parameters such as Na, lsize, drate, and Ad_max, and presents the resulting tuned values in Table 1. Although the time budget (3600 seconds) was fixed manually for the experiments, the core algorithmic parameters were optimized using irace."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the objective function (minimizing fuel consumed/distance traveled) explicitly in the Problem Statement and through the MILP formulation (Eq. 1). Additionally, in the results section (Section 5.2), the authors explicitly define the evaluation metric used for comparison when lower bounds are available: 'relative gap', stating 'We computed relative gaps for solutions generated by CMSA using these lower bounds.' For cases without lower bounds, they report the objective function values directly."
+      },
+      "aggregated_statistics": {
+        "value": "N",
+        "disambiguation": "The paper presents aggregated results visually in Figures 2 and 3 (showing boxplots or error bars across multiple instances/runs), but it does not provide a results table containing explicit numerical summary statistics such as mean, median, standard deviation, or confidence intervals. Table 1 contains only tuned hyperparameter values, not performance statistics. Since the specific aggregated statistics are not reported in tabular form with numbers, the value is marked as N."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports specific timing budgets and execution times in seconds. Section 5.1 mentions a budget of '3600 seconds' and '200 seconds' for the exact solver. Section 5.2 explicitly states that the branch-and-cut framework was run within a 'time budget of 7200 seconds' and notes that heuristic algorithms complete execution 'within 60 seconds'. It also mentions that CMSA generally obtains best solutions 'within a few seconds'. These are concrete timing statistics with units."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper performs extensive simulations comparing four algorithmic approaches (CMSA, MILP/branch-and-cut, TSP-heuristic, and Greedy heuristic) across 1680 instances. The results are presented using bar charts showing mean objective function values (or relative gaps) and standard deviation (error bars). However, the text and figures do not mention any specific statistical tests (such as t-tests, Wilcoxon, Mann-Whitney, ANOVA) or p-values to validate the significance of the differences between the algorithms. The authors claim CMSA 'consistently outperforms' others, but this is based on visual inspection of the means and standard deviations rather than formal statistical testing."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper evaluates the performance of the proposed metaheuristic (CMSA) against other algorithms (MILP, TSP-heuristic, Greedy heuristic) using simulation experiments. The results are presented as objective function values, relative gaps to lower bounds, and standard deviations (see Section 5.2 and Figures 2 & 3). However, the authors do not perform formal statistical hypothesis testing (e.g., t-tests, Wilcoxon signed-rank tests) to determine if the performance differences are statistically significant, nor do they report any p-values or specify an alpha level (e.g., 0.05). Therefore, no significance level is reported."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "This paper addresses a combinatorial optimization problem (Cooperative Air-ground Vehicle Route Planning Problem with Fuel Limitations) using metaheuristic algorithms (CMSA, MILP, heuristics). The evaluation methodology involves comparing the performance of these algorithms on simulation instances based on objective function values (e.g., fuel consumed, relative gap to lower bounds). The paper does not employ statistical hypothesis testing (such as t-tests or ANOVA) to compare groups, nor does it report p-values or confidence intervals for statistical significance. Consequently, there is no scenario of multiple statistical tests requiring corrections for multiple comparisons."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

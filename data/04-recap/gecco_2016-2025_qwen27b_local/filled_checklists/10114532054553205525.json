@@ -1,0 +1,170 @@
+{
+  "Improving the run time of the (1 + 1) evolutionary algorithm with luby sequences": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Mixed",
+        "notes": "Hasso Plattner Institute for Digital Engineering gGmbH, University of Minnesota Duluth"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Improving the run time of the (1 + 1) evolutionary algorithm with luby sequences' was not found in the list of Best Paper Awards or Best Paper Nominations for GECCO 2018."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Improving the run time of the (1 + 1) evolutionary algorithm with luby sequences' was not found in the list of GECCO 2018 Best Paper Awards. The awarded papers are: 'Data-efficient Neuroevolution with Kernel-Based Surrogate Models' (CS), 'Evolving Mario Levels in the Latent Space of a Deep Convolutional Generative Adversarial Network' (DETA+THEORY+GECH), 'Enhancing Partition Crossover with Articulation Points Analysis' (ECOM), 'Evolving Bagging Ensembles Using a Spatially-Structured Niching Method' (EML), 'A New R2 Indicator for Better Hypervolume Approximation' (EMO), 'PSA-CMA-ES: CMA-ES with Population Size Adaptation' (ENUM), 'Tunneling Between Plateaus: Improving on a State-of-the-Art MAXSAT Solver using Partition Crossover' (GA), 'Program Synthesis using Uniform Mutation by Addition and Deletion' (GP), and 'Benchmarking Evolutionary Computation Approaches to Insider Threat Detection' (RWA)."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains two explicit pseudocode blocks labeled 'Algorithm 1' (for the (\u00b5 + 1) EA) and 'Algorithm 2' (for the Universal Strategy U). These are formatted as algorithmic listings with step-by-step instructions."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly deals with combinatorial optimization problems, specifically the Minimum Vertex Cover (MVC), Makespan Scheduling, and the Partition Problem. Section 4, titled 'COMBINATORIAL OPTIMIZATION,' contains clear natural language descriptions of these problems. For example, Section 4.1 describes MVC as 'finding a minimal subset of vertices s.t. each edge is incident to at least one vertex in the set.' Section 4.2 describes Makespan Scheduling as 'assigning jobs to resources at particular times... and minimize the total elapsed time' and the Partition Problem as 'finding a partition {S1,S2} of a base set S s.t. the sum of the numbers in S1 is equal to the sum of the numbers in S2.' Thus, natural language descriptions of the combinatorial optimization problems are present."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly treats combinatorial optimization problems (Minimum Vertex Cover, Makespan Scheduling, Partition Problem) and provides mathematical formulations for them. Specifically, Section 4.1 defines the fitness function for the Minimum Vertex Cover problem as a summation formula involving the adjacency matrix (Equation 2). Section 4.2 defines the objective function for the Partition/Makespan problem as the maximum of two sums of weighted bits. Additionally, the paper provides formal definitions for the graph structures (complete bipartite graphs) and the specific instances (W_epsilon) using mathematical notation."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the hardware and operating system in Section 5 (Experiments). It states: 'All tests are performed on MacBook Pro (13\" Retina, Beginning 2015), with operating system Mac OS X Version 10.13.2, processor 2.7GHz dual-core Intel Core i5 (Turbo Boost up to 3.1GHz) with 3MB shared L3 cache, and memory 8GB of 1866MHz LPDDR3.'"
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper focuses on the theoretical analysis (runtime bounds) and experimental evaluation of evolutionary algorithms on specific, pre-defined optimization instances (e.g., TwoMax, specific graphs, scheduling instances). There is no supervised learning component, and thus no separate 'training' or 'tuning' dataset. The experiments in Section 5 are conducted directly on a single test instance (a Facebook network dataset for Minimum Vertex Cover) to compare algorithm performance, without any prior training phase or separation into training/testing splits for model tuning."
+      },
+      "testing_instances": {
+        "value": "NA",
+        "disambiguation": "The paper primarily presents theoretical analysis (proofs of run-time bounds) for the (1+1) EA with Luby sequences on specific fitness landscapes (TwoMax, Slopes/Plateaus) and combinatorial problems (MVC, Makespan). While there is an experimental section (Section 5), it does not involve machine learning or a setup with training and testing datasets. Instead, it runs algorithms on a single fixed instance (a Facebook network graph) to compare performance metrics (solution quality vs. time budget) directly. There is no concept of 'training' vs 'testing' data in this context; the experiment is a benchmark comparison on a specific instance rather than validation on a held-out set."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper describes experimental results (Section 5) using C++ code and specific datasets (Facebook network from McAuley and Leskovec [12]), indicating reproducible components. However, the text does not provide any links to code repositories (e.g., GitHub, GitLab), supplementary files, or the data used. The code is described as implemented in C++ on local machines, but no artifact links are shared."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares the proposed method, the (1+1) EA with Luby sequences ((1+1) EAU), against several baseline methods. Specifically, in Section 5 (Experiments), the authors state they 'experimentally compare the performance of the (\u00b5+1) EA with the (1+1) EAU' and explicitly list the baselines as the (1+1) EA, and the (\u00b5+1) EA with population sizes \u00b5 = 10, 30, 70, and 80. Figure 2 visualizes these comparisons. Additionally, in the theoretical analysis (Sections 3 and 4), the performance is contrasted with known results for the standard (1+1) EA and (\u00b5+1) EA."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states that the proposed method, the (1+1) EAU (using the Luby Universal Strategy), is a meta-heuristic that 'does not require parameter tuning' and that 'Luby sequences require no parameter tuning.' The experiments compare fixed algorithm configurations (specific population sizes for the (mu+1) EA) against the parameter-free (1+1) EAU. No automated hyperparameter optimization tools (like irace, SMAC, or Optuna) are used or mentioned."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states that the proposed meta-heuristic, the (1+1) EA with Luby sequences ((1+1) EAU), is a 'parameter-free' method that 'does not require parameter tuning' (Abstract) and that 'Luby sequences require no parameter tuning' (Introduction). The theoretical analysis relies on the fixed properties of the Luby sequence and the problem size $n$, without searching over a range of hyperparameters (like mutation rates or restart times being tuned). While the experiments compare different population sizes $\u0007$ for the $(\u0007+1)$ EA, these are fixed discrete values chosen for comparison, not the result of a hyperparameter tuning process where ranges were searched. Thus, no hyperparameter tuning was performed."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states that the proposed method, the (1+1) EA with Luby Universal Strategy ((1+1) EAU), 'does not require parameter tuning' and 'no parameter tuning is needed' (Abstract, Page 2; Introduction, Page 3). The Luby sequence is a fixed, deterministic schedule defined recursively (Algorithm 2) and does not involve tuning hyperparameters. While the experiments compare different population sizes $\u0007$ for the $(\u0007+1)$ EA, this is a comparative algorithmic design choice rather than a hyperparameter tuning process for a single model, and no tuning budget (e.g., number of configurations tried) is reported for the main proposed method."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states that the proposed method, the (1 + 1) EA with the Luby Universal Strategy (EAU), 'does not require parameter tuning' (Abstract, Page 2) and that the Luby sequences 'require no parameter tuning' (Introduction, Page 3). Since no hyperparameter tuning was performed, there are no final tuned parameter values to report."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states in the abstract and conclusion that the proposed (1+1) EAU meta-heuristic 'does not require parameter tuning' and that Luby sequences 'require no parameter tuning.' While hyperparameter selection (such as population size $\u0002$) was varied in the experiments (e.g., $\u0002 = 10, 30, 70, 80$), these were fixed test cases rather than the result of a tuning process with a specific seed for the tuning algorithm itself. Since the primary contribution is a tuning-free restart strategy and no tuning algorithm with an associated seed is reported, the value is NA."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper includes an experimental section (Section 5) where algorithms are run on a Facebook network dataset to solve the Minimum Vertex Cover problem. The results are based on '50 runs' as stated in the caption of Figure 2. However, the paper does not specify the random seeds used for these runs, nor does it provide a list of seeds or a range. While it mentions the hardware and implementation details, the specific initial conditions or random seeds for the final reported results are not disclosed."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "In Section 5 (Experiments), the caption for Figure 2 explicitly states: 'Each dot corresponds to the sample mean of 50 runs'."
+      },
+      "parameter_setting": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on a specific variant of the (1+1) Evolutionary Algorithm combined with the Luby Universal Strategy, which is explicitly described as a 'meta-heuristic that does not require parameter tuning' and requires 'no parameter tuning' compared to other restart strategies. The core contribution is theoretical analysis (proving polynomial run-time bounds) on specific artificial and combinatorial optimization problems (TwoMax, Slopes/Plateaus, Vertex Cover, Partition). While an experimental section exists (Section 5) comparing the proposed algorithm against the (\u00b5+1) EA with various fixed population sizes (\u00b5 = 10, 30, 70, 80), the paper does not describe any parameter tuning process (manual or automated) for the proposed method. The population sizes for the comparison algorithms appear to be arbitrary fixed choices for the sake of comparison rather than results of a tuning process, and the proposed algorithm itself has no tunable hyperparameters."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the primary metrics and evaluation criteria used in the analysis and experiments. In Section 2.1, the authors define the run time as the 'first hitting time' ($\\tau = \\inf \\{t | X_t = OPT \\}$) and the approximation metric as the '$\\epsilon$-approximation' (with a specific definition: $f(x)/OPT \\le \\epsilon$). Furthermore, in Section 5 (Experiments), the specific evaluation metric for the empirical comparison is clearly described as the 'sample mean and sample standard deviation of the best solution found in that time frame', with the time budget defined as the number of calls to the fitness function. These definitions provide a clear basis for the results presented."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper includes an experimental section (Section 5) where the algorithms are run 50 times. The caption for Figure 2 explicitly states that 'Each dot corresponds to the sample mean of 50 runs, and its size is proportional to the sample standard deviation.' This indicates that aggregated statistics (mean and standard deviation) are reported for the experimental results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper contains an experimental section (Section 5) where algorithms were run on a Facebook network dataset. The results are presented in Figure 2, but the x-axis represents 'time budget [calls to fitness]' rather than real-world time (seconds, minutes, etc.). The paper reports 'solution quality' against the number of fitness evaluations, not aggregated timing statistics in standard time units. While the title refers to 'run time', in the context of the analysis, this refers to computational complexity (number of steps/evaluations), not wall-clock time measurements."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper includes an experimental section (Section 5) where the performance of the (1+1) EA, (1+1) EAU, and (\u00b5+1) EA with various population sizes are compared on a specific instance of the Minimum Vertex Cover problem. The authors state that they analyzed the 'sample mean and sample standard deviation' from 50 runs and presented the results in Figure 2. However, the text does not mention any formal statistical hypothesis tests (such as t-tests, Mann-Whitney U, or Wilcoxon signed-rank tests) nor does it provide p-values or confidence intervals to assert the statistical significance of the observed differences. The comparison is based on descriptive statistics (mean and deviation) without inferential statistical validation."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper primarily presents theoretical analyses (proving expected run time bounds for specific fitness landscapes and combinatorial problems). The experimental section (Section 5) reports results based on sample means and standard deviations from 50 runs, comparing algorithm performance visually via plots (Figure 2). However, no statistical hypothesis tests (such as t-tests, Mann-Whitney U, etc.) were performed to determine statistical significance between the algorithms, and consequently, no significance level (alpha) or confidence interval for a statistical test is reported."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper is a theoretical analysis of the run time of the (1+1) Evolutionary Algorithm (EA) and its variant with Luby sequences (EAU). The experimental section (Section 5) provides qualitative and quantitative comparisons of best-found solutions over time, but it does not employ statistical hypothesis testing (such as t-tests or ANOVA) to determine significance differences between the algorithms. Therefore, there is no multiple testing scenario requiring correction (e.g., Bonferroni, Holm, or FDR)."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "A MILP-Based Very Large-Scale Neighborhood Search for the Heterogeneous Vehicle Routing Problem with Simultaneous Pickup and Delivery": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "University of Fortaleza"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'A MILP-Based Very Large-Scale Neighborhood Search for the Heterogeneous Vehicle Routing Problem with Simultaneous Pickup and Delivery' was not found in the GECCO 2023 Best Paper Nominations list provided on the website. The list contains nominations for tracks such as GA, Theory, RWA, CS, ACO-SI, SBSE, ENUM, GP, EMO, EML, and NE, but the specific title and authors of the query paper do not appear in any of the entries."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'A MILP-Based Very Large-Scale Neighborhood Search for the Heterogeneous Vehicle Routing Problem with Simultaneous Pickup and Delivery' was not found in the list of best paper awards for GECCO 2023 across any of the tracks (CS, ECOM, EML, EMO, GECH + Theory, ENUM, GA, GP, NE + SBSE, RWA, ACO-SI)."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper presents 'Algorithm 1: Outline of MILP-based VLSN algorithm' on page 5. This section contains a numbered, step-by-step pseudocode block describing the logic of the proposed Very Large-Scale Neighborhood Search method."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the Heterogeneous Vehicle Routing Problem with Simultaneous Pickup and Delivery (HVRPSPD), which is a combinatorial optimization problem. In Section 3.1 'Problem Definition' (Page 3), the paper provides a clear natural language description of the problem: 'We aim to determine the fleet composition and the set of vehicle routes that minimize the total cost, such that each vehicle travels exactly one route; each route starts and ends at the depot; each customer is only visited once by one of the vehicles; the vehicle completely satisfies the pickup and delivery demands of the customers on its route; and the load carried by a vehicle ... must not exceed its capacity at any time.' Additionally, the abstract and introduction describe the problem in natural language."
+      },
+      "cop_mathematical_formulation": {
+        "value": "N",
+        "disambiguation": "The paper treats the Heterogeneous Vehicle Routing Problem with Simultaneous Pickup and Delivery (HVRPSPD), which is a combinatorial optimization problem. However, the paper does not present the mathematical formulation (objective function, decision variables, and constraints) within the text. In Section 3.1, the authors explicitly state, 'In this article, we employ the MILP formulation for the HVRPSPD proposed in [5]', referencing prior work rather than providing the equations themselves. The paper focuses on the neighborhood structures and the algorithmic implementation (MILP-based VLSN) rather than formally defining the optimization model's mathematics."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the hardware used in Section 4 ('Computational Experiments') and the footnotes of Table 1. It states: 'Experiments were performed on a PC Intel Core i7-7500 2.7 GHz 16 GB DDR3 RAM.' Additionally, it mentions the implementation language (Java 1.8.0) and the solver used (IBM ILOG CPLEX 12.8). While the specific operating system (e.g., Windows, Linux) is not explicitly named, the hardware specifications (CPU, RAM) are clearly provided, satisfying the criteria for Y."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper describes an optimization study for the Vehicle Routing Problem (HVRPSPD). It uses standard benchmark instances from the literature for testing. While there is a 'Calibration of the solver time limit' section where four instances were used to tune a specific parameter, this is a hyperparameter tuning step for an algorithm, not the use of a separate 'training dataset' in the sense of a machine learning or predictive model. The experiments are conducted on benchmark instances, and there is no distinction between a training set used to 'train' the algorithm and a testing set used to evaluate it in the way the question implies (e.g., ML training vs testing)."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents a separate dataset used for calibration (tuning) of the algorithm's parameters, distinct from the dataset used for final testing. In Section 4.1, the authors state they used 'four instances from [17]' to calibrate the solver time limit parameter ($\\tau_{solver}$). In Section 4.2, they present numerical results on 'benchmark instances proposed in [5]' (28 instances), noting that the calibration instances were created in the same manner but used specifically for this tuning process. This constitutes a separation between the tuning/calibration data and the final benchmark/test instances."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4 (Computational Experiments) that 'Our open-source implementation is provided at https://github.com/napoleaovn/HVRPSPD-MILP-based-VLSN, along with benchmark instances and best-found solutions.'"
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares its proposed algorithm (MILP-VLSN) against two specific baseline methods in Section 4.2 and Table 1: the 'adaptive hybrid local search (HLS)' by Avci and Topaloglu [5] and the 'nearest-neighbor-based randomized algorithm (NNRA)' by Nepomuceno, Saboia, and Pinheiro [17]. The results table provides detailed numerical comparisons (best, average, time, and deviation) for these competing methods alongside the new algorithm."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper describes a manual calibration process for the main hyperparameter (solver time limit, \u03c4_solver) in Section 4.1. The authors tested a discrete set of values {5, 10, 20, 30, 60} on specific instances and selected the best value (30s) based on average ranks. Other parameters such as the maximum number of iterations without improvement (\u03ba=100) and the time limit for the VLSN algorithm (\u03c4_vlsn=3600s) are stated as fixed settings. No automated hyperparameter optimization tools (e.g., irace, SMAC, Optuna) are mentioned or used."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the parameter search ranges in Section 4.1 ('Calibration of the solver time limit'). It states that a range of values for the solver time limit \u03c4_solver was set as {5, 10, 20, 30, 60} seconds. Additionally, Section 3.3 describes the discrete set for the insertion ratio \u03c0 as {0.01, 0.05, 0.10, ..., 1.00}."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the tuning/calibration budget in Section 4.1 ('Calibration of the solver time limit'). It states that 4 instances were used, 5 specific values for the solver time limit were tested ({5, 10, 20, 30, 60} seconds), and for each combination, 10 executions were run with a fixed total time budget of 3600 seconds. This constitutes a documented hyperparameter tuning effort with specified configurations and time limits."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the final tuned hyperparameter values in Section 4.2. It states: 'A time limit \\tau_{solver} = 30 s was set for the solver, and all other settings were preserved at their defaults.' Additionally, Section 4.1 details the calibration process for \\tau_{solver} leading to the selection of 30s, and the stop criteria \\tau_{vlsn} = 3600 s and \\kappa = 100 are also specified. While the insertion ratios \\pi are adaptive, the key tuned parameter \\tau_{solver} is fixed at its calibrated value for the main experiments."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly describes a hyperparameter tuning process in Section 4.1 ('Calibration of the solver time limit'), where the solver time limit $\tau_{solver}$ was calibrated by testing values from {5, 10, 20, 30, 60} on four instances over 10 executions each. However, the text does not specify a random seed used for the initialization or the stochastic components of the algorithm (such as the randomized neighborhood selection or the NNRA initial solution generation) during these tuning runs. No seed information is provided in the text, nor is there a link to supplementary material containing specific seed values for the tuning phase."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper conducts extensive computational experiments, running the algorithm 10 times per benchmark instance to report average and best results. However, the text does not specify the random seeds used for these runs or the initial solution generation (NNRA). It only mentions that the code is open-source, but the specific seeds for the reported final performance evaluations are not listed in the paper."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.2 (Numerical results for benchmark instances) that 'For each benchmark instance, we ran 10 executions of our MILP-based very large-scale neighborhood search algorithm'. Additionally, Section 4.1 mentions running '10 executions' for calibration, and Section 4.3 refers to 'average values of 10 executions'."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The parameters for the algorithm were set through a manual calibration process. Specifically, Section 4.1 describes that the authors manually selected a set of candidate values for the solver time limit ($\\tau_{solver}$) ({5, 10, 20, 30, 60} seconds) and tested them on four instances to determine the best value (30 seconds) based on rank sums. Other parameters, such as the maximum number of consecutive iterations without improvement ($\\kappa=100$) and the total time limit ($\\tau_{vlsn}=3600$ s), were explicitly fixed by the authors in the experimental setup without reference to an automated tuning tool like irace or Bayesian optimization. The initial feasible solution probability ($\\chi$) for the NNRA component was also manually tested at specific values (0.99 and 1.00)."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the evaluation metrics used in the results. Specifically, in Section 4.2, the metric 'deviation \u0394' is explicitly defined with the formula (best - bks)/bks. Additionally, in Section 3.3, the metric 'effectiveness' (\u03b5) of neighborhood operators is defined with a formula (#impr_\u03b7 + 1) / (#times_\u03b7 + 1). The objective function (total cost) is also clearly defined in the problem formulation in Section 3.1."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in the results. Specifically, Section 4.2 states that for each benchmark instance, 10 executions were run, and Table 1 displays the 'best' solution value, 'avg.' (average) solution value, and 'time (s)' (average computation time) for each algorithm. Additionally, Section 4.3 mentions that the plots in Figure 6 show 'average values of 10 executions... with 95% confidence intervals'. This constitutes aggregated statistics (mean/average) across multiple runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics in Table 1. For each benchmark instance and algorithm (HLS, NNRA, MILP-VLSN), the 'time (s)' column explicitly lists the average computation time in seconds over 10 executions. Additionally, Section 4.1 discusses the calibration of the solver time limit in seconds."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper presents extensive computational experiments comparing the proposed MILP-VLSN algorithm against existing state-of-the-art algorithms (HLS, NNRA) on multiple benchmark instances. The results are presented in tables showing best, average, and deviation values. While the paper mentions '95% confidence intervals' in the discussion of performance plots (Figure 6), it does not explicitly report the results of formal statistical hypothesis tests (such as t-tests, Wilcoxon signed-rank tests, or paired t-tests) to determine if the observed improvements are statistically significant. In the context of algorithm comparison, 'statistical test' refers to these formal tests of significance rather than just the reporting of variance or confidence intervals."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper describes a heuristic optimization algorithm (MILP-based Very Large-Scale Neighborhood Search) and evaluates its performance using comparative numerical results on benchmark instances (best/average solution values and computation times). While the results include 95% confidence intervals for average values, the study does not employ inferential statistical tests (such as t-tests, ANOVA, or Wilcoxon tests) to determine the statistical significance of the performance differences between the proposed method and competing algorithms. Therefore, no significance level (alpha) is reported."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "This paper is a computational study in operations research and combinatorial optimization. It presents a new algorithm (MILP-based VLSN) and compares its performance against existing state-of-the-art algorithms on benchmark instances using metrics such as solution quality (best/average cost) and computation time. The evaluation relies on deterministic comparisons or averages of stochastic runs to demonstrate algorithmic superiority, rather than performing statistical hypothesis tests (e.g., t-tests, ANOVA) to determine statistical significance between groups. Consequently, the concept of multiple testing correction (e.g., Bonferroni, Holm) is not applicable in this context."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/napoleaovn/HVRPSPD-MILP-based-VLSN']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL is a GitHub repository link pointing to the default branch (https://github.com/napoleaovn/HVRPSPD-MILP-based-VLSN). It is not a persistent identifier such as a DOI, nor is it a specific commit hash that would ensure long-term archival availability. Therefore, it is considered not persistent."
+      }
+    }
+  }
+}

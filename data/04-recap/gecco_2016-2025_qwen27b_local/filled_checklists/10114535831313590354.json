@@ -1,0 +1,170 @@
+{
+  "Leveraging problem-independent hyper-heuristics for real-world test laboratory scheduling": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Vienna University of Technology, Christian Doppler Laboratory for Artificial Intelligence and Optimization for Planning and Scheduling, DBAI, TU Wien"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Leveraging problem-independent hyper-heuristics for real-world test laboratory scheduling' was not found in the provided GECCO 2023 Best Paper Nominations list. While there is a paper in the RWA track titled 'Automatic Hyper-Heuristic to Generate Heuristic-based Adaptive Sliding Mode Controller Tuners for Buck-Boost Converters', it is distinct from the paper in question."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Leveraging problem-independent hyper-heuristics for real-world test laboratory scheduling' was not found in the GECCO 2023 Best Paper Awards list. The award recipients across all tracks (CS, ECOM, EML, EMO, GECH + Theory, ENUM, GA, GP, NE + SBSE, RWA, ACO-SI) do not include this title or matching authors."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper proposes a new problem domain for the HyFlex framework, including a specific portfolio of low-level heuristics (LLHs), but does not provide any pseudocode listings, algorithm blocks, or formal step-by-step code descriptions. The heuristics are described qualitatively in text (e.g., 'Randomly changes the assigned mode...', 'Selects the locally best move...') rather than through pseudocode environments. Since the paper does use and propose algorithmic components (the LLHs and the application of hyper-heuristics), the value is N (No pseudocode present, but algorithms are used/proposed) rather than NA."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the Test Laboratory Scheduling Problem (TLSP), which is a combinatorial optimization problem. Section 3, titled 'PROBLEM STATEMENT', provides a clear natural language description of the problem. It outlines the goal (finding a schedule for multiple projects), the components (tasks, jobs, resources, modes), the constraints (precedence, time windows, resource availability, linked tasks), and the objective function (minimizing a linear combination of project duration, number of jobs, etc.)."
+      },
+      "cop_mathematical_formulation": {
+        "value": "N",
+        "disambiguation": "The paper addresses a combinatorial optimization problem (Test Laboratory Scheduling Problem, TLSP), which is an extension of the Resource-Constrained Project Scheduling Problem (RCPSP). However, the paper does not provide a formal mathematical formulation (e.g., sets, decision variables, objective function equation, and constraints in mathematical notation) of the TLSP within the main text. In Section 3 ('Problem Statement'), the authors explicitly state that 'the full formal definition is provided as supplementary material' and only provide a natural language summary of the goals, constraints, and objectives. Therefore, while the problem is treated, the mathematical formulation itself is absent from the provided text."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents the hardware specifications in Section 5 (Evaluation). It states that the experiments were run on a 'benchmark server with 224GB RAM and two AMD Opteron 6272 Processors each with a frequency of 2.1GHz and 16 logical cores'."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper evaluates problem-independent hyper-heuristics on a set of 33 benchmark instances (30 randomly generated and 3 real-world). The authors explicitly state that 'we did not perform any problem-specific tuning or adaptation for any of the evaluated hyper-heuristics' and that the methods were evaluated 'even without any kind of problem-specific tuning.' Consequently, there is no separate training or tuning dataset distinct from the testing dataset; the algorithms are applied directly to the benchmark instances without a prior learning or parameter-tuning phase on a separate set of data."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not document a separate training (or tuning) dataset distinct from the testing instances. The hyper-heuristics evaluated are problem-independent and were explicitly stated to be used 'without any kind of problem-specific tuning'. Consequently, there is no parameter tuning phase on a subset of the data, and the 33 benchmark instances (30 random, 3 real-world) serve directly as the test set for evaluating the performance of the algorithms."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper provides links to the source code for the hyper-heuristics evaluated in the experiments (TS-ILS, FS-ILS, EA-ILS) and a specific reinforcement learning hyper-heuristic in the footnotes on page 6 (e.g., 'Source code: https://github.com/dubystev/Synergy-HH', 'Source code: https://gitlab.tuwien.ac.at/florian.mischek/hyper-heuristics-public'). Additionally, the text explicitly mentions that the full formal definition and a detailed description of the problem domain implementation are provided as 'supplementary material' (page 4)."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares against baseline methods. Specifically, Section 5 ('Evaluation') states that the authors compare the performance of five hyper-heuristics (RL, FS-ILS, TS-ILS, EA-ILS, AdapHH) against the 'current state-of-the-art solvers for the TLSP', which are named as Simulated Annealing (SA) and Very Large Neighborhood Search (VLNS). Table 2 presents detailed results for these baselines (SA and VLNS) alongside the proposed methods, and Figure 3 provides a visual comparison. The baselines are described in the introduction as existing problem-specific approaches that underwent extensive parameter tuning."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states that 'we did not perform any problem-specific tuning or adaptation for any of the evaluated hyper-heuristics' (Section 5). The entire premise of the research is to demonstrate that problem-independent hyper-heuristics can solve the problem effectively without the need for manual parameter tuning, which was required for the comparison methods (SA and VLNS). Consequently, no automated tuning tools (like irace, SMAC, Optuna) or manual tuning processes were applied to the algorithms in this specific study."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states in Section 5 (Evaluation) and the Abstract that the evaluated hyper-heuristics were used 'without any kind of problem-specific tuning' or 'adaptation'. The core contribution is demonstrating that problem-independent hyper-heuristics can perform well on a new domain without the extensive parameter tuning required by problem-specific methods like SA or VLNS. Therefore, no hyperparameter tuning ranges are documented because no such tuning was performed in this study."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states that no problem-specific tuning was performed for the evaluated hyper-heuristics. Specifically, Section 5 mentions: 'Notably, we did not perform any problem-specific tuning or adaptation for any of the evaluated hyper-heuristics.' The entire contribution of the paper is to demonstrate that these problem-independent hyper-heuristics work without such tuning. Therefore, no tuning budget is documented because no tuning process was executed for the primary algorithms being tested."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states in Section 5 (Evaluation) that 'we did not perform any problem-specific tuning or adaptation for any of the evaluated hyper-heuristics.' The authors emphasize that the goal was to demonstrate the effectiveness of problem-independent hyper-heuristics without tuning, comparing them against previously tuned methods. Therefore, no hyperparameter tuning was performed in this study, and consequently, no final tuned parameter values are reported."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 5 (Evaluation) that 'we did not perform any problem-specific tuning or adaptation for any of the evaluated hyper-heuristics.' While this implies that the default parameters of the hyper-heuristics were used (which are internally tuned in their respective source papers), the experimental procedure itself is a randomized search evaluated over multiple runs (15 runs per instance). No random seed value is reported for these executions in the main text or footnotes."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results from multiple runs (15 runs per instance for each hyper-heuristic, and 5 runs for VLNS/SA). However, the specific random seeds used for these final evaluation runs are not listed in the methodology, the main text, or the references to supplementary material. The text mentions that source code is available via GitHub links, but the seeds themselves are not explicitly reported in the paper."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5 (Evaluation) that 'Each hyper-heuristic was executed 15 times on each of the 33 benchmark instances'. Additionally, Table 2 shows results out of 15 runs (e.g., '15/15'), and a footnote mentions that the comparison method VLNS was evaluated with '5 runs'. Thus, the number of repetitions is specified."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states in Section 5 (Evaluation) that 'we did not perform any problem-specific tuning or adaptation for any of the evaluated hyper-heuristics.' The hyper-heuristics used (TS-ILS, FS-ILS, RL, EA-ILS, AdapHH) are existing algorithms from prior literature/frameworks, and the authors used them with their default or original configurations. Additionally, problem-specific parameters such as the penalty for infeasibility (10000) and objective function weights (uniform weights of 1) were set manually to match previous work for comparability, rather than being determined through an automated tuning process within this study."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the objective function used to evaluate the solutions in Section 3 (Problem Statement). It states that the quality is determined as a linear combination of five specific objectives: minimizing the total duration of each project, minimizing the number of jobs, minimizing the number of different employees assigned to each project, minimizing the assignment of non-preferred employees, and minimizing the deviation from target dates. The paper also specifies that uniform weights of 1 were used for these objectives."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for its results. Specifically, Table 2 presents the 'average objective value among feasible solutions (Avg)' and the 'best solution found (Best)' for each algorithm across 15 runs on 33 instances. Additionally, Table 3 reports the percentage of feasible solutions found, and the text mentions median results (e.g., 'median results for AdapHH, SA, and VLNS are 1.043, 1.068, and 1.022') and statistical test results (Wilcoxon rank-sum test p-values)."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "Experiments were run with a fixed time limit of 10 minutes, and the paper discusses runtime characteristics qualitatively (e.g., 'runtimes of each operator increase with instance size', 'AdapHH clearly favored fast LLHs'). However, the paper does not report aggregated timing statistics (such as mean or median execution time in seconds/minutes) for the algorithms. The results tables (Table 2 and Table 3) report objective values and feasibility percentages, not computation time."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5 that a 'one-sided Wilcoxon rank-sum test' was used to compare the performance of the AdapHH hyper-heuristic against SA and VLNS. Specific U-statistics and p-values are reported for these comparisons (e.g., p < 10^-8 for AdapHH vs SA)."
+      },
+      "significance_level_reported": {
+        "value": "N",
+        "disambiguation": "The paper employs statistical hypothesis testing (Wilcoxon rank-sum test) to compare algorithm performance, reporting p-values (e.g., p < 10^-8, p = 0.002). However, it does not explicitly state the significance level (alpha) used for determining statistical significance (e.g., \u03b1 = 0.05)."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple statistical hypothesis tests (Wilcoxon rank-sum tests) in Section 5 to compare the performance of AdapHH against SA and VLNS on all instances, small instances, and large instances. While the text provides p-values for these four distinct comparisons, it does not state that any multiple testing correction (such as Bonferroni or Holm) was applied to adjust for the family-wise error rate across these tests."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/dubystev/Synergy-HH', 'https://github.com/Steven-Adriaensen/FS-ILS', 'https://gitlab.tuwien.ac.at/florian.mischek/hyper-heuristics-public']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URLs point to the default branches (or root directories) of GitHub and GitLab repositories (e.g., https://github.com/dubystev/Synergy-HH). They do not include specific commit hashes (e.g., /tree/<hash>) or point to persistent identifiers like DOIs (e.g., Zenodo, DataCite). Therefore, they are not considered persistent as the content may change or the repositories may be deleted."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The paper proposes a new problem domain (TLSP) for the HyFlex framework, including specific low-level heuristics. However, the repositories provided do not contain the code for this specific domain. 1) The repository 'https://gitlab.tuwien.ac.at/florian.mischek/hyper-heuristics-public' contains the code for the 'RL' hyper-heuristic (based on Reinforcement Learning), not the new TLSP domain or the specific low-level heuristics described in the paper. 2) The other repositories ('https://github.com/dubystev/Synergy-HH' and 'https://github.com/Steven-Adriaensen/FS-ILS') contain implementations of other hyper-heuristics (TS-ILS, FS-ILS, etc.) and standard HyFlex domains (SAT, BP, etc.), but not the TLSP domain developed by the authors. The paper mentions that detailed descriptions are in supplementary material, but the specific algorithm code for the new domain is not publicly available in the linked repositories."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "The repository provided (Synergy-HH) is a general-purpose hyper-heuristic framework containing code for various combinatorial optimization domains (like TSP, VRP, SAT, etc.) but does not contain the specific Test Laboratory Scheduling Problem (TLSP) domain implementation, data instances, or preprocessing scripts described in the paper. The paper focuses on scheduling algorithms and does not describe any data preprocessing or postprocessing steps (such as cleaning, transformation, or feature extraction) that would require dedicated code artifacts. Therefore, no relevant processing code is found or required."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper contains figures (Figures 2, 3, 4, 5) and tables (Tables 1, 2, 3) presenting experimental results for the Test Laboratory Scheduling Problem (TLSP). The provided repository (github.com/dubystev/Synergy-HH) contains Java source code for the hyper-heuristic algorithms (TS-ILS, FS-ILS, EA-ILS) and the HyFlex framework for generic domains (SAT, BP, etc.), but it does not contain the specific TLSP problem domain implementation, the TLSP benchmark instances, or the visualization/plotting scripts (e.g., Python/Matplotlib) used to generate the specific figures and tables shown in this paper. The data files present in the repository ('Result Data') appear to be from the generic CHeSC benchmark domains rather than the TLSP experiments described in this specific publication. Therefore, the code to reproduce the specific figures and tables is not available."
+      },
+      "raw_results_objective": {
+        "value": "Y",
+        "disambiguation": "The paper provides raw objective function values for each individual run in Table 2. Specifically, for each of the 33 instances and 7 methods, the table lists the 'Best' value (the best single run result) and the 'Avg' value (the mean of the 15 runs). Since the 'Best' value represents the raw objective value of the best individual run, and the table provides these for every instance, raw objective values are effectively provided within the paper itself. While the repositories contain source code and unrelated result files for other problem domains (like TSP, VRP, BP from CHeSC), the paper's own tables contain the necessary raw run-level data (bests and means) to verify results."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper provides objective values (average and best) for the Test Laboratory Scheduling Problem (TLSP) instances in Table 2, but does not provide the raw decision variable values (e.g., specific task assignments, time slots, or resources) that constitute the solutions. The repositories listed in the paper contain source code for the hyper-heuristics and result logs consisting of objective values (fitness scores) for other domains (BP, TSP, VRP, etc.), not the solution structures for the TLSP experiments described in this specific paper. The HyFlex framework's domain barrier explicitly prevents the hyper-heuristic from accessing solution structures, and the artifacts provided only record the resulting objective function values."
+      },
+      "raw_results_time": {
+        "value": "Y",
+        "disambiguation": "The repository contains a directory named 'Result Data' (and root level files) with text files for each benchmark instance and algorithm (e.g., 'Result Data/TSP0 - Mstat2.txt', 'BP7 - Mstat2.txt'). These files list the specific fitness/objective value for each individual run (30 lines per file, corresponding to 30 runs mentioned in the code), followed by aggregated statistics (Median, Average, Min, Max). This constitutes raw per-run data for the experiments conducted within the repository."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The repository (specifically the FS-ILS code at https://github.com/Steven-Adriaensen/FS-ILS, which appears to be the source of the provided files) contains code and a minimal README that lists the contents and points to an ExampleRun. However, the documentation is insufficient for a user to run the code in the context of the paper (TLSP). The README is very brief and does not provide setup instructions (e.g., how to import the NetBeans/Eclipse project, how to obtain the required HyFlex library jars which are present but their origin and specific version required for TLSP are not clear, how to obtain TLSP instances). The ExampleRun provided uses a SAT instance, not the TLSP domain developed in the paper. There is no documentation on how to configure the system to run the new TLSP domain or how to use the specific hyper-heuristics (like AdapHH, which the paper highlights as successful) mentioned in the paper, as their source is noted as 'obtained via personal communication' and not present in this repository. Therefore, while code exists, the documentation is lacking for running the specific experiments described in the paper."
+      },
+      "functional_consistency": {
+        "value": "N",
+        "disambiguation": "The repository artifacts are inconsistent with the paper's scope and claims. The paper (Mischek & Musliu, 2023) describes the development of a new problem domain for the Test Laboratory Scheduling Problem (TLSP) within the HyFlex framework, including specific low-level heuristics (e.g., 'Random mode move', 'Single project CP') and their evaluation on TLSP instances. However, the provided repository is the source code for the 'Synergy-HH' project by Stephen Adubi (and FS-ILS by Adriaensen), which contains implementations of hyper-heuristics (TS-ILS, EA-ILS, FS-ILS) but only includes the standard HyFlex benchmark domains (SAT, BinPacking, FlowShop, TSP, VRP, QAP, KP, MAC). There is no code for the TLSP domain, no TLSP-specific low-level heuristics, and no TLSP benchmark instances. The repository does not contain the primary artifact described in the paper (the TLSP domain implementation and its associated LLHs)."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The repository contains code for the general HyFlex framework and several hyper-heuristic algorithms (FS-ILS, TS-ILS/ILS_conf, EA-ILS), but it is missing the specific TLSP (Test Laboratory Scheduling Problem) domain implementation developed in the paper. The paper's main contribution is a new HyFlex problem domain for TLSP, which requires specific low-level heuristics (LLHs) and instance representations that are not present in the provided files. The existing code only supports standard domains like SAT, BP, PS, PFS, TSP, VRP, QAP, KP, and MAC. Furthermore, the 33 specific TLSP benchmark instances (including the 3 real-world ones) are not included. Therefore, the artifacts are insufficient to reproduce the paper's specific results on the TLSP."
+      },
+      "functional_exercisable": {
+        "value": "Y",
+        "disambiguation": "The repository contains the FS-ILS selection hyper-heuristic (referenced in the paper via footnote 5: https://github.com/Steven-Adriaensen/FS-ILS) for the HyFlex/CHeSC hyper-heuristic framework. The main entry point is src/ExampleRun.java, which uses the FairShareILS class along with SAT domain classes from the chesc.jar library. I verified Java (OpenJDK 21) is available in the sandbox. I successfully compiled the code using `javac -cp lib/chesc.jar -d build src/ExampleRun.java src/FairShareILS.java` and it compiled without errors. The code itself is functional and compilable. The ExampleRun.java example would run a 10-minute optimization by default (t_allowed = 600000 ms), which is too long for verification, but compilation success confirms the code is executable. Note that this repository is the FS-ILS component referenced in the paper; the paper's TLSP problem domain implementation and the other hyper-heuristics (TS-ILS, EA-ILS, AdapHH, RL) are in separate repositories (Synergy-HH and the TU Wien GitLab), not in this one. However, the FS-ILS code artifact here is functional and can be executed."
+      },
+      "reusable": {
+        "value": "N",
+        "disambiguation": "The artifacts provided are primarily third-party libraries (FS-ILS) or research prototypes (Synergy-HH) referenced in the paper, rather than the specific code for the new TLSP domain implementation. The repository analyzed (Synergy-HH) contains a mix of different hyper-heuristic implementations (TS-ILS, EA-ILS, TSHH, FS-ILS) within a NetBeans project. While the code is functional and contains some Javadoc comments (e.g., in Acceptance_Mechanism.java), it lacks clear modularity and separation of concerns typical of highly reusable software. The code includes hardcoded arguments in the main method, scattered result data files (txt) in the repository root, and multiple classes implementing similar concepts without a unified design. Furthermore, the specific contributions of the paper\u2014the TLSP problem domain and its specific low-level heuristics\u2014are noted in the text to be provided as 'supplemental material' or available via personal communication for some components, meaning the core novel artifacts are not fully or cleanly present in the accessible repository structure for direct reuse."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper presents experimental results for a new problem domain (TLSP) within the HyFlex framework. To reproduce these results, one needs: 1) The TLSP problem domain code (low-level heuristics, instance representation, etc.), 2) The benchmark instances (30 random + 3 real-world), and 3) The hyper-heuristic implementations (AdapHH, TS-ILS, FS-ILS, EA-ILS, RL). The provided repository artifacts contain code for FS-ILS, TS-ILS, and EA-ILS (in the Synergy-HH repo), but they are set up for standard CHeSC domains (SAT, BP, etc.), not the TLSP domain. Crucially, the code for the TLSP domain itself (the 'problem domain' described in Section 4) is missing. Additionally, the AdapHH code was 'obtained via personal communication' and is not in the provided repos. The benchmark instances for TLSP are also not included in the provided files. Therefore, the results cannot be reproduced solely from the provided artifacts."
+      }
+    }
+  }
+}

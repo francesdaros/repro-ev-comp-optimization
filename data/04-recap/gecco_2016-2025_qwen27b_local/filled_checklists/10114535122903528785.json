@@ -1,0 +1,170 @@
+{
+  "A biased random key genetic algorithm applied to target set selection in viral marketing": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Albert L\u00f3pez Serrano: Artificial Intelligence Research Institute (IIIA-CSIC), Christian Blum: Artificial Intelligence Research Institute (IIIA-CSIC)"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'A biased random key genetic algorithm applied to target set selection in viral marketing' was not found in the list of Best Paper Nominations for GECCO 2022."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'A biased random key genetic algorithm applied to target set selection in viral marketing' was not found in the GECCO 2022 Best Paper Awards list. The awarded papers in the GA Track were 'Simple Genetic Operators are Universal Approximators of Probability Distributions (and other Advantages of Expressive Encodings)' by Elliot Meyerson et al., and no other track listed this specific title."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains three explicit pseudocode listings formatted as algorithm environments: Algorithm 1 (Brkga), Algorithm 2 (Algorithm by Kempe et al.), and Algorithm 3 (Maximum Degree Heuristic). These are found in Section 5 of the document."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly describes the Target Set Selection (TSS) problem, identifying it as an 'NP-hard combinatorial optimization problem' in the abstract and introduction. In Section 1, the text provides a natural language description of the problem: 'finding a smallest subset of vertices of a graph such that their influence is propagated to all nodes of the graph under a specific diffusion model.' Section 3 provides further detailed natural language context defining the graph, thresholds, and the goal of finding a 'valid target set' of minimal size."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides a mathematical formulation of the Target Set Selection (TSS) problem in Section 3 ('Technical Problem Statement'). It defines the graph $G=(V, E)$, the threshold function $\theta$, and the diffusion process using formal equations (Equation 1 and Equation 2). Specifically, Equation 2 formally describes the set of vertices influenced at time $t$, $F_t^\theta(S)$, based on the neighbors and thresholds. The problem is then formally stated as finding a valid target set $S$ of minimal size such that the diffusion process reaches all vertices. This constitutes a clear mathematical formulation of the combinatorial optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents the hardware specifications in Section 6 (Experimental Evaluation). It states: 'All algorithms were implemented in C++ and the experiments were performed on a cluster of machines with Intel\u00ae Xeon\u00ae CPU 5670 CPUs with 12 cores of 2.933 GHz and a minimum of 32 GB RAM.'"
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents a separate tuning dataset in Section 6 (Experimental Evaluation). The authors state that they used the software 'irace' for parameter tuning with specific 'tuning instances' identified as 'graph_CA-AstroPh, socfb-Mich67 and Amazon0302'. These parameters were then applied to the full set of 27 social networks for the final evaluation. While the tuning instances are also part of the final test set, a specific subset was designated for the tuning process, which qualifies as a separate tuning dataset in the context of algorithm configuration."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not document a separate testing dataset distinct from the tuning data. While the authors used the parameter tuning tool 'irace' on three specific instances (graph_CA-AstroPh, socfb-Mich67, and Amazon0302), the final experimental evaluation (Section 6.1) reports results on a set of 27 networks that explicitly includes these same three instances. There is no mention of holding out any instances for a separate test set; instead, the performance is evaluated on the same real-life social networks used for tuning."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper does not contain any links to code repositories (such as GitHub, GitLab, or Zenodo) or supplementary material. Although the experimental section states that the algorithms were implemented in C++, no URL or citation indicating where the source code or data can be found is provided in the text, footnotes, or references."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares against the baseline method 'Mts' (a greedy depreciative heuristic by Cordasco et al., references [14-16]). The experimental evaluation section explicitly states that the proposed algorithms (Mdg and Brkga) are compared to Mts. Table 2 provides detailed numerical results for Mts alongside the proposed methods, including result size, computation time, and improvement percentages."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 6 (Experimental Evaluation) under the subsection 'Parameter tuning' that they 'made use of the scientific tuning software irace [33] for obtaining well-working parameter values for Brkga.' It details the configuration used (budget of 2000 runs, specific tuning instances) and presents the results in Table 1."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the parameter ranges in Table 1 ('Brkga parameters, domains, and tuning results') on page 6. It lists the 'Domain' (search space) for each parameter, such as n_ind in {5, ..., 50}, p_e in [0.1, 0.25], p_m in [0.1, 0.3], and p_rob_elite in [0.51, 0.8]. The text also mentions that the tuning was performed using the 'irace' software."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the hyperparameter tuning budget in Section 6 (Experimental Evaluation) under the subsection 'Parameter tuning'. It states that the tuning software 'irace' was applied with a budget of '2000 algorithm runs'. Additionally, Table 1 lists the specific domains searched and the final values obtained, confirming that tuning was performed and the budget was specified."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports the final tuned hyperparameter values in Table 1 ('Brkga parameters, domains, and tuning results'). The table lists specific values for 'n_ind' (46), 'p_e' (0.24), 'p_m' (0.13), 'prob_elite' (0.69), and 'seed' (true), obtained via the irace tuning software."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that parameter tuning was performed using the 'irace' software (Section 6, 'Parameter tuning' paragraph) and presents the resulting tuned parameter values in Table 1. However, while the 'seed' parameter for the initial population seeding is reported in Table 1, the specific random seed value used to control the stochasticity of the tuning process itself (e.g., the seed for irace's internal random number generator or the seeds for the algorithm runs during tuning) is not specified. The paper mentions using a fixed threshold function but does not report a specific random seed for the tuning runs to ensure reproducibility of the tuning process."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes experimental runs involving stochastic components (e.g., 10 independent runs of BRKGA, parameter tuning with irace), but it does not specify the random seeds used for these final performance evaluations. It mentions a 'seed' parameter in the algorithm framework (Algorithm 1) that controls whether the initial population includes a deterministic individual, but this is not a random seed value for reproducibility, and no specific seed values or ranges are reported in the text or supplementary sections."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 6.1 (Results) that the results for the BRKGA algorithm are based on '10 independent runs'. The text explains that the 'Best' column indicates the best result obtained within these 10 runs, and the 'Average' column provides the average of the best solutions obtained in these 10 runs."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper explicitly states in Section 6 (Experimental Evaluation) that the scientific tuning software 'irace' was used to obtain well-working parameter values for the BRKGA. It mentions that irace was applied with a budget of 2000 algorithm runs and specific tuning instances, and Table 1 provides the resulting parameter values obtained from this automated process."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the evaluation metrics and objectives clearly. In Section 3 (Technical Problem Statement), it formally defines the problem objective: to find a 'valid target set S of minimal size'. It provides the mathematical definition of a valid target set (Definition 1) and the diffusion process. In Section 6 (Experimental Evaluation), the paper explicitly describes the columns in the results table (Table 2), defining the metrics reported: 'Result' (target set size), 'Time' (computation time), 'Best' (best result in 10 runs), 'Average' (average of best solutions), and 'Improvement (%)' (percentage improvement over the baseline). These descriptions constitute clear definitions of the metrics used for evaluation."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in Table 2. Specifically, for the BRKGA algorithm, it reports the 'Average' target set size (average of best solutions over 10 independent runs) and 'Avg. Time' (average time at which best solutions were found). Additionally, Figure 5 presents boxplots, which display median, quartiles, and range (forms of aggregated statistics) for the improvement percentages over random threshold functions."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports detailed runtime statistics in seconds. Table 2 includes columns for 'Time' (computation time in seconds) for the Mts and Mdg algorithms, and 'Avg. Time' (average time in seconds at which the best solutions were found) for the Brkga algorithm. Additionally, Figure 2 explicitly plots computation times."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple comparisons between the proposed algorithm (BRKGA) and baselines (Mts, Mdg) across 27 instances and random threshold functions. However, it does not employ any statistical tests (e.g., t-tests, Wilcoxon, ANOVA) to assess the significance of these differences. The results are presented using descriptive statistics (means, best values, percentages) and boxplots (Figure 5) without accompanying p-values or significance statements."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper presents a heuristic optimization algorithm (BRKGA) and evaluates its performance by comparing objective function values (target set sizes) and computation times against baselines. The evaluation relies on deterministic comparisons of best and average results over multiple runs, but no statistical hypothesis tests (e.g., t-tests, Wilcoxon rank-sum) were conducted to determine the statistical significance of the differences. Consequently, no significance level (alpha) is reported."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper presents a combinatorial optimization approach (Biased Random Key Genetic Algorithm) for the Target Set Selection problem. The experimental evaluation compares the performance of the proposed algorithms (Brkga, Mdg) against a baseline heuristic (Mts) across 27 instances based on deterministic metrics such as target set size and computation time. There are no statistical hypothesis tests (e.g., t-tests, ANOVA) performed to determine statistical significance of the differences, and consequently, no need for multiple testing corrections (e.g., Bonferroni, Holm, FDR)."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

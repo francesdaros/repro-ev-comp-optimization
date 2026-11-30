@@ -1,0 +1,170 @@
+{
+  "Fast re-optimization via structural diversity": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: \u00c9cole Polytechnique, CNRS, LIX, Palaiseau, France; Sorbonne Universit\u00e9, CNRS, LIP6, Paris, France; University of Adelaide, School of Computer Science, Adelaide, Australia."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "GECCO 2019 Best Paper Awards nominations page: the Nominations section lists many papers across tracks, but 'Fast re-optimization via structural diversity' does not appear in the nominations list."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "GECCO 2019 Best Paper Awards page. The listed winners by track do not include 'Fast re-optimization via structural diversity'. Winners include: CS+GECH: POET; DETA+SBSE+Theory: A Tight Runtime Analysis for the cGA on Jump Functions; ECOM: Algorithm Selection Using Deep Learning Without Feature Extraction; EML: NSGA-Net; EMO: Challenges of Convex Quadratic Bi-objective Benchmark Problems; ENUM: A Global Surrogate Assisted CMA-ES; GA: Multi-heap Constraint Handling in Gray Box Evolutionary Algorithms; GP: Lexicase Selection of Specialists; RWA: A Hybrid Evolutionary Algorithm Framework for Optimising Power Take Off and Placements of Wave Energy Converters."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes an explicit algorithm block titled 'Algorithm 1: The (\u03b3 + 1) REA for the re-optimization' with step-by-step procedural instructions (initialization, loops, mutation, and selection), i.e., pseudocode."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper treats combinatorial optimization problems (LeadingOnes, linear optimization with dynamic uniform constraints, MST) and provides natural-language descriptions of each problem in the text (e.g., introducing LeadingOnes and its definition; describing the MST problem, the graph, c(x) and w(x); describing the constrained linear function with a uniform constraint). These descriptions accompany the formal formulations and analyses."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper contains formal mathematical formulations of re-optimization for combinatorial problems. It defines objective/fitness functions (e.g., LeadingOnes f_{z,\u03c3}, maximization/minimization via f(y) \u2265 f(x), or f(y) \u2264 f(x)), dynamic perturbation parameters \u03b4 and \u03b3, and problem-specific formulations: - LeadingOnes: f_{z,\u03c3}(x) with unique optimum x_opt, analysis of re-optimization times; - Linear functions with dynamic uniform constraints: maximize p(x) subject to sum x_i \u2264 B, reformulated as f = p(x) \u2212 C max{ sum x_i \u2212 B, 0 }; - Minimum Spanning Tree (MST): a bi-criteria/lexicographic objective f(x) = (c(x), w(x)) with c(x) = number of components and w(x) the total weight; and dynamic changes such as edge additions/removals. The paper also includes Algorithm 1 (\u03b3+1 REA) and associated theorems with formal statements. All of these constitute explicit mathematical formulations of combinatorial optimization problems."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "NA",
+        "disambiguation": "The paper is theoretical and presents analyses of algorithms; it does not include an experimental setup or any hardware/OS details, so no experiments were run."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "The paper is theoretical and focuses on runtime analyses of the proposed (\u03b3 + 1) REA algorithm. There are no empirical experiments reported and no training/testing dataset is used or described."
+      },
+      "testing_instances": {
+        "value": "NA",
+        "disambiguation": "The paper is theoretical and analyzes runtime/fitness dynamics with proofs; no experiments or empirical testing datasets are described, hence no separate testing/validation data is used."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to supplementary materials or code repositories are present in the provided paper text. The work includes algorithm descriptions and pseudocode (e.g., Algorithm 1 for the (\u03b3 + 1) REA) but does not provide or reference any GitHub, GitLab, Zenodo, or other repository links or downloadable supplements."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents a baseline method for comparison: the standard (1+1) EA (and a non-diversity variant) used as a baseline to measure the benefit of the proposed (\u03b3 + 1) REA. It provides theoretical comparisons (upper/lower bounds) against this baseline on LeadingOnes and other problems (linear functions with dynamic constraints, MST), and it references prior baseline analyses (Shi et al.). The baseline is named and described, even if no experimental results are shown in the excerpt."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "No automated hyperparameter tuning tool is mentioned or used. The paper presents a theoretical analysis of the (\u03b3 + 1) REA with a diversity mechanism and treats \u03b3 as a user-specified parameter; there is no hyperparameter optimization procedure or tool employed."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper is theoretical and does not document any hyperparameter tuning or parameter search ranges. It analyzes the (\u03b3 + 1) REA algorithm with parameter \u03b3 and discusses conditions/bounds on \u03b3 (e.g., \u03b3 \u2265 \u03b4, \u03b3 \u2264 \u03b4\u22121, \u03b3 \u2264 n/4\u22122 in a result), but there is no reported tuning procedure or range exploration for hyperparameters."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper is theoretical and provides runtime analyses for the (\u03b3 + 1) REA, discussing algorithmic parameters (\u03b3, n, \u03b4). It does not report any hyperparameter-tuning experiments or budgets (no explicit number of configurations tried, time budget, or tuning runs)."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "The paper is theoretical and analyzes the (\u03b3 + 1) REA algorithm; it does not report final tuned hyperparameter values or a best-configuration table. The parameter \u03b3 is discussed as a design variable with guidance (e.g., \u03b3 \u2265 \u03b4, \u03b3 \u2265 \u03b4\u22121), but there is no empirical tuning procedure or final numeric parameter setting provided in the text."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper provides a theoretical runtime analysis of the (\u03b3 + 1) REA and discusses parameters such as \u03b3 and mutation rate, but it does not describe any hyperparameter tuning experiments or report random seeds. Therefore, no tuning seed is reported or needed."
+      },
+      "final_run_seeds": {
+        "value": "NA",
+        "disambiguation": "The paper is a theoretical analysis with no experimental runs reported; no random seeds are used or listed for final evaluation runs."
+      },
+      "number_of_repetitions": {
+        "value": "NA",
+        "disambiguation": "This GECCO 2019 paper is theoretical and provides runtime analyses (LeadingOnes, linear constraints, MST) with no reported experimental runs; therefore no repetition count is specified."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper introduces the (\u03b3 + 1) REA with a diversity radius \u03b3 as a user-specified parameter. They state \u03b3 is a parameter of the algorithm and discuss choosing \u03b3 based on the perturbation \u03b4 (\u03b3 \u2265 \u03b4; otherwise set \u03b3 = n). There is no reference to automated tuning tools (grid/random search, Bayesian optimization, irace, etc.). Therefore parameter settings are manual."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines runtime/re-optimization metrics. It measures time by the number of function evaluations needed to reach a solution with fitness at least the previous best (for maximization) or at most (for minimization). It introduces Ti (and T*i), the time to obtain a solution with f(y) \u2265 max{f(y') : H(y', x_old) \u2264 i}, and uses expected values E[Ti], tail bounds, and related quantities (e.g., \u00b5+ = 2e(\u03b3+1)n, \u03b3, \u03b4) to characterize re-optimization performance. It also analyzes cases like LeadingOnes, linear functions with dynamic constraints, and MST, providing explicit time bounds such as O(\u03b3\u03b4n) and statements like \u201cexpected time in function evaluations.\u201d Although no experiments are reported (the work is theoretical), the metrics themselves are clearly defined and consistently used throughout the results."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper provides theoretical aggregated statistics in the form of expected runtime bounds and tail bounds (e.g., E[T_i] \u2264 2e(\u03b3+1)n, E[T] \u2264 2en^2, and related probabilistic bounds), indicating aggregated statistics are reported. No empirical experimental results are presented; the statistics are analytical guarantees (expectations and bounds) for the algorithm's performance."
+      },
+      "aggregated_statistics_timing": {
+        "value": "NA",
+        "disambiguation": "No experiments were run; the paper provides theoretical runtime analyses with asymptotic bounds but does not report empirical timing measurements (no timings in seconds/minutes, etc.)."
+      },
+      "statistical_test_used": {
+        "value": "NA",
+        "disambiguation": "The paper is a theoretical/mathematical analysis with proofs of runtime bounds for evolutionary algorithms. It reports no experiments, data, p-values, or statistical tests."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No statistical hypothesis tests are reported in the paper; it is a theoretical runtime analysis (theorems, lemmas) of the (\u03b3 + 1) REA on problems like LeadingOnes, linear functions, and MST, with no alpha (significance level) or confidence level specified."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper provides a theoretical runtime analysis of a re-optimization algorithm and does not report statistical tests, p-values, or multiple comparisons. Therefore, no multiple testing correction is applicable or used."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

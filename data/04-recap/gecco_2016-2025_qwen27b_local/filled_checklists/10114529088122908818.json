@@ -1,0 +1,170 @@
+{
+  "Communities of Local Optima as Funnels in Fitness Landscapes": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Johannes Gutenberg University Mainz, University of Stirling"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Communities of Local Optima as Funnels in Fitness Landscapes' was not found in the list of Best Paper Nominations for GECCO 2016."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Communities of Local Optima as Funnels in Fitness Landscapes' was not found in the list of Best Paper Award winners for GECCO 2016. The awarded papers are: 'The (1+1) Elitist Black-Box Complexity of LeadingOnes is \u0398(n^2)', 'Demonstrating the Feasibility of Automatic Game Balancing', 'A Multi-Objective Evolutionary Algorithm based on Parallel Coordinates', 'A Dispersion Operator for Geometric Semantic Genetic Programming', 'Extension of the CMSA Algorithm: An LP-based Way for Reducing Sub-instances', 'Planning Inspection Paths through Evolutionary Multi-objective Optimization', 'Quantifying Deception: A Case Study in the Evolution of Antimicrobial Resistance', 'Breaking the Billion Variable Barrier in Real-World Optimization Using a Customized Evolutionary Algorithm', and 'Evaluation of a Tree-based Pipeline Optimization Tool for Automating Data Science'."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly presents three algorithms in formatted pseudocode blocks labeled 'Algorithm 1', 'Algorithm 2', and 'Algorithm 3' on pages 3 and 5. These describe Best-improvement Hill Climbing, Iterated Local Search, and the Markov Cluster Algorithm respectively."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper treats the Kauffman NK model, which is explicitly identified in Section 4 (Experimental Setup) as a 'combinatorial optimization problem from the class of pseudo-Boolean functions.' The paper provides a clear natural language description of this problem, defining it by parameters N (number of binary variables) and K (epistasis), describing the search space size (2^N), the fitness function (average of sub-functions depending on K other bits), and the distance metric (Hamming distance). This describes the combinatorial optimization problem being studied."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper treats the Kauffman NK model as a combinatorial optimization problem and provides explicit mathematical formulations for its components. Specifically, on Page 4 (Section 4), it defines the fitness function $f_{NK}: [0, 1]^N \\to [0, 1]$ (Equation 3), the sub-functions $f_i$ (Equation 4), and the Hamming distance $d(x, y) = \\sum_{i=0}^{N} |x_i - y_i|$. Additionally, Section 2 provides formal mathematical definitions for the fitness landscape triplet, the basin of attraction function $B$ (Equation 1), and escape edges (Equation 2). These constitute a mathematical formulation of the problem instance and its associated search space structures."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents the hardware used for experiments in Section 4 (Experimental Setup). It states: 'We ran the experiments on a cluster using 64 cores with 256 GB of RAM per node.' It also mentions the software stack: Java for generation/extraction/ILS, Python for MCL, R for statistics, and Gephi for visualization."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "The paper presents an experimental study analyzing the structure of fitness landscapes (specifically Kauffman NK models) using the Markov Cluster Algorithm for community detection. The experiments involve generating instances, extracting local optima networks, and correlating structural properties with search difficulty (ILS success rate). There is no machine learning model being trained on a dataset to make predictions in a supervised sense; rather, the analysis is descriptive and correlational on the generated problem instances. Therefore, the concept of a separate 'training' dataset distinct from testing data does not apply."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper presents an experimental analysis of fitness landscapes (Kauffman NK model) rather than a predictive machine learning task. The experiments involve generating 300 random instances and analyzing their structural properties (local optima networks) and the performance of an optimization algorithm (ILS) on these same instances. There is no division of data into training and testing sets, as the 'instances' serve as the population for statistical analysis and the algorithm runs are evaluated directly on the landscape where the global optimum is known by definition. The concept of a 'testing dataset' distinct from 'training' does not apply to this type of computational experiment."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper does not provide links to code repositories (e.g., GitHub) or supplementary data files. The authors mention using Java, Python, and R for their experiments but do not provide the source code or the generated NK landscapes/LONs. However, the paper contains reproducible components: it clearly defines the experimental parameters (NK model with N=20, K in {5, 10, 15}, specific ILS and MCL settings), making it possible for others to replicate the study."
+      },
+      "baselines_documented": {
+        "value": "NA",
+        "disambiguation": "The paper presents an analysis of fitness landscapes using a specific methodology (Local Optima Networks with the Markov Cluster Algorithm) to characterize the structure of NK landscapes. While it runs experiments to calculate metrics (number of clusters, modularity, success rate of ILS) and compares these metrics across different levels of epistasis (K=5, 10, 15), it does not compare its method against baseline heuristic algorithms or other baseline community detection algorithms to demonstrate superior performance. The 'ILS' mentioned is part of the definition of the landscape dynamics being analyzed, not a competing method being benchmarked against the proposed analysis technique. Therefore, no baseline methods for comparison are documented."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not involve hyperparameter tuning of an optimization algorithm in the context of finding the global optimum. Instead, it is an analytical study of fitness landscapes using fixed parameters for the Kauffman NK model (N=20, K={5, 10, 15}) and specific, fixed settings for the Iterated Local Search (ILS) algorithm (e.g., flipping 2 bits for perturbation, D=2 for escape distance). No automated tuning tools (like iRACE, SMAC, etc.) are mentioned, and no systematic parameter search or optimization of hyperparameters is performed; the parameters are chosen to construct the test instances for analysis."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper performs experiments using the Markov Cluster Algorithm (MCL) and Iterated Local Search (ILS), both of which have parameters. The paper documents the values used for the NK model (N=20, K in {5, 10, 15}) and fixed experimental parameters like the escape distance (D=2) and perturbation strength (flip 2 bits). However, for the MCL algorithm, which is a key tool for analysis, the specific 'Power Parameter p' and 'Inflation Parameter r' are mentioned in the algorithm description (Algorithm 3) but their specific values or search ranges are not explicitly stated in the text provided. While no explicit 'tuning' section with ranges is present, the use of an algorithm with non-trivial parameters (p, r) without specifying how they were chosen or if they were tuned implies that if tuning occurred, ranges are not documented, or they used default values without reporting them as a range. Given the strict definition, since specific parameter values for MCL are not listed in a table or text as fixed constants, and no tuning ranges are provided for any algorithmic hyperparameters (like stopping criteria for ILS beyond 't' or MCL convergence), it falls under N (tuning/parameter usage likely occurred or parameters are critical, but ranges/specifics are not fully detailed in a way that confirms 'Y' for documented search spaces). However, looking closely at the text, they say 'For our NK landscapes... this state is usually reached after approx 30 iterations.' They do not specify p and r. Usually, MCL defaults are p=2, r=2. If they used defaults, one could argue 'NA' if no *tuning* was performed. But typically in such contexts, if parameters aren't listed, it's a gap. Let's look at the definition again: 'N: Tuning was performed but ranges not specified'. Did they tune? They don't say they tuned MCL parameters. They just applied it. Did they tune ILS? They fixed the perturbation. This suggests they might have used standard settings without a search process. If no search process was performed, it is NA. However, often 'tuning' in these checks refers to whether the parameters *were tuned* (searched over) and if so, if the ranges are listed. If they just fixed them, it's NA. But wait, usually these papers *do* tune or select parameters. Let's look for any mention of grid search or parameter selection. None found. They state the setup. They do not claim to have tuned MCL parameters. Therefore, it is highly likely no hyperparameter *tuning* (search over a range) was performed; specific values were chosen. Thus, 'NA' is the most accurate because no *search* over ranges was documented as part of a tuning procedure. The parameters were fixed. The prompt asks if ranges *searched* during tuning are documented. If no tuning was performed, it's NA. The paper describes a fixed experimental setup. It does not describe a hyperparameter optimization phase. Therefore, NA."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper describes an experimental study using the Markov Cluster Algorithm (MCL) for community detection and Iterated Local Search (ILS) for evaluating search difficulty. MCL has parameters (Power Parameter p, Inflation Parameter r), and ILS has a stopping threshold (t). The text mentions that for N=20, the MCL state is usually reached after ~30 iterations, but it does not specify the specific values used for p and r, nor does it mention a hyperparameter tuning process (e.g., grid search) or a budget for such tuning (number of configurations tested). Therefore, while the algorithms used have parameters that typically require setting or tuning, no tuning budget is documented."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform hyperparameter tuning for an optimization algorithm in the context of finding the 'best' configuration to solve the problem instances. Instead, it uses a fixed experimental setup (N=20, K in {5, 10, 15}, D=2, perturbation size=2) to analyze the structure of fitness landscapes. The Markov Cluster Algorithm (MCL) parameters (Power and Inflation) are mentioned in the description of the algorithm (Algorithm 3) but specific final tuned values are not provided as the primary contribution; rather, the focus is on the structural analysis using standard or default application of the community detection tool. More importantly, the paper is an analytical study of landscape properties rather than a heuristic design/tuning study where reporting the 'final tuned hyperparameters' of a solver is the standard requirement. The parameters used for the ILS simulation (D=2, bit flip=2) are fixed constants for the simulation, not tuned values resulting from an optimization process."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes an experimental setup involving the generation of 300 random Kauffman NK fitness landscapes and the application of the Markov Cluster Algorithm (MCL) and Iterated Local Search (ILS). While specific parameters like N=20, K values, and escape distance D are provided, the paper does not specify the random seed used to generate the NK landscapes or to initialize the stochastic algorithms (ILS and MCL). Therefore, the tuning/initialization seed is not reported."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results involving random processes, specifically stating that they 'randomly generated 300 NK fitness landscapes' and that 'Results are averaged for 100 independent ILS runs'. However, the text does not specify the random seeds used for generating these landscapes or for the initial random solutions/perturbations in the ILS runs. Therefore, experiments were run but seeds were not specified."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4 (Experimental Setup) that 'Results are averaged for 100 independent ILS runs for each problem instance.' It also mentions that 300 instances were generated, with 100 instances for each of the three levels of epistasis K."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states the parameter settings in Section 4 (Experimental Setup) without mentioning any automated tuning process. Specific values are set by the authors: the NK model uses N=20 and K in {5, 10, 15}; the ILS perturbation flips two random bits; and the maximum escape distance for the LON extraction is set to D=2. The Markov Cluster Algorithm (MCL) parameters (power and inflation) are part of the algorithm description but no tuning search is described, implying standard or manual selection consistent with the specific experimental setup defined by the authors."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the metrics used in Section 4 (Experimental Setup). It lists measures such as '#lo', '#c', '#br', 'fo', and 'SRateILS' with clear textual descriptions (e.g., 'fo: the size of the global optimum\u2019s cluster over the total number of local optima', 'SRateILS: the success rate of ILS to find the global optimum'). Additionally, in Section 5.3, the metric 'modularity' (Q) is defined conceptually and by referencing the standard definition by Newman and Girvan, distinguishing between unweighted (Q) and weighted (Qw) versions. While specific mathematical formulas for modularity are not re-derived, the concepts are clearly described and referenced, satisfying the requirement for defined or referenced metrics."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics in its results. Table 1 presents the 'average number' of local optima, clusters, bridges, and the 'average success rate' of ILS for 100 instances per epistasis level. Table 2 reports 'Average modularity'. Additionally, Section 5.4 mentions Pearson correlations (R2) calculated across the dataset."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports the computational running time for the experiments in Section 4 (Experimental Setup). It states: 'The running time per fitness landscape was approx. 20 minutes in the case of low epistasis, and 2 hours in the case of high epistasis.' This constitutes aggregated timing statistics with units (minutes/hours)."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper performs experiments and comparisons, specifically analyzing the correlation between community structure metrics (number of clusters, cluster size) and search difficulty (ILS success rate). It reports Pearson correlation coefficients (R^2 values) and modularity scores to support its claims. However, it does not employ formal statistical hypothesis tests (such as t-tests, ANOVA, or non-parametric equivalents) to determine statistical significance or to compare distributions across groups. It relies on descriptive statistics and correlation analysis without reporting p-values or confidence intervals."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper presents experimental results including descriptive statistics (means and standard deviations in tables) and correlation analysis (Pearson correlations with reported R-squared values). However, it does not report p-values, significance levels (alpha), or confidence intervals for these correlations or any other statistical tests. The conclusions are drawn based on the strength of the correlations (e.g., 'medium correlation', 'strong correlation') and visual inspection, without formal hypothesis testing involving a specified significance level."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple statistical tests (Pearson correlations) between different variables (number of clusters, size of global optimum's cluster) and the ILS success rate. The authors report R^2 values for these correlations (Section 5.4) but do not mention any correction for multiple comparisons (such as Bonferroni or Holm) despite testing multiple relationships across the dataset."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

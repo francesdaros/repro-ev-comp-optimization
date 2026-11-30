@@ -1,0 +1,170 @@
+{
+  "Transformation-Interaction-Rational Representation for Symbolic Regression: A Detailed Analysis of SRBench Results": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Universidade Federal do ABC, Center for Mathematics, Computing and Cognition, Heuristics, Analysis and Learning Laboratory (HAL)"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Transformation-Interaction-Rational Representation for Symbolic Regression: A Detailed Analysis of SRBench Results' was not found in the list of Best Paper Nominations for GECCO 2023 provided in the context. The list includes nominations from various tracks such as GA, Theory, RWA, CS, GEC, ACO-SI, ECOM, SBSE, ENUM, GP, NE, EML, CS, and EMO, but the specific title in question is not among them."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Transformation-Interaction-Rational Representation for Symbolic Regression: A Detailed Analysis of SRBench Results' was not found in the list of Best Paper Awards for GECCO 2023 provided on the official website. The award list includes papers in tracks such as CS, ECOM, EML, EMO, GECH + Theory, ENUM, GA, GP, NE + SBSE, RWA, and ACO-SI, but the specific title or authors of the queried paper are not listed among the winners."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper proposes and analyzes an algorithm (the TIR evolutionary search process) and describes its components (initialization, crossover, mutation, reparametrization) in detail in Sections 2 and 4. However, the descriptions are textual (e.g., 'The crossover procedure will choose two parents...', 'The initialization procedure starts by sampling...') and accompanied by diagrams of expression trees (Figures 3-5), rather than formatted pseudocode blocks (such as an 'Algorithm 1' environment with numbered steps). Therefore, no pseudocode is present."
+      },
+      "cop_natural_language_description": {
+        "value": "NA",
+        "disambiguation": "The paper deals with Symbolic Regression, which is a machine learning task involving the discovery of mathematical expressions (parametric models) that fit data. While the search for these expressions is described as NP-hard and involves evolutionary algorithms (heuristics), the core problem is not a standard combinatorial optimization problem (such as the Traveling Salesman Problem, Knapsack, or Scheduling) where the goal is to select a subset or ordering from a finite set to optimize a combinatorial objective. Instead, it is a hybrid continuous/discrete optimization or search problem focused on function approximation and regression. Therefore, it does not fit the category of dealing with combinatorial optimization problems in the traditional sense."
+      },
+      "cop_mathematical_formulation": {
+        "value": "NA",
+        "disambiguation": "The paper addresses Symbolic Regression (SR), which is a supervised learning and function approximation task. While the paper notes that SR is NP-hard and involves searching over a combinatorial space of expressions (trees/structures), the primary focus and the problem being analyzed is the quality of the regression model (fit to data) rather than the combinatorial optimization formulation itself. The mathematical formulations present (Equations 1, 2, 3) define the functional form of the models (Interaction-Transformation and Transformation-Interaction-Rational) to ensure linearity in parameters for least squares fitting. They do not present a formal mathematical formulation of the combinatorial optimization problem (e.g., defining decision variables for the selection of nodes/functions, objective function minimizing error plus complexity penalty in a combinatorial sense, and structural constraints as a standard CO problem). Instead, the optimization is handled via evolutionary heuristics and linear regression. Therefore, it does not treat the problem primarily as a combinatorial optimization problem with a corresponding mathematical formulation in that context."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper details the experimental setup in Section 4, mentioning the implementation in Haskell using the GHC compiler and a Python wrapper compatible with scikit-learn. However, it does not specify the hardware (e.g., CPU, GPU, RAM) or the operating system used to run these experiments."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the use of a separate training dataset distinct from the testing dataset. In Section 4 (Experimentation Method), it states: 'In each run, it splits the dataset with a ratio of 0.75/0.25 for training and testing.' Furthermore, it specifies that the algorithm is executed with the 'whole training data' to determine the final regression model, which is then evaluated on the 'test set'."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the use of a separate testing dataset. In Section 4 (Experimentation Method), the text states: 'In each run, it splits the dataset with a ratio of 0.75/0.25 for training and testing.' It further specifies that the final regression model is evaluated on this test set to calculate metrics such as MSE, MAE, and R\u00b2. Additionally, Table 2 reports results measured by R\u00b2 score on the 'Test Set'."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides links to the code implementation and supporting data. In Section 4 (Experimentation Method), it states: 'For the following experiments, we used the implementation of TIR available at https://github.com/folivetti/tir/releases/tag/0.1 ... All the results files and supporting scripts are also available at https://doi.org/10.5281/zenodo.7967366.'"
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares the proposed Transformation-Interaction-Rational (TIR) method against multiple baseline methods using the SRBench benchmark. The text explicitly mentions comparing results against 'current literature of Symbolic Regression' and 'current state-of-the-art SR algorithms'. Section 5 presents detailed results comparing TIR with other algorithms such as Operon, SBP-GP, FEAT, FFX, MLP, XGB, Random Forest, and Kernel Ridge. Figures 6 through 14 include error bar plots and critical difference diagrams that rank these competing methods against TIR, and Table 2 compares TIR variants (with and without nonlinear optimization)."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper states that it follows the SRBench benchmark procedures, which include performing a 'halving grid search with 5-fold cross-validation' to choose optimal hyperparameters (specifically the exponent range 'kij'). This is an automated parameter search method. However, the paper does not mention using a specific external automated tuning tool (such as Optuna, SMAC, or irace); instead, it describes the grid search procedure implemented within their framework or as part of the benchmark protocol."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the hyperparameter search space in Section 4.1 and Table 1. Specifically, Table 1 lists the discrete options for the 'kij range' (exponents in interaction functions) as {(\u22125, 5), (0, 5), (\u22122, 2), (0, 2), (\u22121, 1), (0, 1)}, which were used in a grid search procedure. Additionally, other parameters such as population size (1000), generations (500), crossover probability (30%), and mutation probability (70%) are listed with their fixed values."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents the hyperparameter tuning budget in Section 4.1 and Table 1. It states that the experiments followed the SRBench protocol, which involves a 'halving grid search with 5-fold cross-validation to choose the optimal hyperparameters among a maximum of 6 user-defined choices.' Table 1 explicitly lists these 6 choices for the exponent range hyperparameter ($k_{ij}$). Additionally, the main evolutionary search budget (500,000 evaluations) is specified, but the specific mention of the 6 hyperparameter configurations tried via grid search satisfies the requirement for documenting the tuning budget."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "Table 1 in Section 4.1 explicitly lists the final hyperparameter values used for the TIR algorithm, including population size, number of generations, crossover/mutation probabilities, and function sets. While the paper notes that the exponent range (kij) was adjusted via a halving grid search (a tuning procedure), it does not report the specific 'winning' range from that search. However, since the core configuration parameters (population, generations, probabilities, etc.) are fully specified in the table, the final tuned parameter values for the algorithm's primary configuration are reported."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 4 (Experimentation Method) that the experiments followed the SRBench benchmark procedures, which involve a 'halving grid search with 5-fold cross-validation to choose the optimal hyperparameters' (specifically the `kij` range). The text mentions that the algorithms were executed 10 times with a 'fixed set of random seeds', but it does not list the specific numerical values of these seeds in the provided text. Therefore, tuning was performed, but the specific seeds used are not reported."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports that experiments were conducted following the SRBench benchmark, where 'each algorithm is executed 10 times with a fixed set of random seeds'. However, the specific numerical values of these random seeds are not listed in the text, tables, or appendix provided. The paper references the implementation and results files available on Zenodo and GitHub, but does not explicitly report the seeds within the publication itself."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4 (Experimentation Method) that 'each algorithm is executed 10 times with a fixed set of random seeds for every dataset.' This specifies the number of repetitions (runs) used for the experiments."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper states in Section 4.1 that it followed the SRBench instructions, which include performing a 'halving grid search with 5-fold cross-validation to choose the optimal hyperparameters among a maximum of 6 user-defined choices.' Table 1 explicitly notes that the range for the interaction function exponents (kij) was the 'only hyperparameter adjusted using cross validation.' While other parameters like population size and mutation rates were set manually based on prior work or rules of thumb, the use of a systematic grid search for at least one key parameter qualifies the process as automated."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper uses standard regression metrics: Mean Squared Error (MSE), Mean Absolute Error (MAE), and Coefficient of Determination (R\u00b2). These are explicitly named in Section 4 ('Experiments were performed... it calculates the mean squared error (mse), mean absolute error (mae), and coefficent of determination (R2) measurements'). While the paper does not provide the mathematical formulas for these well-known metrics, it clearly references them by name and describes their application (e.g., using R\u00b2 as the fitness function and ranking criterion). In the context of metric definition checking, referencing standard metrics by their standard names is typically sufficient to consider them defined/referenced, especially when the focus is on the novel representation method rather than the standard evaluation protocols."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics. In Section 5, it states that results were summarized using the 'median of medians' over 10 runs for each dataset, with error bars representing 95% confidence intervals estimated via bootstrap iterations. Additionally, critical difference diagrams based on average ranks (using the Nemenyi test) are presented, and Table 2 uses t-tests to highlight statistically significant differences between aggregated results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 4 (Experimentation Method) that the SRBench framework 'stores the approximation error information, runtime, number of nodes, and the symbolic model.' However, the analysis in Section 5 and the presented tables (Table 2) and figures focus exclusively on accuracy metrics (R2, rank) and the frequency of victories. There are no tables or figures reporting the mean/median runtime in seconds or any other time unit, nor are there comparisons of computational cost based on time. Therefore, experiments were run and timing was recorded by the framework, but it was not reported in the paper."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the use of statistical tests to validate results. In Section 5, it mentions using the 'Nemenyi test with \u03b1 = 0.05' for critical difference diagrams. Additionally, in the caption for Table 2, it states that the best results are highlighted 'whenever the difference is statistically significant with a t-test with \u03b1 = 0.05 and all distributions tested for normality'."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the significance level used for statistical tests. In Section 5, it states that the critical difference diagrams use the Nemenyi test with '\u03b1 = 0.05'. Additionally, the caption for Table 2 specifies that results are highlighted where the difference is statistically significant with a 't-test with \u03b1 = 0.05'."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly uses statistical corrections for multiple comparisons in two ways. First, it employs the Nemenyi test with alpha = 0.05 to generate critical difference diagrams for comparing the average ranks of multiple algorithms (15+). The Nemenyi test is a standard post-hoc test for multiple comparisons that controls the family-wise error rate. Second, in Table 2, when comparing TIR-OLS vs TIR-NL across 20 datasets, the authors state that underlined values highlight differences that are 'statistically significant with a t-test... and all distributions tested for normality.' Given the context of benchmarking multiple algorithms and datasets, and the explicit use of rank-based post-hoc tests (Nemenyi), multiple testing correction principles are applied to the comparative analysis."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/folivetti/tir/releases/tag/0.1']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL is a link to a specific GitHub release tag (0.1). While this is more stable than a branch link, GitHub releases are not considered archival or persistent in the same sense as DOIs or dedicated archival repositories like Zenodo. The persistence depends on the continued existence of the GitHub account and repository, which is not guaranteed for academic archival purposes."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that the implementation of TIR is available at https://github.com/folivetti/tir/releases/tag/0.1. However, the repository analysis indicates that the file count is 0 and the files dictionary is empty, meaning no code could be retrieved or verified in the provided repository data. Therefore, the code is not effectively available in the checked context."
+      },
+      "pre_post_processing_code": {
+        "value": "N",
+        "disambiguation": "The paper mentions that the implementation is written in Haskell with a Python wrapper and states that 'All the results files and supporting scripts are also available at https://doi.org/10.5281/zenodo.7967366'. However, the provided repository URL (https://github.com/folivetti/tir/releases/tag/0.1) contains no files (file_count: 0), and no other repository URLs or file contents were provided to check for preprocessing or postprocessing code. Since the paper implies artifacts are available but they are not accessible in the provided repository context, the code is not provided."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper contains multiple figures (e.g., Figures 6-14 showing error bars and critical difference diagrams) and tables (Table 2) generated from experimental results. The text explicitly mentions that 'All the results files and supporting scripts are also available at https://doi.org/10.5281/zenodo.7967366' and points to the algorithm implementation at https://github.com/folivetti/tir/releases/tag/0.1. However, the provided repository URL is a release link for the algorithm implementation itself (Haskell code), and the file inspection shows 0 files were retrieved from the provided URL. Furthermore, the specific 'supporting scripts' and 'results files' mentioned as being on Zenodo are not provided in the repository contents for analysis. Therefore, while the code for the algorithm exists, the specific code/scripts for generating the figures and tables (analysis/visualization code) are not accessible in the provided artifacts."
+      },
+      "raw_results_objective": {
+        "value": "Y",
+        "disambiguation": "The paper provides raw objective function values in Table 2, which lists the R\u00b2 scores (objective function values) for specific datasets (e.g., '1089_USCrime', '1096_FacultySalaries') for both the OLS and Non-Linear optimization methods. Additionally, the paper states that 'All the results files and supporting scripts are also available at https://doi.org/10.5281/zenodo.7967366', implying the availability of full raw data files, although the table in the paper itself is sufficient to confirm the presence of raw values."
+      },
+      "raw_results_solutions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4 ('Experimentation Method') that 'All the results files and supporting scripts are also available at https://doi.org/10.5281/zenodo.7967366'. According to the SRBench benchmark description provided in the same section, the stored information includes 'the symbolic model' (i.e., the raw solution expression) in addition to error metrics. Although the code repository listed in the prompt (`github.com/folivetti/tir`) is just the implementation and the specific result files are in Zenodo, the paper confirms the availability of raw solution data (symbolic models) for the experiments described."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper reports results (R2 scores) in tables and figures, but these are aggregated summaries (e.g., medians, rankings, error bars) or comparisons of specific methods on selected datasets (Table 2). The repository linked in the paper (https://github.com/folivetti/tir/releases/tag/0.1) contains the software implementation, not the raw result data. No per-run timing files or individual instance runtimes are provided in the text or the linked repository artifacts."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The paper explicitly provides a URL to a code repository (https://github.com/folivetti/tir/releases/tag/0.1). However, the provided repository data indicates that the file list is empty ('files': {}, 'file_count': 0). Since no files (including README, setup instructions, or code files) are accessible or provided in the input data to verify documentation quality, and the repository appears to be empty or inaccessible in this context, the documentation is lacking."
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No artifacts were provided in the repository contents (file_count is 0 and the files dictionary is empty), so consistency cannot be assessed."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The paper references a GitHub repository and a Zenodo DOI for the code and results. However, the provided repository context indicates 0 files and an empty file map, meaning no code, scripts, or data were accessible for verification. Without the actual implementation of the TIR algorithm (specifically the Haskell/Python code and the scripts for the SRBench analysis), it is impossible to verify the completeness of the artifacts or reproduce the results."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "The repository (folivetti/tir) contains the TIR implementation referenced in the paper, but it is written in Haskell and requires a GHC compiler (via cabal/stack/nix) which is not available in the sandbox environment. The Python wrapper (example.py) depends on the compiled Haskell binary. Without the Haskell toolchain, the code cannot be executed, and no precompiled artifacts are provided in the repository. The code is not runnable in the available environment."
+      },
+      "reusable": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides a release of the TIR algorithm implementation at https://github.com/folivetti/tir/releases/tag/0.1, written in Haskell with a Python wrapper compatible with scikit-learn. Although the file list from the repository is empty in the provided metadata (likely due to it being a binary release or specific tag structure), the paper describes the artifact as a functional software package with a standard interface (scikit-learn compatible), which implies modularity and ease of integration for other researchers. Additionally, supporting scripts and result files are available via Zenodo, enhancing reproducibility and reusability for benchmark analysis."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper provides links to the TIR implementation (GitHub) and the results/scripts (Zenodo). However, the repository artifact provided for analysis contains 0 files ('files': {}, 'file_count': 0). This indicates that the code, supporting scripts, and data files required to reproduce the experiments are not available in the provided artifacts. Without the actual implementation code (Haskell/Python wrapper) and the specific scripts to analyze the SRBench results (which include complex steps like bootstrap confidence intervals, Nemenyi tests, and grouping logic), the results cannot be independently reproduced."
+      }
+    }
+  }
+}

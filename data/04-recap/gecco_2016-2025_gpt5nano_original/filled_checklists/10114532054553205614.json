@@ -1,0 +1,170 @@
+{
+  "An effective hybrid meta-heuristic for a heterogeneous flow shop scheduling problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Department of Computer Science, Universidade Federal de Vi\u00e7osa, Vi\u00e7osa, Brazil (Matheus de Freitas Araujo; Jos\u00e9 Elias C. Arroyo; Ricardo G. Tavares). The paper also refers to the same institution as Federal University of Vi\u00e7osa in English."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'An effective hybrid meta-heuristic for a heterogeneous flow shop scheduling problem' does not appear in the GECCO 2018 Best Paper Nominations list. I checked the official nominations page and did not find this title among the nominated papers across tracks (RW, EMO, ENUM, CSS, ECOM, CSE, GA, GP, EML)."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in the GECCO 2018 Best Paper Awards list. The page enumerates winners across tracks: CS, DETA+THEORY+GECH, ECOM, EML, EMO, ENUM, GA, GP, RWA; the specified paper 'An effective hybrid meta-heuristic for a heterogeneous flow shop scheduling problem' is not among them."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper provides explicit pseudocode blocks for the proposed methods. Specifically, Algorithm 1 VNS-IG is presented with detailed step-by-step instructions (inputs K, \u03b2, d, \u03b1, stoppin\u0434C; initialization; inner VNS loop; IG integration; perturbation) and is described over lines 1\u201320. It also includes Algorithm 2 IG (S, d, \u03b1) describing destruction, construction, local search, and acceptance criteria. Therefore, pseudocode is present in the paper."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides a natural language description of the combinatorial optimization problem: Het-FSSP, with n jobs, m machines, w workers, heterogeneous processing times pijk, worker-to-machine assignment and job scheduling, objective makespan minimization, and NP-hardness discussion."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal problem description of the Het-FSSP. It defines sets J (jobs), M (machines), W (workers); parameters p_{ijk} representing the processing time of job j on machine i when operated by worker k (with p_{ijk}=\u221e if a worker cannot operate a machine); a schedule representation S=[\u03c1, \u03c0_1,...,\u03c0_m] where \u03c1 is a permutation of workers (assignment to machines) and \u03c0_i are the job sequences on machine i; the objective is to minimize the makespan. It also discusses an underlying MIP formulation for small instances. This constitutes a mathematical formulation of a combinatorial optimization problem (flow-shop with heterogeneous workers)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "Hardware/OS documented. The paper states experiments were run on a PC with an Intel Core i7 6700K 4.0 GHz processor and 32 GB RAM running Ubuntu Linux 14.04; the MIP solver used is IBM ILOG CPLEX 12.6."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper includes a parameter calibration phase (Section 4.2) where \u03b2, d, and \u03b1 are tuned using a separate set of 72 Taillard instances (calibration experiments with 60 versions). The tuned parameters are then used in subsequent evaluations on a larger set (360 Taillard instances and Carlier instances). This constitutes a separate training/tuning dataset distinct from the evaluation data."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The authors used a dedicated calibration/validation phase: 72 Taillard instances were randomly selected to calibrate parameters (\u03b2, d, \u03b1) with a fixed CPU time, and then the main experiments were run on 408 benchmark instances (48 Carlier small and 360 Taillard large) to evaluate performance, indicating a separate testing/evaluation dataset beyond the tuning set."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper provides a link to downloadable problem instance data (Het-FSSP Carlier/Taillard datasets) at http://www.inf.ufrgs.br/algopt/hetFS, enabling artifact sharing. No explicit code repository is mentioned in the text, but data artifacts are available."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper clearly documents baselines and compares against them: (i) the state-of-the-art Scatter Search (SS) meta-heuristic for Het-FSSP, (ii) the MIP model solved with IBM CPLEX, and (iii) a variant 'CPLEXini' that uses the constructive heuristic as initial solution for CPLEX. Results are reported in tables and discuss performance relative to these baselines (RPD against UB)."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper performs automated parameter calibration (a full factorial design over \u03b2, d, \u03b1 and analysis with ANOVA) to select values, but it does not mention using any automated hyperparameter optimization tools (e.g., irace, SMAC, Optuna). Therefore, automated tuning is done via designed experiments rather than a tuning tool."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents hyperparameter tuning ranges: K is fixed to 2; a full factorial search over d \u2208 {2,3,4,5,6}, \u03b1 \u2208 {0.2,0.4,0.6,0.8}, and \u03b2 \u2208 {0.05,0.1,0.2} (60 combinations, each run 5 times). For the stopping criterion stoppin\u0434C, they test 0.1nm, 0.2nm, and 0.3nm seconds and finally use 0.3nm seconds. This constitutes explicit documentation of the tuning ranges and settings."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper documents tuning budget and configurations: (i) a calibration phase testing 60 VNS-IG configurations (combinations of \u03b2, d, \u03b1) across 72 Taillard instances, with five runs per configuration; (ii) a stopping criterion budget described as stoppin\u0434C = t_nm seconds, and empirically selecting 0.3nm seconds as the per-instance CPU budget for VNS-IG (e.g., about 30 seconds for 20 jobs \u00d7 5 machines and up to 300 seconds for 50 jobs \u00d7 20 machines); (iii) in the final experiments, VNS-IG is run for 0.3nm seconds per instance, with 10 runs per instance and the best solution kept. This constitutes explicit documentation of tuning budget and configurations."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper includes a dedicated calibration (tuning) study for the VNS-IG algorithm (Section 4.2). It performs a full factorial experiment over d, \u03b1, and \u03b2 (d \u2208 {2,3,4,5,6}; \u03b1 \u2208 {0.2,0.4,0.6,0.8}; \u03b2 \u2208 {0.05,0.1,0.2}) and reports that the best performing combination is d = 3, \u03b1 = 0.4, \u03b2 = 0.1 (smallest average RPD). It also specifies the stopping criterion used in experiments as 0.3nm seconds. Consequently, the final tuned hyperparameters are K = 2 (two neighborhoods), d = 3, \u03b1 = 0.4, \u03b2 = 0.1, stoppin\u0434C = 0.3nm seconds, which are explicitly used in subsequent experiments."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper conducts parameter calibration for the VNS-IG algorithm (\u03b2, d, \u03b1) and reports a factorial experiment with repeated runs, including random components (destruction in IG and perturbation in VNS). However, it does not disclose any random seed used for these tuning experiments, nor is a seed provided in supplementary materials or code references."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper uses stochastic components (random destruction in IG, Metropolis acceptance, etc.) and reports multiple runs (e.g., 5 calibrations, 10 runs per Taillard instance) but does not provide any random seed values, seed lists, or seed ranges for the final experimental runs."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper specifies repetition counts: (i) calibration experiments are run five times per calibration instance with 60 parameter-version configurations; (ii) main numerical experiments are run 10 times per instance, and the best of the runs is reported. Hence, the number of repetitions is explicitly provided."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper describes a systematic, automated calibration of hyperparameters. They performed a full factorial experiment over \u03b2 (0.05, 0.1, 0.2), d (2,3,4,5,6) and \u03b1 (0.2,0.4,0.6,0.8) with a fixed CPU-time budget (t = 0.1) for initial calibration, evaluated 60 configurations across 72 Taillard instances, and used ANOVA to identify the best settings. They report the best combination as d = 3, \u03b1 = 0.4, \u03b2 = 0.1 and later set the stopping criterion to 0.3nm seconds for larger experiments. Therefore, parameter values were chosen via automated tuning/experimentation rather than manual selection."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines evaluation metrics. It specifies makespan as the objective function to minimize, and defines relative percentage deviation (RPD) with a formula (RPD = (f(method) \u2212 UB) / UB \u00d7 100) where UB is the best-known makespan from prior work, and f(method) is the makespan obtained by a method. It also notes that negative RPD values indicate performance better than the UB. These definitions are used to compare VNS-IG, SS, CPLEX, and CPLEXini across 408 instances. (ANOVA/Tukey tests are used for statistical analysis, not core optimization metrics.)"
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics: it uses relative percentage deviation (RPD) across instances, provides averages/means and confidence intervals (via Tukey HSD) from ANOVA for parameter calibration, and shows mean plots and significance tests (p-values) when comparing methods (VNS-IG vs SS vs CPLEX)."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports runtime figures in seconds. It states a stopping criterion of 0.3nm seconds for VNS-IG and a 600-second budget for Scatter Search per instance, plus concrete per-instance timings (e.g., ~30 seconds for 20 jobs/5 machines and ~300 seconds for the largest Taillard instance n=50, m=20). These are timing data with explicit units. "
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper uses statistical tests to compare results: a multi-factor ANOVA is applied with RPD as the response, checks normality, homoscedasticity and independence of residuals, and reports a significant effect with P = 0.00 (< 0.05). It also uses Tukey's HSD with 95% confidence intervals for post-hoc comparisons (mean plots and intervals shown). Thus, both parametric tests and post-hoc tests are employed to validate performance differences."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports a significance level. It uses ANOVA with a 95% confidence level and cites a P-value of 0.00, which is less than 0.05, to reject the null hypothesis. It also references Tukey HSD confidence intervals at 95% level, indicating explicit handling of significance at \u03b1 = 0.05."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The article performs statistical analyses across parameter configurations and methods using a multi-factor ANOVA and Tukey HSD post-hoc tests (e.g., Figure 2 shows Tukey HSD intervals), which constitute a correction for multiple comparisons."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

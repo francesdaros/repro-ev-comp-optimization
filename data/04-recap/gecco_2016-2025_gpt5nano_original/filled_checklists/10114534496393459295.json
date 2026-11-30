@@ -1,0 +1,170 @@
+{
+  "Local search pivoting rules and the landscape global structure": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Sara Tari \u2013 Univ. Littoral C\u00f4te d\u2019Opale (Universit\u00e9 du Littoral C\u00f4te d\u2019Opale, LISIC), Calais, France (also listed as Coastal University of Opal Coast in some pages); Gabriela Ochoa \u2013 University of Stirling, Stirling, United Kingdom."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2021 Best Paper Nominations. I checked the official page listing nominated papers across tracks; the listed titles include Genetic Algorithm Niching by (Quasi-)Infinite Memory; Biodiversity in Evolved Voxel-based Soft Robots; Signal Propagation in a Gradient-Based and Evolutionary Learning System; Evolutionary Minimization of Traffic Congestion; Towards Effective GP Multi-Class Classification Based on Dynamic Targets; Matrix Adaptation Evolution Strategy for Optimization on General Quadratic Manifolds; Level Generation for Angry Birds with Sequential VAE and Latent Variable Evolution; Sparse Reward Exploration via Novelty Search and Emitters; Policy Gradient Assisted MAP-Elites; Generalizability Measure for Program Synthesis with Genetic Programming; The Second Program Synthesis Benchmark Suite; Novel Surrogate-assisted Evolutionary Algorithm Applied to Partition-based Ensemble Learning; Expressivity of Parameterized and Data-driven Representations in Quality Diversity Search; Rigorous Runtime Analysis of the 2-MMAS on Jump Functions Ant Colony Optimizer Can Cope Well With Local Optima; Analysis of Evolutionary Diversity Optimisation for Permutation Problems; Greedy Approximated Hypervolume Subset Selection for Many-objective Optimization; Self-Adjusting Population Sizes for Non-Elitist Evolutionary Algorithms Why Success Rates Matter; Landscape Features and Automated Algorithm Selection for Multi-objective Interpolated Continuous Optimisation Problems; Graph Coloring based Parallel Hill Climber for Large-scale NK-landscapes; Pareto Compliance from a Practical Point of View. The given title does not appear in this list."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in the GECCO 2021 Best Paper Awards list on the official site. The listed Best Paper recipients are: Self-Adjusting Population Sizes for Non-Elitist Evolutionary Algorithms: Why Success Rates Matter (CS Track); Biodiversity in Evolved Voxel-based Soft Robots (ECOM Track); Genetic Algorithm Niching by (Quasi-)Infinite Memory (GA Track); Policy Gradient Assisted MAP-Elites (EML + GECH + NE Tracks); Greedy Approximated Hypervolume Subset Selection for Many-objective Optimization (EMO Track); A Novel Surrogate-assisted Evolutionary Algorithm Applied to Partition-based Ensemble Learning (GA Track); A Generalizability Measure for Program Synthesis with Genetic Programming (GP Track); Evolutionary Minimization of Traffic Congestion (RWA Track). The queried title does not appear in this list."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains an explicit algorithm block labeled 'Algorithm 1 Iterated local search used in this work' with step-by-step pseudocode (lines 1-15) detailing initialization, hill-climbing, perturbation, and update of the best solution."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly discusses combinatorial optimization problems (NK landscapes and the unconstrained binary quadratic problem UBQP) and provides natural-language descriptions of these problems, including definitions, variables (N, K, density), neighborhood (1-flip), and objective (fitness maximization). These descriptions appear in the Background/Definitions and Problems sections (e.g., Section 2.3), satisfying the criterion."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper presents formal mathematical formulations of combinatorial optimization problems. It defines fitness landscapes as triples (X, N, f) with X (solution space), N (neighborhood), and f (fitness), and provides definitions for global optimum, local optima, and basins of attraction. It includes specific problem formulations such as NK landscapes and UBQP, describes 1-flip neighborhoods, and uses mathematical notation (e.g., argmax, definitions 2.1\u20132.3) to formalize the optimization settings and analyses (e.g., monotonic local optima networks). These constitute explicit mathematical formulations of the optimization problems studied."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes the experimental protocol (e.g., number of runs, perturbations, and budgets) and the problems used (NK landscapes and UBQP) but does not report hardware/OS details (CPU, RAM, OS, or machine specifications)."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper conducts experiments on NK landscapes and UBQP using an iterated local search framework to compare pivoting rules. There is no separate training (or tuning) dataset, no train/test split, and no model training; instead, multiple randomized instances and repeated runs are used to evaluate performance."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper conducts experiments comparing pivoting rules within an iterated local search framework on NK landscapes and UBQP. There is no mention of a separate testing (or validation) dataset distinct from the training/configuration data; experiments are performed on benchmark instances with multiple runs per instance, but without a train/test split or held-out test set."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No external artifact links detected (no GitHub/GitLab/Zenodo or supplementary materials linked). The paper provides reproducible components (Algorithm 1 and the experimental protocol) enabling replication, but does not provide code or supplementary artifact files in the accessible text."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines and documents multiple baseline (pivoting) rules\u2014best improvement (B), first improvement (F), worst improvement (W), approximated worst improvement (W\u03ba with \u03ba=2), and maximum expansion (E)\u2014and compares them empirically within an iterated local search framework for NK and UBQP landscapes. Results tables (e.g., Tables 1 and 2) report performance by each rule, indicating documented baselines for comparison."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "No automated hyperparameter tuning tool is mentioned or used. The study conducts a manual parameter analysis within the Iterated Local Search framework, exploring fixed perturbation sizes (P = 5 and 10) and running multiple trials rather than employing automated tuning tools (e.g., irace, SMAC, Optuna)."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the ranges used for experimental parameters (hyperparameter-like settings). For NK landscapes, N \u2208 {128, 256, 512} and K \u2208 {2, 4, 6, 8, 10}. For UBQP, N \u2208 {128, 256, 512} with densities d \u2208 {25, 50, 100} (percent). The perturbation size P is varied as P \u2208 {5, 10}. They also report stopping criteria (10,000 climbing processes for NK and 5,000 for UBQP) and a fixed number of runs (30) across settings. This indicates that parameter search ranges were specified and used in the study."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents a tuning budget via explicit iteration/evaluation limits in the experimental protocol: stopping criteria of 10,000 climbing processes for NK landscapes and 5,000 for UBQP landscapes; perturbation sizes P in {5,10}; 30 runs from the same set of 30 random solutions; and construction of Local Optima Networks using the same number of local optima across pivoting rules. They also state they compare pivoting rules based on this budget (number of climbing processes rather than wall-clock time) to ensure fair comparisons."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments with a fixed protocol (P \u2208 {5,10}; W\u03ba with \u03ba=2; multiple runs; perturbation sizes; etc.) and compares pivoting rules across NK and UBQP landscapes. It does not state or list a single final tuned hyperparameter configuration or optimal parameter values."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper conducts experiments comparing pivoting rules within an Iterated Local Search framework with fixed parameters (e.g., perturbation sizes P, number of climbs, and run budgets). There is no hyperparameter tuning reported, and no random-seed value for tuning is provided in the text."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper discusses experiments with multiple runs (e.g., 30 runs per configuration and varying perturbations), but it does not report any random seed values, seed lists, or seed ranges in the experimental methodology or supplementary materials."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The experimental protocol specifies that for each combination of perturbation count P, pivoting rule, and landscape, the authors conducted 30 runs (from the same set of 30 random initial solutions), as stated in Section 4.1 and reflected in Table 1 captions."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper uses fixed parameter settings (P \u2208 {5,10} perturbations; \u03ba = 2 for the approximated worst improvement; stopping criteria of 10,000 climbing processes for NK landscapes and 5,000 for UBQP; 30 runs) and cites prior work [24] for these choices. There is no mention of automated hyperparameter tuning tools (e.g., grid search, random search, Bayesian optimization, irace, SMAC). This indicates manual selection based on literature/preliminary findings rather than automated tuning."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the metrics it uses for the fitness-landscape analysis and Local Optima Networks. Specifically, it defines: (i) nodes as local (and global) optima with respect to a given neighborhood; (ii) fitness as the value associated with solutions and, for networks, the average fitness of all nodes; (iii) edges in the MLON with weights equal to the frequency of monotonic transitions; (iv) strength as the incoming (weighted) degree of the best local optimum, normalized by the maximum; (v) best-comp as the size of the connected component containing the best local optimum, normalized by the total number of nodes. These definitions (plus the MLON construction and related terms) are provided in sections 2.2\u20132.3 and Table 3. Therefore, metrics are defined in the paper."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics (e.g., mean/average fitness and standard deviations) across multiple runs, as seen in tables that present average local optimum fitness and related metrics (e.g., values like 78\u00b144), and notes results aggregated over 30 runs; it also discusses mean outcomes and ranks across landscapes."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental budgets and counts (e.g., 10,000 climbing processes, 5 perturbations) and numbers of runs, but it does not report runtime in time units (seconds/minutes/hours) or any aggregated timing statistics (mean/median runtimes)."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper includes empirical experiments comparing pivoting rules and reports a ranking using a Mann-Whitney nonparametric test with \u03b1 = 0.05 and a Bonferroni correction; it also notes statistical dominance/differences between rules based on this test."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper states that the ranking in Table 1 is obtained via a Mann-Whitney statistical test with \u03b1 = 0.05 and a Bonferroni correction, thereby explicitly reporting the significance level."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that the ranking for each (landscape, P) is obtained using a Mann-Whitney statistical test with \u03b1=0.05 and a Bonferroni correction, indicating that multiple pairwise comparisons across pivoting rules and landscapes are adjusted for multiple testing (Table 1 caption)."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

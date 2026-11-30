@@ -1,0 +1,170 @@
+{
+  "Adaptive large neighborhood search for scheduling of mobile robots": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Masaryk University, Brno, Czech Republic; Eindhoven University of Technology, The Netherlands; Ho Chi Minh City University of Technology - HUTECH, Ho Chi Minh City, Vietnam. Authors: Quang-Vinh Dang (Masaryk University and Eindhoven University of Technology); Hana Rudov\u00e1 (Masaryk University); Cong Thanh Nguyen (Ho Chi Minh City University of Technology - HUTECH)."
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Nominated in ECOM track: Adaptive Large Neighborhood Search for Scheduling of Mobile Robots (Quang-Vinh Dang; Hana Rudov\u00e1; Cong Thanh Nguyen) listed among GECCO 2019 Best Paper Awards nominations for the ECOM track."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "GECCO 2019 Best Paper Awards page: the paper Adaptive Large Neighborhood Search for Scheduling of Mobile Robots is listed in the Nominations section under the ECOM track, but it is not among the Best Paper Award winners."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit pseudocode blocks: (i) the ALNS procedure describing the main search loop, (ii) a makespan computation procedure, and (iii) a specific heuristic (h11) with its own pseudocode. There are also references to pseudocode for other heuristics (h1, h2, etc.). Therefore pseudocode is present."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides a clear natural-language description of the combinatorial optimization problem: scheduling of mobile robots in a flexible manufacturing system, defining sets of jobs, machines, and robots, operation sequences and precedence constraints, transportation decisions, and the objective to minimize makespan (Cmax). It includes both narrative descriptions and formal notation/constraints, establishing it as a combinatorial scheduling problem treated by an Adaptive Large Neighborhood Search."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper presents a formal problem description for scheduling of mobile robots in an FMS. It defines sets (jobs N, machines M, robots R, operations O), precedence constraints oij \u2192 oi,j+1, processing times pij, and machine/robot constraints. It specifies that each operation is processed on a single machine, machines handle one operation at a time, and includes a loading/unloading station. It also introduces a detailed solution representation (EO, ET, EP; starting times sgO, transportation times cgT, cgR, and machine completion c\u03bc(eg)_M; processing/transporting assignments) and an objective to minimize makespan Cmax, with a makespan computation procedure. This constitutes a formal mathematical formulation of the combinatorial optimization problem (even though a cited MIP model is discussed elsewhere)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper reports hardware used for experiments: a PC with an Intel Core i7 2.10 GHz processor and 8 GB RAM, and the ALNS is implemented in Java. The operating system is not specified in the text."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper conducts parameter tuning (Section 4.2) using the same benchmark problem set (the 82 test problems) referenced from prior work, with multiple runs and a warm-up phase. There is no indication of a separate training/tuning dataset distinct from the testing/validation dataset; experiments are run on the same data used for evaluation."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The study uses benchmark instances (82 problems) for evaluation. There is a parameter tuning phase but no separate testing/validation dataset distinct from the training/tuning data; results are reported on the same set of benchmark instances and there is no external held-out test set."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper states that tuning results are available at https://sites.google.com/site/alnsmobilerobot, indicating supplementary data artifacts. There is no explicit code repository link (e.g., GitHub) mentioned, but data artifacts (tuning results) are provided via a link."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and uses baseline methods for comparison: a hybrid heuristic (HH) that combines a genetic algorithm and a mixed-integer programming model from Dang et al. (2018), and a MIP model also from the same prior work. The results sections (Tables 5\u20137) compare ALNS against HH and against MIP, and the baselines are named (HH and MIP) and described in the text/references."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper includes a dedicated parameter tuning section (Section 4.2) where multiple ALNS parameters are tuned using a designed experiment and ANOVA (Tstart, \u03c3best, \u03c3better, \u03c3accept, \u03c9, d, maxExploit). There is no mention of using automated hyperparameter optimization tools (e.g., irace, SMAC, Optuna). Therefore tuning is manual/experimental rather than automated."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents hyperparameter tuning ranges. It lists seven tuning parameters (Tstart, \u03c3best, \u03c3better, \u03c3accept, \u03c9, d, maxExploit) and provides five level ranges for each (e.g., Tstart: 0.1,0.2,0.3,0.4,0.5; \u03c3best: 0.6,0.7,0.8,0.9,1.0; etc.). It reports that 30 observations per level were used and 150 runs across the parameter grid, and then gives the final selected values used in results: Tstart=0.3; \u03c3best=0.6; \u03c3better=0.2; \u03c3accept=0.1; \u03c9=0.6; d=0.2; maxExploit=200."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper includes a dedicated Parameter Tuning section (4.2). They tune seven ALNS parameters (Tstart, \u03c3best, \u03c3better, \u03c3accept, \u03c9, d, maxExploit) across five levels, perform 30 observations per level (150 runs per parameter), and randomize run order. They also use a fixed iteration budget (maxIteration = 50,000) for tuning and report the final tuned values (e.g., Tstart = 0.3, and other parameters) as well as that tuning results are available online. This documents the tuning budget and procedure explicitly."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper provides final tuned ALNS parameters in Section 4.2: Tstart = 0.3; \u03c3best = 0.6; \u03c3better = 0.2; \u03c3accept = 0.1; \u03c9 = 0.6; d = 0.2; maxExploit = 200; these values were used to generate results in Sections 4.3\u20134.4."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "Tuning was performed with ALNS parameter tuning (testing multiple levels for Tstart, \u03c3best, \u03c3better, \u03c3accept, \u03c9, d, maxExploit) and reporting the tuned values, plus a tuning results link. However, the paper does not specify any random seed used for the tuning runs (random order of runs and random initial solutions are described, but no seed is provided)."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports multiple stochastic experiments (e.g., warm-up runs, multiple runs for tuning, and final evaluations) but does not list or specify any random seeds or seed lists for those runs. Seeds are not reported in the methodology or supplementary materials."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the number of repetitions: a warm-up phase of 5 runs (total 35 runs, with only the last 30 counted) and 30 runs used to compute mean makespan and computational time for each problem instance."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper includes a dedicated parameter tuning process (Section 4.2). They perform a designed experiment, testing multiple levels for several parameters (Tstart, \u03c3best, \u03c3better, \u03c3accept, \u03c9, d, maxExploit) and use ANOVA to assess effects and select values (e.g., Tstart = 0.3, and ultimately set \u03c3best = 0.6, \u03c3better = 0.2, \u03c3accept = 0.1, \u03c9 = 0.6, d = 0.2, maxExploit = 200) for reporting results. This systematic tuning constitutes automated/structured tuning rather than manual, ad-hoc setting."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the evaluation metric and how it is computed. It states the objective as minimizing the makespan Cmax and provides a detailed formula for Cmax in Section 3.1 (includes definitions of sgO, cgT, cgR, c\u03bc(eg)M, etc.). It then reports experimental metrics including mean and best makespan values (Cmax) and computational time, and the relative gaps (gaps in mean/best) versus baselines (e.g., MIP and a hybrid heuristic). Therefore, metrics are defined and described both in the methodology (how Cmax is computed) and in the results (how performance is measured)."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results. Specifically, Table 3 provides the mean and standard deviation of Cmax across five Tstart levels, and the text states that 30 runs were performed per problem instance to compute the mean makespan and computational time. Additionally, ANOVA results are presented (Table 2) and mean/gap comparisons (Tables 5\u20136) summarize aggregated performance across instances. These elements indicate explicit aggregation of results rather than only raw data."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper reports aggregated timing statistics with units (seconds). Specifically, it states that each problem instance was run 30 times to compute the mean computational time across runs (after a 5-run warm-up, i.e., 35 runs total with last 30 counted). It also presents per-instance timing data in tables (e.g., C. time in s) comparing ALNS to the hybrid method, and analyzes results under default settings and under a 1-second time budget, confirming reporting of aggregated timing statistics."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper uses statistical testing (ANOVA) to analyze tuning parameters. Specifically, it conducts an analysis of variance to test the null hypothesis that the means of Cmax across five levels of a parameter (e.g., Tstart) are equal, reports F-statistics and a p-value (e.g., p = 0.027), and uses these results to select parameter values."
+      },
+      "significance_level_reported": {
+        "value": "N",
+        "disambiguation": "The paper performs ANOVA (Table 2) and reports the F-statistic and p-value (p = 0.027) and references F0.05, but it does not explicitly state an alpha level (e.g., \u03b1 = 0.05). Therefore, the significance level is not explicitly reported."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper uses ANOVA to evaluate parameter effects (e.g., Tstart) with multiple levels and replications, but there is no mention of applying any multiple testing correction (e.g., Bonferroni, Holm, FDR) across the multiple comparisons. Therefore, multiple tests are performed without correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

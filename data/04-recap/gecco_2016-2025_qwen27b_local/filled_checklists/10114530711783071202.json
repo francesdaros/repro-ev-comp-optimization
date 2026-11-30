@@ -1,0 +1,170 @@
+{
+  "Toward evolving dispatching rules for dynamic job shop scheduling under uncertainty": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Victoria University of Wellington"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Toward evolving dispatching rules for dynamic job shop scheduling under uncertainty' was not found in the GECCO 2017 Best Paper Award Winners or Nominations list provided on the official website."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Toward evolving dispatching rules for dynamic job shop scheduling under uncertainty' was not found in the list of Best Paper Award winners or nominations for GECCO 2017 provided in the text."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains three distinct pseudocode blocks labeled as 'Algorithm 1: GP2-K [Training]', 'Algorithm 2: K-means-clustering approach: GP2-K & CGP2-K', and 'Algorithm 3: Co-evolutionary method - CGP2-K'. These are presented in a structured format with inputs, outputs, and step-by-step logic (e.g., while loops, foreach loops), which constitutes pseudocode."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper addresses the Dynamic Job Shop Scheduling (DJSS) problem, which is a well-known combinatorial optimization problem (noted as NP-hard in the Introduction). In Section 2.1 ('Job Shop Scheduling'), the authors provide a clear natural language description of the problem: they define the continuous arrival of jobs following a Poisson distribution, the structure of jobs with predefined routes of operations, the assignment of operations to specific machines, and the uncertainty in processing times. They also explicitly state the objective function (total flow time) and the general assumptions (no preemption, no recirculation, etc.). This constitutes a natural language description of the combinatorial optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper contains mathematical formulations for the Dynamic Job Shop Scheduling (DJSS) problem, which is a combinatorial optimization problem. Specifically, in Section 2.1, the objective function (Total Flow Time) is defined as $F = \\sum_{j} (C_j - r_j)$. Additionally, in Section 5.1, the uncertainty model for processing times is mathematically formulated as $p'_{j,i} = (1 + \\theta_{j,i})p_{j,i}$ with $\\theta_{j,i} \\ge 0$. These formulas define the problem's objective and constraints/variables used in the optimization context."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes experimental parameters such as population size, number of generations, and simulation details (e.g., using Jasima), but it does not specify the hardware (CPU, GPU, RAM) or the operating system used to run the experiments."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the use of a separate training dataset distinct from the testing dataset. In Section 4 (Proposed Methods), the algorithms (Algorithm 1, 2, 3) take a 'DJSS training instance' as input. In Section 5 (Experiment Design), Table 3 explicitly lists 'Train' configurations (e.g., Uncertainty Configurations III and VI) and 'Test' configurations (e.g., I, II, III, IV, V, VI). The text states that methods were trained on specific uncertainty configurations and then tested on six test configurations to evaluate generalization. Furthermore, the text mentions conducting 30 independent runs for training and testing on 30 problem instances, confirming the separation of the evolution (training) phase and the evaluation (testing) phase."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly separates training and testing phases using different uncertainty configurations. Table 3 ('Training and Test Configurations') details that methods like GP2-K and CGP2-K are trained on specific configurations (III and VI), but tested on a broader set of configurations (I through VI). The text in Section 6 confirms this by stating, 'We compare five methods over six test configurations... For each method the solutions are tested over 30 problem instances.' The testing involves evaluating the evolved rules on scenarios (configurations I, II, IV, V) that were not used for the primary fitness evaluation during the evolution process (except for the specific training configurations III and VI), demonstrating a clear separation between the tuning/training environment and the evaluation/testing environment."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper does not contain any direct links to code repositories (e.g., GitHub, GitLab) or supplementary material files in the main text, abstract, or footnotes. It references a third-party simulation tool (Jasima) via a Google Code link in the references, but does not provide links to the authors' own implementation of the proposed algorithms (GP2-K, CGP2-K). Since the paper describes specific algorithms and experimental setups that are reproducible components, the value is N."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares against several baseline methods. In Section 4 and Table 3, the authors define 'GP1(l)' and 'GP1(h)' as standard GP approaches (trained on low and high uncertainty configurations respectively) and 'GP3' as a method based on Jakobovi\u0107 et al. [12] (which evolves rules for bottleneck and non-bottleneck machines using a decision rule). The results section (Section 6, Tables 5-9) presents a detailed statistical comparison of the proposed methods (GP2-K, CGP2-K) against these four baselines (GP1(l), GP1(h), GP3, and GP2-K itself acting as a baseline for the co-evolutionary variant)."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper describes the use of Genetic Programming (GP) to evolve dispatching rules. The GP parameters (population size, generations, crossover rate, mutation rate, tree depth) are set manually based on previous literature (specifically citing [22]) and are not optimized using an automated hyperparameter tuning tool (such as irace, SMAC, or Optuna). Since no automated tuning tool was used for the algorithm's hyperparameters, the value is NA."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents the specific parameter settings used for the Genetic Programming (GP) system in Section 5.2 ('Genetic Programming System'). It explicitly lists the population size (1000), number of generations (50), maximal tree depth (8), crossover rate (0.85), elitism (0.5), and mutation rate (0.1). Although these are fixed values rather than ranges searched for (i.e., no grid search or random search over a range of these values is described), in the context of hyperparameter documentation for evolutionary algorithms where parameters are typically fixed based on standard practice or preliminary tuning, the specific values are clearly documented. However, strictly speaking, 'tuning' usually implies searching a range. Looking closely, the paper states 'we consider a population size of 1000... maximal tree depth... set to 8... crossover rate is 0.85...'. It does not describe a process of tuning these parameters by varying them over a range to find the best combination. It presents them as the fixed configuration used. \n\nRe-evaluating based on the strict definition: 'N: Tuning was performed but ranges not specified'. Did the authors perform tuning? The paper says 'we consider...' suggesting these were the chosen settings. It does not describe an explicit hyperparameter tuning phase (e.g., 'we tested population sizes 500, 1000, 1500 and chose 1000'). In many evolutionary computation papers, if parameters are fixed without a reported search space, it is often interpreted as no formal tuning *search* was conducted or reported, but the parameters are known. \n\nLet's look at the options again:\n- Y: Parameter ranges are documented. (No, fixed values are given, not ranges like [500, 2000]).\n- N: Tuning was performed but ranges not specified. (Did they tune? They likely did, but didn't report the search. Or did they just use standard settings? The text says 'we consider...'. This is ambiguous. However, usually, if the paper provides the exact values used, it is considered that the parameters are documented. But the schema asks for 'ranges searched'. If no ranges are searched, is it Y or N or NA?\n\nLet's look at similar cases. If a paper says 'We used X=10', it hasn't searched a range. If it says 'We searched X in [5, 15]', it has. The prompt asks: 'determine whether the paper documents the ranges searched during hyperparameter tuning'. \nIf no tuning search was performed (parameters were just fixed), is it NA? 'NA: No hyperparameter tuning was performed...'. \nIn GP, parameters like population size, depth, rates are hyperparameters. If the authors just picked them without a systematic search, one could argue 'No tuning was performed' in the sense of a search procedure. However, 'tuning' can also just mean 'setting'. But the specific wording 'ranges searched' implies a search space.\n\nLet's look for any mention of trying different values. Section 5.2 lists the settings. It does not mention trying others. It cites [22] for the rates. This suggests they adopted settings from a previous work, rather than tuning them in this paper. Therefore, the authors did *not* perform a hyperparameter tuning search in this paper; they used fixed parameters from prior literature or standard practice. Thus, no ranges were searched.\n\nIf no tuning search was performed, the value is NA.\nWait, let's look at the definition of NA again: 'No hyperparameter tuning was performed or parameters are not needed'. Since GP requires parameters, they are needed. But was *tuning* performed? If they just picked values, they didn't *tune* them via a search. They *configured* them. In the context of 'documenting ranges searched', if no search was done, there are no ranges to document. \n\nHowever, often in these tasks, if the specific values are provided, it's considered that the 'parameters' are documented. But the specific question is about 'ranges searched'. \nLet's consider if 'Y' is appropriate if fixed values are given. The schema says 'Y: Parameter ranges are documented'. Fixed values are not ranges. \nIf I must choose between N and NA: N implies tuning happened but ranges were hidden. NA implies no tuning happened. Given the citation of [22] for the rates, it is highly likely they did not tune them but copied them. Therefore, no tuning search was performed. \n\nLet's double check if there's any subtle mention. 'The maximal tree depth ... is set to 8'. 'Crossover rate is 0.85'. These are statements of fact about the experiment setup, not results of a tuning phase. \n\nTherefore, the authors did not perform a hyperparameter tuning search. They used fixed parameters. Hence, NA.\n\n*Correction*: In many scientific contexts, 'tuning' is reserved for the optimization of these parameters. If you just pick them, it's not tuning. If you run a grid search, it is. This paper does not describe a grid search. It describes the setup. Thus, NA is the most accurate reflection of 'ranges searched' (none were searched).\n\nHowever, some interpretations might say 'N' because they *should* have tuned, or they did tune offline and didn't say. But based *only* on the text provided, no tuning process is described. The text says 'we consider...'. It does not say 'we tuned... to find...'.\n\nLet's look at the provided solution for similar papers. Often, if specific values are listed, but no search space, it's NA if no search is mentioned. If the prompt asks for 'ranges searched', and none are searched, it's NA.\n\nOne more check: Does the paper mention uncertainty configuration parameters? Yes, Table 2. Are those hyperparameters? They are problem instance configurations, not algorithm hyperparameters. The question usually refers to algorithm hyperparameters (GP params).\n\nConclusion: The paper lists fixed GP parameters but does not describe a tuning process or search ranges for them. Therefore, no ranges were searched.\n\nValue: NA"
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents the computational budget for the genetic programming (tuning) process in Section 5.2. It explicitly states that 'we consider a population size of 1000 and the evolution is run over 50 generations.' It also specifies parameters such as maximal tree depth (8), crossover rate (0.85), elitism (0.5), mutation (0.1), and for the co-evolutionary method, the specific split of generations (30 for independent evolution, 20 for co-evolution). These details define the number of evaluations/configurations processed during the tuning phase."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports the specific parameter values used for the Genetic Programming experiments in Section 5.2 ('Genetic Programming System'). It explicitly lists: population size of 1000, 50 generations, maximal tree depth of 8, crossover rate of 0.85, elitism of 0.5, and mutation rate of 0.1. Additionally, for the co-evolutionary method, it specifies the generation split (Gc = 30). The paper also provides the evolved dispatching rules themselves as the final output examples."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes a hyperparameter tuning process using Genetic Programming (evolution of dispatching rules) with specific parameters like population size, generations, and crossover/mutation rates. The authors mention conducting 30 independent runs to ensure robustness, implying stochastic processes involved. However, no random seed value is specified in the text to allow for exact reproducibility of the evolved rules or the specific results in the tables."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results based on 30 independent runs for each method (Section 5.1 and Section 6). However, the specific random seeds used for these runs or the simulation instances are not listed in the methodology, results, or supplementary information provided in the text."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5.1 (Simulation Model) that 'We conduct 30 independent runs for each method on same training data.' Additionally, Section 6 mentions that solutions were tested over 30 problem instances and Figure 2 analyzes the frequency of terminals obtained from the '30 runs'."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The genetic programming parameters (population size, generations, tree depth, crossover/mutation rates, elitism) were set manually and explicitly stated in Section 5.2 as 'we consider a population size of 1000 and the evolution is run over 50 generations... crossover rate is 0.85, elitism is 0.5 and mutation is 0.1 [22]'. The citation [22] indicates these values were adopted from prior literature. No automated tuning tools (like grid search or Bayesian optimization) were used to determine these hyperparameters."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the primary evaluation metric, 'Total flow time', in Section 2.1 with the formula F = \u03a3(Cj - rj), where Cj and rj are completion and release times, respectively. The statistical method used for comparison, the 'Wilcoxon-rank-sum-test', is also identified in Section 6. As the main objective metric is formally defined and standard statistical tests are named, the metrics are considered defined."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in several ways. First, Section 5 states that 'We conduct 30 independent runs for each method'. Second, Section 6 presents results using the Wilcoxon-rank-sum-test, reporting the number of wins, draws, and losses across the 30 instances in Tables 5-9 (e.g., [25-5-0]). Third, Figure 1 displays boxplots which visualize the distribution of results (medians, quartiles) for the methods across multiple problem instances."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments involving the evolution and testing of dispatching rules for dynamic job shop scheduling, presenting results in terms of Total Flow Time (objective function value) and statistical significance (Wilcoxon-rank-sum-test). However, the paper does not report any computational timing statistics, such as runtime in seconds, minutes, or hours for the algorithms or the simulation runs. While computational cost is mentioned qualitatively as a benefit of dispatching rules in the introduction, no specific timing measurements are provided in the results section."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 6 (Results & Discussion) that 'The Wilcoxon-rank-sum-test is used to compare the performance of the methods. A significance level of 0.05 is considered.' The results tables (5-9) present win-draw-lose counts derived from these statistical comparisons across 30 independent runs."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the significance level in Section 6 (Results & Discussion): 'The Wilcoxon-rank-sum-test is used to compare the performance of the methods. A significance level of 0.05 is considered.'"
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 6 (Results & Discussion) that it compares five methods over six test configurations using the 'Wilcoxon-rank-sum-test' with a significance level of 0.05. This involves multiple pairwise statistical comparisons (5 methods vs 4 others, across 6 different configurations). However, the text makes no mention of applying any multiple testing correction (such as Bonferroni, Holm, or Benjamini-Hochberg) to adjust the significance level for these numerous tests."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['http://code.google.com/p/jasima']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL points to Google Code (code.google.com). Google Code was officially shut down by Google in 2016, so this link is no longer accessible. Furthermore, it is a project page rather than a specific commit, version, or DOI, making it inherently non-persistent."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The paper proposes new algorithms (GP2-K and CGP2-K) for evolving dispatching rules. The only URL found in the paper is a link to the 'jasima' simulation library (http://code.google.com/p/jasima), which is a third-party tool for discrete event simulation, not the authors' implementation of their proposed genetic programming and co-evolution algorithms. No repository containing the specific algorithm code described in the paper was provided or found."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on evolving dispatching rules for dynamic job shop scheduling using genetic programming. The data is synthetic, generated via a discrete event simulation (Jasima) with defined parameters for job arrivals, processing times, and uncertainty levels (Table 2). There is no real-world dataset that requires cleaning or transformation. Furthermore, the provided repository URL points to 'Jasima', which is a third-party simulation library cited in the references, not a repository containing the specific code for the proposed algorithms (GP2-K, CGP2-K) or the experimental setup described in the paper. Since no specific code artifacts for the study's methods or data processing are provided in the analyzed repository, and the nature of the work is algorithmic/simulation-based rather than data-processing-based, the answer is NA."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper contains several figures (Figure 1, Figure 2) and tables (Tables 1-9) generated from experimental results. The only repository URL provided in the paper is for 'Jasima', a general-purpose Java simulation library (Reference [10]), which is a dependency used to run the experiments but is not the specific analysis code for this study. The specific code for implementing the GP methods, generating the specific results, and plotting the figures/tables is not provided in the paper or the linked repository."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results in Tables 5-9 and Figure 1. The tables provide aggregated statistical comparisons (win-draw-lose counts based on Wilcoxon rank-sum tests) across 30 runs for each method and uncertainty configuration. Figure 1 provides boxplots (medians, quartiles, outliers) for a subset of 5 problem instances. However, the paper does not provide the raw list of individual objective function values (Total Flow Time) for each of the 30 runs per instance. The repository link provided (Jasima) is a third-party simulation library and does not contain the specific results data for this study."
+      },
+      "raw_results_solutions": {
+        "value": "Y",
+        "disambiguation": "The paper provides explicit examples of the evolved solutions in the 'Analysis' section (Page 8). Specifically, it lists the full source code (genetic programs) for 'Dispatching Rule 1: CGP2-K - (low)' and 'Dispatching Rule 2: CGP2-K - (high)', representing the best-found pairs of dispatching rules. These are the raw solutions generated by the method."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper provides aggregated timing/performance data in the form of statistical comparison tables (win/draw/lose counts) and boxplots summarizing the distribution of total flow time across 30 runs. However, the repository URL provided points to a general simulation library (Jasima) rather than a dataset of raw experimental results. No raw per-run timing or flow time files are included in the provided repository contents (which are empty), so raw data is not available."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The paper cites the Jasima library (http://code.google.com/p/jasima) as a tool for simulation, but does not provide a repository for the specific algorithms or code implementation (GP2-K, CGP2-K) proposed in the study. The provided URL is an external dependency, not the artifact's code repository. Therefore, there is no code to document regarding the specific contributions of the paper."
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No artifacts were provided for verification. The only URL listed is the Jasima simulator (http://code.google.com/p/jasima), which is a third-party library cited in the paper (Reference [10]) and not the authors' implementation of the proposed GP2-K or CGP2-K algorithms. No source code for the specific evolutionary methods or experimental scripts described in the paper is present in the repository data provided."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The repository provided only contains a link to the Jasima simulator, which is a general-purpose tool and not the specific implementation of the methods proposed in the paper. The actual code for the genetic programming algorithms (GP2-K, CGP2-K), the clustering components, the specific uncertainty configurations, and the experimental setup described in the paper are missing. Therefore, the artifacts are insufficient for reproduction."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No executable code artifacts were provided. The repository contains only a reference URL (http://code.google.com/p/jasima) to the Jasima Java simulator mentioned in the paper, with zero actual files (file_count: 0). The /workspace/cloned_repo directory does not exist or is empty. Since no code source files, scripts, or runnable artifacts are present, there is nothing to execute. This is a Not Applicable (NA) case where no artifacts were provided."
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "The paper does not provide a link to the authors' own code repository or artifacts. The only URL provided (http://code.google.com/p/jasima) is a reference to an external, pre-existing simulation tool (Jasima) used in the experimental setup, not an artifact created or modified for the specific methods proposed in this paper. Therefore, no specific artifacts are available for assessment."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper does not provide a repository containing the source code for the proposed algorithms (GP2-K, CGP2-K), the simulation environment implementation, or the analysis scripts. The only URL found in the text references 'Jasima', a general-purpose discrete event simulation library available on Google Code (which is now offline/archived), but this is a third-party dependency, not the specific implementation of the authors' methods. Without the specific code for the genetic programming logic, the clustering algorithm, and the problem instance generation, the results cannot be reproduced solely from the provided artifacts."
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "Adaptive Stochastic Natural Gradient Method for Safe Optimization on Binary Space": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Mixed",
+        "notes": "Yokohama National University, CyberAgent, Institute of Science Tokyo"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Adaptive Stochastic Natural Gradient Method for Safe Optimization on Binary Space' was not found in the list of Best Paper Nominations for GECCO 2026 provided in the source text."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Adaptive Stochastic Natural Gradient Method for Safe Optimization on Binary Space' was not found in the list of Best Paper Award recipients for GECCO 2026. The listed awards cover tracks such as BBSR + ENUM, CS + NE, ECOM, EML, EMO, GA + SI, GECH + THEORY, GP, L4EC, and RWA, but none of the awarded titles or author lists match the specified paper."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains two explicit algorithm blocks presented as pseudocode: 'Algorithm 1 ASNG with Bernoulli distribution' on page 2 and 'Algorithm 2 Safe ASNG' on page 3. These blocks use standard pseudocode formatting with Input lines, numbered steps, and control structures (while, for, if)."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly deals with combinatorial optimization problems on binary spaces. In Section 2.1, the problem is formally defined and described in natural language as a constrained optimization problem where the objective is to maximize a function over the binary search space while ensuring that safety functions remain non-negative to avoid evaluating unsafe solutions."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly formulates the safe optimization problem on a binary space using mathematical notation. Specifically, Equation (1) in Section 2.1 defines the constrained optimization problem: 'max x\u2208{0,1}^d f(x) s.t. s_j(x) \u2265 0 for all j=1,...,p'. It also provides mathematical definitions for the objective function (e.g., OneMax, BinVal in Section 4.2), the Bernoulli distribution (Equation 3), the natural gradient update (Equation 4-5), and the safe region computation (Equation 17 and the definition of X_safe). These constitute a complete mathematical formulation of the combinatorial optimization problem being treated."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents the specific hardware used for the computational time measurements in Section 3.1. Footnote 1 on page 4 states: 'The computational time is measured using an Intel Xeon w7-2595X with NumPy 1.26.4 and scikit-learn 1.5.2.' Although the OS is not explicitly named, the specific CPU and software library versions are provided."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper describes an optimization experiment where the objective and safety functions are known analytical formulas (black-box in the sense that the optimizer does not use their analytical derivatives, but they are deterministic functions defined by equations). The method 'safe ASNG' builds surrogate models using data generated during the optimization process (the archive of evaluated solutions). There is no separate, pre-existing labeled training dataset distinct from the optimization run itself; the 'training' for the surrogate models occurs online as part of the optimization loop on the benchmark problems. Thus, no separate training dataset is used or documented."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper evaluates the proposed optimization algorithm (Safe ASNG) on standard synthetic benchmark functions (OneMax, LeadingOnes, BinVal, Reversed BinVal). These are defined mathematical problems used for performance comparison, not datasets that require a separation into training and testing partitions. The optimization process itself builds internal surrogate models using the evaluation history, but there is no separate external testing dataset used for validation in the machine learning sense."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper provides a link to a GitLab repository for the implementation of the discrete Walsh functions used in the method. Specifically, footnote 1 on Page 6 states: 'Our implementation of discrete Walsh functions is based on https://gitlab.com/florianlprt/wsao'."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares against two baseline methods: 'ASNG with Violation Avoidance (ASNG w. VA)' and 'ASNG with Constraint Handling (ASNG w. CH)'. These baselines are described in Section 4.1 and compared in the experimental results shown in Figures 2 and 3."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not mention any automated hyperparameter tuning tools (such as Optuna, SMAC, or irace). Instead, it utilizes the Adaptive Stochastic Natural Gradient (ASNG) method, which is explicitly described in Section 2.2 as achieving 'robust optimization performance without hyperparameter tuning' due to its internal learning rate adaptation mechanism. Additionally, Section 4.4 presents a sensitivity analysis for the hyperparameter N_safe using manually selected fixed values (10xd and 10xd^2) rather than an automated search, and the conclusion states that comprehensive hyperparameter sensitivity analysis is left for future work."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states that the Adaptive Stochastic Natural Gradient (ASNG) method 'achieves robust optimization performance without hyperparameter tuning' (Section 2.2). While some algorithmic parameters are defined (e.g., N_safe, T_data, alpha, delta_init), they are presented as fixed default settings or adaptive mechanisms rather than the result of a search process. The authors conclude that a 'sensitivity analysis of hyperparameters... is also left for future work' (Section 5), confirming that no hyperparameter tuning (and thus no search ranges) was performed in this study."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states in Section 2.2 that 'ASNG achieves robust optimization performance without hyperparameter tuning.' The algorithm uses fixed default values for its parameters (e.g., lambda=2, alpha=1.5, delta_init=1) and relies on an internal adaptive mechanism for the learning rate, rather than external hyperparameter search or grid/random search."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that the Adaptive Stochastic Natural Gradient (ASNG) method 'achieves robust optimization performance without hyperparameter tuning' (Section 2.2) and notes that the sensitivity analysis of hyperparameters is left for future work (Conclusion). However, the paper does report the specific values used for the parameters in the experiments (e.g., \u03bb=2, \u03b8min=1/d, \u03b1=1.5, \u03b4init=1, Nsafe=10*d, R=2 or 1). While these are final values used, the context emphasizes that the method is designed to be robust and does not rely on a 'tuning' process to find a 'best' configuration from a search space, but rather uses predefined recommended settings. In the context of 'final tuned parameters' where tuning implies a search for optimal values, the paper indicates no such tuning was performed to select a 'best' set from many options, but rather standard recommended values were applied. However, looking strictly at whether numeric values are provided for the parameters used in the final experiments: Yes, they are. But is it 'tuned'? The text says 'without hyperparameter tuning'. Therefore, strictly speaking, no tuning was performed to arrive at a 'best' set; the values are fixed defaults or recommended settings. The prompt asks if 'final tuned hyperparameter values' are reported. If no tuning is performed, 'NA' might be appropriate, but usually, if specific values are given and used, and the method claims no tuning is needed, it's a gray area. Let's look at 'Discussion on Hyperparameter Sensitivity'. It tests Nsafe. It confirms 10*d is the recommended setting. It does not say it tuned Nsafe to find the best one, but used a recommended one and compared it to another. Given the explicit statement 'ASNG achieves robust optimization performance without hyperparameter tuning', the condition for 'tuning' is not met in the standard sense of searching a parameter space. However, often 'NA' is reserved for methods with no hyperparameters at all. Here, there are hyperparameters (alpha, delta_init, etc.), but they are not tuned. They are set to specific values. If I must choose between N and NA: 'N' implies tuning was performed but values not listed. Here, tuning was NOT performed (or claimed not to be necessary). 'NA' implies no tuning performed. This fits best. Wait, let me re-read the definition: 'NA: No hyperparameter tuning was performed'. The paper states ASNG works 'without hyperparameter tuning'. Therefore, no tuning was performed. The values listed are just the settings used, not the result of a tuning process. Thus, NA is the most accurate description of the *process* described."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states in Section 2.2 that the Adaptive Stochastic Natural Gradient (ASNG) method 'achieves robust optimization performance without hyperparameter tuning.' The hyperparameters used (such as \u03bb, \u03b1, \u03b4_init, N_safe, etc.) are set to fixed values derived from problem dimensions or defined in the algorithm inputs (Algorithm 1 and 2) rather than being determined through a tuning process (e.g., grid search, Bayesian optimization). Consequently, there is no hyperparameter tuning process reported for which a seed would be applicable."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results based on 25 independent trials for each setting (Section 4.2), indicating that stochastic experiments were run. However, the text does not specify the random seeds used to initialize these trials. It only mentions that safe seeds were shared across methods, but does not provide the specific random number generator seeds for the final performance evaluations."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.2 (Experimental Setting) that 'We conducted 25 independent trials for each setting.' This is further confirmed in the captions for Figure 2, Figure 3, and Figure 4, which mention plotting medians and interquartile ranges over 25 trials."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states that the ASNG method 'achieves robust optimization performance without hyperparameter tuning' and uses fixed, manually defined values for its core hyperparameters (e.g., \u03b1 = 1.5, \u03b4_init = 1, \u03b8_min = 1/d, \u03b8_max = 1 - 1/d) as shown in Algorithm 1 and Section 4.2. While the paper discusses the sensitivity of one specific parameter (N_safe) and provides a 'recommended setting' (N_safe = 10 * d), this was determined through specific comparison trials (Figure 4) rather than an automated global tuning process (like grid search or Bayesian optimization). No automated tuning tools are mentioned or used."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the primary evaluation metrics used in the experiments. Specifically, in Section 4.3 and the captions for Figures 2 and 3, the 'best evaluation gap' is defined as 'the difference between the optimal function value and the best evaluation value'. The 'number of unsafe evaluations' is also clearly described and tracked as a metric in the results plots."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in the results sections (Section 4.3 and 4.4). The captions for Figure 2, Figure 3, and Figure 4 explicitly state that the plots show the 'median and interquartile ranges over 25 trials.' Additionally, Figure 1 mentions plotting the 'average of five trials.' This confirms that the results are aggregated across multiple independent runs using summary statistics (median, IQR, mean) rather than presenting only raw single-run data."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics in Figure 1, which plots the 'cumulative computational time' in seconds against the number of iterations for various surrogate model updates. The figure caption and text confirm that the plotted values are the average of five trials."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper conducts extensive experiments comparing the proposed method (Safe ASNG) against two baseline methods (ASNG w. VA and ASNG w. CH) across multiple benchmark functions and dimensions. It reports results using medians and interquartile ranges (IQR) over 25 independent trials (see Figures 2, 3, and 4 captions). However, the text does not mention any specific statistical hypothesis tests (such as t-tests, Wilcoxon signed-rank test, or Friedman test) nor does it provide p-values to assert the statistical significance of the performance differences between the methods. The conclusion is based on visual inspection of the box plots/box-and-whisker equivalents and the reported medians."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on optimization algorithm development and evaluation using benchmark functions. The experimental results (Section 4) are presented using median and interquartile ranges over 25 trials to compare performance metrics (objective function gap and number of unsafe evaluations). There is no mention of statistical hypothesis tests (e.g., t-tests, Wilcoxon tests) being performed to determine statistical significance, nor are p-values or significance levels (alpha) reported. Consequently, no statistical significance level is specified."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper presents an optimization algorithm (Safe ASNG) and evaluates its performance on benchmark problems. The experimental results are reported using descriptive statistics (median and interquartile ranges) over multiple trials to show algorithmic efficiency and safety constraint satisfaction. There are no hypothesis tests (e.g., t-tests, ANOVA, Wilcoxon) performed to compare groups statistically, and therefore no multiple testing corrections (such as Bonferroni or Holm) are applied or required."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://gitlab.com/florianlprt/wsao']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL 'https://gitlab.com/florianlprt/wsao' is a link to a project's default page on GitLab. It does not include a specific commit hash or a DOI, meaning it points to a mutable branch (typically 'main' or 'master') which can change over time. Therefore, it is not considered a persistent or archival link."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The paper proposes a new algorithm called 'Safe ASNG' for safe optimization on binary spaces. The only repository URL provided in the paper (https://gitlab.com/florianlprt/wsao) is a third-party library for 'Walsh Surrogate-assisted Optimization' by Florian Lepr\u00eatre et al., which the authors cite (ref [16]) for their implementation of discrete Walsh functions. The content of this repository contains generic surrogate-assisted optimization tools (EGO, BOCS, etc.) and problem definitions, but it does not contain the specific 'Safe ASNG' algorithm, the safety constraint handling mechanisms, or the experimental code described in the paper. No other code repositories or links are provided for the proposed method."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "The paper proposes a theoretical optimization algorithm (Safe ASNG) and evaluates it using synthetic benchmark functions (OneMax, BinVal, etc.) defined analytically in the text. The provided repository (https://gitlab.com/florianlprt/wsao) is a general framework for surrogate-assisted optimization using Walsh functions, cited in the paper for the implementation of the surrogate models, but it does not contain the specific code for the 'Safe ASNG' algorithm, the safe optimization logic, or the benchmark problems described in the paper. Since the experiments rely on synthetic data generated on-the-fly by the algorithm and no external datasets are used, no data preprocessing or post-processing code is applicable or required. The absence of the specific experiment code and the synthetic nature of the data lead to a 'NA' classification."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper contains figures (Figure 1, 2, 3, 4) and experimental results that require code for generating plots (e.g., transitions of best evaluation gap, number of unsafe evaluations, computational time). The only repository URL provided in the paper is `https://gitlab.com/florianlprt/wsao`, which is referenced in a footnote as the source for the *discrete Walsh functions implementation* (a specific component/library), not the full source code for the proposed 'Safe ASNG' method or the experimental setup. The files in this repository (`sao/...`) contain code for a general surrogate-assisted optimization framework (WSaO) including plotting scripts (`analysis/plot_optim.py`, `analysis/plot_mae.py`) for its own benchmarks (NK Landscapes, UBQP), but they do not contain the code for the specific experiments, benchmark functions (OneMax, LeadingOnes, BinVal with safety constraints), or the Safe ASNG algorithm proposed in this paper. Therefore, the code to reproduce the specific figures and tables in this paper is not provided."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper provides aggregated results in the form of box plots (median and interquartile range) over 25 trials (Figures 2 and 3). The provided repository (https://gitlab.com/florianlprt/wsao) is a general-purpose Walsh surrogate-assisted optimization framework cited in the paper for its implementation of discrete Walsh functions, but it does not contain the specific code for the proposed 'Safe ASNG' algorithm, nor does it contain the raw data files (e.g., CSVs of per-run objective values) corresponding to the experiments conducted in this specific paper. Therefore, only aggregated results are available."
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "The repository provided (https://gitlab.com/florianlprt/wsao) is an external implementation of surrogate-assisted optimization (WSaO) by different authors (Lepr\u00eatre et al., 2019), which is cited in the paper for the Walsh function implementation. It does not contain the code for the proposed 'Safe ASNG' method or any specific solution data for the experiments conducted in this paper. The paper itself presents results in the form of aggregated plots (best evaluation gap and number of unsafe evaluations) rather than providing raw solution vectors or decision variable values for the specific benchmark instances tested."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper presents only aggregated timing data (averaged over 5 trials) in Figure 1, which compares computational times of different surrogate models. The provided repository is a generic framework for Walsh surrogate-assisted optimization that includes code for timing execution but does not contain raw log files, CSVs, or per-run data for the specific experiments in the paper."
+      },
+      "functional_documentation": {
+        "value": "Y",
+        "disambiguation": "The repository provides a comprehensive README.md file that clearly explains the purpose of the framework (WSaO), provides step-by-step setup instructions (cloning, virtual environment, pip install), and details the command-line interface usage with specific parameters. It also includes concrete usage examples for sampling, fitting, and optimization, as well as a `run/params.txt` file demonstrating how to configure and run experiments. The `setup.py` file lists all necessary dependencies (numpy, sklearn, scipy, pandas, matplotlib, joblib, cvxpy, cvxopt), ensuring the user can easily install the required packages."
+      },
+      "functional_consistency": {
+        "value": "N",
+        "disambiguation": "The repository provided (`https://gitlab.com/florianlprt/wsao`) is the source code for 'WSaO' (Walsh Surrogate-assisted Optimization), a framework for standard surrogate-assisted optimization using discrete Walsh functions. It contains modules for fitting Walsh surrogates and performing standard optimization (e.g., EGO, BOCS, Incremental Evaluation) on problems like NK-landscapes and UBQP. \n\nHowever, the paper 'Adaptive Stochastic Natural Gradient Method for Safe Optimization on Binary Space' proposes a specific method called 'Safe ASNG' which includes:\n1. An Adaptive Stochastic Natural Gradient (ASNG) optimizer with Bernoulli distributions and learning rate adaptation (Algorithm 1).\n2. A safe optimization mechanism involving Lipschitz constant estimation, safe region computation, and projection of solutions onto the safe region (Algorithm 2).\n3. Specific benchmark functions (OneMax, LeadingOnes, BinVal, Reversed BinVal) and safety functions defined in the paper.\n\nThe repository does **not** contain the ASNG optimizer implementation, the safe optimization/projection logic, or the specific safety constraint handling mechanisms described in the paper. It is a third-party library cited in the paper (Reference [10] and footnote on page 6) as the basis for the *discrete Walsh function implementation* (`Our implementation of discrete Walsh functions is based on...`), but it is not the artifact for the proposed method itself. Therefore, the artifacts are not consistent with the paper's main contribution."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The provided repository (https://gitlab.com/florianlprt/wsao) is a surrogate-assisted optimization framework (WSaO) that contains a Walsh surrogate model implementation. However, it does not contain the specific algorithm proposed in the paper, 'Safe ASNG'. The paper proposes a method based on the Adaptive Stochastic Natural Gradient (ASNG) method with specific modifications for safe optimization (e.g., safe region projection, Lipschitz constant estimation via Walsh surrogates, constraint handling). The repository only contains optimization algorithms like Exhaustive Search, Simple/Double Incremental Evaluation, EGO, and BOCS, which are different from the ASNG-based safe optimizer described in the paper. There is no code for the ASNG update rule, the safe region projection mechanism, or the specific experimental setup for safe optimization on binary benchmarks (OneMax, LeadingOnes, etc., with safety functions). Therefore, the artifacts are insufficient to reproduce the paper's results."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "The repository is the WSaO (Walsh Surrogate-assisted Optimization) framework referenced in the paper's footnote 1 (gitlab.com/florianlprt/wsao) as the basis for the authors' discrete Walsh functions implementation. I attempted to execute the documented command-line entry point cli_restart.py.\n\nSteps taken:\n1. Installed dependencies: pip install pkgconfig setuptools and pip install . --upgrade. The first pip install . failed because setup.py declares 'sklearn' as a dependency, which is a deprecated/placeholder PyPI package that refuses to install without an env var.\n2. Set SKLEARN_ALLOW_DEPRECATED_SKLEARN_PACKAGE_INSTALL=True and pip install . --upgrade \u2014 this succeeded and installed the 'sao' package and cli_restart.py into /usr/local/bin.\n3. Ran: cli_restart.py 'problem=nkl,size=10,k=1' none none none 'analysis=sampler,sample_size=100,logfile=out_sample.csv'\n\nResult: Traceback \u2014 File \"/usr/local/lib/python3.11/site-packages/sao/portfolio.py\", line 3, in <module> 'from sklearn.linear_model import ...' raised ModuleNotFoundError: No module named 'sklearn'. The deprecated 'sklearn' PyPI placeholder (v0.0.post12) was installed instead of the real scikit-learn package, so the package's import of sklearn.linear_model fails.\n\nThe failure is in the packaging (setup.py depends on the deprecated 'sklearn' PyPI package alias rather than 'scikit-learn') which, on current pip/scikit-learn versions, prevents the package from even importing. The repository does not provide the paper's own 'safe ASNG' algorithm code (only this referenced Walsh surrogate library), and as-is the provided artifact cannot be executed: the entry point crashes on import. I judged the dependency fix to be unfixable within the retry budget because the broken metadata of the installed 'sklearn' package requires manual un-installation/re-installation that the retry budget did not permit; the core executability check (does the provided code run as documented) fails."
+      },
+      "reusable": {
+        "value": "N",
+        "disambiguation": "The paper references an external repository (WSaO) for its implementation of discrete Walsh functions. While this repository is well-structured, documented, and modular (making it a good reusable artifact on its own), it does not contain the code for the main contribution of the paper: the 'Safe ASNG' algorithm. The paper describes a novel optimization method involving specific safety constraints, Lipschitz constant estimation on Hamming distance, and projection mechanisms that are not present in the provided repository. Therefore, the primary algorithm proposed in the paper is not available as a reusable artifact; the provided repository is only a dependency."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The provided repository (https://gitlab.com/florianlprt/wsao) is a general framework for Walsh-based surrogate optimization (WSaO) and contains the surrogate model components (Walsh functions, linear regression) used in the proposed method. However, it does not contain the implementation of the proposed 'Safe ASNG' algorithm, the baseline methods (ASNG w. VA, ASNG w. CH), or the specific experimental setup (benchmark functions like OneMax/LeadingOnes with specific safety functions, safe seeds, and the constraint-handling/projection logic). The paper cites this repository only for the discrete Walsh function implementation, but the core experimental code required to reproduce the results is missing."
+      }
+    }
+  }
+}

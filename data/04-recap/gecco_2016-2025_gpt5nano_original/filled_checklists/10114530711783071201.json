@@ -1,0 +1,170 @@
+{
+  "Combining two local searches with crossover: an efficient hybrid algorithm for the traveling salesman problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: UBRI, School of Computer Science and Technology, University of Science and Technology of China, Hefei, Anhui, China 230027; Institute of Applied Optimization, Faculty of Computer Science and Technology, Hefei University, Hefei, Anhui, China 230601."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2017 Best Paper Nominations list. The provided page enumerates Best Paper Award Winners and Best Paper Award Nominations across tracks (ECOM, EM L, EMO, ACO-SI, GA, RWA, GECH, CS, ENUM, GP, EML, CSE, THEORY, SBSE, DET) and the given title 'Combining two local searches with crossover: an efficient hybrid algorithm for the traveling salesman problem' does not appear among the nominees."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in the GECCO 2017 Best Paper Award Winners or Nominations list. The provided list of winners includes ACO-SI + SBSE, CS, DETA + GECH, ECOM, EML, EMO, ENUM + THEORY, GA, GP, and RWA; the title 'Combining two local searches with crossover: an efficient hybrid algorithm for the traveling salesman problem' is not listed among them."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper provides explicit pseudocode: Algorithm 1 LS-LS-X Hybrid Algorithm, with clearly numbered steps (1\u201316) describing the LS-LS-X process (hybridizing two local searches via crossover and subsequent steps)."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper includes a natural-language description of the combinatorial optimization problem: the abstract/introduction define the Traveling Salesman Problem (TSP) in plain language, specifying a set of cities, the travel costs between cities, and the objective to minimize the total tour length (shortest round-trip visiting all cities and returning to the start). It also mentions symmetric TSP where D_ij = D_ji."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical formulation of the combinatorial optimization problem: it defines the Traveling Salesman Problem (TSP) via a cost matrix D = (D_{i,j}) and states that the goal is to find a permutation t of {1,...,n} that minimizes the sum D_{t[1],t[2]} + D_{t[2],t[3]} + ... + D_{t[n],t[1]}. It also notes the symmetric case D_{i,j} = D_{j,i}, and discusses standard local-search moves (e.g., 2-opt, 3-opt, 4-opt) as operators, all of which constitute a formal problem definition with objective and constraints (implicitly, permutation feasibility)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes experimental setup and runtime measures (e.g., 1-hour budget per run, CPU time, normalized CPU time, FEs, and distance-matrix accesses) and mentions using TSPLib/TSP Suite, but it does not report any hardware specifications (CPU model, RAM, OS, or machine configuration) or cloud/cluster resources."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper conducts a large-scale experimental study evaluating 36 algorithm setups on 110 TSPLib benchmark instances. There is no separate training/tuning dataset distinct from the testing/benchmark instances, nor a train/validation split described. The work benchmarks performance across instances and runs rather than training a model on data."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "No separate testing/validation dataset is described. The experiments use the full TSPLib symmetric benchmark set (110 instances) with multiple runs per algorithm setup; there is no explicit train/validation/test split or hold-out test set."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to supplementary materials or code repositories were found in the provided text. The paper mentions the TSP Suite as the experimental framework and includes algorithm descriptions and pseudo-code, but does not provide a URL/link to any repository, GitHub, Zenodo, or supplementary materials."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper documents and compares against baseline/local-search methods: Lin\u2013Kernighan variants (LK10), FSM**, and Multi-Neighborhood Search (MNS), as well as Ejection Chain Methods (ECM) references, and discusses pure LS baselines vs. LS-LS, LS-LS-X, and EC-LS-LS-X hybrids. Results include detailed comparisons and rankings (ECDFs, Figure 4) across these baselines, with explicit naming and description of each baseline algorithm in the methods sections."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper reports testing 36 predefined algorithm setups and does not mention any automated hyperparameter optimization tool (e.g., irace, SMAC, Optuna). Parameters were manually chosen and varied for comparison; no automatic tuning procedure is described."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents hyperparameter tuning by enumerating discrete configurations that were actually tested: MA configurations with \u00b5+\u03bb values (e.g., 2+4, 2+8, 16+64), different LS components (LK10, FSM**, MNS), and crossover operators (HX, OX2), including LS-LS-X and EC-LS-LS-X hybrids. It reports 36 algorithm setups tested across 110 TSPLib instances with a fixed budget (1 hour per run) and 30 independent runs. While it does not provide a full continuous search space or explicit min/max ranges for all parameters, the discrete options explored and their results are explicitly documented in the experimental section."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents tuning budget details: 36 predefined algorithm setups (configurations) are tested, each with 30 independent runs, and a maximum budget of 1 hour per run. It also discusses runtime measures and uses the TSP Suite for benchmarking, indicating explicit budget and configuration counts."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports explicit final parameter configurations and identifies the best-performing setup. Specifically, it names the top configuration as MA(2+4)-LK10-MNS-HX, which encodes \u00b5=2, \u03bb=4 for the memetic EA (\u00b5+\u03bb) alongside the LS-LS-X hybrid components (LK10-MNS-HX with HX crossover). The study also references other concrete setups (e.g., MA(2+8), MA(16+64), etc.) and provides their parameter values in notation, effectively detailing the final tuned hyperparameter values used in their experiments."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning was described in the paper; the study evaluates a fixed set of algorithm configurations and reports results over multiple independent runs, but there is no tuning process or reporting of seeds used for tuning."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper states that 30 independent runs were performed for 36 algorithm setups, but it does not provide any explicit random seed values or a seed list for the final performance evaluation runs. Seeds are not reported in the main text (no seed values found). Therefore, final-run seeds are not disclosed."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that they perform 30 independent runs for each of 36 algorithm setups on all 110 TSPLib benchmark instances (Experiment section 3)."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper uses predefined, manually chosen algorithm configurations (e.g., LK10 with candidate set size 10, FSM** with soft restart timings, MNS, and crossover choices HX/OX2; Edge Crossover with rate 1 in memetic setups; fixed budget of 1 hour; 36 setups) and evaluates them without any mention of automated hyperparameter tuning tools (irace, SMAC, grid/random searches, Bayesian optimization). Parameters appear to be set based on prior work and experimental design rather than automated optimization."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper defines and describes the evaluation metrics used in the Experiments section. It specifies runtime measures (CPU time, normalized CPU time NT, number of function evaluations FEs, and number of distance-matrix accesses DE), and discusses performance metrics derived from the TSP Suite such as empirical cumulative distribution functions (ECDFs), and expected runtime to reach certain goals (ERT). It also defines goal thresholds Ft (used in ECDF plots) and Fb as the relative excess length compared to the optimum. These definitions indicate clear metric definitions for the reported experiments."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics: it runs 30 independent trials per configuration on 110 TSPLib instances and analyzes results with aggregated measures such as ECDFs (across runs and instances), runtime statistics (normalized CPU time, CPU seconds, FEs), and ERT curves, plus a performance ranking that combines multiple statistics and statistical tests. This indicates that aggregated statistics are provided rather than only raw per-run results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports runtime statistics in multiple forms: CPU time (in seconds) and normalized CPU time (NT), as well as counts of objective function evaluations (FEs) and distance-matrix accesses (DE). It provides aggregated timing analyses via ECDFs and ERT curves, and states a 1-hour budget per run across 110 TSPLib instances with 30 runs for 36 algorithm setups, indicating explicit reporting of timing/throughput statistics."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper states there is a large-scale experimental study with 30 independent runs across 36 algorithm setups on 110 TSPLib instances and explicitly mentions using statistical tests to compare end results and expected runtimes (e.g., for ranking and performance comparisons)."
+      },
+      "significance_level_reported": {
+        "value": "N",
+        "disambiguation": "The paper notes that the ranking uses statistical tests to compare end results and expected runtimes (Section 3.3), but it does not report any significance level/alpha (e.g., \u03b1 = 0.05) or confidence level."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs 36 algorithm setups across 110 TSPLib instances and reports statistical comparisons of results and runtime (e.g., in Fig. 4 and accompanying text), but there is no explicit mention of applying a multiple testing correction (e.g., Bonferroni, Holm, FDR) to the multiple comparisons involved."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "Negative learning Ant colony optimization for network alignment": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Artificial Intelligence Research Institute (IIIA-CSIC), Universitat Polit\u00e8cnica de Catalunya (UPC - BarcelonaTech)"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Negative learning Ant colony optimization for network alignment' was not found in the GECCO 2022 Best Paper Nominations list provided on the official website."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Negative learning Ant colony optimization for network alignment' was not found in the GECCO 2022 Best Paper Awards list. The awarded papers include titles such as 'Hierarchical Quality-Diversity for Online Damage Recovery' (CS Track), 'Local Ranking Explanation for Genetic Programming Evolved Routing Policies...' (ECOM Track), and others, but the queried paper is not listed among them."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains a clearly formatted pseudocode block labeled 'Algorithm 1 Solution construction procedure' on Page 4. It includes numbered lines, inputs, outputs, and logical structures (while loops) typical of pseudocode."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly deals with the Network Alignment problem, which is identified in the Abstract and Introduction as a 'hard Combinatorial Optimization problem'. Section 1.2 ('Problem formulation') provides a detailed natural language description of the problem, defining the input networks, the goal of finding a mapping (alignment) that preserves topological and functional structure, and explaining various quality measures (Edge Correctness, ICS, S3) used to evaluate solutions. The text also discusses the NP-hardness of the problem, confirming the combinatorial nature and providing the necessary natural language context."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a detailed mathematical formulation of the Network Alignment problem as a combinatorial optimization task. Specifically, Section 2.2.1 presents an Integer Linear Programming (ILP) model with defined binary variables ($x_{ij}$ and $c_{ijkl}$), an objective function (maximizing the sum of conserved edges), and explicit constraints (equations 2-7) ensuring valid injective mappings and edge conservation. Additionally, Section 1.2 defines mathematical formulas for objective functions such as Edge Correctness (EC), Induced Conserved Structure (ICS), and Symmetric Substructure Score (S3)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the hardware used for experiments in Section 3 (Experimental Evaluation). It states: 'The experiments were performed on a cluster of computers with \u201cIntel\u00ae Xeon\u00ae CPU 5670\u201d CPUs of 12 nuclei of 2933 MHz and (in total) 32 Gigabytes of RAM'. Additionally, the software environment includes the compiler (GCC 7.5.0) and solver (CPLEX 20.1), but the core hardware specifications (CPU, RAM) are present."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the use of a separate tuning dataset in Section 3.2 ('Tuning'). The authors state: 'we selected two pairs of medium-sized networks as tuning instances. More specifically, E.coli is aligned with S.pombe (ec-sp), and S.pombe with M.musculus (sp-mm).' These specific instances were used to tune the parameters of AntNetAlign and AntNetAlignneg using the irace tool. The main experimental results in Section 3.3 are reported on the full set of 66 problem instances derived from all pairwise combinations of the 12 networks (which technically includes the tuning pairs, but the tuning process itself was conducted on this specific subset distinct from the general test suite analysis, and standard practice implies tuning on a subset to determine parameters for the final run)."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper employs a tuning phase using two specific network pairs (E.coli-S.pombe and S.pombe-M.musculus) to determine parameter settings via the irace tool. However, for the final experimental evaluation, the algorithms are tested on all 66 pair combinations of the 12 PPI networks, which explicitly includes the two instances used for tuning. The paper does not hold out a separate test set distinct from the tuning data or perform a validation split; the final results are reported across the full dataset including the tuning instances."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper describes a novel algorithm (AntNetAlignneg) implemented in C++ and evaluated against existing tools. The text states that 'Our own algorithms were implemented in ANSI C++', implying code exists. However, there are no links to a code repository (e.g., GitHub, Zenodo) or supplementary data files in the abstract, conclusion, or footnotes. The only external links provided are to the conference DOI, a general lab website, and references to other published works/theses. Therefore, no artifacts are directly provided to the reader, although the paper contains reproducible experimental components."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares the proposed method (AntNetAlignneg) against three baseline methods: the standard AntNetAlign algorithm, the Netal heuristic, and the L-Graal algorithm. These baselines are described in Section 3 (Experimental Evaluation), with details on parameter settings and implementation sources provided. Results comparing these methods are presented in Figures 1 and 2."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 3.2 (Tuning) that they used the 'irace tool' to choose the best settings for the parameters of AntNetAlign and AntNetAlignneg. It specifies that irace was given a budget of 750 or 1000 evaluations for the tuning runs."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents the parameter ranges in Section 3.2 'Tuning' and Table 2. Specifically, Table 2 lists the 'Tested Domain' for several parameters including $n_{ants}$ ({3, 5, 10, 20}), $\\rho$ ({0.1, ..., 0.5}), $d_{select}^{rate}$ ({0.0, ..., 1.0}), $d_{align}^{rate}$ ({0.0, ..., 0.9}), $\\rho_{neg}$ ({0.1, ..., 0.5}), and $emphasis$ ({0, ..., 5})."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the tuning budget in Section 3.2 (Tuning). It states that the 'irace' tool was used for parameter tuning and specifies the budget as '750 in the case of AntNetAlign and 1000 in the case of AntNetAlignneg'. This refers to the number of evaluations (configurations) allowed for the tuning algorithm."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the final tuned hyperparameter values in Table 2 (Page 7). This table lists the specific chosen values for parameters such as n_ants, rho, d_select_rate, d_align_rate, rho_neg, and emphasis for both AntNetAlign and AntNetAlign_neg, separated by the objective function (EC and S3). The text confirms these values were obtained using the irace tool."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly describes a hyperparameter tuning process in Section 3.2 using the `irace` tool to optimize parameters such as `n_ants`, `rho`, and `d_select_rate`. However, the text does not report the random seed used for the tuning runs or the final experiments. It mentions running algorithms 10 times for stochastic comparisons but does not specify a fixed seed for reproducibility of the tuning process or the results."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports that stochastic algorithms (AntNetAlign, AntNetAlignneg, and Netal) were run 10 times for each problem instance to calculate means and standard deviations (Section 3.3). However, the specific random seeds used for these 10 runs are not listed in the experimental section, the tuning section, or anywhere else in the provided text."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 3.3 (Results) that 'we apply each of these three algorithms 10 times to each problem instance.' This specifies the number of experimental repetitions (runs) used for the stochastic algorithms."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper explicitly states in Section 3.2 ('Tuning') that 'we make use of the irace tool [15] in order to choose their best settings' for the algorithm parameters (n_ants, rho, determinism rates, negative learning rate, emphasis). Table 2 presents the results of this automated tuning process, showing the chosen values from the tested domains."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the evaluation metrics used in Section 1.2 ('Problem formulation'). It provides mathematical formulas and descriptions for Edge Correctness (EC), Induced Conserved Structure (ICS), and Symmetric Substructure Score (S3). These are the metrics used to evaluate the experimental results presented in Figures 1 and 2."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics for the experimental results. In Section 3.3 (Results), the text states: 'we apply each of these three algorithms 10 times to each problem instance' and 'For each algorithm and tested instance, we display the obtained mean (dot) and standard deviation (vertical line)'. Figures 1 and 2 visualize these mean and standard deviation values across 66 instances."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper presents extensive experimental results comparing the performance of the proposed algorithm (AntNetAlignneg) against baselines like Netal and L-Graal in terms of solution quality (S3 and EC scores). While the text mentions time limits (e.g., '1 hour' for L-Graal, '60 seconds' for CPLEX sub-instances, '1 hour' max run time for the ACO algorithms to ensure consistency), it does not report the actual aggregated runtime statistics (mean/median execution times in seconds or minutes) achieved by the algorithms in the results tables or figures. The figures (1 and 2) display quality scores, not runtime. Therefore, experiments were run, but timing statistics were not reported."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper performs extensive comparative experiments between four algorithms (AntNetAlign, AntNetAlignneg, Netal, and L-Graal) across 66 problem instances. The results are presented using mean scores and standard deviations in Figures 1 and 2. However, the text does not mention any specific statistical significance tests (such as Wilcoxon signed-rank, t-tests, or Friedman tests) to formally validate the differences between the algorithms. The conclusions rely on visual inspection of the plots and descriptive statements like 'outperforms' without referencing p-values or statistical tests."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper evaluates the performance of the proposed algorithms using descriptive statistics (mean and standard deviation) and visual comparison via bar/line charts (Figures 1 and 2). It does not report the results of any formal statistical significance tests (e.g., t-tests, Wilcoxon signed-rank tests, or confidence intervals for differences), nor does it specify a significance level (alpha). Therefore, no significance level is reported."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper evaluates the performance of optimization algorithms (Ant Colony Optimization) by comparing objective function scores (S3 and EC) across various network instances. The analysis is descriptive, presenting mean and standard deviation of the scores in figures. No formal statistical hypothesis tests (such as t-tests or ANOVA) are performed to claim statistical significance between the methods, and consequently, no multiple testing corrections (like Bonferroni or FDR) are applied or needed in this context."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

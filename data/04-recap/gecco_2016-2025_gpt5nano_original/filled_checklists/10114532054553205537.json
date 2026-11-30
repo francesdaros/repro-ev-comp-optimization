@@ -1,0 +1,170 @@
+{
+  "A fitness landscape analysis of the travelling thief problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Mohammed V University in Rabat (Morocco); LRIT URAC 29, Faculty of Science, Mohammed V University in Rabat; University of Technology, Nowshera, Khyber Pakhtunkhwa, Pakistan; Federal University of Technology \u2013 Paran\u00e1 (UTFPR), Brazil; The University of Adelaide, Australia."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2018 Best Paper Nominations list. The page lists nominees per track (RW, EMO, ENUM, CSS, ECOM, CSE, GA, GP, GPS, EML) and the title 'A fitness landscape analysis of the travelling thief problem' is not among the nominated papers."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in the GECCO 2018 Best Paper Awards list. The page lists Best Paper winners across tracks (CS - Data-efficient Neuroevolution with Kernel-Based Surrogate Models; DETA+THEORY+GECH - Evolving Mario Levels in the Latent Space of a Deep Convolutional Generative Adversarial Network; ECOM - Enhancing Partition Crossover with Articulation Points Analysis; EML - Evolving Bagging Ensembles Using a Spatially-Structured Niching Method; EMO - A New R2 Indicator for Better Hypervolume Approximation; ENUM - PSA-CMA-ES: CMA-ES with Population Size Adaptation; GA - Tunneling Between Plateaus: Improving on a State-of-the-Art MAXSAT Solver using Partition Crossover; GP - Program Synthesis using Uniform Mutation by Addition and Deletion; RWA - Benchmarking Evolutionary Computation Approaches to Insider Threat Detection). The queried paper, \"A fitness landscape analysis of the travelling thief problem\" (2018), does not appear among these Best Paper Awards recipients (nor among the listed nominees on the same page)."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper contains an explicit pseudocode block: Algorithm 1 titled \u201cA basic local search heuristic framework for the TTP,\u201d which provides a step-by-step procedure (loops over NT SP and NKP neighborhoods, updates when F(s) improves, etc.)."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides a clear natural language description of the combinatorial optimization problem (Travelling Thief Problem, TTP). It states that TTP is a combinatorial optimization problem combining the Travelling Salesman Problem and the Knapsack Problem, describes the decision variables (tour X and picking plan Z), explains the objective F(X,Z) and how it depends on these components, and discusses constraints such as knapsack capacity and renting rate, all within Section 2.1 (The Travelling Thief Problem)."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical formulation of the Travelling Thief Problem (TTP). In Section 2.1 it defines the decision variables X (tour) and Z (picking plan), item parameters (profits p_k and weights w_k), knapsack capacity W (Eq. 5), velocity as a function of weight (Eq. 1), total profit \u03b4(Z) (Eq. 2), travel time f(X,Z) (Eq. 3), and the objective F(X,Z) = \u03b4(Z) \u2212 R \u00b7 f(X,Z) (Eq. 4). Thus, a complete mathematical formulation with objective and constraints is provided."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes experimental setup (enumerated small TTP instances, 7 cities and 6 items, 100 samples per class) and two local-search heuristics, but it does not specify hardware, operating system, or other computational resources used (CPU, RAM, GPU, OS, etc.). It provides a code repository link but no hardware details."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper conducts a fitness landscape analysis using a generator to create enumerable small TTP instances (100 samples per class) and two simple hill-climbing heuristics. There is no separate training (tuning) dataset used for training a model; instead, generated instances are used for evaluation/analysis without a train/test split."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "No separate testing/validation dataset is documented. The study uses an instance generator to produce enumerable small TTP instances and evaluates two local search heuristics on these instances, reporting results averaged over 100 randomly generated samples per class. There is no train/test split or external held-out test set described."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper provides a link to a public code repository: 'Our codes are publicly available at https://bitbucket.org/elkrari/ttp-fla' (Bitbucket). This qualifies as code artifacts. No explicit supplementary materials link is noted in the text."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares two baseline local-search variants (J2B and JIB) to study the fitness landscape of the Travelling Thief Problem, presenting results in tables and discussing their relative performance. No external baselines are used, but baselines for comparison are documented."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "No automated hyperparameter tuning tool is mentioned or used. The paper uses fixed local search heuristics (J2B and JIB) with predetermined neighborhood operators and studies the impact of problem features (knapsack capacity and profit-weight correlation) across predefined classes, rather than performing automated hyperparameter optimization."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper performs a fitness landscape analysis using fixed hill-climbing variants (J2B and JIB) and varies problem instance features (knapsack capacity class C and profit-weight correlation T) to study landscape properties. It does not perform hyperparameter tuning of a learning algorithm, nor does it document ranges for hyperparameters. Therefore, no tuning parameter ranges are reported."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning is performed in this paper, and there is no documented tuning budget. The study uses fixed local search heuristics (J2B and JIB) to analyze fitness landscapes, with experiments on small enumerable instances and averaging over 100 samples per class. Hyperparameters are not tuned, nor are any time/configuration budgets for tuning reported."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning is reported. The paper investigates two fixed local search variants (J2B using 2-OPT and bit-flip; JIB using insertion and bit-flip) and does not list any final tuned hyperparameter values. Parameters described pertain to problem classification (knapsack capacity C, profit-weight correlation T) and the neighborhood operators, not tunable settings with reported final values."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning is described in the paper. The study compares two fixed local-search variants (J2B and JIB) and uses a fixed experimental setup for generating 100 random instances; there is no tuning process requiring a seed, and thus no tuning seed is reported. The authors provide a public code repository for reproducibility, but it does not include a tuning seed value."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "Experiments were performed (LON analyses on generated TTP instances). The paper states that for each class there are 100 samples generated and results are averaged over 100 randomly generated instances, but it does not list any random seeds or seed ranges for the final runs; seeds are not disclosed."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper reports results averaged over 100 randomly generated TTP instances per class (e.g., Tables 1\u20132 state values are averaged over 100 random instances). This indicates a repetition count of 100 for the experimental runs. While it describes two heuristics and analysis across these instances, the explicit repetition count is 100."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper uses a fixed, manually designed local-search framework with two predefined hill-climbing variants (J2B and JIB) and a deterministic procedure (Algorithm 1) without any automated hyperparameter tuning. There is no mention of using automated tuning tools (e.g., grid search, random search, Bayesian optimization, irace, SMAC). Experimental settings (e.g., 7 cities and 6 items, 100 samples per class, capacity classes C=2\u201310, three profit-weight correlations) are chosen as part of the study design rather than being tuned automatically. Renting rate R is computed via exhaustive search for small instances, which is an instance-generation step rather than a hyperparameter-tuning process."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines and uses explicit metrics for Local Optima Networks (LONs) and related landscape analysis. It defines nv (number of vertices) and ne (edges), z (mean degree), Cr (mean clustering coefficient against random graphs), l (mean shortest path length), \u03c0 (connectivity rate), and S (mean number of connected components), with explanations in the Experimental Setting/Results sections. It also defines basins of attraction Bi and their sizes, and reports correlations between local optima fitness and basin sizes. In addition, it analyzes degree distributions and fits power-law and exponential models with explicit forms P(k)=k^{-\u03b1} and P(k)=e^{-k/z}. The fitness landscape definition (S, F, N), local optimum definition, and equations for the Travelling Thief Problem are also provided. Therefore the metrics used are defined."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper provides aggregated statistics: Tables 1 and 2 report mean values (nv, ne, z, Cr, l, \u03c0, S) averaged over 100 randomly generated TTP instances, with standard deviations noted (subscripts). It also includes Table 3 summarizing KS-test results aggregated over samples. This indicates explicit aggregation (means with dispersion) of results across multiple runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper performs experiments and reports Local Optima Network and basin statistics (nv, ne, z, Cr, l, \u03c0, S, etc.) for 100 instance samples, but there are no timing measurements in any time unit (no seconds/minutes/hours) and no reported mean/median execution times. Therefore aggregated timing statistics are not provided."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper uses Kolmogorov-Smirnov (KS) tests to assess whether degree distributions of Local Optima Networks fit power-law or exponential models. It reports KS test results and a table (Table 3) showing the rates at which the test fails to reject these models at a significance level of 0.1, indicating formal statistical testing of distribution fits."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports a significance level for the statistical tests used to assess degree distribution fits: Table 3 caption states 'with a significance level of 0.1' for the Kolmogorov\u2013Smirnov tests."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple Kolmogorov-Smirnov tests to assess fits (power-law and exponential) across many TTP classes (different T and C values) and two heuristics, and reports rejection rates at alpha = 0.1 in Table 3. There is no mention of applying any multiple testing correction (e.g., Bonferroni, Holm, BH) to control for multiple comparisons."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://bitbucket.org/elkrari/ttp-fla']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "Artifact link is a Bitbucket repository (https://bitbucket.org/elkrari/ttp-fla). It is not a DOI and Bitbucket is not an archival/DOI-registered repository, so the URL is not guaranteed persistent. A DOI or an archived snapshot (e.g., Zenodo/Internet Archive) would yield Y."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "The paper provides a public code link for the Travelling Thief Problem (TTP) fitness landscape analysis, and the repository at https://bitbucket.org/elkrari/ttp-fla contains the algorithm implementations used in the study (e.g., J2B and JIB hill-climbing variants, Constructive initialization, local search utilities, and TTP data structures). The repository contents show TTP-related classes (TTPSolution, TTP1Instance, J2B.java, JIB.java, Constructive.java, etc.), confirming public availability of the author-created algorithm code."
+      },
+      "pre_post_processing_code": {
+        "value": "Y",
+        "disambiguation": "Yes. The authors provide public code (repository at https://bitbucket.org/elkrari/ttp-fla). In the code, there is an explicit pre-processing step: CS2B.java uses s0 = insertT2(s0); with a comment \"pre-process the knapsack\" and \"insert and eliminate items\". The pre-processing function insertT2(TTPSolution sol) is implemented in LocalSearch (public TTPSolution insertT2(TTPSolution sol)), which performs knapsack pre-processing before the main search. This demonstrates data pre-processing code is available."
+      },
+      "analysis_code": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that codes are publicly available. The provided repository (bitbucket.org/elkrari/ttp-fla) contains substantial Java source implementing the fitness landscape analysis in the paper (LON construction for TTP, enumeration of small enumerable instances, basins of attraction, connectivity/degree analyses, and related metrics). This codebase corresponds to generating the figures and tables discussed in the paper, indicating that the analysis code is available."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper presents aggregated/topological metrics (nv, ne, z, Cr, l, \u03c0, S) of Local Optima Networks and analyses correlations with problem features. It does not publish per-run or per-instance raw objective values F(X,Z); raw objective values are not provided in the article (though F is defined conceptually and could be computed from data, the paper itself reports only aggregated statistics)."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "No raw solution artifacts are provided in the paper or repository snapshot. The repo contains code to generate/enumerate solutions and compute objective values, but does not include per-instance raw solution data or best-found solutions artifacts."
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "The paper presents only aggregated topology/basin statistics (means and std devs) over multiple small TTP instances and does not report any timing data. There are no per-run timing files or runtime measurements described in the text, nor artifacts in the repository containing raw timing data."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "No README or setup instructions were found. The repository lacks a clear how-to-run guide, usage tutorials, or explicit dependency information. While there are source files and some input data and a Gradle wrapper, it is not obvious how to build/run the project or what external dependencies (beyond bundled jars) are required."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "The repository artifacts are consistent with the paper's methodology as described in \u201cA fitness landscape analysis of the Travelling Thief Problem\u201d (GECCO\u201918, 2018):\n- Problem formulation and representation: The code uses TTPSolution to encode the Travelling Thief Problem solution as a tour X and a picking plan Z, with objective F(X,Z) = \u0434(Z) \u2212 R \u00d7 f(X,Z), matching the paper's definitions.\n- Local search and LON framework: Two hill-climbing variants are implemented and used to build Local Optima Networks (LONs): J2B (TSP component with 2-OPT; KP component with bit-flip) and JIB (TSP component with insertion; KP component with bit-flip). This mirrors the paper\u2019s description of joint neighborhoods and the two LS variants.\n- Instance generation and features: The repository includes an instance generator and categorization by knapsack capacity class C and profit\u2013weight correlation (unc, usw, bsc), as outlined in the paper. It generates enumerable small instances (7 cities, 6 items) for LON analysis.\n- Experimental setting and datasets: There are small, enumerated datasets (ininput folders) and a config-driven setup for loading instances, consistent with the paper\u2019s experimental setup. The paper\u2019s approach of varying C (2\u201310) and T (unc/usw/bsc) with multiple samples is reflected in the repository.\n- Analysis components: The code contains components for building neighborhood graphs, computing basins of attraction, and connecting basins, aligning with the paper\u2019s LON measurements (nv, ne, z, Cr, l, \u03c0, S) and basin analysis.\n- Tools and structure: The repository provides supporting utilities (Constructive initialization, objective evaluation, neighborhood operations, and LON-related classes) that map directly to the methodological steps described in the paper (LON construction, basin analysis, and topological properties).\nOverall, the artifacts implement the paper\u2019s scope and claims, including joint Neighborhood LS for the TTP, LON construction, and feature-based instance generation, with datasets/instances matching the described small-instance setup."
+      },
+      "functional_completeness": {
+        "value": "Y",
+        "disambiguation": "The repository includes a full end-to-end artifact set enabling reproduction of the paper's results: (i) TTP1Instance/TTPSolution models for the Travelling Thief Problem, (ii) an instance generator (TTP1Generator) capable of producing enumerable small instances (as used in the paper), (iii) two baseline local-search variants (J2B and JIB) and supporting classes (InsertionHelper, TwoOptHelper, etc.), (iv) Local Optima Network (LON) construction and analysis code (LON, Initialization, etc.), (v) an experimental framework (MainTesting, CLI) to enumerate solutions, build basins, and connect basins, (vi) input data under input/ and configuration (config.properties, Gradle build, and required jar dependencies). These components align with the paper\u2019s methodology (enumerating small instances, constructing LONs, and analyzing basin/degree properties), making reproduction feasible with the provided artifacts. Minor caveats may include minor parameter tuning details or exact seeds, but the core pipeline is present."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "The repository contains a Java Gradle project that cannot be executed in this sandbox. The Gradle wrapper is configured to use Gradle 2.0, which cannot run on the installed OpenJDK (Java 21, 21.0.9). The run fails with \u201cCould not determine java version from '21.0.9'\u201d. An attempted patch to upgrade the Gradle distribution failed because patch tooling (applypatch) was not available in the sandbox, so the wrapper could not be updated to a compatible Gradle/Java combo. As a result, the code cannot be built or executed here."
+      },
+      "reusable": {
+        "value": "N",
+        "disambiguation": "The paper\u2019s artifacts are present in a sizeable Bitbucket repo (TTP LS/LON tooling, instance generator, solvers, etc.), but they are not readily reusable as a library. Notable issues include incomplete components (e.g., JIB.neighborhood returns null), heavy coupling to JAR dependencies within the repo, and a lack of external-facing API documentation or tests. While the code is modular in places (separate TTP, LocalSearch, and EA components), the overall design is tailored to the authors\u2019 experimental workflow rather than a polished, extensible API. This hampers straightforward reuse without substantial cleanup, documentation, and stabilization."
+      },
+      "reproducibility": {
+        "value": "Y",
+        "disambiguation": "The paper provides a public code repository (bitbucket.org/elkrari/ttp-fla) with the full implementation of the Travelling Thief Problem (TTP) fitness landscape analysis, including:\n- a generator for enumerable TTP instances (TTP1Generator) and small, enumerated test cases (input/*.ttp files) consistent with the paper\u2019s experimental setup (7 cities, 6 items per instance, multiple capacity classes and correlation types)\n- two hill-climbing local-search variants (J2B and JIB) and supporting components (Constructive initial solution, Insertion/2-Opt/bit-flip neighborhood logic, time/weight accounting) used to build Local Optima Networks (LONs)\n- code paths to compute basins of attraction and LON statistics, plus utilities for querying objectives and managing solutions\n- reference to GraphStream-based visualization/runtime components and the required jars (gs-core-1.3.jar, gs-algo-1.3.jar) embedded in the repo\n- a Gradle-based build setup and a config file (config.properties) pointing to the data directory, plus sample data in input/\n\nBecause the artifacts include the actual solver code, instance data, and the experimental workflow described in the paper, a knowledgeable user can reproduce the reported results given the exact command sequence and environment. Note: there is a Delaunay-preprocessing component in the initialization pathway (GraphHelper.delaunayKNN and a script bins/delaunay/dct.sh) which might require sourcing the external script/binary from the repository or adapting the code to run without that external tool. If that external component is unavailable, reproducibility would require either obtaining the script/binary or bypassing that preprocessing step. Otherwise, all major artifacts (data, code, dependencies) needed for rerunning the experiments are present."
+      }
+    }
+  }
+}

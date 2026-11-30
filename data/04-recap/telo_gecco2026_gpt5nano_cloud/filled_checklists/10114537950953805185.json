@@ -1,0 +1,170 @@
+{
+  "Vehicle Routing Problem with Resource-Constrained Pickup and Delivery: A Heuristic-Informed BRKGA with Pattern-Based Analysis": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: The University of Rhode Island, Kingston, RI, USA (Manbir Sodhi; Romesh Satish Prasad)."
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Found in GECCO 2026 Best Paper Nominations page; nominated in the ECOM track for 'Vehicle Routing Problem with Resource-Constrained Pickup and Delivery: A Heuristic-Informed BRKGA with Pattern-Based Analysis' by Manbir S. Sodhi and Romesh Satish Prasad."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The GECCO 2026 Best Paper Awards page provided lists winners across tracks (e.g., BBSR + ENUM: When Does Neuroevolution Outcompete Reinforcement Learning in Transfer Learning Tasks?; CS + NE: Extract-QD Framework: A Generic Approach for Quality-Diversity in Noisy, Stochastic or Uncertain Domains; ECOM: On Revealing the Hidden Problem Structure in Real-World and Theoretical Problems Using Walsh Coefficient Influence; EML: Evolution of Inherently Interpretable Visual Control Policies; EMO: Exploring Phase-Specific Configuration of Interactive Evolutionary Multiobjective Optimization Methods; GA + SI: Empirical Linkage Learning Provably Builds Truthful Models on Concatenated Traps and H-IFF and Congestion-Aware Multi-Agent Path Planning for Pick-up and Delivery Tasks; GECH + THEORY: Why Dominance Is Not Enough: Lessons from Practical Evolutionary Multi-Objective Algorithms; GP: Transformer Semantic Genetic Programming for Symbolic Regression; L4EC: On the Importance of Reward Design in Reinforcement Learning-based Dynamic Algorithm Configuration: A Case Study on OneMax with (1+\u03bb, \u03bb)-GA and Deep reinforcement learning for instance-specific algorithm configuration; RWA: Tomographic Reconstruction with Real-time a priori Acquisition). The target paper, \u201cVehicle Routing Problem with Resource-Constrained Pickup and Delivery: A Heuristic-Informed BRKGA with Pattern-Based Analysis,\u201d is not present in this list."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper presents a MILP formulation and a BRKGA-based metaheuristic described in narrative form with equations and descriptive steps (encoding, decoder, operators), but it does not include explicit pseudocode blocks or standard algorithm listings (no Algorithm X, Pseudocode blocks, or structured pseudocode fragments)."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides a natural-language description of the combinatorial optimization problem VRP-RPD (Vehicle Routing Problem with Resource-Constrained Pickup and Delivery) in the Abstract and Introduction, detailing the setting (vehicles with limited resources deployed to customer sites, autonomous processing, cross-vehicle dropoff/pickup, resource constraints) and the objective (minimize makespan). It also includes explicit problem formulation and sections such as Solution Methodology and Experimental Setup that discuss the optimization approach."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a complete mixed-integer linear programming (MILP) formulation for the VRP-RPD problem, including decision variables (routing, visit, dropoff/pickup, times, capacity), the objective (minimizes makespan), and a full set of constraints (service, depot, flow, time, capacity, MTZ subtour elimination, and cross-vehicle precedence). References to equations (1)-(23) in Section 3 confirm the formal mathematical formulation. "
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents experimental hardware: four NVIDIA L40S GPUs with asynchronous island execution, and a workstation with 32 CPU cores and 128 GB RAM. An explicit operating system is not stated in the provided text, but hardware is clearly specified."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "No separate training (or tuning) dataset is documented. Experiments are conducted on 322 benchmark instances derived from TSPlib with various processing-time variants; there is no train/validation/test split, nor dataset used purely for tuning hyperparameters separate from evaluation. They compare algorithm configurations using identical seeds and report results on these benchmarks."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments on 14 TSPlib-derived benchmark datasets with multiple processing-time variants. There is no explicit separation into training/validation/testing data; results are evaluated on fixed benchmark instances with identical seeds across configurations. No separate testing (hold-out) dataset is documented."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper states that datasets, solvers and results could be accessed from the git repository, indicating the availability of artifacts (code/data). The excerpt does not include a direct URL, but the repository reference signals shared materials."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents baseline methods and comparisons. It defines a heuristic baseline (Heur) composed of three construction heuristics: Nearest Neighbor, Greedy-defer, and Max-regret insertion, and reports comparisons of BRKGA variants against this baseline across 322 instances (Tables 3\u201311). It also mentions solving small MILP instances (5 customers) to obtain optimal solutions, providing an exact-method baseline for tiny problems. Hence baselines are named, described, and used for evaluation. "
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "No automated hyperparameter tuning tool is mentioned or used. The paper fixes BRKGA hyperparameters (e.g., elite fraction, mutation behavior, island model) and performs ablation studies across configurations, rather than employing automated tuning tools (e.g., irace, SMAC, Optuna)."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents specific BRKGA hyperparameter ranges used in experiments, including mutation rates distributed over [0.10, 0.28] for GPU islands and [0.15, 0.33] for CPU islands, along with fixed values for population sizes (512 on GPU, 256 on CPU) and generations (5000). These ranges constitute the documented tuning space in the study (though there is no explicit report of a full hyperparameter grid/random search across all ranges)."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents tuning budget: it reports a fixed budget per run (5000 generations with a population of 512) and describes five configurations (Heur, BRKGA, CSGI, WS, WSGI) evaluated across 322 TSPlib-derived instances, including GPU-based island parallelism and asynchronous execution that constrain computational resources."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper conducts a configuration study with five BRKGA variants and recommends warm-start BRKGA (WS) as the best, but it does not provide a single, fully specified final set of tuned hyperparameters. It describes several parameter values and ranges used in experiments (e.g., GPU island population size P=512, CPU island P=256, elite proportion pe=0.20, mutation rate pm=0.10, elite offspring probability \u03c1e=0.70, mutation ranges [0.10,0.28] for GPU and [0.15,0.33] for CPU), yet no consolidated final parameter vector is listed."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper does not report any hyperparameter tuning seeds. It describes fixed BRKGA configurations and states that identical random seeds were used across configurations for each instance, but it does not provide a specific tuning-seed value or describe a tuning procedure."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "Experiments were performed and seeds were used (identical seeds across configurations per instance), but the paper does not disclose the actual seed values or provide a seed list/range. No explicit reproducibility section with seeds is present in the text; seeds are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments on 322 benchmark instances and notes that identical random seeds are used across configurations for each instance, and each run has a fixed termination condition (5000 generations). It does not state the number of independent repetitions (i.e., multiple runs with different seeds) per configuration or per instance."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper provides explicit, manually chosen hyperparameters for the BRKGA/GP framework (e.g., GPU islands with population=512 and mutation rates in [0.10,0.28], CPU islands with population=256 and mutation rates in [0.15,0.33], elitism proportion p_e=0.20, mutation probability p_mut=0.10, elite-bias \u03c1_e=0.70, 5000 generations, asynchronous island model, and GP-driven building blocks with designed heuristics). There is no mention of automated hyperparameter tuning tools (e.g., irace, SMAC, grid/random search, Bayesian optimization) being used to set these values; thus parameters were set manually (or based on prior literature) rather than tuned automatically."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the primary evaluation metric as makespan: the time when the last vehicle returns to the depot after all resources have been deployed, processed, and retrieved, and it minimizes the makespan T with T = max_v t_return,v (and t_return,v constraints provided in the MILP formulation). This definition appears in the MILP formulation (Section 3.1) and the objective (Section 3.2, equations 21\u201323). The results are presented as percentage improvements over a heuristic baseline (mean % improvement over Heur), which is a derived performance measure for makespan, though the core metric (makespan) is clearly defined."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results. Specifically, Tables 3\u20137 present mean percentage improvements over the heuristics baseline across multiple datasets (i.e., aggregated by dataset variants). Table 2 provides a mean correlation with an accompanying SD, and Tables 9\u201311 report Friedman test results, average ranks, and post-hoc analysis, all of which are aggregated statistics across instances/runs. This indicates results are summarized rather than shown solely as raw per-run values."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports runtime-related statements (e.g., optimal solutions for 5 customers within seconds; larger instances bound by a two-hour limit; 'within minutes' for hundreds of customers) but does not provide aggregated timing statistics (no mean/median runtimes or timing tables) across experiments."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper reports multiple statistical tests to compare results: (i) trend analysis using Spearman correlation (mean \u03c1 = 0.429, SD = 0.450; per-dataset results), (ii) a one-sample t-test (t = 2.52, p = 0.023) and a Wilcoxon signed-rank test (W = 24.5, p = 0.055) for processing-time variants, (iii) Friedman omnibus tests for each variant (e.g., base: \u03c72 = 20.66, p = 3.7e-4; 2\u00d7: \u03c72 = 30.55, p = 4.0e-6; 5\u00d7: \u03c72 = 28.83, p = 8.0e-6; 1R10: \u03c72 = 28.74, p = 9.0e-6; 1R20: \u03c72 = 15.97, p = 3.1e-3), (iv) Nemenyi post-hoc tests for pairwise comparisons, and (v) Friedman-based ranking analyses (Tables 9\u201311). These tests are applied to paired, identical-instance evaluations with fixed seeds to assess significance of performance differences between configurations."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly uses and states a significance level of \u03b1 = 0.05 for Friedman tests and the subsequent Nemenyi post-hoc comparisons, providing p-values (e.g., p = 0.050 for Friedman) and noting rejection of null hypotheses at \u03b1 = 0.05. Additional tests (t-test, Wilcoxon) also report p-values, supporting the use of a common \u03b1 = 0.05 significance level."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper conducts multiple comparisons across BRKGA configurations and datasets and explicitly uses Friedman tests followed by Nemenyi post-hoc tests (a multiple comparison correction) to assess pairwise differences. They report a critical difference and state that BRKGA variants significantly outperform the heuristic, with differences generally not exceeding the Nemenyi critical difference. This indicates formal correction for multiple testing was applied."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

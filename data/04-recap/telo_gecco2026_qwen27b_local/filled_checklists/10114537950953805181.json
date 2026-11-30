@@ -1,0 +1,170 @@
+{
+  "A Heterogeneous Ant Colony Framework with Semantic Manifold Learning for Dynamic Ore-Flow Blending": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "School of Automation, China University of Geosciences; Hubei Key Laboratory of Advanced Control and Intelligent Automation for Complex Systems; Engineering Research Center of Intelligent Technology for Geo-Exploration, Ministry of Education; State Key Laboratory of Digital Intelligent Technology for Unmanned Coal Mining, Anhui University of Science & Technology; School of Artificial Intelligence, Anhui University of Science & Technology; ERATOSTHENES Centre of Excellence, Cyprus University of Technology; School of Computer Science, University of Birmingham"
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Nominated in EC track"
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'A Heterogeneous Ant Colony Framework with Semantic Manifold Learning for Dynamic Ore-Flow Blending' was not found in the list of Best Paper Awards for GECCO 2026."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper proposes the 'GP-ACO' framework, which is an algorithmic approach consisting of an offline phase (CVT-MAP-Elites for semantic manifold learning) and an online phase (Heterogeneous Ant Colony Optimization). The algorithm is described in detail through numbered mathematical equations (e.g., Eq. 1-14) and step-by-step textual descriptions of processes (e.g., initialization, anchor selection, archive update, pheromone update). However, the paper does not contain any formatted pseudocode blocks, algorithm listings, or code snippets that explicitly define the control flow (loops, if-statements) in a pseudocode format."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly describes a combinatorial optimization problem in Section 2, titled 'Ore-Flow Blending Problem'. The text details the problem as a 'real-time scheduling decision problem' involving the orchestration of truck scheduling to minimize grade deviations (RMSE) under dynamic and uncertain constraints (stochastic travel times, equipment failures). This includes a natural language description of the objective, the decision variables (truck scheduling/arrival order), and the specific operational constraints (truck routes, equipment capacity, queueing rules), which qualifies as a combinatorial optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly formulates the ore-flow blending problem as a combinatorial optimization task. Section 2.1 presents the mathematical objective function (Equation 1) to minimize the Root Mean Squared Error (RMSE) of the ore flow grade, defining variables for crushing stations, time windows, target grade, and stochastic uncertainties. It also formally defines the action selection mechanism (Equation 3) and the probabilistic transition rule for the Ant Colony Optimization algorithm (Equation 11), providing a complete mathematical definition of the problem and its solution approach."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes the experimental setup in Section 4, detailing the simulation platform, datasets, and parameter settings (Table 1). However, it does not specify the hardware (CPU, GPU, RAM) or the operating system used to run the experiments or simulations."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly describes an offline phase (Phase I) where the Genetic Programming (GPHH) rules are evolved using a training set of problem instances. In Section 3.2.1, the text states: 'Since the scales of objective values vary across the training set D = {Dm}... We maintain a record of the historical best objective value... during the training process.' This training data is used to build the elite rule library. The paper then describes an online phase (Phase II) and experiments conducted on 'test instances' and 'test scenarios' (e.g., Section 4.2, 5.3, 5.4), which serve as the testing/validation data distinct from the training data used to evolve the heuristics. This two-phase approach (offline learning/training followed by online testing) confirms the use of a separate training dataset."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not explicitly document the use of a separate, held-out testing dataset distinct from the training data. While the framework involves an offline training phase (evolving heuristics) and an online evaluation phase, the experiments are conducted on a simulation platform driven by 'real-world mine' data. The paper mentions a 'test suite' comprising various topologies, scales, and scenarios (60 test scenarios), but it does not state that these specific test instances were excluded from the training set or that a separate dataset was used for training versus testing. In hyper-heuristic research, it is common to train on a set of instances and test on different instances from the same distribution, but without explicit documentation of this separation (e.g., 'trained on instances A, tested on held-out instances B'), the value is assigned as N."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper references 'Supplementary Material 1' and 'Supplementary Material 2' for problem constraints and dataset details, indicating that supplementary materials exist. However, no specific URLs, GitHub links, or direct download links to these artifacts or the code implementation are provided within the text of the paper."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents baseline methods in Section 4.3 ('Baseline Methods'), listing seven specific algorithms (EA, ACO, MMAS-LS, MACO, ACFGA, DPCGA, DRL) used for comparison. These baselines are further detailed in Table 2, which presents a comprehensive performance comparison across 60 test scenarios, including objective values, win/tie/loss statistics, and relative gaps."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not employ automated hyperparameter tuning tools (e.g., Optuna, SMAC, irace) for the proposed GP-ACO framework. In Section 4.4 (Parameter Settings), the authors state that baseline parameters were 'configured according to their original literature and empirically tuned.' For the proposed method, specific parameter values are listed in Table 1. Section 5.4 presents a 'Parameter Sensitivity Analysis' where the authors manually vary individual hyperparameters (such as beta, temperature, ant population size, and evaporation rate) to determine optimal settings based on observed performance. This process is a manual sensitivity analysis, not an automated search using a tuning tool."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper performs hyperparameter tuning, as evidenced by the 'Parameter Sensitivity Analysis' in Section 5.4 and Figure 4, which shows the performance of the algorithm across different values for parameters such as Beta ($\\beta$), Temperature ($T$), Ant Population Size ($N_{ant}$), and Evaporation Rate ($\\rho$). However, the paper does not explicitly document the specific search ranges or discrete sets of values that were explored during this tuning process (e.g., it does not state 'we searched $\\beta$ in the range [1, 10]' or list the specific discrete values tested for $T$). Table 1 lists the final selected values but not the search spaces used to find them."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper clearly states that hyperparameter tuning was performed. Section 4.4 mentions that baseline hyperparameters were 'empirically tuned' and Section 5.4 describes an extensive 'Parameter Sensitivity Analysis' to determine optimal settings for key parameters (beta, Nant, T, rho). However, the paper does not specify the computational budget for this tuning process (e.g., number of configurations evaluated, time spent, or specific search algorithms like Bayesian optimization or grid search). It only reports the final chosen values and the results of the sensitivity analysis, without documenting the search budget."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports the final tuned hyperparameter values in Table 1 ('Parameter Settings for GP-ACO') and Section 5.4 ('Parameter Sensitivity Analysis'). Specifically, the text identifies the optimal values for key parameters (e.g., heuristic weight \u03b2=4, temperature T=1.0, ant population size N_ant=40, evaporation rate \u03c1=0.3) based on the sensitivity analysis, and these specific numeric values are explicitly listed in Table 1."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that hyperparameters were tuned, specifically mentioning that baseline parameters were 'empirically tuned' and that a 'Parameter Sensitivity Analysis' was conducted to determine optimal settings for key hyperparameters (such as beta, temperature, ant population size, and evaporation rate). However, the text does not report any random seeds used during this tuning process, the offline evolution phase, or the online experiments. No reproducibility statements regarding seeds are found."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes extensive experiments (Section 4 and 5) involving stochastic components such as random truck travel times, loading durations, and dynamic events. However, the 'Experimental Environment' section (4.4 Parameter Settings) and the rest of the text do not specify any random seeds used for these simulations or for initializing the evolutionary/swarm algorithms. Therefore, the final run seeds are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments conducted on a simulation platform with 60 test scenarios (3 topologies x 4 scales x 5 events) and mentions '200 test instances' in specific analyses. The results report mean values and standard deviations (e.g., in Table 2 and Section 5.4), which implies that multiple runs (repetitions) were performed to calculate these statistics. However, the specific number of independent runs or replications per scenario (e.g., '30 runs' or '50 independent runs') is not explicitly stated in the text or methodology section."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper states in Section 4.4 that parameters for the proposed GP-ACO framework were detailed in Table 1. The authors selected specific values (e.g., population size 100, generations 1,000, number of ants 40) and validated them through a 'Parameter Sensitivity Analysis' (Section 5.4). This analysis involved manually varying one parameter at a time (one-at-a-time sensitivity analysis) to observe performance trends and selecting the values with the best stability or optimal performance. There is no mention of using automated hyperparameter optimization tools (like Bayesian optimization, random search, or grid search with automated selection), nor does it cite a specific automated tuning algorithm. The process described is manual experimentation and selection based on empirical observation."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the evaluation metrics used in Section 4.5 ('Evaluation Metrics'). It provides the mathematical formula for 'Average Optimality Gap' (Eq. 13), which measures the deviation from the best-known solution using RMSE of grade, and 'Semantic Diversity' (Eq. 14), which calculates the average pairwise semantic distance of elite rules. Both metrics are clearly described with formulas and interpretation."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in Table 2, which provides the 'Mean \u00b1 Std' of the relative gap for all algorithms across 60 test scenarios. Additionally, the text mentions 'Average Objective Value' and 'Average Optimality Gap' metrics, and uses 'pairwise Wilcoxon signed-rank tests' for statistical significance."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports extensive experiments comparing the proposed GP-ACO framework against seven baseline algorithms across 60 test scenarios. The results, presented in Table 2 and Figures 1-4, focus on solution quality metrics (RMSE, Optimality Gap), convergence behavior (number of function evaluations), and statistical significance (Wins/Ties/Losses via Wilcoxon test). However, there are no reports of actual wall-clock execution times (in seconds, minutes, etc.) or computational cost comparisons (e.g., CPU time) for the algorithms. The 'Real Time Response Analysis' section discusses convergence speed in terms of evaluation counts, not real-world time units."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5.5 and the caption of Table 2 that 'pairwise Wilcoxon signed-rank tests (\u03b1 = 0.05)' were used to compare the performance of the proposed method against baseline algorithms. Table 2 presents the results of these tests in the form of Wins/Ties/Losses (W/T/L) for each comparison."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the significance level used for statistical testing in the caption of Table 2 (Page 8), stating that the Wins/Ties/Losses were computed via 'pairwise Wilcoxon signed-rank tests ($\\alpha = 0.05$)'."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs extensive multiple comparisons by benchmarking the proposed GP-ACO algorithm against 7 baseline algorithms across 60 distinct test scenarios (3 topologies \u00d7 4 scales \u00d7 5 events). In Section 5.5 and Table 2, the authors report 'Wins/Ties/Losses' based on 'pairwise Wilcoxon signed-rank tests' with a significance level of \u03b1=0.05 for each of these many comparisons. However, the paper does not mention any correction for multiple comparisons (such as Bonferroni, Holm, or Benjamini-Hochberg/FDR). Given the large number of pairwise tests conducted (7 methods \u00d7 60 scenarios), the lack of correction for the family-wise error rate or false discovery rate constitutes multiple testing without correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "Repository URLs found but not accessible: [{'url': 'https://doi.org/10.1145/3795095.3805181', 'error': 'Not accessible'}]"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

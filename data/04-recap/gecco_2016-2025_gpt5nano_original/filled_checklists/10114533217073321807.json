@@ -1,0 +1,170 @@
+{
+  "Application of CMSA to the minimum capacitated dominating set problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: University of Concepci\u00f3n (Pedro Pinacho-Davidson); University of Ferhat Abbas - S\u00e9tif 1 (Salim Bouamama); Artificial Intelligence Research Institute (IIIA-CSIC) (Laniey / Christian Blum), Bellaterra/Cerdanyola del Valles, Spain."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Application of CMSA to the minimum capacitated dominating set problem' (2019) does not appear in the GECCO 2019 Best Paper Awards nominations list. I scanned the nominations across all tracks (ECOM, EML, EMO, GA, GP, RWA, CS/GECH, including the small-track group DETA/SBSE/THEORY) and found no matching title."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in the GECCO 2019 Best Paper Awards page. The page lists winners across tracks (CS+GECH, DETA+SBSE+Theory, ECOM, EML, EMO, ENUM, GA, GP, RWA) and a nominations section with numerous papers. The title 'Application of CMSA to the minimum capacitated dominating set problem' does not appear among the winners or the listed nominations."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper contains explicit pseudocode blocks: Algorithm 1 'CMSA for the CAPMDS problem' and Algorithm 2 'Function ProbabilisticSolutionGeneration(drate, lsize)'. These are formal algorithmic listings with numbered steps, detailing the CMSA framework, sub-instance handling, probabilistic solution generation, and integration with the ILP solver."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper includes a section (The CAPMDS Problem) that provides a natural-language description of the combinatorial problem: defines dominating set and capacitated dominating set, explains domination mapping and capacities, discusses NP-hardness, and offers an intuitive description and an illustrated example, before presenting the ILP formulation."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical formulation of the CAPMDS problem. It defines CAPMDS via a domination mapping f_S with capacity constraints and then gives an ILP model for CAPMDS: binary variables xi for each vertex, binary variables yij and yji for domination relations on edges, an objective to minimize sum_i xi, and constraints (2)\u2013(4) (and (5) stating variable domains). This constitutes a complete mathematical formulation of the combinatorial optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "Hardware/OS details are provided for experiments: CMSA and CPLEX runs were performed on machines with an Intel Core i7-3770 CPU at 3.4 GHz, and the software was compiled under Ubuntu Linux 18.04 (GCC 5.4.0). The paper also cites a different machine (Xeon E7-4830 @ 2.13 GHz) for LS_PD in the related work, but the documented hardware/OS for this study are the i7-3770/Ubuntu setup."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper includes a separate parameter tuning phase for CMSA using the irace tool. They split the benchmark into 36 groups and performed tuning with four instances per group, indicating a distinct tuning dataset used prior to the main experimental evaluation."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper uses benchmark instances for evaluation (two subsets: unit disk graphs and general graphs) and also mentions a separate tuning set used to calibrate CMSA parameters (four instances per tuning run, across 36 tuning groups). This indicates a separation between data used for tuning/validation and data used for evaluation, i.e., a separate testing/validation dataset."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper does not provide or link to any supplementary materials, code repositories, datasets, or other artifacts. It describes the CMSA method and ILP model and reports experimental results, but no downloadable artifacts are referenced or shared."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports experiments comparing CMSA to two baselines: (i) IBM ILOG CPLEX ILP solver (standalone) and (ii) LS_PD (the state-of-the-art local search from Li et al. 2018). Tables 2\u20134 present results for CPLEX, LS_PD, and CMSA, and the discussion compares their performances, confirming documented baselines and their description."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that the irace automatic tuning tool was used to optimize CMSA's five parameters (agemax, na, tsolver, lsize, drate) with 36 tuning runs across graph types and capacity types; Table 1 reports the resulting parameter values. This indicates automated hyperparameter tuning rather than purely manual tuning."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly lists the search spaces for CMSA parameters agemax, na, tsolver, lsize, and drate (e.g., agemax \u2208 {1,2,3,4,10,1000}; na \u2208 {1,2,5,10,30,50}; tsolver \u2208 {3,5,10,50,75,100}; lsize \u2208 {3,5,10,20,50}; drate \u2208 {0.3,0.5,0.7,0.9}). It also reports the actual tuned values (Table 1) across different groups, confirming documented tuning ranges and results."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper uses irace to tune CMSA parameters and reports 36 tuning procedures with four instances each, but it does not specify a tuning budget (e.g., number of configurations evaluated or a time budget) for hyperparameter tuning."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper includes a dedicated tuning section (4.2) and Table 1 listing the CMSA hyperparameters (agemax, na, tsolver, lsize, drate) for different instance classes; these are the final tuned parameter values chosen by irace and used in the experiments."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper states that the CMSA parameters were tuned using the irace tool and lists the tuned parameters and their domains, including agemax, na, tsolver, lsize, and drate, as well as the number of tuning runs. However, it does not report any random seed used for the tuning process, nor a reproducibility statement about seeds (no seed is mentioned in the text or supplementary materials)."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments using CMSA, CPLEX, and LS_PD with fixed time limits and discusses parameter tuning with irace, but it does not list random seed values, seed lists, or seed ranges for the final evaluation runs. RNG seeds are not described in the methodology or supplementary materials."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper states that CMSA was applied exactly once to each problem instance (with a time limit of 1000 seconds per run). It also mentions using irace for parameter tuning with multiple runs, but the main experimental results are reported as a single run per instance and averages over 10 instances, implying a repetition count of 1 per instance."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper states that CMSA parameters (agemax, na, tsolver, lsize, drate) were determined via an automated tuning process using the irace tool. They split instances into 36 groups and performed tuning with predefined domains for each parameter; Table 1 reports the irace-derived values."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper formally defines CAPMDS (minimum capacitated dominating set) and the objective to minimize the number of selected vertices (sum xi). It then reports standard experimental metrics and explicitly mentions them: average solution quality (mean objective value), computation time, and average optimality gap (percentage) in Section 4 and Tables 2\u20134. Therefore, metric definitions are provided or clearly described (including the meaning of the gap)."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics: it states that results are averaged over 10 problem instances in Tables 2\u20134 and includes 'Avg' rows (e.g., average solution quality, average computation time, and average gaps) for the compared methods."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics (in seconds) for three methods (CPLEX, LS_PD, CMSA) in Tables 2\u20134, e.g., CPLEXtime, LS_PDtime, and CMSAtime with average values, and notes a per-run time limit of 1000 seconds. This constitutes timing statistics with units and aggregated results."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper presents comparative results (averages over instance groups, runtimes, and solution qualities) for CMSA, CPLEX, and LS_PD, but there is no mention of statistical significance tests (e.g., p-values, t-tests, Wilcoxon, ANOVA) or confidence intervals in the results or discussion."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No statistical hypothesis tests are reported in the paper, and there is no alpha level mentioned. The experimental evaluation uses descriptive statistics (averages, times, optimality gaps) rather than inferential statistical tests."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper performs empirical comparisons (CMSA vs CPLEX vs LS_PD) using averages over multiple benchmark instances and reports runtimes and solution quality. It does not report any statistical hypothesis tests (p-values) or require corrections for multiple comparisons, nor does it apply a multiple testing correction (e.g., Bonferroni, Holm, FDR). Hence, no multiple testing correction is used."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

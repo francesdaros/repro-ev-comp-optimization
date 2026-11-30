@@ -1,0 +1,170 @@
+{
+  "Q-Learning Ant Colony Optimization supported by Deep Learning for Target Set Selection": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Tecnologico de Monterrey, Artificial Intelligence Research Institute (IIIA-CSIC)"
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Nominated in ECOM track"
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Q-Learning Ant Colony Optimization supported by Deep Learning for Target Set Selection' was not found in the GECCO 2023 Best Paper Awards list provided."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains a formal pseudocode block labeled 'Algorithm 1 Construction of a Solution' on Page 5. This block outlines the iterative steps for constructing a solution within the MMAS framework, including initialization, a while loop condition, and specific variable assignments."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly deals with the Target Set Selection (TSS) problem, identified as an NP-hard combinatorial optimization problem. Section 2 ('THE TSS PROBLEM') provides a detailed natural language description of the problem, defining the graph structure, the threshold function, the diffusion process (Linear Threshold model), and the objective to find a minimal set of nodes that influences the entire network. It also describes the validity conditions for a solution."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical definition of the Target Set Selection (TSS) problem in Section 2. It defines the graph $G=(V,E)$, the threshold function $\\theta$, and the diffusion process using specific equations (Eq. 1 and Eq. 2). It explicitly characterizes a valid solution and states the objective is to identify a target set of minimal size, which constitutes a mathematical formulation of the combinatorial optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents the hardware specifications in Section 6 (Experimental Evaluation). It states that the experiments were performed on 'a cluster of machines with Intel\u00ae Xeon\u00ae CPU 5670 CPUs with 12 cores of 2.933 GHz and a minimum of 32 GB RAM.' Although the specific operating system is not mentioned, the CPU and RAM specifications are clearly documented."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly describes the use of a separate training dataset for the deep learning component (SAGE Graph Convolutional Network). Section 5.1 and 5.2 state that the SAGE network was trained on '20 scale-free network instances' (referred to as the training set or G). Furthermore, to detect overfitting, a separate set of '18 Erd\u00f6s random graphs' was used for validation during the training process. The final experimental evaluation (Section 6) was conducted on '27 real-life social networks', which are distinct from the synthetic scale-free networks used for training. Additionally, parameter tuning for the ACO algorithm (Mmas) was performed on specific instances (graph_CA-AstroPh, socfb-Mich67, Amazon0302) using the irace tool, which are a subset of the test instances, but the primary ML model training involved a distinct synthetic dataset."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents a separate validation dataset used during the training of the deep learning component (SAGE Graph Convolutional Network). In Section 5.2, the authors state that to detect possible over-fitting during the training process (which was performed on 20 scale-free networks), 18 Erd\u0151s random graphs were generated and used for evaluation at each iteration. Figure 5 specifically labels the performance on these Erd\u0151s graphs as the 'over-fitting test,' distinguishing them from the training data."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper describes a novel algorithm involving deep learning (SAGE) and ant colony optimization, implying code and trained models are required for reproduction. However, the text does not contain any links to GitHub, GitLab, Zenodo, or supplementary materials where this code or data would be available. Therefore, no artifacts are provided."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares against several baseline methods in the experimental evaluation (Section 6 and Table 2). Specifically, the proposed algorithms (Mmas and Mmas-Learn) are compared against: 1) Mds (Maximum Degree Heuristic), 2) Sage (the SAGE-based heuristic used to generate node probabilities, run deterministically), and 3) Brkga (Biased Random Key Genetic Algorithm), which is explicitly identified in the Related Work section as the 'current state-of-the-art method' (reference [18]). Results for all these methods are presented in Table 2 for 27 social networks."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 6 (Algorithm tuning) that 'The scientific tuning tool irace [34] was used for obtaining well-working parameter values for Mmas.' It details the budget (2000 runs) and specific instances used for this automated tuning process."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper states that the scientific tuning tool 'irace' was used for parameter tuning with a budget of 2000 runs (Page 8). While the resulting optimal parameter values are provided (na=4, drate=0.0, rho=0.22, alpha=0.32), the specific search spaces (min/max values or discrete sets) from which irace sampled these values are not documented in the text or tables."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the tuning budget in Section 6 (Experimental Evaluation). Under the subsection 'Algorithm tuning', it states: 'irace was applied with a budget of 2000 algorithm runs... with tuning instances graph_CA-AstroPh, socfb-Mich67 and Amazon0302.'"
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the final tuned hyperparameter values in Section 6 (Experimental Evaluation) under the subheading 'Algorithm tuning'. It states that irace was used and lists the resulting values: na = 4, d_rate = 0.0, rho = 0.22 for the MMAS algorithm, and alpha = 0.32 for the Q-Learning component."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper states in Section 6 that hyperparameter tuning was performed using the 'irace' tool with a budget of 2000 runs to determine parameters for the Mmas algorithm (na, d_rate, rho) and Mmas-Learn (alpha). However, the paper does not report the random seed used for these tuning runs or the subsequent experimental runs. While irace is a configurable tool, the specific seed value is not listed in the text, making the exact tuning process not fully reproducible from the document alone."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results for stochastic algorithms (MMAS and Mmas-Learn) and mentions running 10 instances for the final evaluation ('best results over 10 runs'). However, the text does not specify the random seeds used for these runs or any other random seeds in the methodology, experimental setup, or supplementary information."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 6 (Experimental Evaluation) under 'Numerical results' that the results for Mmas and Mmas-Learn are given in terms of 'the best results over 10 runs'. This specifies the number of repetitions used for the experimental evaluation."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper explicitly states that 'The scientific tuning tool irace [34] was used for obtaining well-working parameter values for Mmas.' It details the tuning process (budget of 2000 runs, specific tuning instances) and lists the resulting parameter values (na=4, drate=0.0, rho=0.22). Additionally, the Q-Learning rate alpha was also tuned and set to 0.32. This constitutes an automated parameter tuning process."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the primary evaluation metric, which is the size of the target set (number of nodes in the solution S). In Section 2 ('THE TSS PROBLEM'), it is explicitly stated that the aim is to 'identify a target set of minimal size' and that a valid solution is characterized by the set S causing the complete graph to be influenced. The experimental results in Section 6 report 'Target Set sizes' (Table 2), which directly corresponds to this defined objective. Additionally, the paper defines the specific diffusion process (Linear Threshold model) and threshold function used to evaluate the validity and size of these sets. Since the main quality measure is the problem's objective function (size of S), which is clearly defined, the metrics are considered defined."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in Table 2. Specifically, for the algorithms Brkga, Mmas, and Mmas-Learn, the results are presented as the 'Best' result over 10 runs, the 'Average' result (mean), and the 'Avg. Time'. The use of averages over multiple runs constitutes aggregated statistics."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports execution times in seconds (CPU seconds) in Table 2. The table includes columns for 'Time' for Mds and Sage, and 'Avg. Time' for Brkga, Mmas, and Mmas-Learn. For example, the 'com-youtube' network shows an average time of 961.1 seconds for Mmas. The text also specifies a computation time limit in CPU seconds."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper conducts extensive experiments comparing multiple algorithms (Mds, Sage, Brkga, Mmas, Mmas-Learn) on 27 datasets, reporting best and average results. However, the text does not mention any statistical tests (such as Wilcoxon, t-test, or ANOVA) or p-values to validate the significance of the performance differences between the proposed method and the baselines. The conclusions are based solely on the comparison of numerical values in Table 2."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper presents an experimental evaluation comparing the performance of different optimization algorithms (Mmas, Mmas-Learn, Brkga, Mds, Sage) based on target set sizes and computation times across 27 social networks. The results are presented in Table 2 as best and average values. There is no mention of statistical significance tests (e.g., t-test, Wilcoxon rank-sum test), p-values, or confidence intervals to determine if the observed performance differences are statistically significant. Therefore, no statistical tests were used or reported."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper is a computational study on metaheuristics (Ant Colony Optimization) for a combinatorial optimization problem. The experimental evaluation in Section 6 reports numerical results (solution sizes and runtime) for 5 different algorithms across 27 problem instances. The analysis consists of descriptive comparisons (e.g., counting how many instances each algorithm wins, comparing average solution sizes) and does not employ statistical hypothesis testing (such as t-tests or Wilcoxon signed-rank tests) to determine significance. Therefore, there are no multiple statistical tests to correct."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

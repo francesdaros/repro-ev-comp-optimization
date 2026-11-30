@@ -1,0 +1,170 @@
+{
+  "The tiebreaking space of constructive heuristics for the permutation flowshop minimizing makespan": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Marcus Ritt \u2014 Instituto de Inform\u00e1tica, Universidade Federal do Rio Grande do Sul, Porto Alegre, Brazil (also listed as Federal University of Rio Grande do Sul); Alexander J. Benavides \u2014 Facultad de Ingenier\u00eda, Producci\u00f3n y Servicios, Universidad Nacional de San Agust\u00edn de Arequipa, Arequipa, Peru."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2021 Best Paper Nominations. I scanned the Best Paper Nominations page across all tracks (GA, CS, ECOM, EML, RWA, GP, ENUMA, EMO, etc.). The exact title \u201cThe tiebreaking space of constructive heuristics for the permutation flowshop minimizing makespan\u201d does not appear. The closest permutation-related nomination is \u201cGA Analysis of Evolutionary Diversity Optimisation for Permutation Problems\u201d in the Genetic Algorithms track."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "GECCO 2021 Best Paper Awards list did not include the paper titled 'The tiebreaking space of constructive heuristics for the permutation flowshop minimizing makespan'. I scanned the official Best Paper Awards page, which lists winners across tracks (ACO-SI + ENUM + THEORY Tracks, CS Track, ECOM Track, EML + GECH + NE Tracks, EMO Track, GA Track, GP Track, RWA Track); the title in question was not present."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit pseudocode blocks: Algorithm 1 (General outline of a construction procedure for the PFSSP) and Algorithm 2 (A cyclic best-first search for all constructive solutions with ties during insertion). These are clearly formatted algorithm environments with step-by-step procedures (incl. operations like inserting a job, computing Cmax, etc.), indicating the presence of pseudocode rather than purely descriptive text."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides a natural language description of the combinatorial optimization problem (permutation flowshop scheduling to minimize makespan). In the Introduction, it explains flowshop scheduling with n jobs and m machines, the permutation flowshop variant where all jobs visit machines in a fixed order, and the objective to minimize the makespan Cmax. It also describes the schedule as a permutation \u03c0 \u2208 S_n and defines Cmax, establishing the decision variables, objective, and problem constraints in plain language."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit mathematical formulations for the combinatorial problem: it defines completion times Ckj with a recurrence (Ckj = max{Ck-1,j, Ck,j-1} + p\u03c0k,j) with boundary C0j = Ck0 = 0, defines makespan Cmax = Cnm, and states the objective PFSSP (permutation flowshop) as minimizing Cmax. It also introduces variables such as the permutation \u03c0, operation times pij, and related constraints, thereby providing a formal mathematical model of the problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents the hardware/OS used: all experiments were run on a PC with an AMD Ryzen 9 3900X processor, 32 GB of RAM, running Ubuntu Linux 20.04. The algorithm was implemented in C++ and compiled with gcc 9.3.0 (maximum optimization); memory limit during enumeration of all solutions was 1.6 GB."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not document a separate training (or tuning) dataset. It uses a fixed collection of PFSSP instances (669 instances from multiple sources) for evaluation, with no train/test split or cross-validation described. Parameter choices (e.g., pruning, queue limits) are experimental design choices, not learned from a separate training dataset."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper uses a set of 669 PFSSP benchmark instances drawn from existing sources for evaluation and does not report a train/test split or a separate validation/testing dataset. All experiments evaluate construction/tie-breaking methods on these benchmark instances against best-known values rather than a held-out test set."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper states that detailed results and reference values will be made available in an online supplement to the paper, indicating supplementary artifacts (data/results). The excerpt does not show an explicit URL, but the availability statement confirms an online supplementary resource."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper clearly documents baselines and compares against them. It enumerates and names a set of existing tie-breaking rules and job orders (e.g., FF, TBKK2, TBKK3, FS, LS, KK1, KK2, AD, ADS, SD) and multiple job orders (SD, AD, ADS, KK1, KK2), referencing sources in Table 1. It then compares these baselines in Experiments 1 and 2 (Tables 3 and 4) against the new methods and against best-known values, and it also compares to a state-of-the-art algorithm (the iterated greedy IG_RSLSpFFq, referred to as IGA) in Experiment 3. Thus baselines are named, described, and used for comparison."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper does not report automated hyperparameter optimization tool usage (e.g., irace, SMAC, Optuna). It uses manually calibrated parameters for the iterated greedy/IG setup (d=8, \u03b1=0.2353, s=3) based on prior work [2] and explores the tie-breaking space via a cyclic best-first search rather than automated tuning tools."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper investigates the space of tie-breakers and job orders by comparing fixed options (FF, LS, TBKK2, TBKK3, FS, SD, AD, ADS, KK1, KK2) and by enumerating or pruning search trees, but it does not report explicit hyperparameter search ranges (min/max values or discrete grids) for tuning. Some knobs are described (e.g., optional stopping after visiting Smax solutions, queue size limits, pruning flags), but there are no documented ranges or grids for these parameters. Therefore tuning parameter ranges are not specified."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents tuning budgets for exploring tie-breaker configurations. It reports budgets and results in terms of: (i) number of configurations evaluated (e.g., shifting geometric mean S of full solutions, explored partial solutions), (ii) time budgets and measured runtimes (e.g., t in seconds, convergence within 0.003 s for some runs, ~36 s for full experiments), (iii) iteration/volume limits used during search (e.g., node limits like 100K, queue size limits Qmax, Smax stops), and (iv) hardware and memory constraints. Together these establish explicit budgets for hyperparameter/tuning exploration in the study."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper explores the space of tie-breakers and reports comparative results across multiple predefined configurations (various job orders and insertion tie breakers) as well as experimental setups (e.g., pruning, node limits, and initial solution strategies). However, it does not present a single, final set of tuned hyperparameter values or a dedicated section listing the \u201cbest configuration\u201d with explicit numeric parameter values. Parameters like pruning and node limits are discussed in experiments, but no final parameter vector is explicitly provided."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning is performed in the study. The paper analyzes tie-breaking rules and their space (and uses a cyclic best-first search) to compare constructive heuristics, with deterministic procedures and no reported random seed for tuning. Therefore, a tuning seed is not applicable or reported."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports running experiments on 669 PFSSP instances and discusses deterministic enumeration of tie-breakers and timing, as well as stochastic elements (e.g., iterated greedy with Metropolis acceptance). However, it does not provide random seed values or a seed list/range for the final experimental runs. Therefore seeds are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "N",
+        "disambiguation": "The paper reports three computational experiments over a fixed set of instances (669 total) and provides averages/means of results (e.g., shifted geometric means of solution counts, times, and relative deviations) across instances. The methodology describes deterministic procedures (enumeration with pruning, cyclic best-first search, comparisons to FF, etc.) and does not state any independent repetitions or multiple runs with different seeds. Therefore, the exact number of experimental repetitions is not specified (experiments were run, but repetition count is not given)."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper analyzes and enumerates tie-breaking rules for construction heuristics and uses a cyclic best-first search with several pruning/limiting choices (e.g., pruning suboptimal solutions, limiting queue size, optional stopping after a number of complete solutions). There is no mention of automated hyperparameter tuning tools (e.g., irace, SMAC, grid/random search, Bayesian optimization) or systematic automation of parameter selection. Parameters appear to be manually chosen design decisions rather than tuned automatically."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper provides metric definitions for the evaluation they perform. Specifically, it defines makespan Cmax via the insertion-based schedule times Ckj and the overall makespan Cmax (Eq. 1), thus defining the primary performance metric. It uses a reference best-known makespan B and reports relative deviations from B (rel. dev. %) as a performance metric. It also describes using the shifted geometric mean S (with a formal definition and a shift parameter) to summarize results, and reports computation time t as a measure of running time. Additionally, terms like best-known values and time are clearly described in the experimental setup. Hence all metrics used are defined or clearly described in the text."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics (e.g., shifted geometric means S, mean computation times t, and minimum/mean/maximum average relative deviation) across instance sets (184 fully enumeratable instances and 669 total instances). It also discusses aggregated results over time (e.g., evolution of solution quality averaged across instances), indicating the presence of aggregated statistics for results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports runtime statistics in time units (seconds). It provides aggregate timing data across experiments, including mean times to enumerate tie-break solutions (t in seconds), time evolution plots with Time (s), and explicit timings for specific runs (e.g., ~0.003 s after ~5000 nodes, ~0.05 s for up to 100k nodes, and 36 s for enumerating 184 complete instances). The hardware platform is specified (AMD Ryzen 9 3900X), confirming measured runtimes are reported as aggregated timing statistics."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper conducts computational experiments comparing tie-breaking rules in PFSSP and reports metrics like relative deviation from best-known values and runtimes, using means and shifted geometric means. No statistical significance tests (p-values, t-tests, Wilcoxon, ANOVA, etc.) are reported."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No statistical significance tests were reported; the paper describes computational experiments and comparisons using relative deviations and run times, with stochastic components (randomized tie-breaking, Metropolis acceptance) but does not report alpha levels or p-values. (Note: \u03b1 is used as a temperature parameter in the Metropolis criterion, \u03b1 = 0.2353, not as a significance level for statistical testing.)"
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper conducts computational experiments comparing many tie-breaking rules and job orders across a large set of instances, but it does not report any statistical hypothesis tests, p-values, or multiple-testing corrections (e.g., Bonferroni, Holm, BH). Therefore, there is no multiple-testing correction applied; results are descriptive (e.g., relative deviations, runtimes) rather than inferential with corrected p-values."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

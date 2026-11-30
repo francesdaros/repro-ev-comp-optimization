@@ -1,0 +1,170 @@
+{
+  "New Knowledge about the Elementary Landscape Decomposition for Solving the Quadratic Assignment Problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Basque Center for Applied Mathematics, University of the Basque Country"
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Nominated in SBSE track. The paper 'New Knowledge about the Elementary Landscape Decomposition for Solving the Quadratic Assignment Problem' by Xabier Benavides et al. is explicitly listed under the SBSE track in the GECCO 2023 Best Paper Nominations."
+      },
+      "best_paper": {
+        "value": "Y",
+        "source": "Won best paper in ECOM track"
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper proposes a mathematical decomposition of the Elementary Landscape Decomposition (ELD) for the Quadratic Assignment Problem and analyzes algorithms (Tabu Search and Variable Function Search) using this decomposition. However, the paper does not contain any pseudocode listings, algorithm blocks (e.g., 'Algorithm 1'), or step-by-step procedural code descriptions. The algorithms are described textually and referenced from previous works, but no code is provided in this document."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly treats the Quadratic Assignment Problem (QAP), which is a well-known combinatorial optimization problem. In Section 2, titled 'QUADRATIC ASSIGNMENT PROBLEM', there is a clear natural language description of the problem. It states: 'Given a set of n facilities and n possible locations, the goal of the Quadratic Assignment Problem (QAP) is to find the facility-location assignment that minimizes the costs derived from the communications between facilities.' It further explains the inputs (distance matrix, flow matrix) and the objective (minimizing a specific function based on the assignment permutation)."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides the mathematical formulation for the Quadratic Assignment Problem (QAP), which is a combinatorial optimization problem. Specifically, Equation (1) defines the objective function $f(\\sigma) = \\sum_{i=1}^{n} \\sum_{j=1}^{n} d_{i,j} h_{\\sigma(i), \\sigma(j)}$, defining the variables (permutation $\\sigma$, distance matrix $D$, flow matrix $H$) and the minimization goal. The paper further provides extensive mathematical formulations for the decomposition of this problem into elementary functions (Equations 3-20)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes an experimental analysis involving running Tabu Search and Variable Function Search algorithms on QAP instances (Section 6). It mentions the number of runs (10), stopping criteria, and provides a link to the source code (https://github.com/Av-Repos/GECCO_2023). However, the text does not specify the hardware (CPU, GPU, RAM) or the operating system used to perform these experiments."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on the theoretical and experimental analysis of the Elementary Landscape Decomposition (ELD) for the Quadratic Assignment Problem. The experiments involve running specific meta-heuristic algorithms (Tabu Search and Variable Function Search) on fixed benchmark instances (Drezner and Taixxeyy) to compare their performance and analyze the optimization process. There is no machine learning model being trained, and no separate training, tuning, or validation datasets are used or documented. The 'training' concept is not applicable to the nature of the experiments conducted."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper is a theoretical and algorithmic analysis study, not a machine learning study. It does not involve training a model on a specific dataset and testing it on a separate held-out dataset. Instead, the authors evaluate two algorithms (Tabu Search and Variable Function Search) on a fixed set of benchmark instances (Drezner and Taixxeyy). While they run multiple experiments (10 runs per instance), they do not partition the benchmark instances into separate 'training' and 'testing' sets for algorithm tuning and evaluation; the algorithms are applied to the benchmarks to assess performance characteristics."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper provides a link to the source code in a footnote on Page 7 (Section 6: Experimental Analysis), stating: 'Source code available in https://github.com/Av-Repos/GECCO_2023.' Additionally, a footnote on Page 5 refers to 'supplementary material' for further details on the expected values calculations."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares two specific methods in Section 6 (Experimental Analysis): a standard short-term memory Tabu Search (TS) and the Variable Function Search (VFS), which incorporates the Elementary Landscape Decomposition (ELD). The authors run both algorithms on Drezner and Taixxeyy benchmark instances and use a Bayesian signed rank test to statistically compare their performance, explicitly treating the standard Tabu Search as the baseline (classical approach) against the ELD-based VFS."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on the theoretical and analytical decomposition of the Elementary Landscape Decomposition (ELD) for the Quadratic Assignment Problem. The experiments compare two specific algorithms (Tabu Search and Variable Function Search) using fixed parameters (e.g., tabu list size equal to instance size, fixed stopping criterion). There is no mention of hyperparameter optimization, automated tuning tools (like irace, SMAC, Optuna), or any search for optimal parameter settings."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper describes an experimental analysis involving two meta-heuristic algorithms: Tabu Search (TS) and Variable Function Search (VFS). It specifies the parameter values used for the experiments: the tabu list size is set to the instance size (n) and the maximum number of evaluations is set to 1,000n^2. However, the paper does not document a process of hyperparameter tuning or search for these parameters. It simply states the fixed values used ('The size of the tabu list in all cases is equal to the instance size', 'a maximum number of solution evaluations has been set: 1,000n2'). Since the parameters were not tuned over a range of values but rather fixed, and no tuning procedure is described, the condition for 'Y' (ranges searched) is not met. The condition for 'N' (tuning performed but ranges not specified) is often used in these documentation checks to indicate that parameters *were* part of the experimental setup but their justification via search/ranges is absent. However, strictly speaking, if no tuning was performed, it leans towards 'N' in the context of 'check if ranges are given' when parameters *are* used. Wait, looking at the definition: 'N: Tuning was performed but ranges not specified'. Did tuning *occur*? The text says 'The size of the tabu list... is equal to...'. It doesn't say they tuned it. It implies a standard choice. Usually, if parameters are fixed without tuning, it's NA or N depending on strictness. However, in many academic contexts, if you run an experiment, you have chosen parameters. If you don't report a tuning section, you haven't documented ranges. But did you tune? The paper is about landscape analysis, not algorithm design. It uses standard settings. There is no evidence of tuning (e.g., grid search, random search). Therefore, 'NA' might be more appropriate if 'tuning' implies an explicit search process. But let's re-read the value definitions. 'NA: No hyperparameter tuning was performed'. This fits best. The authors selected parameters based on common practice or default settings, not via a tuning phase. Thus, no tuning was performed."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on the theoretical and experimental analysis of the Elementary Landscape Decomposition (ELD) for the Quadratic Assignment Problem to understand the behavior of existing meta-heuristic algorithms (Tabu Search and Variable Function Search). The experiments compare these algorithms, but no hyperparameter tuning process is described or performed for the algorithms or for a new method in this specific work. The parameters used (e.g., tabu list size equal to instance size, stopping criterion of 1000*n^2) are fixed based on standard practices or the specific algorithm definitions, and no budget for searching these parameters is documented."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on the theoretical analysis and decomposition of the Elementary Landscape Decomposition (ELD) for the Quadratic Assignment Problem (QAP). While it uses standard optimization algorithms (Tabu Search and Variable Function Search) for experimental validation, it does not perform hyperparameter tuning for a novel machine learning model or meta-heuristic where specific final tuned parameters (like learning rates, mutation probabilities, etc.) would be the main contribution. The few parameters mentioned (tabu list size set to 'n', stopping criteria set to 1,000n^2) are fixed for the experiment rather than being the result of a tuning process reported as final values."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper does not report a random seed for hyperparameter tuning because no hyperparameter tuning was performed. The experiments utilize two algorithms, Tabu Search (TS) and Variable Function Search (VFS), with fixed parameters explicitly stated in the text (e.g., tabu list size equals instance size, stopping criterion set to 1,000n^2 evaluations). The authors did not search for optimal values for these parameters; they were set directly based on standard practices or previous work references."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results in Section 6 (Experimental Analysis), stating that algorithms were run '10 times for each of the Drezner and Taixxeyy instances'. However, the specific random seeds used to initialize these 10 runs are not listed in the text or the supplementary information mentioned."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 6 (Experimental Analysis) that 'we first run each of the algorithms 10 times for each of the Drezner and Taixxeyy instances.' This specifies the number of experimental repetitions (runs) as 10."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The parameter settings for the algorithms (Tabu Search and Variable Function Search) were set manually based on standard practices or specific choices stated in the text. Specifically, the paper states: 'The size of the tabu list in all cases is equal to the instance size (n). Regarding the stopping criterion, a maximum number of solution evaluations has been set: 1,000n^2.' Additionally, for the statistical analysis, the 'rope interval' for the Bayesian signed-rank test was manually calculated as '\u00b11% of the average relative error'. There is no mention of using automated tuning tools like grid search, random search, or Bayesian optimization to determine these hyperparameters."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the primary performance metric, 'relative error,' in Section 6 (Experimental Analysis) by stating it is calculated 'with respect to the best known solutions obtained in the experimentation.' It also defines the parameters for the statistical analysis used, specifically the 'rope' interval for the Bayesian signed rank test, as '\u00b11% of the average relative error.' Additionally, the elementary functions ($f_1, f_2, f_3$) and sub-functions which serve as the specific measures being analyzed are explicitly defined with formulas in Sections 3 and 4."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in the experimental analysis (Section 6). Specifically, Figures 4 and 5 explicitly state that they plot the 'average' values and '95% confidence intervals' over 10 runs of the algorithms. Additionally, the paper uses Bayesian statistical analysis (signed rank-test) to summarize the performance differences between algorithms across multiple instances, which involves summarizing distributions of results rather than just presenting raw data points."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper conducts an experimental analysis comparing Tabu Search (TS) and Variable Function Search (VFS) on QAP instances (Section 6). It reports performance metrics based on objective function values (relative errors) and statistical tests (Bayesian signed-rank test). While the stopping criterion is defined in terms of solution evaluations (1,000n^2) and computational complexity (O(n^4)) is discussed theoretically, there are no reported aggregated timing statistics (e.g., mean execution time in seconds or minutes) for the algorithms."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 6 (Experimental Analysis) that it 'conducts a Bayesian signed rank-test' to statistically assess the difference in performance between the Tabu Search (TS) and Variable Function Search (VFS) algorithms. The results of this statistical analysis are presented in Figure 3 as simplex plots."
+      },
+      "significance_level_reported": {
+        "value": "N",
+        "disambiguation": "The paper utilizes statistical tests (Bayesian signed rank-test) to compare algorithm performance and reports results in terms of expected probabilities and probability clouds. It also uses 95% confidence intervals for experimental results. However, it does not specify a traditional frequentist significance level (alpha, e.g., \u03b1 = 0.05). While Bayesian methods do not rely on p-values or alpha levels in the same way, the prompt asks for a 'significance level' (alpha). Since statistical tests are used but no alpha value is stated, the value is N."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper presents a theoretical decomposition of the Elementary Landscape Decomposition (ELD) for the Quadratic Assignment Problem (QAP) and compares two meta-heuristic algorithms (Tabu Search and Variable Function Search). The statistical analysis performed is a Bayesian signed-rank test applied separately to two distinct benchmarks (Drezner and Taixxeyy). There are no multiple pairwise comparisons of treatment effects requiring a multiple testing correction (like Bonferroni or FDR). The statistical tests are single comparisons between two algorithms per benchmark, and the context is algorithm comparison in combinatorial optimization, not a multiple hypothesis testing scenario requiring correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/Av-Repos/GECCO_2023']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL (https://github.com/Av-Repos/GECCO_2023) points to the root of a GitHub repository, which typically resolves to the default branch (e.g., main/master). This link is not persistent because it does not specify a DOI or a specific commit hash, meaning the content at the URL may change over time."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "The repository 'https://github.com/Av-Repos/GECCO_2023' contains the full implementation of the algorithms used in the paper (Tabu Search and Variable Function Search) along with the specific evaluation functions for the Elementary Landscape Decomposition (ELD) components (f1, f2, f3) and their sub-functions (chi, omega, tau) described in the theoretical analysis. The code in 'EvaluateQAP.c' explicitly calculates these values, and the 'VFS.c' implements the escape strategy using the ELD information as detailed in the paper."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "The paper involves solving the Quadratic Assignment Problem (QAP) using meta-heuristic algorithms (Tabu Search and Variable Function Search) on standard benchmark instances (Drezner and Taixxeyy). The repository contains the code for these algorithms. While the code includes reading the instance files and initializing matrices, this is standard input parsing for the optimization task, not data preprocessing or postprocessing in the context of data science or machine learning pipelines (e.g., cleaning noisy datasets, feature engineering, or statistical analysis scripts separate from the solver). The 'processing' is integral to the optimization algorithm's execution (evaluating fitness functions), which is provided as the core solver code. There is no separate data preprocessing or postprocessing pipeline for experimental data analysis (like the Bayesian tests mentioned) provided in the repository; only the solver codes are included. Therefore, no distinct pre/post-processing code is identified."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper contains several figures (Figure 1, 2, 3, 4, 5, 6) and tables (Table 1, 2, 3) presenting theoretical and experimental results. The provided repository (https://github.com/Av-Repos/GECCO_2023) contains the C++ source code for the two algorithms (Tabu Search and Variable Function Search) used in the experimental analysis. These scripts generate the raw data (CSV logs of solution fitness values) required for the analysis. However, the repository does not contain any scripts (e.g., Python, R, MATLAB) for processing this data to perform the statistical tests (Bayesian signed-rank test) or for generating the plots (simplex plots, evolution curves, scatter plots) shown in the paper. Therefore, while the data generation code is available, the specific code for generating the figures and tables is not."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The repository contains source code for the Tabu Search and Variable Function Search algorithms (C code), but no pre-computed result files (such as CSV or JSON logs) are included. While the code is capable of generating per-step objective values (as indicated by the printf statements in the source and README), the raw experimental data from the runs described in the paper is not provided in the repository. Therefore, only aggregated results presented in the paper's figures/tables are directly available from the artifacts."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The repository contains the source code for the Tabu Search and Variable Function Search algorithms (C code) and a README explaining how to run them. However, it does not contain pre-computed raw solution files (e.g., CSVs or text files with the permutation assignments) for the benchmark instances. The algorithms output results to standard output (stdout) in CSV format when run, but these logs are not stored in the repository. Therefore, only the method to generate solutions is provided, not the raw solution data itself."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The repository contains the source code for the algorithms (Tabu Search and Variable Function Search) but does not contain any pre-executed raw timing or runtime data files (e.g., CSV/JSON logs with timestamps or execution times). The paper reports performance metrics based on objective function values (relative errors) and statistical analyses of these values, not on raw computation time measurements. Therefore, while raw objective function data can be generated, raw timing data is not provided in the artifacts."
+      },
+      "functional_documentation": {
+        "value": "Y",
+        "disambiguation": "The repository contains a README.md file that explicitly provides setup instructions (how to compile using 'make') and usage examples (command-line arguments for both Tabu Search and Variable Function Search). It also specifies the required input format (QAPLIB) and mentions the use of standard dependencies (implied by the makefile using gcc). Therefore, the documentation is sufficient to run the code."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "The repository contains two distinct implementations: one for Tabu Search (TS) and one for Variable Function Search (VFS), both in C, matching the algorithms described in Section 6 of the paper. The code in 'EvaluateQAP.c' correctly implements the Elementary Landscape Decomposition (ELD) functions f1, f2, and f3, and crucially, it also computes the proposed sub-functions (f^m_chi, f^m_omega, f^m_tau) as described in Section 4. The VFS implementation in 'VFS.c' accurately reflects the algorithm description in Section 6: it performs a standard TS-like local search on the objective function f, but upon reaching a local optimum (or during the search if configured that way, though the code shows an 'escape_search' mechanism), it allows moves that do not improve f but improve at least one of the ELD components f1, f2, or f3. The input handling in 'main.c' supports the QAPLIB format mentioned in the paper. The structure and logic of the code are consistent with the theoretical and experimental methodology presented."
+      },
+      "functional_completeness": {
+        "value": "Y",
+        "disambiguation": "The repository contains the source code for both algorithms used in the experimental analysis: Tabu Search (TS) and Variable Function Search (VFS). It includes the necessary makefiles, header files, and implementation files (C code) that implement the QAP evaluation function, the Elementary Landscape Decomposition (ELD) components, and the specific search logic for each algorithm as described in the paper. The README provides clear instructions on how to compile and run the algorithms, including the expected input format (QAPLIB instances) and command-line arguments (seed, tabu size, max evaluations). Since the paper's core contribution is the analysis of these specific algorithms' behavior on standard benchmark instances (which are publicly available), the provided code is sufficient to reproduce the experimental results and the data required for the statistical analyses presented in the paper."
+      },
+      "functional_exercisable": {
+        "value": "Y",
+        "disambiguation": "Successfully compiled and ran both executable C artifacts in the repository: the Tabu Search (TS) and Variable Function Search (VFS) algorithms. I ran `make` in both the TabuSearch and VariableFunctionSearch directories, which compiled cleanly with gcc -std=c99 -O2 (no errors/warnings). I created a small 10x10 QAP test instance in the QAPLIB format (dimension header line followed by the distance matrix and flow matrix, tab-separated) at /tmp/test_qap.txt. I then executed both binaries following the README instructions: `./TS /tmp/test_qap.txt 1 10 500 1` and `./VFS /tmp/test_qap.txt 1 10 500 1` (args: instance file, seed, tabu list size, max evaluations, header flag). Both programs ran to completion without crashing and produced valid CSV output containing the original objective value f, the three elementary ELD functions f1/f2/f3, and the six sub-function values (f1_chi/omega/tau, f2_chi/omega/tau, f3_chi/omega/tau) plus the visited permutation at each iteration \u2014 exactly matching the experimental output described in the paper. The VFS algorithm correctly performs the local-search step and the ELD-based escape search. The code is fully functional and reproducible with the documented commands."
+      },
+      "reusable": {
+        "value": "Y",
+        "disambiguation": "The repository provides two distinct, well-structured C implementations (Tabu Search and Variable Function Search) specifically designed to reproduce the experiments in the paper. The code is modularized into logical components (e.g., `EvaluateQAP.c`, `list.c`, `RandomPerm.c`) and includes clear header files and a `Makefile` for easy compilation. Crucially, the implementation of `EvaluateQAP.c` explicitly calculates and exposes the Elementary Landscape Decomposition components ($f^1, f^2, f^3$) and their specific sub-functions ($\\chi, \\omega, \\tau$), which are the core theoretical contributions of the paper. This allows researchers to easily analyze the landscape characteristics or adapt the VFS algorithm for their own experiments. The `README.md` provides clear instructions for usage and input format (QAPLIB), making the artifacts highly reusable and well-documented for the specific domain of QAP optimization and landscape analysis."
+      },
+      "reproducibility": {
+        "value": "Y",
+        "disambiguation": "The paper presents a theoretical decomposition of the QAP's Elementary Landscape Decomposition (ELD) and validates it with experiments comparing Tabu Search (TS) and Variable Function Search (VFS). The authors provide a repository (https://github.com/Av-Repos/GECCO_2023) containing the complete C source code for both the TS and VFS algorithms, including the specific implementation of the ELD components and the proposed sub-function decomposition. The code is self-contained, uses standard C libraries, and includes makefiles for easy compilation. The experimental setup is clearly defined in the paper (10 runs, tabu list size = n, max evaluations = 1000n^2) and the code accepts these parameters as arguments. The benchmark instances used (Drezner and Taixxeyy) are standard public datasets available via QAPLIB, which is referenced in the paper and the README. Therefore, an independent researcher can compile the provided code, download the public instances, run the experiments with the specified parameters, and generate the results shown in the paper's figures and tables."
+      }
+    }
+  }
+}

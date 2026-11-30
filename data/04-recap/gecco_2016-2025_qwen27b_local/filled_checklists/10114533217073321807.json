@@ -1,0 +1,170 @@
+{
+  "Application of CMSA to the minimum capacitated dominating set problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "University of Concepci\u00f3n, Ferhat Abbas University Setif 1, Artificial Intelligence Research Institute (IIIA-CSIC)"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Application of CMSA to the minimum capacitated dominating set problem' was not found in the list of Best Paper Award winners or nominations for GECCO 2019 provided in the context."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Application of CMSA to the minimum capacitated dominating set problem' was not found in the GECCO 2019 Best Paper Awards or Nominations list."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly presents pseudocode in the format of algorithm listings. Specifically, on page 4 (labeled as PAGE 4 in the text, but appearing on the page with Figure 1), there is 'Algorithm 1 CMSA for the CAPMDS problem' and 'Algorithm 2 Function ProbabilisticSolutionGeneration(drate, lsize)'. These blocks contain numbered steps, input/output declarations, and control structures (while, for, if/else), which constitute standard pseudocode."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly deals with the Minimum Capacitated Dominating Set (CAPMDS) problem, which is an NP-Hard combinatorial optimization problem. Section 2, titled 'THE CAPMDS PROBLEM', provides a detailed natural language description of the problem. It defines the graph structure, the concept of a dominating set, the capacity constraints (stating that a vertex can dominate at most Cap(v) neighbors), and the objective (finding a dominating set of minimum cardinality subject to these capacity limits). The text describes the domination mapping and the conditions for a valid capacitated dominating set in clear prose before presenting the mathematical ILP formulation."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides a mathematical formulation of the Minimum Capacitated Dominating Set (CAPMDS) problem. Specifically, Section 2.1 presents an Integer Linear Programming (ILP) model that defines binary decision variables (xi and yij), an objective function to minimize the sum of xi (equation 1), and specific constraints (equations 2-5) covering domination requirements, capacity limits, and logical dependencies. Additionally, equation 6 adds further constraints for the CMSA algorithm's sub-instance solving, and equation 7 defines a heuristic function."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents the hardware and operating system used for the experiments in Section 4 (Experimental Evaluation). Specifically, it states: 'CPLEX and CMSA were implemented in ANSI C++ using GCC 5.4.0 for compiling the software under Ubuntu Linux 18.04... All the experiments concerning CPLEX and CMSA were performed on machines with an Intel(R) Core(TM) i7-3770 processor with 3.4 GHz.'"
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the use of a separate tuning dataset in Section 4.2 ('Tuning of CMSA'). The authors state, 'Finally, notice that for each of the 36 tuning runs we used four instances generated for this purpose.' These four instances were generated specifically for the parameter tuning process using the tool 'irace' and are distinct from the benchmark instances used for the main experimental evaluation in Section 4.3."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "This is a paper on combinatorial optimization, not machine learning, so the concepts of 'training' and 'testing' datasets in the supervised learning sense do not apply. The authors used a fixed benchmark set of 300 graph instances (120 UDGs and 180 general graphs) for experimental evaluation. While they mention using 4 specific instances for parameter tuning with 'irace', the paper does not explicitly document a strict separation where the tuning instances are held out from the final reporting of results on the benchmark set. In the field of combinatorial optimization, it is standard to tune parameters on a subset of the benchmark instances and report results on the same instances without explicitly declaring a disjoint test set, unlike in machine learning where overfitting to the test set is the primary concern. Therefore, no separate, explicitly documented testing dataset distinct from the tuning data is provided."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper presents a new algorithmic implementation (CMSA) and experimental results on benchmark datasets. It does not provide links to code repositories (e.g., GitHub) or supplementary materials containing the code or data. However, since the paper implements a specific algorithm and performs computational experiments, artifacts (code/data) are relevant for reproducibility but were not shared."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares the proposed CMSA algorithm against two baseline methods: (1) the ILP solver IBM ILOG CPLEX v12.7 and (2) the local search approach labelled LS_PD from a previous study (Li et al. [7]). These comparisons are detailed in Section 4 ('Experimental Evaluation') and presented in Tables 2, 3, and 4, which show solution quality, computation time, and optimality gap for all three methods across various benchmark instances."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.2 ('Tuning of CMSA') that 'The scientific parameter tuning tool irace [9] was used in order to determine the parameter values'. It also provides Table 1 listing the specific parameter values obtained with irace for different instance categories."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the parameter search ranges in Section 4.2 ('Tuning of CMSA'). It lists the specific discrete value domains for the five parameters (agemax, na, tsolver, lsize, and drate) that were used in the irace tuning process (e.g., agemax \u2208 {1, 2, 3, 4, 10, 1000}, drate \u2208 {0.3, 0.5, 0.7, 0.9}, etc.)."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 4.2 that the parameter tuning tool 'irace' was used with 36 tuning procedures (one for each combination of graph type, capacity, and size). It lists the parameter domains searched. However, it does not specify the computational budget for these tuning runs, such as the number of configurations evaluated (iterations) or the time limit per run, which is required to document the tuning budget."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the final tuned parameter values in Section 4.2 ('Tuning of CMSA') and presents them in Table 1. Table 1 lists the specific numeric values for the parameters agemax, na, tsolver, lsize, and drate obtained via the irace tuner, categorized by graph type (UDG/General), size, and capacity configuration."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 4.2 ('Tuning of CMSA') that the scientific parameter tuning tool irace was used to determine parameter values for 36 different tuning runs. However, the paper does not report the random seed used for this tuning process or for the subsequent experiments. Therefore, tuning was performed but the seed is not specified."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports extensive experimental results involving stochastic algorithms (CMSA and the comparison algorithm LS_PD). The experimental section details the benchmark instances, parameter tuning process, and hardware setup. However, the paper does not specify the random seeds used for the final experimental runs, nor does it mention running multiple trials to report statistical significance (e.g., means/standard deviations over independent runs). It states that results are presented in terms of averages over 10 *instances*, but does not disclose the specific seeds for the algorithm execution itself."
+      },
+      "number_of_repetitions": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments where the algorithm was run for each instance (stating in Section 4.3: 'The CMSA algorithm was applied exactly once to each problem instance'). However, it does not specify the number of independent repetitions or runs for each instance to calculate statistical significance; instead, it averages results over 10 distinct problem instances for each configuration. Therefore, experiments were run, but the repetition count per instance is not specified (implied to be 1)."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper explicitly states in Section 4.2 ('Tuning of CMSA') that the scientific parameter tuning tool 'irace' was used to determine the parameter values. The authors describe splitting instances into 36 groups and performing a separate tuning process for each group using irace, with results presented in Table 1."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the evaluation metrics in Section 4.3 (Results). It explicitly states that the results are presented in terms of 'average solution quality', 'average computation time at which the best solutions were found', and for the ILP solver (CPLEX), the 'average optimality gap (in percent)'. These definitions correspond directly to the column headers in Tables 2, 3, and 4."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.1 that 'the results are presented in Section 4.3 in terms of averages over 10 instances.' The results tables (Tables 2, 3, and 4) report the average solution quality, average computation time, and average optimality gap for each algorithm across the 10 random instances for each configuration. These are aggregated statistics (means)."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics in seconds. Tables 2, 3, and 4 explicitly include columns for 'CPLEXtime', 'LS_PDtime', and 'CMSAtime', which list the average computation times (in seconds) at which the best solutions were found for various problem instances."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper performs extensive experiments comparing three algorithms (CMSA, CPLEX, and LS_PD) across many benchmark instances. However, the results are presented solely as averages over 10 instances in tables. The text explicitly states 'The results are presented in Section 4.3 in terms of averages over 10 problem instances in each table row.' There is no mention of p-values, confidence intervals, or any statistical hypothesis tests (such as t-tests or Wilcoxon tests) to validate the significance of the differences between the compared algorithms."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper presents an experimental comparison of algorithm performance (solution quality and computation time) using averages over benchmark instances. It does not employ statistical hypothesis testing (e.g., t-tests, Wilcoxon tests) to determine if the differences between the algorithms are statistically significant, nor does it report any p-values or alpha levels."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper is a computational optimization study comparing algorithm performance (CMSA, CPLEX, LS_PD) on benchmark instances. The evaluation is based on descriptive statistics (average solution quality and computation time) reported in tables. No hypothesis tests (such as t-tests, ANOVA, or Wilcoxon signed-rank tests) are performed to determine statistical significance between the algorithms. Therefore, there is no multiple testing scenario requiring correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

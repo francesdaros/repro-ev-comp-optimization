@@ -1,0 +1,170 @@
+{
+  "Minimizing Restacks in Load-Unload-Ordered Rectangular Packing via Generational Sequence Pair": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Industry",
+        "notes": "Softbank Corp."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Minimizing Restacks in Load-Unload-Ordered Rectangular Packing via Generational Sequence Pair' was not found in the list of Best Paper Nominations for GECCO 2026."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Minimizing Restacks in Load-Unload-Ordered Rectangular Packing via Generational Sequence Pair' was not found in the list of Best Paper Awards for GECCO 2026."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper proposes a decoding algorithm and a metaheuristic search strategy but describes them in prose and mathematical notation rather than using formal pseudocode blocks (e.g., 'Algorithm 1'). Sections 4.2 and 5 describe the steps (Step 1: Generation induction, Step 2: Coordinate assignment, and the SA loop) in narrative form without dedicated pseudocode listings."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly addresses a combinatorial optimization problem (Precedence-Constrained Rectangular Packing with Restacking, or PC-RPR). Section 3, titled 'Problem Definition (PC-RPR)', provides a detailed natural language description of the problem, including the time convention, event definitions, coordinate system, access model, feasibility constraints (F1-F4), and the objective function (minimizing total restacks). The introduction and abstract also describe the problem in natural language."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly formulates the Precedence-Constrained Rectangular Packing with Restacking (PC-RPR) problem as a combinatorial optimization problem. Section 3 provides a detailed mathematical definition, including variables for item positions (x_i(t), y_i(t)), presence sets, and generation intervals. It defines formal feasibility constraints (F1-F4) for bounds, non-overlap, and access using logical and mathematical notation. Furthermore, it provides a specific mathematical objective function to minimize the total number of restacks: min restacks := sum_{t=1}^{T} |E_t| = sum_i (G_i - 1)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the hardware and operating system in Section 6.1 ('Experimental Setup'). It states: 'All experiments were run on AWS EC2 (instance: m4.xlarge, vCPU 4, RAM 16 GB) with Ubuntu 24.04 LTS, compiled with g++ 14.2.0'."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper proposes a combinatorial optimization algorithm (Simulated Annealing) for a specific problem formulation (PC-RPR). The 'datasets' (Dataset A and Dataset B) described in Section 6.1 are actually sets of problem instances (benchmarks) generated to test the solver. There is no machine learning training phase, no separate training set to tune model parameters, and no data splitting. The parameters for the Simulated Annealing (e.g., iteration budget of 3,000,000) are fixed for all instances, and the algorithm is evaluated directly on these test instances. Therefore, the concept of a separate training dataset is not applicable in the standard sense, and no such dataset is documented."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper describes an optimization study for a specific combinatorial problem (PC-RPR) using metaheuristics (Simulated Annealing) rather than a machine learning task with training and testing phases. The experimental section (Section 6) defines two datasets: Dataset A (reverse-generated with known optima for optimality verification) and Dataset B (random-generated for feasibility extension). The authors run the proposed algorithm on these instances to evaluate performance metrics like feasibility rate and restack count. There is no separation of data into 'training' and 'testing' sets, nor is there a held-out validation set distinct from the test instances, because the method is not being 'trained' on one subset and 'tested' on another in the ML sense; rather, the algorithm is applied directly to the generated test cases."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper describes a novel algorithm (G-SP) and its implementation (single-threaded C++17, g++ 14.2.0), along with detailed experimental setup and results. However, the provided text contains no links to code repositories (GitHub, GitLab, etc.), supplementary data, or software artifacts. It mentions the implementation details in Section 6.1 ('Hardware/Software') but does not provide a link or statement indicating where the code can be obtained."
+      },
+      "baselines_documented": {
+        "value": "N",
+        "disambiguation": "The paper performs extensive computational experiments (Section 6) to evaluate the proposed Generational Sequence Pair (G-SP) method and its two-stage Simulated Annealing solver. The results tables (Table 1) report performance metrics (restacks, feasibility rates, time) for the proposed method only. The authors explicitly mention testing a 'random-search baseline' in Section 6.1 but state it was omitted from the tables because it did not produce feasible solutions. The Related Work section discusses various methods (BL, BLD, Skyline, etc.) but the paper explicitly states that direct baseline comparison is 'nontrivial' because prior methods address only subsets of the PC-RPR problem requirements. Therefore, no established or documented baseline methods are included in the experimental results for comparison."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper utilizes a two-stage Simulated Annealing (SA) framework for optimization. However, the text does not mention the use of any automated hyperparameter tuning tools (such as iRACE, SMAC, or Optuna) or automated parameter search methods. The parameters (iteration budgets, neighborhood operator probabilities) are fixed and described in the experimental setup, implying manual tuning or standard defaults were used."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper states that a two-stage Simulated Annealing (SA) framework is used for optimization (Section 5) and specifies the neighborhood operator probabilities (e.g., Swap 40%, Subsequence Reversal 20%) in Section 5.2. However, the paper does not document the specific parameter ranges or values for the SA algorithm itself, such as the initial temperature, cooling rate, final temperature, or the specific formula used for the cooling schedule. It only mentions fixed iteration budgets (3,000,000) for the stages, but the underlying SA hyperparameters are not detailed."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the computational budget for the optimization process in Section 6.1 ('Solver, budgets, and reporting policy'). It states: 'We use iteration-limited budgets of 3,000,000 for both stages.' Additionally, Section 6.2 mentions a budget sensitivity analysis where the Stage 1 budget was increased up to 4 times."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper employs a two-stage Simulated Annealing (SA) framework (Section 5) with specific neighborhood operator probabilities (Section 5.2). While the iteration budget (3,000,000) is reported in Section 6.1, the specific values for the core hyperparameters of the SA algorithm, such as the initial temperature, cooling rate, and acceptance probability threshold, are not listed. Therefore, the final tuned parameter values are not reported."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper states in Section 6.1 that '30 independent runs with different random seeds' were performed and that 'all SA-based methods share the same iteration budgets and the same seed list.' However, the specific values of these random seeds are not listed in the text, tables, or supplementary information provided. Therefore, while tuning (optimization via SA) was performed, the specific seed values are not reported."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports in Section 6.1 that '30 independent runs with different random seeds' were performed and that 'all SA-based methods share the same iteration budgets and the same seed list'. However, the specific values of these random seeds are not listed in the text, tables, or appendix provided. Therefore, while the experimental methodology acknowledges the use of multiple seeds, the actual seed values are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 6.1 (Experimental Setup) under 'Solver, budgets, and reporting policy' that 'For each instance, we perform 30 independent runs with different random seeds'. Additionally, for the budget sensitivity test on instance B19, it mentions using 'five seeds per budget'."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper states that the Simulated Annealing (SA) budgets were fixed at 'iteration-limited budgets of 3,000,000 for both stages'. It does not mention any automated parameter tuning process (such as irace, SMAC, or grid search) for the SA parameters (like cooling rate or restart strategies) or the neighborhood operator probabilities (40%, 20%, etc., listed in Section 5.2). The use of fixed iteration limits and static probability distributions indicates manual setting."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines all evaluation metrics and objectives explicitly. The primary objective, 'restacks', is defined mathematically in Section 3 (Problem Definition) as the sum of the sizes of eviction sets $|E_t|$ over all events. In the Experimental Setup (Section 6.1), the paper clearly defines the secondary metrics: 'Peak utilization' (highest area ratio over snapshots), 'Cumulative utilization' (total area of items over time divided by container area), and feasibility rates $r_{cf}$ (percentage of runs reaching container feasibility) and $r_0$ (percentage of runs with zero restacks). Additionally, the Stage 1 objective $f_1$ (horizontal overflow cost) and Stage 2 objective $f_2$ (total restacks) are defined in Section 5.1."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in Table 1. Specifically, the 'Restacks' column provides values in the format 'Best / Mean / Median' across 30 independent runs for each instance. Additionally, Figure 4 displays the median and Interquartile Range (IQR) for a specific budget sensitivity analysis."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports timing statistics in Table 1 under the columns 'TS1' and 'TS2', which are defined in the footnote as 'Mean wall-clock time per iteration (ms/iter)'. The values are given in milliseconds (a time unit) for each instance. Additionally, Figure 5 plots 'Decoder evaluation time per iteration'."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper presents computational experiments (Section 6) involving multiple instances and 30 independent runs per instance. However, the results are reported solely as point estimates (Best, Mean, Median) and rates (feasibility percentage). There are no mentions of statistical significance tests (e.g., t-tests, Wilcoxon, p-values, confidence intervals) to compare the performance of the proposed method against baselines or to validate that differences in results are statistically significant. The random search baseline was omitted from tables because it produced no feasible solutions, so no statistical comparison was possible or performed."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on combinatorial optimization and algorithmic development (Generational Sequence Pair representation and Simulated Annealing). The experimental section (Section 6) reports deterministic metrics such as feasibility rates, restack counts (Best/Mean/Median), and runtime. There are no statistical hypothesis tests (e.g., t-tests, ANOVA) or p-values reported to determine the statistical significance of differences between methods or instances. Therefore, a significance level (alpha) is not applicable."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper presents a combinatorial optimization problem (PC-RPR) and a metaheuristic algorithm (Simulated Annealing). The evaluation is based on algorithmic performance metrics such as feasibility rates, restack counts, and runtime scaling. There are no statistical hypothesis tests (e.g., t-tests, ANOVA) performed to compare groups with p-values, and thus no multiple testing corrections (like Bonferroni or FDR) are applicable or applied."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

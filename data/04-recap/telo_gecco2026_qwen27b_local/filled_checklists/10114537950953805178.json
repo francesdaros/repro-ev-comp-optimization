@@ -1,0 +1,170 @@
+{
+  "Accelerating LLM-Based Algorithm Evolution for the 3D Container Loading Problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Mixed",
+        "notes": "The University of Manchester, Arcelor Mittal"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Accelerating LLM-Based Algorithm Evolution for the 3D Container Loading Problem' was not found in the Best Paper Nominations list provided for GECCO 2026. I searched through all tracks (L4EC, ECOM, GA, GP, EMO, RWA, BBSR, ENUM, CS, SI, THEORY, N, EM) and the paper title does not appear."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Accelerating LLM-Based Algorithm Evolution for the 3D Container Loading Problem' was not found in the list of Best Paper Awards for GECCO 2026 provided on the official website."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper proposes a novel framework and several specific algorithmic components (such as the AAC-Tuning Mutator, Symbolic Pruning, and Complexity-Aware Mutation Gate) and provides detailed procedural descriptions of these methods in Section 4. However, the provided text does not contain any formal pseudocode blocks, algorithm environments (e.g., 'Algorithm 1'), or formatted code listings. The algorithmic steps are described entirely in natural language paragraphs."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper treats the 3D Single Container Loading Problem (SCLP), which is a combinatorial optimization problem. In Section 3.1 ('The Single Container Loading Problem'), the authors provide a detailed natural language description of the problem. They define the components (items, container, orientations), the constraints (items must be contained within boundaries and not overlap), and the objective (maximize volume utilization). This constitutes a clear natural language description of the combinatorial optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical formulation of the Single Container Loading Problem (SCLP) in Section 3.1. It defines the sets of items $J$ and box types $I$, the dimensions $(l_i, w_i, h_i)$, quantities $q_i$, and orientations $\\Omega_i$. It explicitly states the variables for a solution (orientation $g_j$ and coordinates $p_j, q_j, r_j$), the constraints (containment and non-overlap), and the objective function (maximizing volume utilization). Additionally, Section 4.2.1 presents the mathematical formulation for the hyperparameter optimization sub-problem: $\\theta^* = \\arg \\max_{\\theta \\in \\mathcal{B}_{LLM}} \\text{Fitness}(C, \\theta)$."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the hardware used in the 'Experimental Setup' section (Section 5.1). It states: 'All experiments were conducted on a server with 24 cores (Intel Xeon Gold 6442Y) and 128 GB RAM.' It also specifies the GPU configuration for the LLM: 'served locally on two NVIDIA A100 (80GB) GPUs'."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents a separate training dataset. In Section 5.1 (Experimental Setup), it states: 'In our setup, the first 10 instances from each dataset serve as the training set, and the remaining 90 instances per class (720 instances in total) serve as the test set.' The evolutionary process is described as optimizing heuristics on this training set to generalize to the test set."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents a separate testing dataset. In Section 5.1 (Experimental Setup), it states: 'the first 10 instances from each dataset serve as the training set, and the remaining 90 instances per class (720 instances in total) serve as the test set.' Furthermore, Table 1 and Table 2 explicitly report separate metrics for 'Train (%)' and 'Test (%)', confirming the use of distinct training and testing instances."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly references a Supplementary Material hosted on Zenodo. Reference [19] provides the title 'Accelerating LLM-Based Algorithm Evolution for the 3D Container Loading Problem: Supplementary Material' and includes a DOI link (https://doi.org/10.5281/zenodo.19367112). The text also mentions that detailed logic, hyperparameter settings, and evolutionary architecture are provided in this supplementary material."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares its proposed method against several baseline methods in the experiments section. Table 1 compares the 'Our Method' against 'Vanilla EoH', 'BSG', 'G2LA', and 'VCS'. Additionally, the ablation study in Section 6.1 compares the specific components (tuning and pruning mutators) against baselines such as 'Baseline M2', 'LLM-Sample', 'X-Evolve', 'M3 (Zero-shot)', 'Rule-Based Pruning', and 'Random Pruning'. These baselines are named, described in the text and supplementary materials, and included in the results tables."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5.1 (Experimental Setup) that 'The hyperparameter optimizer used in the AAC-tuning mutator is SMAC3 [13].' SMAC3 is a well-known automated hyperparameter optimization tool. Additionally, the methodology section describes using a 'specialized hyperparameter optimizer' to solve for optimal parameters, confirming the use of an automated tool."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper describes a process where the LLM identifies a subset of critical hyperparameters and assigns each a search interval [l_p, u_p] (Section 4.2.1), which are then optimized using SMAC3. However, the paper does not explicitly list the specific numerical ranges (min/max values) used for these hyperparameters in the main text. It refers to the Supplementary Material for detailed logic and hyperparameter settings, but these specific ranges are not documented in the provided paper text."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the computational budget for hyperparameter tuning. In Section 5.1, it states that the evolutionary runs complete in approximately 4 hours. More specifically, Table 3 in Section 6.1 details the tuning budgets for the AAC-tuning mutator, specifying the number of evaluation trials (T=10 or T=25) and the time spent on LLM inference versus evaluation for different numbers of parameters (P=3 or P=5)."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper describes a framework that evolves heuristics where hyperparameters are tuned dynamically during the evolutionary process using SMAC3 (AAC-Tuning Mutator). While the paper reports the initial default values for the starting heuristic (v1=1.0, v2=0.2) and discusses the number of parameters tuned in ablation studies (e.g., P=3 or P=5), it does not provide a specific table or list of the final, concrete numerical values for the hyperparameters of the 'best' discovered heuristics. The results are reported in terms of performance metrics (fitness percentages) and qualitative descriptions of the logic, but the specific 'best configuration' of numerical constants is omitted from the main text."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that hyperparameter tuning was performed using the SMAC3 optimizer (Section 4.2.1) and that experiments were executed across 'six independent random seeds' (Section 5.2) and 'three random seeds' (Section 6). However, the specific numerical values for these random seeds are not listed in the main text of the paper. While reference [19] points to supplementary material where detailed settings might reside, the provided text does not report the specific seed values used for the tuning process."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 5.2 that experiments were conducted 'across six independent random seeds' and in Section 6 that ablation experiments were 'averaged over three random seeds'. However, the specific numerical values of these seeds are not listed anywhere in the text or indicated as being available in the supplementary material provided in the references."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper specifies the number of experimental repetitions in multiple places. In Section 5.2, it states that 'All evolutionary configurations are executed across six independent random seeds' and Table 1 reports results 'across 6 seeds'. Additionally, in Section 5.2 regarding the cross-evaluation, it mentions 'three independent evolutionary runs' for each fold, and Section 6 states that ablation experiments are 'averaged over three random seeds'."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper explicitly describes using an 'AAC-Tuning Mutator' that delegates hyperparameter optimization to a specialized tool. In Section 5.1, it states: 'The hyperparameter optimizer used in the AAC-tuning mutator is SMAC3', which is a Bayesian optimization algorithm for automated algorithm configuration. Furthermore, the abstract and introduction highlight that the core contribution is addressing 'inefficient hyperparameter tuning' by delegating this process to 'specialized optimizers' rather than relying on manual settings or LLM guessing."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the evaluation metrics used in the experiments. In Section 5.2 (Table 1), the primary metric 'percentage volume utilization' is reported, which is defined in Section 3.1 as 'the ratio of the total volume of placed items to the volume of the container'. In Section 6.1, under 'Evaluation Metrics', the paper clearly defines 'Success Rate (SR)' as 'the fraction of mutations outperforming the parent' and 'Mean Improvement (Gain)' as 'the average percentage fitness gain'. Additionally, the complexity metric is defined in Section 6.2 as the 'total number of lines of heuristics code'."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics. Table 1 provides 'Mean \u00b1 Std' values for the 'Vanilla EoH' and 'Our Method' across training, test, and overall datasets. Table 2 also includes a row for 'LLM Scores (mean \u00b1 std)'. Figure 1 notes that bold lines denote the 'mean fitness trajectory' across 6 independent runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports timing statistics in seconds. Specifically, Section 5.1 states that the average solving time per instance is approximately 0.05 seconds, and that a standard LLM mutation takes approximately 20-30 seconds. Additionally, Table 3 in Section 6.1 explicitly reports 'TLLM (s)' (LLM inference time) and 'TEval (s)' (evaluation time) for various mutators, with values such as 22.37s, 3.11s, 17.22s, etc."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper conducts extensive experimental comparisons between the proposed method, baseline methods (Vanilla EoH, VCS, G2LA, etc.), and ablation studies. The results are presented using mean and standard deviation (e.g., Table 1) or single run trajectories/averages. However, there is no mention of statistical hypothesis tests (such as t-tests, Wilcoxon, ANOVA) or p-values to assess the significance of the differences between the methods. The authors attribute performance gaps to variance in data distribution without providing formal statistical testing."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper presents an algorithmic framework for heuristic evolution and evaluates performance using descriptive statistics (mean and standard deviation of fitness scores) and visual comparisons (evolutionary trajectories). There are no mentions of formal statistical hypothesis tests (such as t-tests, ANOVA, or Wilcoxon tests) being performed to compare methods, nor is any significance level (alpha) or confidence interval specified. Therefore, no significance level is reported because statistical tests were not used."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on algorithm evolution for an optimization problem (3D Container Loading). The experimental results are reported as average performance metrics (volume utilization percentages) with standard deviations across multiple runs (seeds). The paper does not employ statistical hypothesis testing (such as t-tests or ANOVA) to determine the statistical significance of the differences between methods. Consequently, there is no multiple testing scenario requiring corrections like Bonferroni or Holm."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

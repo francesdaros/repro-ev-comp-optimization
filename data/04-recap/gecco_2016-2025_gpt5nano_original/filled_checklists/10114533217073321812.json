@@ -1,0 +1,170 @@
+{
+  "An improved merge search algorithm for the constrained pit problem in open-pit mining": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Angus Kenny \u2014 RMIT University (School of Science), Melbourne, Australia; Xiaodong Li \u2014 RMIT University (School of Science), Melbourne, Australia; Andreas T. Ernst \u2014 Monash University (School of Mathematical Sciences), Melbourne, Australia; Yuan Sun \u2014 RMIT University (School of Science), Melbourne, Australia. Unique affiliations: RMIT University; Monash University."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper title 'An improved merge search algorithm for the constrained pit problem in open-pit mining' does not appear in the GECCO 2019 Best Paper Awards nominations list. I reviewed the nominations across all tracks (CS/GECH, DETA/SBSE/THEORY, ECOM, ENUML, EMO, EML, GA, GP, RWA) and found no matching entry."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "GECCO 2019 Best Paper Awards page. The winners listed across tracks (CS+GECH: POET; DETA+SBSE+Theory: A Tight Runtime Analysis for the cGA on Jump Functions; ECOM: Algorithm Selection Using Deep Learning Without Feature Extraction; EML: NSGA-Net: Neural Architecture Search using Multi-Objective Genetic Algorithm; EMO: Challenges of Convex Quadratic Bi-objective Benchmark Problems; ENUM: A Global Surrogate Assisted CMA-ES; GA: Multi-heap Constraint Handling in Gray Box Evolutionary Algorithms; GP: Lexicase Selection of Specialists; RWA: A Hybrid Evolutionary Algorithm Framework for Optimising Power Take Off and Placements of Wave Energy Converters). The Nominations section lists candidate papers but does not include \u201cAn improved merge search algorithm for the constrained pit problem in open-pit mining.\u201d No match found in either winners or nominations for that year."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains a dedicated pseudocode block (Section 3.4) with Algorithm 1 titled 'ImprovedMer\u0434e', including explicit procedural steps and a loop structure, and function calls such as localSearch(S), improvin\u0434(S\u2032), mer\u0434e(P), and max(S,S\u2032). This confirms presence of pseudocode rather than only descriptive text."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit natural-language description of the combinatorial optimization problem (CPIT). In Section 2.3 'Problem description', it explains CPIT as a simplified abstraction of two tasks ('what to mine' and 'when to mine'), with blocks, time periods, precedences, resources, and a binary decision variable x_bt. It states the objective (maximize net present value) and lists the constraints (each block mined at most once, precedence constraints, resource constraints). This provides a narrative description of a combinatorial optimization problem, not merely a formal model."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical formulation for the constrained pit (CPIT) problem. It defines sets (B, T, R, P), parameters (p_bt, q_br, R_rt), and uses binary decision variables x_bt with an objective (maximising net present value) and a complete set of constraints: (2) precedence x_bt \u2264 x_at for a\u2192b in P, (3) temporal consistency x_bt \u2264 x_b,t+1, (4) resource constraints \u2211_b q_br (x_bt \u2212 x_b,t\u22121) \u2264 R_rt for all r\u2208R, t\u2208T, and (5) x_bt \u2208 {0,1}. The objective is max \u2211_{b\u2208B} \u2211_{t\u2208T} p_bt (x_bt \u2212 x_{b,t\u22121}). This constitutes a full mathematical formulation (MIP) of the combinatorial optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "Hardware and OS details are documented in the Experiments section (4.3): experiments run on an Intel Core i5-2320 processor (3.0 GHz) with 24 GB RAM running Linux. Software environment includes GCC 4.8.0, OpenMP for multithreading, Boost BK for UPIT, and CPLEX Studio 12.7 with up to 4 parallel threads."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper uses the minelib dataset as the experimental data and reports results on several instances without describing a separate training/tuning dataset or a train/validation/test split. While the authors discuss parameter tuning (e.g., selecting npop, ni, nm after trying candidates), this tuning is performed within the same experimental data and does not involve a distinct training dataset separate from testing/validation data."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper evaluates on minelib CPIT instances and does not report a separate testing (or validation) dataset distinct from the training data. There is no train/test split; parameter tuning is conducted on the same datasets, with comparisons to published minelib results as benchmarks."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to supplementary materials or code repositories are provided in the paper. The document discusses the algorithm and experimental setup (minelib datasets) but does not include any GitHub, Zenodo, or other repository links, nor any explicit mention of downloadable supplementary materials."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents baseline/reference methods and provides explicit comparisons. It compares the proposed ImprovedMerge to the baseline ParallelMerge (the previous merge search algorithm), and to the published minelib results on the minelib dataset. It also reports comparisons against the LP upper bound as a benchmark. These baselines are described in the experimental design and results (Table 2), with discussion on beating minelib results and relative performance."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper discusses fixed hyperparameters (npop, ni, nm, etc.) and their chosen values to approximate computational budget, but does not mention any automated hyperparameter optimization tools (e.g., IRACE, SMAC, Optuna) or an automated parameter search procedure. Tuning appears manual/heuristic rather than automated."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper discusses hyperparameters npop, ni, and nm in Section 4.2 and reports the specific values used (e.g., npop = 1000; ni = 2000; nm = 5 for ParallelMerge and 20 for ImprovedMerge). It notes that some candidates were tested (e.g., ni was chosen after testing several candidates) and compares against ParallelMerge, but it does not provide a documented search space or the full range of values explored for these hyperparameters. Therefore, tuning ranges are not specified."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents tuning budget through explicit hyperparameters and their chosen values. It defines the main budget-related parameters for the ImprovedMerge algorithm (npop, ni, nm) and states they were selected to approximate the computational budget of ParallelMerge [12]; it provides the actual values used (npop = 1000; ni = 2000; nm = 20) and notes the baseline ParallelMerge values (e.g., npop = 20, nm = 5) for comparison. Additionally, it reports that each instance/run was executed 20 times, with timing data, indicating a budget-aware experimental design."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports final tuned hyperparameter values for the ImprovedMerge algorithm: npop = 1000, ni = 2000, and nm = 20 (number of merges per run). These values are stated in Section 4.2 (Parameters) and referenced in Section 4.3 (Experiments), indicating the final configuration used for evaluation."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper reports running 20 independent trials per instance but does not specify any random seed values or a reproducible seed protocol for these runs. It discusses parameter choices (npop, ni, nm) drawn from prior work and computational budget rather than a documented hyperparameter tuning process with seeds. No tuning seed is reported, and there is no accompanying code or supplementary material in the provided text that lists seed values."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper states that each algorithm was run 20 times on each minelib instance, but it does not report random seed values or provide a seed list for these runs; seeds are not specified."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in the Experimental Design section that \u201cEach algorithm was run 20 times on each instance,\u201d and it reports the mean objective value and standard deviation across these runs, indicating the number of repetitions was specified."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly discusses manual selection of the main parameters (npop, ni, nm). They state these values were chosen to approximate the computational budget and were the result of testing several candidates; there is no mention of automated tuning tools (e.g., grid search, SMAC, IRACE, Bayesian optimization) being used."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the objective for CPIT (maximize net present value) with mathematical formulation (Eq. 1\u20135) and uses LP upper bound as a benchmark. It reports experimental metrics including mean objective value and its standard deviation over multiple runs, time to beat minelib, and comparisons to minelib results. It also introduces and uses problem-reduction metrics such as the number of variables in the original versus reduced sub-problems and the percentage of original variables covered by groups. Hence, the evaluation metrics are defined and clearly described (both problem-specific and standard statistics)."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics (means and standard deviations) across 20 runs for each instance, including mean objective values and their standard deviations for the competing algorithms, as well as run-time statistics. Table 2 shows the LP upper bound, minelib results, mean objective values and std dev, and times with std dev."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "Aggregated timings are reported in seconds. Table 2 shows mean time (time) and standard deviation (std. dev.) for each algorithm across multiple runs (20 per instance), and the text notes that the average time to beat the minelib objective (or total run-time if not beaten) was recorded."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper reports mean and standard deviation over multiple runs and compares results to a published benchmark and an LP upper bound, but it does not report any formal statistical hypothesis tests (no p-values or test statistics such as t-tests, Wilcoxon, or ANOVA)."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No statistical tests are reported in the paper. The experiments present mean values with standard deviations across 20 runs, but there is no mention of significance tests, alpha levels (e.g., \u03b1 = 0.05), p-values, or confidence level specifications."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "No statistical tests or multiple pairwise hypothesis tests are reported in the paper. The authors present mean objective values with standard deviations over 20 runs and compare across several instances, but do not report p-values or apply any multiple-testing correction (e.g., Bonferroni, Holm, BH). Therefore there is no multiple-testing scenario requiring correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "Repository URLs found but not accessible: [{'url': 'http://mansci-web.uai.cl/minelib/', 'error': 'Timeout'}]"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

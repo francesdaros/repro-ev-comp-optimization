@@ -1,0 +1,170 @@
+{
+  "A Multiform Many-Objective Genetic Programming Method for Dynamic Flexible Job Shop Scheduling": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Victoria University of Wellington (Centre for Data Science and Artificial Intelligence & School of Engineering and Computer Science)"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'A Multiform Many-Objective Genetic Programming Method for Dynamic Flexible Job Shop Scheduling' was not found in the GECCO 2025 Best Paper Nominations list. The list includes other GP papers such as 'An Online Genetic Programming Approach to Dynamic Production Scheduling' and 'Quality Diversity Genetic Programming for Learning Scheduling Heuristics', but not the specific paper in question."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'A Multiform Many-Objective Genetic Programming Method for Dynamic Flexible Job Shop Scheduling' was not found in the list of Best Paper Awards for GECCO 2025. The awards are listed under specific tracks (BBSR + ENUM, CS + NE, ECOM, EML, EMO, GA + SI, GECH + THEORY, GP, L4EC, RWA), and this title does not appear in any of them."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly presents pseudocode in 'Algorithm 1: Evolution in MFGPHH' on page 5, which details the steps for initializing subpopulations, elite reservation, crossover, mutation, and knowledge transfer within the proposed method."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the Dynamic Flexible Job Shop Scheduling (DFJSS) problem, which is explicitly identified in the Introduction (Section 1) as 'a classical combinatorial optimisation problem'. Section 2.1 ('Dynamic Flexible Job Shop Scheduling') provides a detailed natural language description of the problem, defining the job arrival process, the characteristics of jobs (weight, due date, sequence of operations), the flexible machine capabilities, and the specific constraints governing operation execution (precedence, non-interruption, single execution). This satisfies the criterion for a natural language description of the combinatorial optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides mathematical formulations for the combinatorial optimization problem. Section 2.1 defines the Dynamic Flexible Job Shop Scheduling (DFJSS) problem with specific constraints and six objective functions using mathematical notation (e.g., $F_{max} = \\max_{j \\in J}\\{C_i - r_i\\}$, $T_i = \\max\\{C_i - d_i, 0\\}$). Furthermore, Section 3 formally defines the proposed many-objective optimization problem with the equation $\\min F_1(x) = (eff(x), s(x), uf(x), nao(x), dg(x))$."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes the experimental setup in Section 5.1, including the simulator details, parameter configurations, and the use of the ECJ package for the algorithm implementation. However, it does not specify the hardware (CPU, GPU, RAM) or the operating system on which the experiments were conducted."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the use of separate training and testing datasets. In Section 5.1.3 (Parameter Configuration), the authors state: 'The final output of each algorithm on each independent run is tested on the same test set, which contains 50 unseen test instances with the same distribution as training instances.' Additionally, Section 4.2 mentions 'instance rotation' to increase generalisability, implying the models are trained on specific simulation instances distinct from those used for final evaluation."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5.1.3 (Parameter Configuration) that 'The final output of each algorithm on each independent run is tested on the same test set, which contains 50 unseen test instances with the same distribution as training instances.' This confirms the use of a separate, held-out testing dataset distinct from the training instances used during the evolutionary process (which involved instance rotation)."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper does not contain any direct links to code repositories (e.g., GitHub, GitLab) or supplementary materials. It mentions that the algorithm code is based on the public ECJ package and that the simulator is from an existing study [49], but it does not provide a link to the specific implementation of the proposed MFGPHH algorithm or the experimental data. Since the paper proposes a new algorithm and reports experimental results, it contains reproducible components, but the specific artifacts (code/data) for this work are not provided via links."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares the proposed method (MFGPHH) against three baseline algorithms: NSGP-III (a GP adaptation of NSGA-III), VMT_\u03b1NSGP, and \u03b1MOGP-a. These baselines are introduced in the Introduction (Section 1, Objective 3), detailed in the Experimental Settings (Section 5.1.2), and their performance results are presented in Tables 2, 3, and 4 for comparison."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper describes the manual configuration of hyperparameters for the proposed algorithm and its comparators in Section 5.1.3. Parameters such as generation count, tree depth, crossover/mutation rates, and population sizes are set based on 'typical ways' or 'consistent with those in the original paper' [48, 50, 51]. Section 5.2 presents a manual parameter sensitive analysis for the subpopulation ratio \u03b8. There is no mention of automated hyperparameter optimization tools (e.g., SMAC, Optuna, irace) or automated search methods."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper performs a parameter sensitive analysis (Section 5.2) to determine the subpopulation ratio (theta), testing values 0.6, 0.8, 1.0, 1.2, and 1.4. However, for other key hyperparameters such as crossover rate, mutation rate, and reproduction rate, the paper states that settings follow 'typical way' or 'existing literature' (citing [50], [42], [51]) without explicitly listing the specific ranges or values used in this study in the provided text. While some fixed values are given (e.g., transfer ratio 0.6, generations 51, tree depth 2-6), the search ranges for the tuned evolutionary operators are not fully documented as a search space."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper performs hyperparameter tuning (specifically for the subpopulation ratio theta) as described in Section 5.2, where 5 values (0.6 to 1.4) are tested to select the best configuration. However, the paper does not explicitly state the total number of experimental runs, time budget, or computational cost incurred for this tuning process, only showing the resulting performance metrics in Figure 3."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports the final tuned parameter values. Specifically, in Section 5.2 (Parameter Sensitive Analysis), the authors analyze the subpopulation ratio $\u007f$ and determine that the optimal value is 0.8. They explicitly state, 'Therefore, the subpopulation ratio $\u007f$ is set to 0.8 in this paper, i.e., 200 for S1 and 600 for S2.' This section confirms the tuning process and provides the specific final values used for the experiments."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes an evolutionary algorithm (MFGPHH) involving hyperparameter tuning, specifically a 'Parameter Sensitive Analysis' (Section 5.2) to determine the subpopulation ratio (\u03b8). While the paper states that 'The training instance is rotated [15] by adjusting the random seed' and that algorithms were run 50 times independently, it does not specify a fixed random seed value used for the stochastic operations (such as instance generation, initialization, or variation operators) to ensure reproducibility of the tuning or final results. Therefore, tuning was performed (parameter analysis), but the seed was not reported."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results (HV and IGD values) for 50 independent runs across multiple scenarios in Sections 5.2, 5.3, and 6.1. However, the experimental settings section (Section 5.1) and the rest of the paper do not specify the random seeds used for these runs, nor do they provide a list or range of seeds for reproducibility."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper specifies in Section 5.1.3 (Parameter Configuration) that 'Each algorithm has been run 50 times independently.' Additionally, Section 5.1.4 mentions collecting non-dominated solutions from '50 runs' to form the approximated Pareto front."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The parameters were set manually or by following established conventions from prior literature. Specifically, the paper states that for comparison algorithms (\u03b1MOGP-a, VMT_\u03b1NSGP, NSGP-III), parameters were set 'following the same parameter setting... which can be found in existing literature.' For the proposed MFGPHH, the transfer ratio (rmp) was set to 0.6 'consistent with the parameter setting in the original paper.' While a sensitive analysis was conducted to determine the subpopulation ratio \u03b8 (manually selected as 0.8 based on the results), no automated hyperparameter tuning tools (such as irace, SMAC, or Bayesian optimization) were used to systematically search for the optimal parameter combination."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the six effectiveness metrics (flowtime, tardiness variants) with mathematical formulas in Section 2.1. It also describes the four structural complexity measures (model size, unique features, non-arithmetic operators, dimension gap) in Section 3, referencing prior literature for their specific calculations. Furthermore, Section 5.1.4 provides descriptions of the performance indicators (HV, IGD) and statistical tests used to evaluate the algorithm's performance."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in multiple tables (Table 2, Table 3, and Table 4). Specifically, these tables present the 'Mean (Standard Derivation)' of HV and IGD values across 50 independent runs for various scenarios. Additionally, mean ranks are provided for comparative analysis."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper conducts extensive experiments (Section 5) comparing MFGPHH with other algorithms using 50 independent runs across multiple scenarios. However, the reported results focus exclusively on quality metrics (Hypervolume and IGD) and structural complexity measures. There are no reports of computational time, runtime, or execution duration (e.g., in seconds or minutes) for the algorithms. Therefore, experiments were run, but timing statistics were not reported."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5.1.4 (Performance Indicators) that 'The Friedman test and the Wilcoxon rank sum test are employed for statistical analyses'. Additionally, Section 5.3 reports specific p-values from the Friedman test (2.0609E-05 and 9.3462E-06) and uses symbols (\u2191, \u2193, \u2248) in Table 2 to denote statistical significance based on these tests."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5.1.4 (Performance Indicators) that the Friedman test and the Wilcoxon rank sum test were employed 'both with a significant level of 0.05 using the Bonferroni correction'."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5.1.4 that 'The Friedman test and the Wilcoxon rank sum test are employed for statistical analyses, both with a significant level of 0.05 using the Bonferroni correction.' This indicates that multiple testing correction was applied to handle the multiple comparisons across scenarios."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

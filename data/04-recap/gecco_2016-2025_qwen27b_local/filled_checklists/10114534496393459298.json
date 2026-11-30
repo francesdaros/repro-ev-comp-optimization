@@ -1,0 +1,170 @@
+{
+  "Two-stage multi-objective genetic programming with archive for uncertain capacitated arc routing problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "All authors (Shaolin Wang, Yi Mei, Mengjie Zhang) are affiliated with Victoria University of Wellington."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Two-stage multi-objective genetic programming with archive for uncertain capacitated arc routing problem' was not found in the GECCO 2021 Best Paper Nominations list provided in the source text."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Two-stage multi-objective genetic programming with archive for uncertain capacitated arc routing problem' was not found in the GECCO 2021 Best Paper Awards list. The list includes best papers from tracks such as ACO-SI + ENUM + THEORY, CS, ECOM, EML + GECH + NE, EMO, GA, GP, and RWA, but this specific paper title does not appear in any of those tracks."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly includes pseudocode in two algorithm blocks: 'Algorithm 1: The updating process of the external archive' and 'Algorithm 2: The archive-aided breeding process' on page 6."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the Uncertain Capacitated Arc Routing Problem (UCARP), which is explicitly identified as a combinatorial optimization problem (NP-hard). In Section 2.1 'Problem Description', the authors provide a detailed natural language description of the problem. They define the graph structure, the nature of the edges (tasks), the random variables for demand and cost, the fleet of vehicles, and the specific constraints (start/end at depot, capacity limits, service exactly once) and the objective (minimise total cost)."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly presents a mathematical formulation of the Uncertain Capacitated Arc Routing Problem (UCARP) in Section 2.1. It defines the problem on a graph G(V, E), specifies the objective to minimize total cost, and lists specific constraints (vehicle capacity, route start/end at depot, each edge served once). Additionally, it provides the probability distribution formula (Eq. 1) for the stochastic parameters (demand and deadheading cost) and defines the objective functions used in the optimization process (Eq. 2 for effectiveness/total cost and Eq. 3 for size)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments (Section 4) involving running algorithms 30 times on specific datasets. It mentions the software implementation using the 'Evolutionary Computation Java (ECJ) package' (Section 4.1), but it does not specify the hardware (CPU, GPU, RAM) or the operating system used to run these experiments."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents a separation between training and testing data in Section 4.1 (Experiment Setup). It states: 'The experiment is divided into the training and test phases. In the training phase, 5 training samples are used for evaluation... In the test phase, the best trained routing policy is tested on an unseen test set containing 500 test samples.'"
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly separates the experimental process into a training phase and a test phase. In Section 4.1 (Experiment Setup), it states: 'The experiment is divided into the training and test phases. In the training phase, 5 training samples are used for evaluation... In the test phase, the best trained routing policy is tested on an unseen test set containing 500 test samples.' This confirms the use of a separate, held-out testing dataset distinct from the training data."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper proposes an algorithm (TSNSGPII-a) and presents experimental results, but does not provide links to source code, supplementary data, or artifacts. The 'Experiment Setup' section mentions that the algorithms were implemented on the ECJ package, but no specific repository (GitHub, GitLab, etc.) or supplementary material link is provided in the abstract, footnotes, or conclusion to access the implementation."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares the proposed method (TSNSGPII-a) against several baseline methods in the experimental section. Specifically, Section 4 states: 'we compare with the SPEA2 [8] that weakens the bias towards size, the alpha-MOGP [43] which is the current state-of-the-art MOGP approach for UCARP in terms of effectiveness and size, NSGPII without the two-stage framework and archive and TSNSGPII with the two-stage framework but no archive. We also compare with the baseline single-objective GPHH in terms of effectiveness.' Tables 2-7 provide quantitative results (HV, IGD, total cost, size) comparing these baselines against the proposed method."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper manually specifies the hyperparameters for the Genetic Programming algorithm in the 'Experiment Setup' section (Section 4.1). Parameters such as population size (1000 or 500), number of generations (50), crossover rate (0.85), mutation rate (0.15), tournament size (7), and maximum depth (8) are fixed by the authors. There is no mention of automated hyperparameter tuning tools (like irace, SMAC, or Optuna) or automated search methods for these settings."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper reports specific hyperparameter settings in Section 4.1 (e.g., population size 500/1000, 50 generations, max depth 8, crossover rate 0.85, mutation rate 0.15, tournament size 7). However, it does not document any search ranges or tuning process (such as sensitivity analysis or grid search) for these parameters. The values appear to be fixed, and no information is provided about how these specific values were selected or tested."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper specifies the algorithm parameters used in the experiments (e.g., population size, number of generations, crossover/mutation rates) but does not document a budget or process for tuning these hyperparameters. It does not state how these specific values were selected (e.g., via grid search, manual tuning, or default settings), nor does it report the number of configurations evaluated or time spent on parameter selection."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly lists the specific hyperparameter settings used for the experiments in Section 4.1 (Experiment Setup). It reports values such as population size (1000 for GPHH, 500 for NSGPII algorithms), number of generations (50), tournament selection size (7), maximal depth (8), crossover rate (0.85), and mutation rate (0.15)."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper performs hyperparameter tuning for the Genetic Programming algorithm (specifying parameters like population size, number of generations, crossover/mutation rates, etc., in Section 4.1 'Experiment Setup'). The experiments involve running the algorithms 30 times independently, which implies stochastic processes. However, the paper does not report any specific random seed values used for initialization or the stochastic operations during these tuning/experimental runs. There is no mention of a fixed seed for reproducibility in the text."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper states in Section 4.1 (Experiment Setup) that 'Each algorithm was run 30 times independently for each UCARP instance.' However, it does not report the specific random seeds used for these runs. It only mentions that 'ERC' (a random constant value) is part of the terminal set, implying stochasticity, but no seed list or range is provided in the text or referenced supplementary materials."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.1 (Experiment Setup) that 'Each algorithm was run 30 times independently for each UCARP instance.' Additionally, Section 4.2.1 mentions conducting statistical tests between the '30 independent runs'."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "In Section 4.1 (Experiment Setup), the authors explicitly state that the parameters were set by hand or based on conventions for fair comparison. For example, 'The number of generations is 50 for all compared algorithms', 'we set the population size to 500 for all the NSGPII algorithms... For other MOGPs, the population size is 1000', 'The tournament selection size is 7', 'The maximal depth is 8', and 'The crossover and mutation rates are 0.85 and 0.15'. There is no mention of using automated tuning tools like irace, SMAC, or grid search to determine these values."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the evaluation metrics in Section 3.3 (Fitness Evaluation) and Section 4.2 (Results and Discussions). Equation (2) defines the effectiveness metric ($f_1$) as the average total cost over instance samples. Equation (3) defines the size metric ($f_2$) as the number of nodes in the tree. Additionally, in Section 4.2.1, the paper describes how the Hyper-Volume (HV) and Inverted Generational Distance (IGD) metrics are calculated: for HV, objective values are normalized with (1,1) as the reference point; for IGD, a reference Pareto front is constructed from all solutions found by the algorithms on each instance."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics in its results tables. Specifically, Tables 2, 3, 4, 5, 6, and 7 present the 'mean and standard deviation' for metrics such as Hyper-Volume (HV), Inverted Generational Distance (IGD), total cost, and solution size across 30 independent runs. Additionally, Wilcoxon rank sum tests are mentioned to assess statistical significance."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results in terms of algorithm performance metrics (Hyper-Volume, Inverted Generational Distance, total cost, and solution size) across multiple runs. However, it does not report aggregated timing statistics (such as mean, median, or standard deviation of runtime) or computational cost comparisons in time units (seconds, minutes, etc.). The experiments were run (30 independent runs per instance), but the duration of these runs is not documented in the text."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.2.1 that 'the Wilcoxon rank sum test with a significance level of 0.05 is conducted between the 30 independent runs of TSNSGPII-a and each compared algorithm.' The results tables (Tables 2, 3, 4, 5, 6, and 7) also display statistical significance markers (+, -, =) indicating the outcomes of these tests."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the significance level used for the statistical tests in Section 4.2.1: 'For each instance, the Wilcoxon rank sum test with a significance level of 0.05 is conducted between the 30 independent runs of TSNSGPII-a and each compared algorithm.'"
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple statistical tests. Specifically, the Wilcoxon rank sum test is conducted for each of the 6 test instances and for multiple algorithm comparisons (e.g., TSNSGPII-a vs. SPEA2, TSNSGPII-a vs. \u03b1-MOGP, and comparisons in Tables 4-7). While the Wilcoxon test is applied at a significance level of 0.05, there is no mention of any correction for multiple comparisons (such as Bonferroni, Holm, or FDR/Benjamini-Hochberg) to account for the fact that multiple independent tests are being performed across different instances and metrics."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

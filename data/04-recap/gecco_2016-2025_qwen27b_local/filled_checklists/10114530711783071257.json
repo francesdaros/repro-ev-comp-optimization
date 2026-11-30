@@ -1,0 +1,170 @@
+{
+  "Approximating optimization problems using EAs on scale-free networks": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Hasso Plattner Institute for Digital Engineering gGmbH (Ankit Chauhan, Tobias Friedrich, Francesco Quinzan)"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Approximating optimization problems using EAs on scale-free networks' was not found in the GECCO 2017 Best Paper Nominations or Winners list provided."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Approximating optimization problems using EAs on scale-free networks' was not found in the list of Best Paper Award Winners or Nominations for GECCO 2017."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit pseudocode listings for the algorithms being analyzed. Specifically, Section 2.1 ('Algorithms') presents four distinct algorithm blocks labeled 'Algorithm 1 (\u00b5 + 1) EA', 'Algorithm 2 GSEMO', 'Algorithm 3 Local Search Algorithm', and 'Algorithm 4 Greedy Algorithm for vertex cover on G = (V, E)'. These blocks use standard pseudocode formatting with numbered lines, keywords like 'while', 'if', and assignment operators."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with combinatorial optimization problems, specifically Minimum Dominating Set, Minimum Vertex Cover, Connected Dominating Set, and Maximum Independent Set. The paper provides natural language descriptions of these problems. For example, in Section 3, it states: 'Given a graph G = (V, E), we consider a minimum dominating set (MDS) problem, this consists of finding a subset S \u2286 V of minimum size such that for each v \u2208 V either v or a node adjacent to v is in S.' Similarly, Section 4 describes the Connected Dominating Set problem in natural language."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides explicit mathematical formulations for the combinatorial optimization problems analyzed (Minimum Dominating Set, Minimum Vertex Cover, Connected Dominating Set, and Maximum Independent Set). Specifically, it defines the fitness functions used to encode these problems as objective functions for the evolutionary algorithms, such as F(x) = n\u00b2u(x) + |x|\u2081 for MDS/MVC and F(x) = |x|\u2081 - n\u00b2\u03a3... for MIS. It also formally defines the approximation ratio and the constraints for the PLB graph properties using mathematical notation."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents the operating system used for the experiments in Section 6 (Experiments). It states: 'All tests are preformed on Ubuntu 14.04.4 LTS, and implemented as Unix command line executable.' While specific hardware (CPU/GPU) details are not provided, the OS specification satisfies the condition for documenting hardware/OS."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper describes a theoretical analysis of Evolutionary Algorithms (EAs) combined with experiments to verify specific behaviors. The experimental setup involves applying the algorithms (1+1 EA, Greedy, GSEMO) directly to test instances (artificially generated scale-free graphs and a real-world network from SNAP) to evaluate approximation quality and runtime. There is no mention of a separate 'training' dataset used to tune the algorithms, nor is there a split between training and testing data. The algorithms are deterministic or stochastic heuristics applied directly to the instances; they are not machine learning models that require a training phase distinct from the testing phase on specific datasets."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper applies evolutionary algorithms (which are heuristic optimization methods, not supervised machine learning models) to graph instances. In the 'Experiments' section (Section 6), the authors evaluate the algorithm's performance on the specific instances they run (artificially generated scale-free graphs and a specific real-world network from SNAP). They use all runs on these instances to determine the solution quality and compare algorithms. There is no process of 'training' a model on one set of data and 'testing' it on a separate, unseen dataset. The evaluation is based on the quality of the solution found on the given instances, not on predictive accuracy against a held-out test set."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper contains no links to code repositories (GitHub, GitLab, etc.) or supplementary material files. The authors reference a 'full version' or ArXiv e-print (Reference [4]) in several places (e.g., Section 3.1, Section 3.2) where detailed proofs can be found, but they do not provide a direct URL or DOI for this supplementary artifact within the provided text. Since the paper involves experimental algorithms and theoretical proofs, artifacts (code/data) are reproducible components, but none are directly linked in this publication."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares against several baseline methods. In the experimental section (Section 6), the authors explicitly compare the performance of the (1+1) EA and (\u00b5+1) EA against a deterministic 'greedy algorithm' for the Minimum Vertex Cover problem on scale-free networks. Additionally, in the theoretical analysis and summary tables (Tables 1 and 2), the paper compares the approximation ratios and runtimes of the studied EAs ((1+1) EA and GSEMO) against known results for general graphs and specific reference algorithms like the degree-based greedy algorithm and 3-flip local search (referenced for the Independent Set problem). The greedy algorithm is described in detail in Algorithm 4."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not mention or use any automated hyperparameter tuning tools (such as Optuna, SMAC, or irace). The hyperparameters (such as mutation rate, population size, or run time limits) are set to standard theoretical values (e.g., mutation rate 1/n, run time O(n log n)) for the purpose of theoretical analysis and specific experimental comparisons. The experiments compare the performance of the algorithms against greedy baselines using these fixed configurations, rather than optimizing the hyperparameters themselves."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper performs experiments using the (1+1) EA and (\u00b5 + 1) EA. In the experiments section, the authors vary the population size \u00b5 to observe its effect on performance (Figure 3 shows results for different population sizes, implying a search over different values). However, the paper does not explicitly document the specific range of \u00b5 values tested (e.g., 'we tested \u00b5 in {1, 2, 4, ...}') or any other hyperparameter search spaces (such as mutation rates, though the standard 1/n is used). The number of runs (102) is fixed, and the runtime is fixed at \u0398(n log n). Since the population size is varied to analyze performance but the specific discrete values or range used are not listed in the text or tables, the parameter ranges are not documented."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper performs experiments comparing evolutionary algorithms (like (1+1) EA and (\u00b5+1) EA) against greedy algorithms. In Section 6 (Experiments), the authors describe running the (1+1) EA for \u0398(n log(n)) steps and taking the sample mean of 10^2 (100) runs. They also test the (\u00b5+1) EA with varying population sizes (\u00b5) on a real-world network. While the number of repetitions (100 runs) and the runtime limit (\u0398(n log n)) are specified, there is no documentation of a hyperparameter tuning process (e.g., grid search, random search) or a budget allocated for finding the optimal hyperparameters. The algorithms are run with fixed or explicitly varied standard parameters to compare performance, rather than being tuned via a documented search process with a defined budget."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "The paper is a theoretical analysis of Evolutionary Algorithms (EAs) on specific graph structures (scale-free networks). The algorithms used, such as the (1+1) EA and GSEMO, have their parameters fixed by standard definitions within the algorithms themselves (e.g., mutation rate 1/n, population size \u0015 for the general case or 1 for the specific case). The experiments in Section 6 test the performance of these standard algorithms against a greedy baseline. There is no hyperparameter tuning or optimization process (such as grid search or Bayesian optimization) performed to find 'best' or 'final tuned' parameters; the algorithms are run with their default or fixed configurations as described in the algorithm definitions."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform hyperparameter tuning. The evolutionary algorithms used, such as the (1+1) EA and GSEMO, are standard algorithms with fixed parameters (e.g., mutation rate 1/n) that are part of the theoretical analysis rather than tuned for specific datasets. While experiments are conducted on various graph sizes and a real-world network, the algorithm parameters are not adjusted via a search process; thus, no tuning seed applies."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper includes an experimental section (Section 6) where the (1+1) EA and greedy algorithm are compared on artificial scale-free graphs and a real-world network. It mentions performing 10^2 runs and using sample means, but it does not specify the random seeds used for these runs or any details regarding the initialization of the random number generator. Therefore, while experiments were run, the specific seeds are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "In Section 6 (Experiments), the paper explicitly states: 'We consider 10^2 runs and we look at the sample mean of the solution size.' This specifies the number of experimental repetitions as 100."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper does not mention any automated parameter tuning process (such as grid search, random search, or Bayesian optimization). The parameters for the experimental section are set manually based on theoretical bounds and specific choices: the power-law exponent is fixed at \u0015 = 2.5; the running time is set to \u0016(n log n) steps based on the theoretical analysis; and the number of runs (102) is chosen for averaging. For the (\u00b5+1) EA, the population size \u00b5 is varied manually across different values to observe its effect, rather than being optimized via a tuning algorithm."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the primary metric for evaluation, which is the fitness function used to measure the quality of solutions (specifically for Minimum Vertex Cover and other problems). In Section 6 (Experiments), Equation 2 explicitly defines the fitness function as f(x) = n^2 u(x) + |x|_1, where u(x) is the number of uncovered edges. Additionally, the paper defines the approximation ratio in Definition 2.4 and the run time metrics (fitness evaluations vs. steps) in Section 2.1. Since the experiments rely on this fitness function to compare the (1+1) EA and greedy algorithm, and the formula is provided, the metrics are defined."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in the Experiments section (Section 6). Specifically, it states that for the (1+1) EA experiments on artificially generated graphs, '10^2 runs' were performed and the 'sample mean of the solution size' was calculated. Furthermore, Figure 2 and Figure 3 explicitly mention that the shading in the plots is proportional to the 'sample standard deviation,' indicating the reporting of mean and standard deviation across multiple runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "Experiments were run (Section 6), comparing the (1+1) EA and greedy algorithm on artificial and real-world networks. However, the paper reports results in terms of solution quality (number of vertices in the cover, number of uncovered edges) versus the number of fitness evaluations or steps (e.g., running for \u0398(n log n) steps). It does not report actual computational wall-clock time (seconds, minutes, etc.) for the experiments. The theoretical sections provide expected run times in terms of fitness evaluations (e.g., O(n log n), O(n^3)), which are unitless counts of operations, not physical time units."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "In Section 6 (Experiments), the paper states: 'We perform a t-Student Test on the each model, to determine whether it outperforms \u201crandom noise\u201d as a predictor. We look at the corresponding p-value, and consider the model valid only for p-value < 0.05.' This explicitly confirms the use of a statistical test (t-test) and significance thresholds (p-values) to validate the experimental results."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports significance levels in Section 6 (Experiments). Specifically, it states: 'We perform a t-Student Test on the each model... We look at the corresponding p-value, and consider the model valid only for p-value < 0.05.' It also mentions accepting variables where probabilities are 'p|t| < 0.1\u221210'."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper primarily presents theoretical runtime and approximation ratio analyses for Evolutionary Algorithms (EAs) on scale-free networks. While the experimental section (Section 6) mentions using t-tests to validate regression models against 'random noise', it focuses on model validity rather than comparing multiple experimental conditions or treatments where a multiple testing correction would be strictly required to control family-wise error rate. The core contribution is theoretical, and the experimental results are descriptive of algorithmic performance trends rather than hypothesis testing across multiple groups that would necessitate Bonferroni or FDR corrections."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

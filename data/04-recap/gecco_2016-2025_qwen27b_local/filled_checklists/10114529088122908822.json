@@ -1,0 +1,170 @@
+{
+  "Feature Selection in Evolving Job Shop Dispatching Rules with Genetic Programming": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Victoria University of Wellington, Hoa Sen University"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Feature Selection in Evolving Job Shop Dispatching Rules with Genetic Programming' was not found in the GECCO 2016 Best Paper Nominations list provided."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Feature Selection in Evolving Job Shop Dispatching Rules with Genetic Programming' was not found in the GECCO 2016 Best Paper Awards list. The winner in the GP track was 'A Dispersion Operator for Geometric Semantic Genetic Programming' by Luiz Otavio V. B. Oliveira, Fernando E. B. Otero, and Gisele Lobo Pappa."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper presents a step-by-step procedural description of the proposed feature selection method in Section 3 (labeled Step 1 through Step 5). Although not formatted as a traditional numbered 'Algorithm 1' block, these numbered steps constitute pseudocode for the feature ranking and selection procedure, describing inputs, actions (e.g., 'Apply GP', 'Calculate contribution'), and outputs (e.g., 'Set \u03a5\u03a9(xi) to the median...')."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly deals with the Job Shop Scheduling (JSS) problem, which is a classic combinatorial optimization problem. In Section 1 (Introduction) and Section 2.1 (Job Shop Scheduling), the authors provide a detailed natural language description of the problem, including the components (jobs, machines, operations), constraints (sequence adherence, machine exclusivity, non-preemption), and objectives (minimizing makespan, mean flowtime, mean weighted tardiness)."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical definition of the Job Shop Scheduling (JSS) problem in Section 2.1. It defines the set of jobs and machines, operation sequences, and release times. It explicitly lists the mathematical constraints for the schedule (e.g., 'starting time of O_{i+1,j} cannot be earlier than the finishing time of O_{ij}', 'Operation O_{ij} must be processed on machine \\pi(O_{ij})'). Additionally, it defines the objective functions (makespan, total flowtime, total weighted tardiness) and presents specific formulas for the fitness function (Eq. 1) and feature contribution (Eq. 3) used in the optimization process."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes extensive experiments (Section 4) using Genetic Programming to evolve job shop dispatching rules. It specifies the software implementation (ECJ, a Java-based system) and algorithm parameters (population size, generations, etc.) in Table 5. However, there is no mention of the specific hardware (CPU, GPU, RAM) or operating system used to run these experiments."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the use of separate training and testing datasets. In Section 4, for the static job shop scenario, 80 instances were divided into two distinct groups (T-odd and T-even), with one used for training and the other for testing in each experiment. For the dynamic scenarios, specific training configurations (utilization levels 0.95 and 0.8, 2500 jobs) are described in Table 2 and Table 3, which are distinct from the testing configurations (utilization levels varying from 0.8 to 0.95, 5000 jobs). Table 3 explicitly lists the 'Training set' and 'Test set' for all 16 experiments."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents separate training and testing datasets for all experimental scenarios. For the static job shop scenario (sjs-ms), the Taillard instances were split into two groups: T-odd (indices 1, ..., 79) and T-even (indices 2, ..., 80), which were used alternately as training and test sets (e.g., sjs-ms-1 used T-odd for training and T-even for testing). For the dynamic job shop scenarios (djs-mft and djs-mwt), Table 2 and Table 3 specify that 2500 jobs were generated for training and 5000 jobs for testing, with different utilization levels and operation counts often used to further distinguish the test set from the training set. Table 10 also explicitly reports separate 'Training Perf.' and 'Test Perf.' columns, confirming the use of distinct datasets for model evaluation."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper describes an algorithm (FS-GP) and presents experimental results, including specific evolved dispatching rules (equations 4 and 5). It mentions the use of the ECJ framework (a standard open-source library) but does not provide a link to a specific repository, GitHub, or supplementary material containing the authors' custom code or data. While the methods are reproducible using the cited tools and parameters, no direct artifacts are provided via links."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares against several baseline methods. In Section 4.3, the authors state that Tables 7-9 show the test performance of ET-GP and FS-GP 'along with some other representative benchmark rules.' The tables list specific manual dispatching rules as baselines, such as SPT, OPFSLK/PT;FDD, 2PT+LWKR+FDD, and 2PT+WINQ+NPT for the makespan and flowtime scenarios, and WEDD, WMDD, WSPT, W(CR+SPT), and WCOVERT for the weighted tardiness scenario. These baselines are named, their results are presented in the tables, and the text notes that the GP-evolved rules achieved better results than these benchmark rules."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states in Section 4.1 that 'standard parameter settings were adopted' for the Genetic Programming algorithm (listing specific fixed values for population size, generations, rates, etc., in Table 5). The paper focuses on feature selection (terminal set selection) rather than hyperparameter optimization, and no automated tuning tools (such as irace, SMAC, or Optuna) or automated search methods for GP parameters are mentioned or used."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper employs Genetic Programming (GP) for evolving dispatching rules and explicitly documents the fixed parameter settings used in Table 5 (e.g., Population size: 1024, Number of generations: 51, Crossover rate: 0.85, etc.). However, the text states that 'standard parameter settings were adopted' and does not describe any hyperparameter tuning process or provide the search ranges/spaces from which these specific values were selected."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper involves hyperparameter tuning via a feature selection process where Genetic Programming (GP) parameters were fixed (Table 5), but the terminal set (a key component of the search space/parameters) was selected based on 30 independent runs. However, the paper does not specify the computational budget (e.g., time, number of evaluations, or cost) for this feature selection/tuning phase, nor does it detail the total compute used across the multiple GP runs for both the selection and the final evolution."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the final parameter settings for the Genetic Programming (GP) algorithm in Table 5. These parameters (Population size: 1024, Number of generations: 51, Maximal depth: 8, Crossover rate: 0.85, Mutation rate: 0.1, Reproduction rate: 0.05) are described as 'standard parameter settings' adopted for the experiments, representing the finalized configuration used to tune and evolve the dispatching rules."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper reports performing hyperparameter tuning/evolution using Genetic Programming (GP) to select features and evolve dispatching rules. It mentions using 30 independent runs and changing the random seed in each generation of the GP process for dynamic scenarios to improve generalizability. However, it does not specify the exact random seed values or the initial seed used for the tuning/experiments."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper conducts experiments using Genetic Programming (GP) and mentions changing the 'random seed' in each generation to improve generalizability, but it does not report the specific random seeds (or seed ranges/lists) used for the final independent runs (30 runs per scenario) that produced the reported results."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the number of experimental repetitions in multiple sections. In Section 3, under the description of the feature selection method, it states: 'The number of runs \u03bb is user-de\ufb01ned, and we set it to 30 here'. Additionally, Section 3.1 mentions that '30 independent runs of the standard GP... are conducted'. Table 11 also references statistics derived from 'the 30 runs of ET-GP and FS-GP'."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states in Section 4.1 that for the Genetic Programming parameters, 'the standard parameter settings were adopted' and lists them in Table 5 (e.g., population size 1024, 51 generations). Additionally, the number of independent runs ($\\lambda$) was set to 30 'as a rule of thumb', and the simulation parameters were set based on prior literature (Hildebrandt et al. [6]). There is no mention of automated tuning tools (like irace, SMAC, or grid search) being used to determine these hyperparameters."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the metrics used for evaluation. In Section 3, Equation (1) defines the fitness function \\(\\phi_I(g(\\vec{x}))\\) as the average normalized objective value over the instances. In Section 4.3, the paper further defines the 'test performance' metric as the percentage deviation from a reference value, specifically stating the formula: \\(100 \\cdot (\\phi_{I_{test}}(A) - 1)\\). Additionally, the objectives (makespan, mean flowtime, mean weighted tardiness) are standard and their calculation is implied by the context of Job Shop Scheduling, but the specific evaluation metric used to report results (relative deviation/fitness) is formally defined."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics for its experimental results. Tables 7, 8, and 9 present test performance as mean \u00b1 standard deviation (e.g., '12.48 \u00b1 0.65'). Table 10 reports average training and test performance with standard deviations. Table 11 provides mean and standard deviation for rule complexity metrics (depth, size, leaves). Additionally, the text mentions using the median for feature relevance calculations."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper conducts extensive experiments using Genetic Programming (GP) to evolve dispatching rules and compares their performance (makespan, mean flowtime, mean weighted tardiness). However, it does not report any computational timing statistics (e.g., execution time in seconds/minutes) for the algorithms or the simulation runs. The results focus solely on the quality of the schedules (objective values) and the complexity of the evolved rules (depth, size, leaves), omitting runtime data."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.3 that 'Wilcoxon rank sum test was conducted between the results of ET-GP and FS-GP, and the statistically significantly better one is marked in bold.' This confirms the use of a statistical test to validate the experimental comparisons."
+      },
+      "significance_level_reported": {
+        "value": "N",
+        "disambiguation": "The paper explicitly mentions in Section 4.3 (Page 8) that 'Wilcoxon rank sum test was conducted between the results of ET-GP and FS-GP, and the statistically significantly better one is marked in bold.' This confirms that statistical tests were used. However, the paper does not specify the significance level (alpha, e.g., 0.05) or confidence level used for these tests."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple statistical tests (Wilcoxon rank sum tests) comparing ET-GP and FS-GP across 14 different experimental instances (2 for sjs-ms, 8 for djs-mft, 4 for djs-mwt, as detailed in Tables 7-9). While the paper reports which results are statistically significant, it does not mention applying any correction for multiple comparisons (such as Bonferroni, Holm, or FDR) to account for the multiple tests conducted. Therefore, multiple tests were performed without correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "A characterisation of S-box fitness landscapes in cryptography": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "University of Zagreb, Delft University of Technology, Federal University of Technology, University of Adelaide"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'A characterisation of S-box fitness landscapes in cryptography' was not found in the list of Best Paper Awards or Nominations provided for GECCO 2019."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'A characterisation of S-box fitness landscapes in cryptography' was not found in the list of Best Paper Award winners or nominations for GECCO 2019."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit pseudocode in Section 5 ('LOCAL SEARCH HEURISTICS'). Specifically, 'Algorithm 1 A greedy local search heuristic' is presented with numbered lines describing the steps of the local search process (e.g., '1: s \u2190 initial solution', '2: while there is an improvement do', etc.)."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper addresses a combinatorial optimization problem: the design of Substitution Boxes (S-boxes) with high cryptographic quality (specifically maximizing nonlinearity while maintaining bijectivity). Sections 1 (Introduction), 3 (Substitution Boxes), and 5 (Local Search Heuristics) provide natural language descriptions of this problem. For instance, Section 1 describes the goal of designing S-boxes that fulfill certain cryptographic properties and discusses the difficulty of finding bijective, highly nonlinear S-boxes. Section 3 defines the fitness functions (NL and NLf) used to optimize these properties. The use of local search heuristics and fitness landscape analysis confirms the problem is treated as an optimization task."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit mathematical formulations related to the optimization of S-boxes. Specifically, Section 3.2 defines the objective functions (fitness functions) for the optimization problem, presenting Equation (4) for maximizing nonlinearity (NL = NF) and Equation (5) for a combined fitness function (NLf = NF + Indicator). Additionally, Equation (2) defines the nonlinearity value itself using the Walsh-Hadamard transform, and Equation (6) calculates the size of the neighborhood space. These equations formally define the objective and constraints (bijectivity is handled via encoding, but the search space size is mathematically derived) of the combinatorial optimization problem being analyzed."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments involving fitness landscape analysis (running local search heuristics on S-boxes), but it does not specify the hardware (CPU, GPU, RAM) or operating system used to perform these computations."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "The paper performs a fitness landscape analysis of S-boxes using a greedy deterministic local search algorithm (hill climber). The 'experiments' consist of sampling initial solutions, running the local search to find local optima, and analyzing the resulting network topology and properties (such as degree distribution and basin sizes). There is no machine learning model being trained, nor is there a dataset split into training, validation, and testing subsets. The term 'fitness' refers to the objective function of the optimization problem (nonlinearity of S-boxes), not model training. Therefore, the concept of a separate training dataset does not apply."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper conducts a fitness landscape analysis using a local search heuristic. The experiments involve generating samples (initial solutions) from the search space (e.g., 10,000 to 500,000 unique initial permutations) and analyzing the resulting Local Optima Networks (LONs). There is no machine learning model being trained, and consequently, no separation of data into training and testing sets. The 'samples' are used to characterize the landscape structure (topology, degree distribution, basin sizes) rather than to train a classifier or predictor that is then evaluated on a held-out test set. Therefore, a separate testing dataset is not applicable or documented."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments involving a local search heuristic for S-box optimization and presents results (tables and figures) derived from these runs. However, there are no links to code repositories (GitHub, Zenodo, etc.) or supplementary materials provided in the text, abstract, or footnotes. The methodology is sufficiently described to be reproducible in principle, but no artifacts are shared."
+      },
+      "baselines_documented": {
+        "value": "NA",
+        "disambiguation": "The paper performs experiments, but they are limited to a fitness landscape analysis (characterizing the search space structure using Local Optima Networks). It does not compare the performance of the proposed local search heuristic against baseline optimization algorithms (such as genetic algorithms or simulated annealing) to demonstrate superiority in finding better S-boxes. Instead, it analyzes the topological properties of the landscape itself (degree distributions, basin sizes) to explain why heuristics struggle. Therefore, no baselines for solution quality comparison are documented."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on the structural analysis of fitness landscapes for S-box optimization using a deterministic greedy local search heuristic to generate Local Optima Networks (LONs). It does not describe the design of a new heuristic or algorithm that requires hyperparameter tuning. The specific parameters mentioned (S-box size, fitness function, neighbourhood type, number of samples) are experimental settings chosen to explore the landscape structure, not hyperparameters of an optimization algorithm being tuned via an automated tool. No hyperparameter optimization tools (e.g., irace, SMAC) are mentioned or used."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper presents a fitness landscape analysis using a fixed, greedy, deterministic local search heuristic (Algorithm 1) rather than performing hyperparameter tuning. The authors explicitly state that the algorithm is deterministic (selecting the first improving neighbor) and uses fixed neighbourhood operators (swap and invert). They explore variations in S-box size, fitness function, and sample size, but these are experimental conditions for characterizing the landscape, not algorithmic hyperparameters (such as population size, mutation rate, or neighborhood size parameters) that were tuned or searched over ranges."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents the number of initial solutions (samples) evaluated for the local search heuristic to build the fitness landscapes. Table 3 explicitly lists the sample sizes (e.g., 10,000; 100,000; 500,000) for each configuration of S-box size and neighborhood operator. The text in Section 6.1 also notes that for the 'invert' operator, they typically did not reach 100,000 samples due to computational costs, further indicating a documented computational budget/limit."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "The paper presents a fitness landscape analysis of S-boxes using a deterministic, greedy local search heuristic (Algorithm 1). The parameters varied in the experiments (S-box size, fitness function choice, neighborhood operator type, and sample size) are treated as experimental variables to characterize the landscape structure (e.g., number of local optima, connectivity) rather than as hyperparameters to be tuned for optimization performance. The algorithm itself is fixed (greedy first-improvement hill climber) with no tunable parameters (such as population size, mutation rates, or temperature schedules) reported or discussed. Therefore, no hyperparameter tuning was performed."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments involving the generation of 'random permutation in each experiment' to serve as the starting point for lexicographically ordered samples (Section 6). This constitutes a stochastic process requiring a seed for full reproducibility. However, the paper does not specify any random seed values, nor does it provide a code repository link where such seeds might be found. Therefore, tuning/experiments were performed using randomness, but the seed was not reported."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper conducts experiments involving local search on S-box fitness landscapes. In Section 6, it mentions that initial solutions are generated as 'lexicographically ordered permutations, starting with a random permutation in each experiment.' However, the paper does not specify the random seeds used to generate these initial random permutations or any other random elements in the experimental setup. Since the experiments rely on random initialization but do not report the seeds, the value is N."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper specifies the number of experimental repetitions (referred to as 'samples' or 'runs') in Section 6 ('Experiments and Results') and in Tables 2 and 3. For example, it lists sample sizes such as '10, 000', '100, 000', and '500, 000' unique initial solutions for different S-box sizes. Additionally, the Conclusion section explicitly mentions 'the about 1 million conducted runs by our local search'."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper describes a fitness landscape analysis (FLA) using a greedy deterministic local search heuristic. The parameters involved are the problem sizes (3x3 to 7x7), the choice of fitness functions (NL and NLf), the neighborhood operators (swap and invert), and the sample sizes for initial solutions. These choices are presented as experimental conditions to investigate the landscape structure (e.g., 'we explore the following parameters', 'we consider two local neighbourhood variants'). There is no mention of using any automated tuning tools (such as SMAC, irace, or Bayesian optimization) to determine these settings; they were selected manually to cover the relevant scope of the study and compare specific operators/functions."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the fitness functions used in the experiments in Section 3.2 (Equations 4 and 5). It also provides the mathematical definition for the Nonlinearity (NF) metric in Section 3.1 (Equation 2), which serves as the basis for the fitness functions. Additionally, in Section 6.1, the paper defines the graph metrics (nv, ne, z, C, Cr, l, \u03c0, S) used to characterize the Local Optima Networks."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in the form of graph metrics (average degree, average clustering coefficient, average shortest path length) in Tables 2 and 3, summarizing the properties of the Local Optima Networks generated from multiple runs/samples. Additionally, Table 4 reports p-values from the Kolmogorov-Smirnov hypothesis test, which is a statistical summary of the degree distributions."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports detailed statistical properties of the fitness landscapes (e.g., number of nodes, edges, degree distributions, basin sizes) and mentions 'computational cost' and '\u0398(n!)' complexity to explain why certain sample sizes were not reached. However, it does not report aggregated timing statistics such as mean, median, or total execution time in specific time units (seconds, minutes, hours) for the experiments."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 6.2 that it uses the Kolmogorov-Smirnov test to investigate the adequacy of power-law and exponential models for the degree distributions of the Local Optima Networks (LONs). Table 4 presents the p-values resulting from these statistical tests."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 6.2 that the Kolmogorov-Smirnov test was performed 'with a significance level of 0.1'. This is further confirmed in the caption of Table 4, which refers to 'The p-values for the Kolmogorov-Smirnov hypothesis test with a significance level of 0.1'."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple statistical hypothesis tests (Kolmogorov-Smirnov tests) to assess the goodness of fit for power-law and exponential models across various S-box sizes (3x3, 4x4, 5x5, 6x6, 7x7) and different fitness functions/neighbourhood operators. Table 4 lists the p-values for these numerous tests. The text states a significance level of 0.1 is used, but there is no mention of applying any correction for multiple comparisons (such as Bonferroni or Benjamini-Hochberg) to control the family-wise error rate or false discovery rate given the many independent tests performed."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

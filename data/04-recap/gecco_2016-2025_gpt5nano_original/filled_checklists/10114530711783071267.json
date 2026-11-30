@@ -1,0 +1,170 @@
+{
+  "On feasible and infeasible search for equitable graph coloring": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "University of Angers; Nanjing University of Posts and Telecommunications; Huazhong University of Science and Technology; Institut Universitaire de France (footnote for corresponding author)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2017 Best Paper Nominations list. I checked the Best Paper Award Nominations per track (ECOM, EM L, EMO, ACO-SI, GA, RWA, GECH, CS, ENUM+THEORY, GP, EML). The given title 'On feasible and infeasible search for equitable graph coloring' is not listed among nominees."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2017 Best Paper Award Winners or Best Paper Award Nominations on the official site. The title \u201cOn feasible and infeasible search for equitable graph coloring\u201d does not appear under any track (e.g., GP, GA, CS, ECOM, EMO, etc.), so this paper did not win a Best Paper Award."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes an explicit pseudocode block: Algorithm 1 Main Scheme of the FISA algorithm for the ECP, with numbered steps; plus detailed stepwise descriptions and equations for the two search phases (equations, move operators, etc.)."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides a natural-language description of a combinatorial optimization problem: it introduces the equitable coloring problem (ECP) and defines it in prose. It describes G=(V,E), defines an equitable legal k-coloring as a partition of V into k independent sets with the color class sizes differ by at most one, and states the objective is to minimize k (the equitable chromatic number). The abstract and introduction discuss the problem and its NP-hardness, confirming a descriptive natural-language formulation of the combinatorial problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical formulation of the combinatorial optimization problem. It defines the equitable coloring problem (ECP) and its objective (minimize the number of colors k, i.e., the equitable chromatic number \u03c7e(G)). It introduces formal definitions of colorings, color classes Vi, and the equity constraint |Vi| \u2212 |Vj| \u2264 1 (Equity-feasible space \u03a9k, equation (1)), and a fitness (objective) function f(s) counting the number of conflicting edges (equation (2)). It further presents an extended penalty-based fitness F(s) for infeasible solutions (equations (6)-(7)), enlarged search spaces \u03a9+k (equation (5)), and move operators with explicit gain formulas (equations (9)-(11)). These components together constitute a full mathematical model for a series of k-ECP optimization problems and a tabu-search-based solution approach."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper provides explicit experimental hardware/OS details: experiments run on a computer with an Intel Xeon E5-2670 (2.5 GHz, 2 GB RAM) under Ubuntu 12.04; the implementation is in C++ compiled with g++ 4.1.2 -O3. This documentations confirms hardware and OS used for experiments."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments on 73 benchmark graphs from the DIMACS and COLOR suites and does not describe using a separate training or tuning dataset different from the testing/benchmark instances. While the authors perform internal parameter analyses (e.g., sensitivity of the penalty coefficient \u03c6 and perturbation strategies) within the same set of instances, there is no separate train/validation split or dataset dedicated to tuning before evaluating on test instances."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper uses two separate instance sets: 26 instances for tuning/analyzing parameters (\u03c6, perturbation) and a larger, separate 73-instance benchmark set for final evaluation, indicating a separation between tuning/validation data and testing data respectively."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to supplementary materials or code repositories are provided in the paper. The article describes the FISA algorithm in detail and presents experimental settings and results, but it does not include any accompanying artifacts (no GitHub/Zenodo links, no supplementary files) for download. While the methodology could be reproduced from the described algorithm and parameter settings, no artifacts are shared."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and uses baselines: TabuEqCol (2014) and BITS (2015) as state\u2011of\u2011the\u2011art references, with a comparative table of results, and also cites exact bounds from prior work [22,23]."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper discusses tuning of parameters (e.g., tabu search settings and the penalty coefficient \u03c6) and conducts manual experiments to study their impact, including trying \u03c6 values {1,2,3} and using parameter settings from a prior paper. No automated hyperparameter tuning tool (e.g., irace, SMAC, Optuna) is mentioned or employed."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents tuning of the penalty coefficient \u03c6 used in the extended fitness function, testing discrete values \u03c6 \u2208 {1, 2, 3} (Table 2). This provides a documented tuning range for at least one hyperparameter. Other parameters are not exhaustively listed here (they refer to settings from the original paper), though stopping conditions/time limits are described."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents tuning budgets: it uses explicit time budgets (a 3600-second cutoff for a single run; a second experiment with 20 runs per instance and per-run caps of 3600 seconds for small instances and 20000 seconds for larger ones) and performs a parameter study for the penalty coefficient \u03c6 with 3 values across multiple instances, each tested over 20 runs. This provides documented budgets for hyperparameter tuning/evaluation."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports final tuned hyperparameters. In Section 5 they analyze the penalty coefficient \u03c6 and show that \u03c6=1 yields the best results (Table 2), and state that this value is adopted in the main experiments. They also describe fixed algorithmic settings (e.g., termination after 10,000 consecutive non-improving iterations; 3,600 s per instance; 20 runs for the extended experiments) and that tabu-search parameters follow the original paper. Therefore final tuned parameter values are reported (at least \u03c6=1), meeting the criterion."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes running the FISA algorithm with multiple runs (20 per instance) and analyzes parameters (e.g., the penalty coefficient \u03c6) but does not report any random seed values used for tuning runs, nor a reproducibility statement mentioning seeds. There is no indication of supplementary materials or a code repository in the provided text. Therefore, the tuning seed is not reported."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports on experimental setup and mentions running FISA 1 time per instance (1 hour) and 20 runs for the extended condition, but it does not list any random seeds or seed lists for the final evaluation runs."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper reports explicit repetition counts: an initial experiment with one run per instance (3600 s cutoff) and a follow-up experiment with 20 independent runs per instance under different stopping conditions."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The authors state that they adopted the parameter settings from the original tabu search-based approach and did not use automated hyperparameter optimization tools. They also conduct manual analysis to select the penalty coefficient \u03c6 (finding \u03c6=1 to be best) and keep other settings consistent with prior work, rather than performing automated tuning (e.g., grid search, SMAC, or irace)."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper provides explicit metric definitions and related quantities used in evaluation: the equity constraint (Definition 2.3) and the concept of equitable coloring; the basic fitness f(s) = sum_i |C(V_i)| counting conflicting edges; the extended fitness F(s) = sum_i |C(V_i)| + \u03c6 sum_i \u03c1_i with \u03c1_i defined via W+ = ceil(n/k) and W- = floor(n/k); the penalty coefficients and incremental evaluation formulas; and the objective \u03c7_e(G) as the minimum k for which an equitable legal k-coloring exists. In the experiments, outcomes are reported in terms of k-values (upper bounds) and compared against known lower/upper bounds (LB/UB). Hence metrics are defined (or clearly referenced) in the paper."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics (means) across multiple runs for its experimental results. For example, Table 2 presents best results with averaged values in parentheses (e.g., 17(17)), and the authors state they ran FISA 20 times per instance to solve each instance, providing averaged performance metrics rather than only raw single-run results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports timing statistics in seconds for its experiments. It lists per-instance runtimes (Table 1 includes time-related columns such as t_avd) and specifies time limits used (1 hour per run; 104 seconds for instances up to 500 vertices and 2\u00d710^4 seconds for larger ones). It also provides explicit run times on a machine benchmark (0.46, 2.68, and 10.70 seconds for r300.5, r400.5, and r500.5). Therefore, aggregated timing statistics with units are reported."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper includes extensive experimental results and comparisons (best vs. average results over multiple runs) but does not report any statistical hypothesis tests (no p-values, t-tests, Wilcoxon, ANOVA, etc.)."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper reports experimental results and comparisons (e.g., 1-hour cutoffs, 20 runs for some experiments) but does not mention any statistical significance tests, p-values, confidence levels, or alpha values."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform statistical hypothesis testing or report p-values, and there is no use of multiple testing corrections (e.g., Bonferroni, Holm, BH). It presents a heuristic algorithm and compares results (upper bounds, runtimes) across benchmark graphs without a formal multiple-testing framework."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

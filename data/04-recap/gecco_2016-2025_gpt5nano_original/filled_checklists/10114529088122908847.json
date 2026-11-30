@@ -1,0 +1,170 @@
+{
+  "Population-based vs. Single-solution Heuristics for the Travelling Thief Problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Mohammed V University in Rabat, Rabat, Morocco; LRIT, associated unit to CNRST (URAC 29). Both authors list these affiliations on page 2 of the paper."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Paper not found in GECCO 2016 Best Paper Nominations page. I scanned the Best Paper Nominations list by track (GP, GA, CS, EM, RW, MO, SBSE, ECOM, DETA, THEORY); no match for 'Population-based vs. Single-solution Heuristics for the Travelling Thief Problem'."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2016 Best Paper Awards list. Searched all tracks (ACO-SI + CO + THEORY; DETA + PES + SBSE; EMO; GP; ECOM; RWA; CS; GA; EML). The paper 'Population-based vs. Single-solution Heuristics for the Travelling Thief Problem' (2016) is not listed among the Best Paper Award winners."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper describes two main algorithms (CS2SA and MA2B) with procedural descriptions and references to flowcharts, but does not include explicit pseudocode blocks or an Algorithm environment in the text provided."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides a natural language description of the combinatorial optimization problem. It introduces the Travelling Thief Problem (TTP) as a real-world optimization problem formed by combining the Travelling Salesman Problem (TSP) and the Knapsack Problem (KP) with interdependence between sub-problems. It narrates the objective to find a tour x and a picking plan z to maximize the travel gain G(x,z) = g(z) \u2212 R\u00b7f(x,z), defines g(z) and f(x,z), describes items (profit pk, weight wk), knapsack capacity W, and the velocity dependency on weight, and explains the interdependence between sub-problems. This description appears in natural language in the Background/Problem formulation section (and is also formalized with equations)."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides an explicit mathematical formulation of the Travelling Thief Problem (TTP). It defines decision variables x (tour of cities) and z (binary item-picking plan), presents the speed function v_xi = vmax \u2212 C * w_xi with C = (vmax \u2212 vmin)/W, defines the objective G(x,z) = g(z) \u2212 R * f(x,z), and details g(z) = sum_m p_m z_m subject to the knapsack constraint sum_m w_m z_m \u2264 W, while f(x,z) = sum_{i=1}^{n\u22121} t_{x_i,x_{i+1}} + t_{n,x_1} is the total travel time. It also states the interdependence between TSP and KP and provides full problem formulation and constraints, indicating a formal combinatorial optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper's Experiment 3 (Section 5.3) specifies hardware: CS2SA and MATLS run on a core i3-2370M CPU @ 2.40GHz with 4 GB RAM under Linux, while MA2B and S5 run on a core i7-5700HQ CPU @ 2.70GHz with 8 GB RAM under Linux. This explicitly documents CPU, RAM, and operating system."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "No separate training/tuning dataset is reported. The paper evaluates algorithms on a benchmark set of Travelling Thief Problem instances (TSPLIB and TTP benchmark) and uses fixed hyperparameters, with multiple experiments comparing algorithms rather than a train/test split or separate training data."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper evaluates algorithms on a benchmark library subset (81 TSPLIB/TTP-related instances) with no train/test split or separate validation set described. Experiments report results per instance and compare algorithms across these benchmark instances, not using a distinct testing dataset separate from training/tuning data."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "Artifacts (code) are provided via explicit links to public repositories: MATLS code at http://homepages.ecs.vuw.ac.nz/~yimei/Research-LSGO.html and S5 code at http://cs.adelaide.edu.au/~optlog/research/combinatorial.php, mentioned in the paper's experimental setup."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit baselines: MATLS and S5, which are state-of-the-art algorithms for the Travelling Thief Problem; these baselines are named and described (MATLS in Sec. 2.2; S5 in Sec. 2.3), and the experimental results (Tables 2\u20134) compare CS2SA and MA2B against MATLS and S5, providing documented baseline methods and explicit comparisons."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper specifies fixed, manually chosen hyperparameters for the two solvers (e.g., CS2SA with Tabs=1, T0=100, \u03b1=0.95 and internal iterations; MA2B with a population of 40, 75% tournament selection, 106 generations, 104 stagnation limit, 10 min runtime; no reference to automated hyperparameter optimization tools such as irace, SMAC, or Optuna). There is no description of a tuning process that automatically searches hyperparameters."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper reports specific parameter values used (e.g., Tabs, T0, alpha for CS2SA; population size, selection rate, initialization iterations, and stopping criteria for MA2B) and notes some adaptive aspects (iterations depending on instance size), but it does not document any search ranges, grid searches, or exploration over multiple hyperparameter values. Therefore, hyperparameter tuning ranges are not specified."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents budgets used in experiments, including explicit time budgets and iteration/generation limits. For example, a 600-second runtime limit is set for all algorithms in experiments; MATLS and MA2B have stopping criteria of a maximum 10 minutes, CS2SA uses a 2-OPT + SA approach with iteration limits, and experiment sections report the number of generations and iterations. Additionally, the paper mentions running each instance multiple times (e.g., 10 runs per instance) and specific population sizes (e.g., 30 for MATLS, 40 for MA2B) as part of the experimental budget."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper provides explicit final hyperparameter values used in experiments for CS2SA and MA2B, including SA parameters (Tabs=1, T0=100, alpha=0.95), population size (40), selection rate (75%), stopping criteria (106 generations or 104 without improvement), runtime limit (10 minutes), initialization iterations (50), and restricted local-search iterations (10). Although there is no separate 'best configuration' table, these final parameter settings are stated in the article's algorithm descriptions and experimental setup."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning procedure is described in the paper. The experiments use fixed parameter settings (e.g., population sizes, stopping criteria, SA parameters) and report multiple runs per instance, but there is no mention of hyperparameter tuning or random seeds used for tuning; seeds are not reported in the text or supplementary materials."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports multiple runs (e.g., 10 runs per instance) but does not list the random seed values used for the final performance evaluation runs; seeds are not specified in the experimental methodology or supplementary materials."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper states that 10 runs were performed per instance in Experiment 3, so the number of repetitions is explicitly specified."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper specifies explicit parameter values for CS2SA and MA2B (e.g., SA parameters Tabs=1, T0=100, alpha=0.95; internal iterations depending on instance size; MA2B uses a population of 40, 75% tournament selection, 50 initialization iterations, 10 iterations during search, etc.). They also describe stopping criteria and runtime limits. There is no mention of using automated hyperparameter tuning tools (e.g., irace, SMAC, grid/random search, Bayesian optimization). Thus, parameters appear to have been chosen manually for the experiments."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the main evaluation metric as the Travelling Thief Problem objective G(x,z) with G(x,z) = g(z) \u2212 R\u00b7f(x,z), where g(z) and f(x,z) are explicitly defined and v_xi is given (equations 1 and 2). This provides a clear, formula-based metric for performance. The paper also reports additional metrics such as runtime (time) and Relative Standard Deviation (rsd) in the experimental results; rsd is a standard statistic (the paper uses its label but does not provide a formula in the excerpt), and normalization of objective values is mentioned without a detailed formula in the shown text. Hence the core metric is defined, while secondary metrics are used with standard interpretations."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results. In Experiment 3, they perform 10 runs per instance and present tables (Tables 2\u20134) with for each algorithm: the objective value, relative standard deviation (rsd), and runtime. The inclusion of rsd and the stated 10 runs indicate mean/aggregate statistics across runs rather than only raw per-run results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "Yes. In Experiment 3, the paper reports timing data with units (seconds) in a column labeled time for each algorithm and instance. They also state a runtime limit of 600 seconds and mention 10 runs per instance, indicating the times are aggregated timing statistics (summary/mean) across runs."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper compares four algorithms using experiments with multiple runs (e.g., 10 runs per instance) and reports objective values, relative standard deviation (rsd), and runtimes, but there is no mention of statistical hypothesis tests (t-tests, Wilcoxon, ANOVA, etc.) or p-values. Conclusions rely on descriptive statistics and visual analyses (e.g., heatmaps) rather than formal significance testing."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No statistical significance tests (alpha, p-values) are reported in the paper. The experiments present objective values, relative standard deviation (rsd), and runtimes, without any significance-testing or alpha level specified."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper compares multiple algorithms across many TTP instances and reports objective values and rsd over 10 runs per instance. However, there is no statistical hypothesis testing reported (no p-values) and no multiple testing correction (e.g., Bonferroni, Holm, FDR) applied. Therefore, multiple testing correction is not used."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['http://homepages.ecs.vuw.ac.nz/~yimei/Research-LSGO.html']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The URL http://homepages.ecs.vuw.ac.nz/~yimei/Research-LSGO.html points to a personal/department homepage rather than a DOI or an archival repository (e.g., Zenodo, Figshare, or a DOI-linked archive). Such pages are not persistent and may change or disappear over time."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The 2016 GECCO paper introduces two new algorithms (CS2SA and MA2B) for the Travelling Thief Problem, but there is no evidence of public release or repository hosting for these specific algorithms in the provided repository or in the paper\u2019s cited artifacts. The repository contains unrelated PDFs and binary files, and external links cited in the paper (for MATLS and S5) are inaccessible or not provided as public code for CS2SA/MA2B. Therefore, author-created algorithm code for this paper is not publicly available in the supplied materials."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No explicit data preprocessing or post-processing scripts are provided for this paper in the given repository. The materials present are PDFs and a binary TSMA.zip; there are no accessible pre/post-processing artifacts or code for data cleaning/transformation. The paper discusses preprocessing ideas (e.g., Delaunay triangulation, candidate generation) as part of algorithm design, but these are not supplied as separate, reusable pre/post-processing code."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper contains figures and tables, but the repository contents provided (mostly PDFs and a binary TSMA.zip) do not reveal any code/scripts for generating those figures or tables. Without accessible source plotting/visualization code in the artifacts, no figure-generation artifacts are evident."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper reports objective values for experiments (Tables 2\u20134) as mean objective values with relative standard deviation (rsd) across 10 runs, i.e., aggregated results. There is no presentation of raw per-run objective values in the paper, and the repository listing does not show per-run data files (only code and aggregated results). Therefore, raw per-run objective values are not provided."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper reports objective values (best-found, initial solutions, runtimes) for TTP instances and compares algorithms, but it does not provide raw solution data (explicit tours and item-picking vectors) or files containing per-instance solution representations. No artifacts containing raw solutions are found in the text or the provided repository. "
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper reports runtime values (time) per instance for each algorithm in tables, but these are single aggregated figures (likely averages) rather than per-run timings. It does not provide raw per-run timing data or time measurements for individual runs."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The provided repository contents include PDFs and a zip file (TSMA.zip) but no README, setup instructions, usage examples, or dependency information. There are no clear build/run instructions or environment requirements. While the paper references code in external sources, the materials given do not provide runnable or well-documented code, insufficient for running the code from this repository."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "The repository contains the authors\u2019 prior works on the Traveling Thief Problem (e.g., SEAL2014-MeiLiYao; TOMS15MeiOmidvarLiMeiYao; SOCO2014-MeiLiYao; CEC14-OmidvarMeiLi) that introduce and analyze the two main algorithms CS2SA and MA2B and discuss the same problem setup, baselines (MATLS and S5), and benchmarking against interdependent sub-problems like TTP. The 2016 GECCO paper\u2019s methodology (CS2SA and MA2B as core approaches, comparison to MATLS and S5, and evaluation on a TTP benchmark) is consistent with these earlier works, indicating alignment in scope and claims. Some links in the repo are inaccessible and there may be no direct 2016-code artifacts or the full 81-TSPLIB instance dataset in the repo, but overall the artifacts present support the paper\u2019s methodological lineage."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "Artifacts are insufficient for full reproduction. The repository does not provide (1) runnable source code or executables for the paper\u2019s two main algorithms (CS2SA and MA2B) or their data-generation components, (2) accessible data or scripts for the Travelling Thief Problem (TTP) benchmark instances used, and (3) configuration/parameter files necessary to reproduce experiments. External code links cited in the paper (for MATLS and S5) are inaccessible, and it is not clear whether the included TSMA.zip or other files contain usable, documented code. As a result, the results cannot be reliably reproduced from the provided artifacts alone."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "The repository contents provided show only binary artifacts (PDFs) and a TSMA.zip archive, with no readily identifiable executable code (no Python/Java/C/C++ source files or a clearly defined entry point) in the checked-out workspace. Attempts to inspect and run code cannot be completed without extracting and analyzing the TSMA.zip contents or having access to any additional runnable artifacts. Given the lack of visible executable entry points and dependencies, execution cannot be verified here. If you can provide or allow extraction of TSMA.zip (and any accompanying build/run instructions or requirements), I can re-evaluate and attempt to execute the code to determine Y/N/NA."
+      },
+      "reusable": {
+        "value": "N",
+        "disambiguation": "Artifacts provided are largely binaries (PDFs, ZIP) with no accessible source code, build instructions, or clear modular structure. There is no documented API, README, license, or tests to support reuse or extension. Although the paper discusses CS2SA/MA2B, the repository does not contain reusable, well-structured code or components; some external URLs are inaccessible, further hindering reuse. Overall, artifacts are functional for reading but not readily reusable for reproduction or extension."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The provided artifacts are insufficient to reproduce the results. The paper describes two algorithms (CS2SA and MA2B) with detailed settings, but there is no accessible public source code for these algorithms in the supplied repo (only a placeholder TSMA.zip labeled as a binary file). The TTP benchmark data and instance set used (the 81 TSPLIB-based base problems with various T, C, F categories) are not included, and external links cited for MATLS/S5 are inaccessible. Critical details such as data availability, dependencies, random seeds, and exact execution environment are missing, preventing full replication from the supplied artifacts alone."
+      }
+    }
+  }
+}

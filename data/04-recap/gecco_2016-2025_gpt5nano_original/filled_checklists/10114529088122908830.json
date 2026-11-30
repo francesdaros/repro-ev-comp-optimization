@@ -1,0 +1,170 @@
+{
+  "Extension of the CMSA Algorithm: An LP-based Way for Reducing Sub-instances": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: University of the Basque Country (UPV/EHU); IKERBASQUE, Basque Foundation for Science; Universidad Adolfo Ib\u00e1\u00f1ez (UAI). Authors: Laniey \u2014 University of the Basque Country; Christian Blum \u2014 University of the Basque Country UPV/EHU and IKERBASQUE; Jordi Pereira \u2014 Universidad Adolfo Ib\u00e1\u00f1ez (UAI)."
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "GECCO 2016 Best Paper Nominations list; nominated in the ECOM track for \u2018Extension of the CMSA Algorithm: An LP-based Way for Reducing Sub-instances\u2019 by Christian Blum and Jordi Pereira."
+      },
+      "best_paper": {
+        "value": "Y",
+        "source": "Won best paper in ECOM track at GECCO 2016: 'Extension of the CMSA Algorithm: An LP-based Way for Reducing Sub-instances' by Christian Blum and Jordi Pereira."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit pseudocode blocks: Algorithm 1 titled \"The (ILP-based) CMSA Algorithm\" with step-by-step instructions (lines 1\u201316) and Algorithm 2 titled \"Greedy Heuristic for the MDKP\" with its own numbered steps (lines 1\u20138). These constitute formal pseudocode listings describing algorithms."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper discusses a combinatorial optimization problem (the multidimensional knapsack problem, MDKP) and provides a natural-language description in the abstract/introduction. It also includes a formal ILP formulation with textual explanation: 'The MDKP can technically be stated as follows. Given a set C of items... maximize \u2211 pi xi subject to \u2211 ri,k xi \u2264 ck for all k', which constitutes a clear natural-language and mathematical description of the problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper presents formal mathematical formulations for a combinatorial optimization problem: the multidimensional knapsack problem (MDKP) is modeled as an ILP with a binary variable xi, objective to maximize sum pi*xi and constraints sum ri,k*xi <= ck for all resources k. It also discusses the LP-relaxation of this ILP and reduced costs, and uses these formulations within the CMSA extension (LP-based adaptation) for solving sub-instances."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents hardware details for experiments: a cluster of PCs with Intel Xeon 5670 CPUs (12 cores at 2933 MHz) and at least 40 GB RAM, plus reference to a High Performance Cluster (RDlab). It also mentions using CPLEX in one-threaded mode. OS details are not specified."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper includes a tuning phase for CMSA-E parameters using irace. They generated six tuning instances per (n, \u03b1) combination (two random instances for each m \u2208 {10,20,30}), separate from the 30 random instances used for evaluation, and reported tuning results in Table 1. This indicates a separate training/tuning dataset was documented alongside the evaluation dataset."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper uses a separate evaluation set: experimental results are averaged over 30 random MDKP instances of each type (specified by n, m, \u03b1) in Tables 2\u20133, which is distinct from the tuning data used for parameter configuration via irace (Section 4.2, which uses 6 tuning instances per (n, \u03b1) setting). Thus a separate testing/validation dataset is present."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to supplementary materials, code repositories, or other artifacts are provided in the paper. The article includes detailed algorithm descriptions and pseudo-code (Algorithm 1 and Algorithm 2) and describes experimental setup, including use of CPLEX, but does not provide downloadable artifacts or repository links for replication."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and uses baselines for comparison: (1) the original CMSA algorithm (CMSA) as a baseline to assess the proposed CMSA-E extension, and (2) the ILP solver IBM CPLEX (Cplex) as a baseline competitor. Experimental results (Tables 2\u20133 and accompanying discussion) compare CMSA-E against Cplex and against CMSA, and the tuning study (irace) compares the extended CMSA-E against the original CMSA, confirming documented baselines and explicit comparisons."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states using the automatic configuration tool irace to tune six CMSA-E parameters (na, agemax, drate, lsize, tmax, prem) across different n/\u03b1 settings, with a budget of 1000 runs, indicating automated hyperparameter optimization was employed."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper documents hyperparameter tuning ranges in Section 4.2. It lists six tunable parameters and their discrete value sets: na \u2208 {10, 30, 50}; agemax \u2208 {1, 5, 10, inf} (inf meaning no removal); drate \u2208 {0.0, 0.3, 0.5, 0.7, 0.9}; lsize \u2208 {3, 5, 10}; tmax \u2208 {1.0, 2.0, 4.0, 8.0} for n \u2208 {100, 500} and \u2208 {2.0, 4.0, 8.0, 16.0, 32.0} for larger n; prem \u2208 {25, 50, 75, 100}. It also describes the tuning procedure using irace (up to 1000 runs) and provides a tuning table (Table 1) with results, indicating a parameter search was performed."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper documents hyperparameter tuning budget: it uses the automatic configuration tool irace to tune CMSA-E parameters, and explicitly states a budget of 1000 runs for each tuning application. It also specifies per-run time limits that depend on instance size (e.g., 60/120/210/360/600 CPU seconds), lists the six parameters and their value ranges, and presents the resulting configurations in Table 1, all indicating a formal tuning budget and procedure."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper reports final tuned hyperparameter values. Section 4.2 documents tuning CMSA-E with irace and Table 1 provides the final configurations for the six parameters (na, agemax, drate, lsize, tmax, prem) across different n and alpha values, showing the actual tuned settings used in experiments. This constitutes the reported final parameter values (with prem values below 100 indicating useful extension)."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes tuning of the extended CMSA (CMSA-E) using the automatic configuration tool irace and mentions the tuning procedure (parameter ranges, number of runs, and time limits). However, it does not report any random seed(s) used for the tuning process or for generating random instances, nor does it provide reproducibility statements or a code/repository seed specification in the text provided."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments (MDKP with CMSA-E vs CPLEX) and mentions random instance generation and irace tuning, but does not list specific random seeds or seed ranges used for the final evaluation runs."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper reports an experimental study on the multidimensional knapsack problem. It generates 30 random instances for each combination of tuning parameters and reports averages over these 30 instances (Tables 2\u20133). It also states a tuning budget of 1000 runs for irace, indicating explicit repetition counts."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper explicitly states that six CMSA-E parameters (na, agemax, drate, lsize, tmax, prem) were tuned using the automatic configurator irace, with specified value ranges, a budget of 1000 runs per configuration, and tuning performed for each combination of instance size n and tightness \u03b1. Table 1 presents the resulting configurations. This indicates parameters were determined via automated tuning rather than manual setting."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines evaluation metrics used in the experimental evaluation: mean best objective value, computation time (time to first feasible solution and time to best solution within the limit for CPLEX), optimality gap (percentage, defined as the average gap between upper bounds and the values of the best solutions when stopping), and sub-instance size (size percentage of the original problem) of CMSA-E sub-instances. These definitions and uses are described in the Experimental Evaluation section (and in Table 2/3 notes), with explanations for how gaps and times are computed."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper reports aggregated statistics (means). Tables 2 and 3 present mean values (mean) of best solutions, average computation times, average optimality gaps, and average sub-instance sizes, across 30 problem instances per type; the text also states results are averaged over 30 instances."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics (mean times) in seconds in Tables 2 and 3 (Cplex and CMSA-E). It also mentions time limits in CPU seconds for tuning and provides average computation times, confirming that timing statistics are reported with explicit units."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results comparing CMSA-E to CPLEX using averages over multiple instances (means, times, gaps, sub-instance sizes) and uses irace for automatic configuration, but it does not include any statistical significance tests (no p-values, t-tests, Wilcoxon, ANOVA, etc.)."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No statistical hypothesis tests or significance level (alpha) are reported. The paper discusses algorithm extension and experimental results, including tuning with irace and MDKP instance parameters, but \u03b1 refers to the MDKP tightness parameter, not a statistical significance threshold."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper presents an algorithmic extension and conducts experimental evaluations (including average results over multiple instances and parameter tuning) but does not perform statistical hypothesis tests or report p-values. Consequently, there is no multiple-testing scenario requiring corrections (no Bonferroni/Holm/FDR etc. are applied or discussed)."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

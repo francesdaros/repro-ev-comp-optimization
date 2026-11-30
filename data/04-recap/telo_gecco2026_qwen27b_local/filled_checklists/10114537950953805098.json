@@ -1,0 +1,170 @@
+{
+  "When Frequency Fitness Assignment Fails: Trapped States in Frequency-Guided Local Search": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "School of Artificial Intelligence and Big Data, Hefei University; Faculty of Information Technology, Monash University"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'When Frequency Fitness Assignment Fails: Trapped States in Frequency-Guided Local Search' was not found in the list of Best Paper Nominations for GECCO 2026 provided on the official website."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'When Frequency Fitness Assignment Fails: Trapped States in Frequency-Guided Local Search' was not found in the GECCO 2026 Best Paper Awards list."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit pseudocode listings for four distinct algorithms in Section 3 ('Studied Algorithms'). These are labeled as Algorithm 1 ((1+1)EA), Algorithm 2 ((1+1)FEA), Algorithm 3 (EAFEAA), and Algorithm 4 (EAFEAB). They are formatted in standard algorithm blocks with indentation, loops ('while'), and conditional statements ('if'), constituting pseudocode."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with combinatorial optimization problems, specifically applying algorithms to discrete benchmark functions and the Low-Autocorrelation Binary Sequences (LABS) problem, which is noted as NP-hard. Section 4 ('Benchmarks and Experiments') provides clear natural language descriptions of these problems. For example, Section 4.10 describes the N-Queens problem: 'The goal of the N-Qeens Problem... is to place N queens on a chessboard... such that no queen can attack another'. Section 4.12 describes the LABS problem: 'The goal of the low-autocorrelation binary sequence problem (LABS) is to find a sequence whose autocorrelation is as low as possible.' Additionally, Section 4.1 states 'Solving an instance of the OneMax means to find the bit string composed of all 1s'."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper treats combinatorial optimization problems (e.g., OneMax, N-Queens, LABS) and provides explicit mathematical formulations for their objective functions in Figure 1 (Equations 1-14). It also formally defines the algorithmic selection mechanisms using mathematical notation (e.g., H[yc] \u2264 H[yo]) and provides a formal lemma (Lemma 1) with a mathematical proof regarding the trapped states."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes extensive experimental results (Section 4) involving benchmark problems like OneMax, LeadingOnes, and LABS, specifying metrics like ERT and computational budgets (10^8 FEs). However, it does not specify the hardware (CPU, GPU, RAM) or the operating system used to run these experiments. While it provides a Zenodo link for the code repository, the text itself lacks the required hardware/OS specifications."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper applies metaheuristic optimization algorithms (evolutionary algorithms and local search variants) to discrete optimization benchmark problems (OneMax, LeadingOnes, LABS, etc.) and the Low-Autocorrelation Binary Sequence problem. In this domain, the 'dataset' consists of the problem instances (defined by their parameters and dimension n). The algorithms are not trained in the machine learning sense (i.e., there is no model parameter learning from a training set); rather, they are stochastic search procedures run directly on the instances. There is no separate training, tuning, or validation dataset distinct from the test instances; the performance is evaluated by running the algorithms on the specific problem instances across various scales."
+      },
+      "testing_instances": {
+        "value": "NA",
+        "disambiguation": "The paper investigates optimization algorithms (metaheuristics) on standard benchmark problems (OneMax, Trap, LABS, etc.). This is a black-box optimization study, not a machine learning study. Therefore, there is no 'training' dataset to distinguish from a 'testing' dataset. The algorithms are run on the benchmark instances to measure performance metrics like Expected Runtime (ERT), and no separate training and testing splits are involved or applicable in this context."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states on page 2 (Section 1, Introduction) that 'An immutable reproduction package (including code and instructions) is available at doi:10.5281/zenodo.18333914.' This link provides access to the code and data required to reproduce the experimental results described in the paper."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly identifies the classical (1+1)EA and Randomized Local Search (RLS) as baselines in Section 3 ('The baseline are the classical (1+1)EA and Randomized Local Search (RLS)'). These methods, along with other FFA variants (like (1+1)FEA and hybrid algorithms), are experimentally compared against each other across multiple benchmark problems (OneMax, LeadingOnes, Trap, etc.) in the results section."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper applies standard metaheuristic algorithms (e.g., (1+1)EA, RLS, FFA variants) with fixed, standard parameters (e.g., mutation rate 1/n, flipping 1 bit). There is no mention of any hyperparameter optimization process, automated tuning tools (such as irace, SMAC, or Optuna), or manual tuning experiments to determine the best algorithm configuration. The study focuses on the theoretical properties and performance comparison of these specific algorithm designs on benchmark functions."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform hyperparameter tuning. The algorithms tested ((1+1)EA, RLS, and their FFA variants) use standard, fixed parameters: the (1+1)EA mutation rate is fixed at 1/n (resulting in a standard Binomial distribution for bit flips), the RLS flips exactly one bit, and the hybrid algorithms use a fixed alternating schedule or uniform crossover without tunable rates. The only parameters mentioned are problem-specific (e.g., 'w' for Jump/Plateau) or instance sizes, which are varied to test scalability, not tuned as hyperparameters for a single algorithm configuration."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper does not report any hyperparameter tuning for the proposed algorithms or the standard baselines ((1+1)EA, RLS, FFA variants). All algorithms are used with their standard, fixed default configurations (e.g., mutation rates of 1/n for (1+1)EA and single-bit flip for RLS). While the Jump and Plateau problems use a parameter 'w', the values are fixed to specific functions of the problem size 'n' (e.g., \u221an) as standard benchmark definitions rather than being tuned via a search process. Consequently, no computational budget for tuning is applicable."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform hyperparameter tuning. The algorithms evaluated, such as (1+1)EA, RLS, and their FFA/hybrid variants, are configured using standard, fixed theoretical settings (e.g., mutation rate 1/n for (1+1)EA, single-bit flip for RLS, uniform crossover probability 0.5). The only parameters mentioned are problem-specific instance parameters (like 'n' for string length or 'w' for Jump/Plateau width) which are varied to test robustness across scales, rather than algorithmic hyperparameters being tuned for a 'best configuration'. Consequently, no final tuned hyperparameter values are reported."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper describes experiments where the algorithms are run with fixed, predefined parameters (e.g., specific crossover rates or transfer conditions are structural to the algorithm definitions provided in Section 3, and benchmark problem parameters like jump width are fixed for the experiments). There is no mention of a hyperparameter tuning process, grid search, or parameter optimization being performed to select algorithm configurations for the experiments. Therefore, the concept of a 'tuning seed' is not applicable."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results (Section 4) using multiple independent runs (at least 99 per instance-algorithm combination) to estimate Expected Running Times (ERT). However, the specific random seeds used for these final experimental runs are not listed in the text. The authors mention an immutable reproduction package with code and instructions is available via Zenodo, but the seeds themselves are not reported within the paper."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4 ('Benchmarks and Experiments') that 'For each instance-algorithm combination, we conduct at least 99 runs.' Additionally, Figure 3 caption mentions 'Traces of 19 independent runs', providing specific numbers for different experimental contexts."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper does not describe any automated parameter tuning process (such as grid search, random search, or Bayesian optimization). The algorithms use fixed, standard parameters for their search operators (e.g., the mutation rate for (1+1)EA is fixed at 1/n, and RLS uses a fixed single-bit flip). The problem-specific parameters (such as the jump width $w$) are set manually to specific values (e.g., $\\lceil\\sqrt{n}\\rceil + 1$ or $\\lfloor n/2 \\rfloor - 1$) to test specific theoretical properties, rather than being optimized."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the primary performance metrics used in its experiments. In Section 4 ('Benchmarks and Experiments'), the authors state: 'We use the empirically estimated expected running time ERT [28] as performance metric.' They then provide a clear operational definition: 'The ERT for a problem instance is estimated as the ratio of the sum of all FEs that all the runs consumed until they either have discovered a global optimum or exhausted their budget, divided by the number of runs that discovered a global optimum.' Additionally, for the LABS problem in Section 4.12, they define the merit factor used for plotting results as $F(x) = n^2/(nf(x))$."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for its experimental results. Specifically, it uses the 'empirically estimated expected running time' (ERT), which is calculated as the ratio of the sum of FEs to the number of successful runs (an average). Additionally, for the Low-Autocorrelation Binary Sequences (LABS) problem, Figure 10 explicitly plots the 'mean merit factor' discovered by the algorithms over multiple runs. The text also states that at least 99 runs were conducted for each instance-algorithm combination, confirming that the reported values are aggregated summaries of multiple experiments rather than single raw runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper conducts extensive experiments and reports performance metrics, specifically the Expected Running Time (ERT) measured in Function Evaluations (FEs) as seen in Figures 2-9 and the computational budget of 10^8 FEs. However, these are computational cost metrics in terms of objective function evaluations, not physical time units (seconds, minutes, hours). The paper does not report aggregated wall-clock runtime statistics (e.g., mean/median execution time in seconds)."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper conducts extensive experiments comparing 8 different algorithms across multiple benchmark problems (OneMax, LeadingOnes, Trap, TwoMax, etc.) and problem sizes. The results are presented using Expected Running Time (ERT) plots (Figures 2-9) and mean merit factors (Figure 10). However, there is no mention of any statistical tests (such as Wilcoxon signed-rank, Mann-Whitney U, t-tests, or paired comparisons) being used to validate the significance of the differences between the algorithms. The paper relies on the visualization of ERT and the repetition of runs (99 runs) but does not explicitly report p-values or statistical significance tests to confirm that the observed performance gaps are statistically significant."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper presents an experimental study of optimization algorithms, reporting performance metrics such as Expected Running Time (ERT) and best-known solutions. The experimental section (Section 4) describes running the algorithms 99 times per instance and plotting the results, but it does not employ statistical hypothesis tests (e.g., Wilcoxon rank-sum, t-tests) to compare the algorithms, nor does it specify a significance level (alpha) or p-values for statistical significance."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper performs empirical comparisons of eight algorithms on various benchmark problems using Expected Running Time (ERT) and mean merit factors. However, the text does not report any formal statistical hypothesis tests (e.g., t-tests, Wilcoxon rank-sum tests) with associated p-values. Since no statistical tests are explicitly conducted or reported, the scenario of multiple testing correction does not arise."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/borkob/git_labs']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL 'https://github.com/borkob/git_labs' is a link to a GitHub repository without a specified commit hash or release tag. It points to the main branch (or default branch), which is mutable and not guaranteed to be preserved in its current state, making it non-persistent."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The paper proposes new algorithm variants (EAFEAAX, EAFEABX) and investigates FFA behavior, but does not provide a link to its own code repository. It explicitly states: 'An immutable reproduction package (including code and instructions) is available at doi:10.5281/zenodo.18333914.' The only repository URL found in the text (https://github.com/borkob/git_labs) is from the references section (Ref [4]) and contains solvers for the LABS problem by other authors (Gallardo, Bo\u0161kovi\u0107, etc.), not the specific FFA-based algorithms proposed in this paper. Since the authors' code is hosted on Zenodo (an artifact repository, not a code repository like GitHub) and no code was provided in the input to verify availability via a standard code repository, the algorithm code is not considered 'publicly available' in the context of a browsable repository containing the source code of the new algorithms."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "The paper is a theoretical and experimental study on optimization algorithms (Frequency Fitness Assignment) applied to synthetic benchmark problems (OneMax, Trap, LABS, etc.). The 'data' consists of programmatically generated binary strings evaluated by mathematical objective functions defined in the paper or code. There is no raw dataset collection, cleaning, or transformation pipeline required; the instances are defined by their size $n$ and parameters. The repository contains solvers for the LABS problem (a NP-hard combinatorial optimization task), but these are algorithm implementations, not data preprocessing scripts. Therefore, data preprocessing/postprocessing code is not applicable."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper contains numerous figures (Figures 2-10) and a table (Table 1) presenting experimental results. The paper mentions a reproduction package at a Zenodo DOI, but the only repository URL provided and analyzed is `https://github.com/borkob/git_labs`. This repository contains solvers for the Low-Autocorrelation Binary Sequences (LABS) problem (e.g., `lssMAts`, `lssOrel`) and related data files. It does **not** contain the code for the specific algorithms proposed in the paper (such as FRLS, EAFEAA, EAFEAAX) nor the plotting/visualization scripts required to generate the ERT plots or trace plots shown in the paper's figures. Therefore, the code to generate the specific figures and tables of this paper is not available in the provided artifacts."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results primarily as aggregated Expected Running Times (ERT) in Figures 2-9 and as a table of new Best Known Solutions (BKS) for the LABS problem in Table 1. The provided repository (https://github.com/borkob/git_labs) contains source code for LABS solvers (lssOrel, lssMAts, lRRts) and sample run logs from previous studies (e.g., testRuns folders), but it does not contain the raw data or results generated by the specific algorithms (1+1)FEA, FRLS, EAFEAA, etc.) evaluated in this paper. The paper's own reproduction code is hosted at a separate Zenodo link (doi:10.5281/zenodo.18333914), which is not provided in the repository list for analysis. Therefore, based on the available artifacts, only aggregated results are present."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper provides objective values (ERTs, merit factors) and a table of 'best-known solutions' (BKS) for the LABS problem, but these BKS are attributed to prior literature or are reported only as objective values (energy/merit factor) without the corresponding bit strings in the main text. The referenced repository (git_labs) contains solvers and known solutions from other works (2016/2018), but does not contain the raw solution outputs (bit strings) for the specific experiments conducted in this 2026 paper. Therefore, no raw solution data for the paper's own experimental runs is provided."
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "The paper reports performance in terms of Expected Running Time (ERT) measured in Function Evaluations (FEs), not wall-clock time. The provided repository (https://github.com/borkob/git_labs) contains solvers for the LABS problem and their output logs (in the `testRuns` directories). However, these logs are from different solvers (lssMAts, lssRRts, lssOrel) based on Memetic Algorithms and Self-Avoiding Walks, which are not the specific FFA-based algorithms (e.g., (1+1)FEA, EAFEAX) studied in this 2026 paper. Furthermore, the logs provided in the repository generally show negligible runtime (e.g., 0.00s or 0.1s) or do not correspond to the specific experimental setup of the paper's main benchmarks (OneMax, TwoMax, etc.). Therefore, no raw timing data for the specific algorithms evaluated in this paper is available in the provided artifacts."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The paper cites a GitHub repository (https://github.com/borkob/git_labs) which contains solvers for the Low-Autocorrelation Binary Sequence (LABS) problem. While the repository includes source code, Makefiles, and readme files with compilation and basic usage instructions for the solvers (lssMAts, lssRRts, lssOrel, etc.), it does not contain the specific code for the algorithms proposed and analyzed in the paper (e.g., (1+1)FEA, FRLS, EAFEAA, EAFEAAX, and their variants using Frequency Fitness Assignment and crossover). The paper mentions an immutable reproduction package at a different DOI (doi:10.5281/zenodo.18333914), but the repository found in the text/references (git_labs) is a pre-existing archive of LABS solvers, not the reproduction artifact for this specific study. Therefore, the provided repository lacks documentation and code sufficient to run the specific experiments and algorithms described in the paper."
+      },
+      "functional_consistency": {
+        "value": "N",
+        "disambiguation": "The repository provided (https://github.com/borkob/git_labs) is an archive for the Low-Autocorrelation Binary Sequence (LABS) problem containing solvers (lssOrel, lssMAts, etc.) from 2014-2016. It does not contain the code, data, or reproduction package for the paper 'When Frequency Fitness Assignment Fails: Trapped States in Frequency-Guided Local Search'. The paper explicitly states its reproduction package is available at 'doi:10.5281/zenodo.18333914'. The repository artifacts (memetic/tabu search for LABS) are unrelated to the paper's methodology (Frequency Fitness Assignment, (1+1)EA, RLS, hybrid EAFEA algorithms, and benchmarks like OneMax, Trap, Ising, etc.)."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The paper introduces specific new algorithms: FRLS (FFA-guided Randomized Local Search) and hybrid variants (EAFEAA, EAFEAB, EAFEAAX, EAFEABX) applied to various benchmarks (OneMax, LeadingOnes, Trap, TwoMax, Jump, Plateau, Ising, N-Queens, W-Model, LABS). The provided repository (`https://github.com/borkob/git_labs`) contains solvers for the LABS problem from prior work (lssMAts, lssRRts, lssOrel) but does NOT contain the implementation of the Frequency Fitness Assignment (FFA) logic, the specific hybrid algorithms (EAFEAA/X, etc.), or the code to run the experiments on the standard discrete benchmarks (OneMax, Trap, etc.). Therefore, the artifacts are insufficient to reproduce the paper's specific results and algorithmic contributions."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "The repository provided (borkob/git_labs) is NOT the paper's reproduction code. The paper explicitly states: 'An immutable reproduction package (including code and instructions) is available at doi:10.5281/zenodo.18333914.' The git_labs repository is cited as reference [4] in the paper (Boskovic, Brglez, Brest 2016) - it's a pre-existing LABS solver archive, not the paper's contribution. The paper's actual algorithms ((1+1)EA, (1+1)FEA, RLS, FRLS, EAFEAA, EAFEAB, EAFEAAX, EAFEABX) are not implemented in this repository. The repository contains C/C++ LABS solvers (lssOrel, lssMAts-lssRRts, lMAts-lRRts) and pre-compiled ELF binaries that are unrelated to the paper's FFA research. While these LABS solvers are technically executable (verified lssOrel runs and shows usage), they do not represent the paper's artifacts. The paper's actual code artifacts (implementations of FFA-based algorithms, benchmark problems like OneMax, Trap, TwoMax, Jump, Plateau, etc.) are not present in this repository. Since the paper's code is hosted at zenodo (not in this repository), and the provided repository contains only reference material (pre-existing LABS solvers), this is NA - no executable artifacts for the paper's actual contribution are provided."
+      },
+      "reusable": {
+        "value": "N",
+        "disambiguation": "The repository (git_labs) contains functional, well-documented code for solvers of the Low-Autocorrelation Binary Sequence (LABS) problem (e.g., lssOrel, lMAts). The code is modular (separate files for GA, TabuSearch, Random, Timer, LABS functions), has a Makefile, and includes usage instructions and test runs. However, it is not directly reusable for the paper 'When Frequency Fitness Assignment Fails...'. The paper focuses on Frequency Fitness Assignment (FFA) applied to various benchmark problems (OneMax, Trap, etc.) using specific algorithms like (1+1)FEA and hybrid FFA/EA variants. The repository provides solvers for LABS using different techniques (Self-Avoiding Walks, Memetic Algorithms) and does not contain the FFA implementation or the specific benchmark code studied in the paper. Furthermore, the paper links to a Zenodo deposit for its specific reproduction package, which is distinct from this repository. Therefore, while the artifacts are high-quality for their own purpose, they do not align with the paper's core contribution."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper claims an immutable reproduction package is available at doi:10.5281/zenodo.18333914, which is not the repository provided for analysis. The repository analyzed (https://github.com/borkob/git_labs) contains third-party solvers for the LABS problem (lssOrel, lssMAts, etc.) and reference data, but it does not contain the specific code for the algorithms introduced in this paper: (1+1)EA, RLS, (1+1)FEA, FRLS, EAFEAA, EAFEAB, EAFEAAX, and EAFEABX. Furthermore, the repository lacks the implementation of the specific benchmark functions tested in the paper (OneMax, Trap, TwoMax, Jump, Plateau, Ising, N-Queens, W-Model, etc.) and the scripts to run the experiments or generate the results presented in the figures and tables. Without the authors' specific code and configuration, the results cannot be reproduced from the provided artifacts."
+      }
+    }
+  }
+}

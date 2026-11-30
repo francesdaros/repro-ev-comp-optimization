@@ -1,0 +1,170 @@
+{
+  "Multifractality and dimensional determinism in local optima networks": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "University of Stirling, Coastal University of Opal Coast"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Multifractality and dimensional determinism in local optima networks' was not found in the list of Best Paper Winners or Nominated papers for GECCO 2018."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Multifractality and dimensional determinism in local optima networks' was not found in the GECCO 2018 Best Paper Awards list provided. The awards were given to papers in the tracks: CS, DETA+THEORY+GECH, ECOM, EML, EMO, ENUM, GA, GP, and RWA. The specific title and authors do not match any of the winning entries."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit pseudocode for the 'Sandbox Algorithm' in Section 2.3 (labeled as Algorithm 1). This block outlines the steps for multifractal analysis, including initialization, loops over parameters q, r, and e, and the logic for calculating sandbox sizes and means."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the Quadratic Assignment Problem (QAP), which is a combinatorial optimization problem. In Section 3.1 'Benchmark Problem', there is an explicit natural language description of the problem: 'In the QAP a set of facilities with given flows have to be assigned to a set of locations with given distances in such a way that the sum of the product of flows and distances is minimised.' This clearly describes the optimization objective and constraints in natural language."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly formulates the Quadratic Assignment Problem (QAP), a combinatorial optimization problem, in Section 3.1. It defines the objective function mathematically as the minimization of the sum of the product of flows and distances: C(\u03c0) = \u03a3\u03a3 a_ij * b_\u03c0(i)\u03c0(j). It also defines the fitness landscape triplet (S, N, f) and the neighborhood structure N(s) formally."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper contains an experimental section (Section 3) describing the benchmark problems (QAP instances from QAPLIB and synthetic instances), the algorithms used (box-counting, sandbox, ILS, ROTS), and the analysis methods. However, there is no mention of the specific hardware (CPU, GPU, RAM) or operating system used to run these experiments. The only implementation detail provided is that the algorithms were written in C (Section 3.3)."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "The paper is a theoretical and empirical study of the structural properties of Local Optima Networks (LONs) for the Quadratic Assignment Problem (QAP). It calculates fractal dimensions (mono, multi, and probabilistic) on specific problem instances and correlates these landscape features with the runtime of metaheuristics. There is no machine learning model, classifier, or parameter tuning algorithm being trained on a dataset. Therefore, the concept of a separate training dataset versus a testing dataset is not applicable to this research methodology."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper analyzes pre-existing Local Optima Networks (LONs) for QAP instances (from QAPLIB and synthetic generators). The experiments involve calculating fractal dimensions on these specific networks and correlating them with the performance of metaheuristics (ILS and ROTS) run on the same underlying problem instances. There is no machine learning model being trained, and therefore no separation into training and testing datasets. The 'data' (LONs and performance metrics) is used directly for analysis and correlation; there is no held-out set for validation separate from the analysis set."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper does not provide direct links to code repositories (e.g., GitHub, GitLab) or supplementary files containing the code used for the fractal analysis algorithms. The authors state that the algorithms were implemented in C, but no source code is shared. The data (Local Optima Networks) is sourced from previous studies ([1] and [3]) or the QAPLIB benchmark library, which is cited rather than provided as an artifact of this paper. Since the paper relies on computational experiments with reproducible components (algorithms and data sources cited), but lacks direct artifact links for its specific implementation, it is classified as N."
+      },
+      "baselines_documented": {
+        "value": "N",
+        "disambiguation": "The paper conducts experiments comparing different methods for calculating fractal dimensions (Monofractal, Multifractal, and Probabilistic) and correlates these with the performance of two competitive metaheuristics (ROTS and ILS). However, the metaheuristics (ROTS and ILS) are used as metrics to assess search difficulty and validate the landscape analysis, not as baseline algorithms being compared against a proposed search algorithm. The paper does not propose a new search algorithm to compare against existing baselines; rather, it proposes new analysis techniques (fractal calculations) and compares these techniques against each other (e.g., monofractal vs multifractal). Therefore, there are no standard 'baseline methods' for the core contribution (the analysis method) documented in the sense of competing solution algorithms, but experiments are performed comparing the proposed analysis variants."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not report on the use of any automated hyperparameter tuning tool (such as irace, SMAC, or Optuna) for the metaheuristics (ROTS, ILS) or the analysis algorithms. The parameters for the fractal analysis (such as the probability threshold \u03b2, radius r, and fitness difference \u03b5) are selected manually based on 'preliminary runs' and values suggested in the literature. The metaheuristic parameters are set based on standard configurations described in previous literature rather than an automated tuning process described in this paper."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the ranges for the parameters used in the fractal analysis. In Section 2.4, it states that the probability parameter \u03b2 is used with values 'in 0.90, 0.96, in step sizes of 0.02'. In Section 2.3, it specifies that the parameter q for the multifractal spectrum uses values 'starting at -10 and ending at +10, in step sizes of one', citing previous literature for these suggestions."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper does not report the tuning of a single optimization algorithm. Instead, it uses two fixed, well-known metaheuristic algorithms (ROTS and ILS) as benchmarks to evaluate landscape features. The paper explicitly states fixed parameters for the algorithms (e.g., '3n/4 exchanges for the perturbation' for ILS) without describing a search process to tune them. The parameters investigated in the paper (such as the threshold $\beta$ or the fitness difference $\rho$) are parameters of the *analysis* methodology used to calculate fractal dimensions, not hyperparameters of an optimization algorithm being tuned. Therefore, the standard concept of a 'tuning budget' for an optimizer does not apply."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "The paper conducts a theoretical and empirical analysis of the fractal properties of Local Optima Networks (LONs) for the Quadratic Assignment Problem. It does not propose a new algorithm with tunable hyperparameters that require optimization to find a 'best' configuration. Instead, it uses fixed parameter ranges (e.g., for the probability threshold $\beta$ and multifractal exponent $q$) to compute descriptive statistics (fractal dimensions) and correlates them with the performance of existing metaheuristics (ILS and ROTS) which are run with their standard or described fixed settings. There is no section detailing a hyperparameter search or tuning process to determine optimal values for a model."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper describes an analysis of Local Optima Networks (LONs) using fractal dimensions and correlates these features with the performance of metaheuristic algorithms (ILS and ROTS). The metaheuristics were run 1000 times on problem instances, but the paper does not mention any hyperparameter tuning process for these algorithms. Instead, it uses fixed parameter settings (e.g., perturbation size for ILS) and pre-existing benchmark instances. Since no hyperparameter tuning was performed or reported, a tuning seed is not applicable."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results, including running two metaheuristics (ILS and ROTS) 1000 times on each problem instance to evaluate performance. However, the text does not specify the random seeds used for these final runs or for the generation of the synthetic instances, nor does it mention the use of fixed seeds for reproducibility in the provided methodology or supplementary sections."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "In Section 4.3 (Search Effort on Fractal Landscapes), the paper explicitly states: 'The two algorithms are deployed 1000 times on each problem instance.' This specifies the number of experimental repetitions (runs) for the metaheuristic algorithms."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The parameters were set manually. The paper explicitly states that the range for the probability parameter beta was chosen \"based on preliminary runs and the observed distribution of network edge weights\". The values for q were taken from prior literature ([10]), and the epsilon parameter was set using logarithmic returns to allow for a distribution-independent setting. No automated tuning tools (like grid search, Bayesian optimization, etc.) were used to determine these parameters."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper provides clear definitions and methodologies for the evaluation metrics used. Specifically, Section 2.2 and Section 2.3 define the box-counting and sandbox algorithms used to calculate fractal dimensions, including the formula for dimension calculation (Equation 1). Section 2.4 defines the probabilistic dimension metric using edge weights. Additionally, Section 4.3 explicitly defines the performance metrics used to evaluate the metaheuristics: 'ILS.t' and 'ROTS.t' are defined as the number of iterations to reach the global optimum, and 'ILS.p' and 'ROTS.p' are defined as the percentage above the global minimum fitness within a fixed budget."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in several ways: 1) It uses boxplots in Figures 3 and 4 to display the distribution (quantile ranges) of fractal dimensions across multiple instances. 2) It reports Spearman correlation coefficients with p-values and significance stars in Figures 5 and the text. 3) Tables 2 and 3 present results from linear mixed models, including coefficient estimates, standard errors (in parentheses), and adjusted R-squared values, which are aggregated statistical measures derived from the experimental runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "Experiments were conducted where two metaheuristic algorithms (ILS and ROTS) were run 1000 times on each instance to collect performance data. The paper analyzes 'runtime' and 'iterations to reach the global optimum' (denoted as ILS.t and ROTS.t) and uses them in linear regression models (Tables 2 and 3) to explain variance. However, the actual runtime measurements are not reported in standard time units (seconds, minutes, etc.) nor are mean/median execution times in time units provided in the text or tables. The metrics used are likely iteration counts or normalized steps, not wall-clock time."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper uses Spearman correlation coefficients to compare fractal dimensions with search performance metrics, explicitly reporting p-values (e.g., 'p < 0.001', 'p < 0.01', 'p < 0.05') and indicating statistical significance with asterisks in Figure 5 and the text. Additionally, linear mixed models (Table 2 and Table 3) are used to assess the relationship between fractal dimensions and metaheuristic runtime, providing coefficient estimates and indications of statistical significance (asterisks) for the predictors."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the significance level used for the Spearman correlation tests in the caption of Figure 5 on Page 8: '***p < 0.001, **p < 0.01, *p < 0.05'. Additionally, the text in Section 4.3 mentions 'p < 0.001' regarding the correlations between probabilistic dimensions and metaheuristic runtime."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple statistical tests, specifically pairwise Spearman correlations between various fractal dimensions and search performance metrics (shown in Figure 5), as well as linear regression models (Tables 2 and 3). While significance levels (p-values) are reported for individual correlations and model coefficients, there is no mention of applying multiple testing corrections (such as Bonferroni, Holm, or Benjamini-Hochberg) to account for the multiple comparisons conducted across the different dimension types and algorithm metrics."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

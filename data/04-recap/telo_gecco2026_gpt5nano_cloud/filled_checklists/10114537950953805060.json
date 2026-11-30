@@ -1,0 +1,170 @@
+{
+  "Minimizing Restacks in Load-Unload-Ordered Rectangular Packing via Generational Sequence Pair": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Industry",
+        "notes": "Affiliation found: Hidenori Ohta \u2014 Softbank Corp., Tokyo, Japan (hidenori.ohta@g.softbank.co.jp)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Minimizing Restacks in Load-Unload-Ordered Rectangular Packing via Generational Sequence Pair' does not appear in the GECCO 2026 Best Paper Nominations list. I scanned the Best Paper Nominations page across tracks (GP, GA, EMO, ECOM, CS, ENUM, RW A, BBSR, L4ECA/L4EC, SI, THEORY, EML, etc.) and found no match."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in the Best Paper Awards list for GECCO 2026. The Best Paper Awards page lists winners by track; the provided title \"Minimizing Restacks in Load-Unload-Ordered Rectangular Packing via Generational Sequence Pair\" does not appear among the listed winners."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "No explicit pseudocode blocks or Algorithm environments (e.g., Algorithm 1) are present. The paper defines the Generational Sequence Pair (G-SP) and its decoding/optimization via two-step processes described in prose (with Step 1 and Step 2) and equations, but without formal pseudocode listings."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the combinatorial optimization problem PC-RPR (Precedence-Constrained Rectangular Packing with Restacking) in natural language, e.g., in the Abstract and the Problem Definition section, describing dynamic 2D packing with load\u2013unload precedence and the objective to minimize restacks, along with explanations of time-indexed generations and feasible layouts."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper presents a formal combinatorial optimization problem PC-RPR (Precedence-Constrained Rectangular Packing with Restacking) and provides a complete mathematical formulation. It defines time-indexed layouts with items i having coordinates (x_i(t), y_i(t)) and dimensions w_i(t), h_i(t), presence intervals [s_i, e_i), and generations; it introduces generation tokens i(g) and a Generational Sequence Pair (G-SP) encoding. It specifies bounds (F1) 0 \u2264 x_i(t) \u2264 W\u2212w_i(t), 0 \u2264 y_i(t) \u2264 H\u2212h_i(t); non-overlap (F2) among active items; unload-access (F3) and load-access (F4) constraints for door-side access; and the objective to minimize total restacks over all events: min sum_{t=1..T} |E_t|. It also outlines the encoding/decoding framework and complexity results, showing a full mathematical treatment of the optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper includes a Hardware/Software section (Section 6.1) reporting the experimental hardware and OS: AWS EC2 m4.xlarge (4 vCPUs, 16 GB RAM) on Ubuntu 24.04 LTS, compiled with g++ 14.2.0 (-O3 -march=native); code runs in a single thread (C++17). This documents the hardware and operating system used for experiments."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper conducts experiments on synthetic datasets (Dataset A and Dataset B) to evaluate the G-SP representation and a two-stage simulated annealing optimizer. There is no mention of a separate training or tuning dataset distinct from the evaluation data; hyperparameters are not tuned against a separate training set but are reported as part of the experimental setup (seed runs, budgets). Therefore, no separate training/tuning dataset is documented."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "No separate testing/validation dataset is documented. The paper proposes a two-stage SA optimization method and reports experiments on two predefined datasets (Dataset A and Dataset B) with no training/tuning split, cross-validation, or held-out external benchmarks."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to supplementary materials or code repositories are provided in the text. The paper mentions that the code is single-threaded C++17 and discusses experiments, but there are no URLs or repository references (GitHub/GitLab/Zenodo) or a Supplementary Materials section in the provided content."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents a random-search baseline (sampling G-SP codes uniformly and evaluating with the decoder) and discusses that no direct baselines exist for PC-RPR due to its joint requirements. It also references standard static packing baselines from the literature, though it does not compare against them in the experiments. Therefore, baselines are documented, though not heavily featured in results."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper uses a two-stage Simulated Annealing (SA) metaheuristic to optimize the Generational Sequence Pair, with manually chosen budgets and seeds. There is no mention of automated hyperparameter-tuning tools (e.g., irace, SMAC, Optuna); thus no automated tuning tool is used."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The study uses fixed SA parameters with a reported iteration budget (3,000,000 per stage) and presents a limited budget-sensitivity check for Stage 1 (up to 4\u00d7), but it does not document a structured hyperparameter search space or ranges over tunable hyperparameters. Therefore, explicit tuning parameter ranges are not provided."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents a tuning budget for hyperparameter optimization: it uses a two-stage simulated annealing (SA) with explicit iteration budgets of 3,000,000 for Stage 1 and 3,000,000 for Stage 2, across 30 independent runs with different seeds. They also conduct budget-sensitivity analyses (e.g., increasing Stage 1 budget up to 4\u00d7 in a case study) and report per-iteration times, providing a quantified budgeting framework for tuning."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports concrete final hyperparameter values used in their experiments, including: (i) a two-stage simulated annealing (SA) with iteration budgets of 3,000,000 for both Stage 1 (feasibility) and Stage 2 (restack minimization); (ii) 30 independent runs (different seeds) for each instance; and (iii) neighborhood operator probabilities in the SA search (Swap 40%, Subsequence Reversal 20%, Block Move 20%, Single-token Rotation Flip 10%, Double Swap 10%). These are the final configured parameters used in the reported evaluations, even though there isn\u2019t a dedicated \u201cbest configuration\u201d table; the exact tuned values are explicitly stated as part of the experimental setup."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper states that 30 independent SA runs are performed with different random seeds and mentions a seed list, but it does not provide the actual seed values used for tuning. Therefore, the tuning seed is not reported."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper states that 30 independent runs were performed with different random seeds for the experiments, but it does not provide the actual seed values or a seed list for the final evaluation."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper reports 30 independent runs per instance with different random seeds in Section 6 (Experimental Setup), i.e., a specified repetition count used for evaluation alongside fixed iteration budgets."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper reports a two-stage simulated annealing (SA) framework with fixed budgets (3,000,000 iterations per stage), specific neighborhood operator probabilities, and a set of seeds, but provides no evidence of using automated hyperparameter tuning tools (e.g., irace, SMAC, grid search, random search, Bayesian optimization). These parameters appear to be manually chosen design choices, possibly informed by prior work and a budget-sensitivity analysis, rather than an automated tuning process."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper clearly defines all metrics used in evaluation and methodology: (1) the primary objective is to minimize total restacks, defined as restacks = sum_{t=1}^{T} |E_t|, i.e., the total number of temporary evictions across events; (2) feasibility metrics: f1 (container overflow bound violation; container-feasible when f1 = 0), rcf (percentage of runs that reach container feasibility), and r0 (percentage of runs that are feasible and induce no evictions); (3) density/utilization indicators: peak utilization u_max and cumulative utilization u\u03a3; (4) results reporting uses Best/Mean/Median restacks across seeds and per-iteration times (TS1/TS2). These definitions appear in the problem formulation, objective, and experimental results, demonstrating that metrics are defined and used consistently throughout the paper."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results, including Best / Mean / Median restack counts across seeds (Table 1 and its footnote) and Mean wall-clock time per iteration (TS1/TS2). This indicates the use of aggregated statistics rather than only raw results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports timing statistics with units: Table 1 lists 'Mean wall-clock time per iteration (ms/iter)' for Stage 1 and Stage 2 (ms/iter), and Figure 5 shows decoder evaluation time vs. semantic size L. Experiments are performed with multiple seeds on AWS EC2, indicating aggregated timing data across runs."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper presents computational experiments and uses descriptive statistics (means, medians, IQR) and visual comparisons to assess performance, but it does not report p-values or formal statistical hypothesis tests (e.g., t-tests, Wilcoxon, ANOVA) for comparing results."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper does not report any statistical hypothesis tests or significance level (alpha). It presents computational experiments with multiple random seeds and budgets but does not use significance tests, p-values, or confidence levels."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "No statistical hypothesis tests or p-value corrections are reported. The paper uses optimization experiments (multiple runs, instances) and reports metrics like restacks and feasibility rates, but does not perform multiple statistical tests that would require corrections (e.g., Bonferroni, Holm, FDR)."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

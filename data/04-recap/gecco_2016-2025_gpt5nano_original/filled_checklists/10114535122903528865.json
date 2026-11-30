@@ -1,0 +1,170 @@
+{
+  "Guided local search with an adaptive neighbourhood size heuristic for large scale vehicle routing problems": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Victoria University of Wellington, Wellington, New Zealand (affiliations listed for Joao Guilherme Cavalcanti Costa, Yi Mei, and Mengjie Zhang)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2022 Best Paper Nominations. I searched the 'Best Paper Nominations' page and scanned the list of nominated papers by track (SBSE, ECOM, EMO, EML, GA, GP, etc.). The title 'Guided local search with an adaptive neighbourhood size heuristic for large scale vehicle routing problems' was not present in the nominations list."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2022 Best Paper Awards list on the official site; cross-checked all tracks (CS, ECOM, EML, EMO, ENUM + Theory, GA, GECH, GP, NE + SBSE, RWA) and the title does not appear."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit pseudocode blocks for the proposed method: Algorithm 1 (Newly Proposed Method), Algorithm 2 (S' \u2190 op(S, \u0394)), and Algorithm 3 (AdaptNS(\u0394, S, S', \u03a9)). These sections provide step-by-step procedures with inputs/outputs, conditions, and iterative loops typical of pseudocode."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly discusses a combinatorial optimization problem (the Vehicle Routing Problem, extended to Large-Scale VRP). It includes a natural-language description of the problem in the abstract (e.g., \u201cThe Large-Scale Vehicle Routing Problem is an NP-hard combinatorial optimisation problem \u2026\u201d) and a formal, natural-language description of the problem in Section 2.1 (VRP defined on a graph with demands, vehicle capacity Q, and objective to minimize total traverse cost subject to constraints such as each customer served by one vehicle and capacity limits)."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper includes a formal combinatorial optimization formulation of the Vehicle Routing Problem (VRP). It defines VRP on a graph G(V,E) with depot 0 and customers 1..n; each customer i has demand d_i, arc cost c_ij, and vehicles with capacity Q. The objective is to minimize total traversal cost subject to constraints: each vehicle starts/ends at the depot, every customer is served by exactly one vehicle, and the total demand on a vehicle does not exceed its capacity. The paper also formalizes neighborhood operators and notations (e.g., Nop(S), Closest(\u00b7,\u00b7,\u0394)) used in its local-search framework, reinforcing the formal optimization structure."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper reports datasets, time limits, iterations, and algorithm details, but there is no mention of hardware specifications (CPU, RAM, GPU) or operating system used for experiments."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper conducts experiments on two VRP instance sets (the X dataset and very-large-scale instances from [3]) with 30 independent runs, and does not report any separation into a dedicated training/tuning dataset distinct from the testing instances. While it discusses offline parameter tuning in the background as a general concept, there is no explicit separate training dataset used for tuning parameters in the experiments; parameters shown (e.g., \u03b8, \u03b4, time limit) are set based on preliminary experiments but not on a separate training set distinction. The evaluation uses the same instance sets for testing. "
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "No separate testing (or validation) dataset is documented. The experiments evaluate on existing benchmark datasets (the X dataset and very-large-scale instances from [3]); there is no explicit train/test split or held-out test set. Parameter settings are described as preliminary experiments rather than using a distinct testing dataset."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper references public VRP benchmarks and datasets via CVRPLib (vrp.atd-lab.inf.puc-rio.br), and notes that BKS for the X and very-large instances were collected from CVRPLib. This provides data artifacts accessible through a linked repository. No dedicated code repository link is evident in the text, but the data benchmarks are linked."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly uses a baseline comparison against Knowledge-Guided Local Search (KGLS) with its default parameters (citing [4]); results tables (Tables 2\u20134) compare the proposed method to KGLS, and a Wilcoxon test is reported for statistical comparison. It also references Best Known Solutions (BKS) as an external benchmark. Baselines are named and described (KGLS, BKS) and embedded within the experimental setup."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper uses an online neighbourhood size adaption heuristic and manual parameter settings (e.g., theta=75%, delta=5, upper/lower limits 30/10) chosen after preliminary experiments. There is no mention or use of an automated hyperparameter optimization tool (e.g., irace, SMAC, Optuna) for hyperparameter tuning."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents explicit parameter ranges for the adaptive neighbourhood size. It specifies initial values \u0394CE = \u0394RC = 30, with an upper limit of 30 and lower limit of 10 for the neighbourhood size during search. It also provides adaptation parameters: \u03b4 = 5 and \u03b8 = 0.75 (75%), and Table 1 lists these settings (including a 10-minute time limit for experiments). This constitutes a defined tuning/search space for hyperparameters."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents an experimental budget: each run has a time limit of 10 minutes, and the proposed algorithm is evaluated over 30 independent runs. It also mentions preliminary experiments to set the adaptive-neighborhood parameters (\u03b8 = 75%, \u03b4 = 5), indicating offline tuning of hyperparameters during development."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports final tuned hyperparameters for the adaptive neighbourhood size: initial CE/RC neighbourhood sizes set to 30; adaptation parameters \u03b8 = 0.75 (75%) and \u03b4 = 5; neighbourhood size upper limit = 30 and lower limit = 10; and a time limit of 10 minutes. The authors note these values were selected after preliminary experiments, indicating that the final parameter values are provided."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes online adaptation of the neighbourhood size and reports specific tuning values (theta=0.75, delta=5, upper limit 30, lower limit 10) and that the algorithm runs 30 independent times for evaluation. However, it does not state any random seed values used for tuning or experiments, nor provide seeds in supplementary materials or code references."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports that the proposed algorithm is run 30 times independently and provides statistics (best, mean, stddev), but it does not disclose random seed values, seed lists, or a seed range. No reproducibility section or supplementary materials listing seeds are present in the provided text."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that the proposed algorithm is run 30 times independently (i.e., 30 repetitions) and reports best, mean, and standard deviation across these runs."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper states that the new neighbourhood size adaption parameters were set after preliminary experiments (e.g., \u03b8 = 75%, \u03b4 = 5) and lists fixed values for upper/lower bounds (30/10) and a 10-minute time limit in Table 1. It also notes that the baseline KGLS uses default parameters from prior work. There is no indication of automated tuning tools being used; the parameter choices were manual."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines and uses several evaluation metrics: (1) Total Cost as the primary VRP objective (minimise travel cost); (2) Best Known Solution (BKS) and GAP, where GAP = (Cost \u2212 BKS) / BKS with the note that smaller GAP is better; BKS values are sourced from CVRPLib and cited in the tables; (3) Summary statistics per instance over 30 runs: Best, Average, and Std. Dev. (defined in the tables/captions as the best-cost, mean-cost, and standard deviation across runs); (4) An accuracy metric for the two pruning operators (CE and RC) describing how often the proposed method selects the same best neighbour as the baseline, with explanation in the 6.2 section; (5) Statistical significance via the Wilcoxon rank-sum test. These definitions show that the metrics used are defined or clearly described."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics across multiple runs: it runs the proposed algorithm 30 times and records the mean (Average) and standard deviation (Std. Dev.) in the results tables (e.g., Table 2), and also includes a Wilcoxon rank-sum test for statistical comparison."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper uses a fixed 10-minute time limit for experiments and reports results in terms of costs, averages, and iterations within that budget, but it does not provide aggregated timing statistics (e.g., mean/median runtime in seconds/minutes or explicit timing comparisons)."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper reports statistical comparisons using the Wilcoxon rank-sum test (significance level 0.05) to compare the proposed adaptive-neighborhood-size KGLS against the baseline KGLS across 30 runs per instance. They present +/\u2212/ = notation indicating statistically better/worse/equal results, indicating explicit use of a statistical test and a p-value threshold."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper states that a Wilcoxon rank-sum test was used with a significance level of 0.05 to compare the proposed method against the baseline KGLS."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper reports using the Wilcoxon rank-sum test with a significance level of 0.05 to compare the proposed method against KGLS across many instances (medium, large, very large). There is no mention of applying any correction for multiple comparisons (e.g., Bonferroni, Holm, FDR). Therefore, multiple testing corrections are not applied."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

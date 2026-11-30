@@ -1,0 +1,170 @@
+{
+  "A Granular Ball\u2013Ant Colony Optimization Framework Enhanced by Variable Neighborhood Search for the Multi-Depot Half-Open Time-Dependent EVRP": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Yingkai Xu \u2014 Babe\u015f-Bolyai University, Cluj-Napoca, Romania; Zhejiang University of Science and Technology, Hangzhou, China. Anik\u00f3 Kopacz \u2014 Babe\u015f-Bolyai University, Cluj-Napoca, Romania. Camelia Chira \u2014 Babe\u015f-Bolyai University, Cluj-Napoca, Romania. All authors are affiliated with academic institutions (universities); no industry affiliations are listed."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in the GECCO 2026 Best Paper Nominations list. I reviewed the Best Paper Nominations page, which includes papers nominated across tracks (e.g., GP, ECOM, EMO, RW A, BBSR, ENUM, CS, SI, GA, THEORY, etc.). The title A Granular Ball\u2013Ant Colony Optimization Framework Enhanced by Variable Neighborhood Search for the Multi-Depot Half-Open Time-Dependent EVRP does not appear among the nominations."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2026 Best Paper Awards list. The Best Paper Awards page lists winners across BBSR+ENUM, CS+NE, ECOM, EML, EMO, GA+SI, GECH+THEORY, GP Track, L4EC Track, and RWA Track; the given paper title is not present among the listed Best Paper Award winners."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes an explicit algorithm block labeled Algorithm 1 titled \u201cVNS-based Improvement Procedure\u201d with step-by-step pseudocode (initialization, shaking, local search, and RA-based charging repair), plus references to subroutines (Shake, LocalSearch, RAChargingRepair) and a structured description of neighborhood operators, indicating clear pseudocode presence."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly introduces the Multi-Depot Half-Open Time-Dependent Electric Vehicle Routing Problem (MDHOTDEVRP) and provides a natural-language problem description in the 'Problem description' section (describing the network of depots, customers, and charging stations, the objective to minimize total distribution cost, and the decision variables x_ij^k, y_ik, z_ik). It also explains the half-open routing rule (vehicles may return to the nearest depot rather than the departure depot) and discusses related practical concerns like range anxiety, confirming it is treated as a combinatorial optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper presents explicit mathematical formulations: (i) a Range Anxiety (RA) model with equations (1)-(4) defining RA as a product of a base energy-driven term R(Qtr) and modulation factors g_T(Ttr) and g_h(h); (ii) a Multi-Depot Half-Open Time-Dependent EVRP (MDHOTDEVRP) model with an objective (5) minimizing fixed dispatch cost, travel cost, service cost, and charging cost, using decision variables x_ij_k, y_ik, z_ik; and references to constraints/parameters. This constitutes a formal combinatorial optimization formulation."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The Experimental Evaluation section reports the experiments were run on a Windows 11 (64-bit) machine with an Intel(R) Core(TM) Ultra 7 255HX processor (2.40 GHz) and 32 GB of RAM, and the code was implemented in Python 3.13. This provides explicit hardware and OS details; GPU or other accelerators are not mentioned."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments on MDHOTDEVRP benchmark instances (C, R, RC types from the Solomon set) and compares GBACO-VNS to other metaheuristics. There is no mention of a separate training/tuning dataset distinct from a testing/validation set. Parameters are set based on prior work and fixed instance sets, with results averaged over 20 runs, but no train/test split or dedicated training data is described."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The experiments are conducted on fixed benchmark instances from the Solomon MDHOTDEVRP benchmark. There is no described training/validation split or separate testing dataset; results are reported on these test benchmark instances (C101, R101, RC101, C201, R201, RC201) with multiple runs."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No artifacts (code, data, supplementary materials) are provided or linked in the paper. The authors describe the GBACO-VNS method and provide detailed algorithmic steps (including Algorithm 1), parameter settings, and instance details, but do not supply a code repository, downloadable datasets, or supplementary files."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents baselines and comparisons. In Section 5.3, GBACO-VNS is compared against three baseline/metaheuristic methods: TSHACA, HGS, and ALNS, using a uniform 240-second time limit and 20 runs per instance. Table 2 presents Best/Avg/Std and Gap metrics across six instances, with discussion of relative performance and stability, confirming that baseline methods are named, described, and used for direct comparison."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "No automated hyperparameter tuning tool is mentioned. The paper lists explicit manual parameter settings (e.g., ants, iterations for both ACO levels, VNS parameters, RA thresholds) used in experiments, with no reference to tools like irace, SMAC, Optuna, or other automated search procedures."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper documents tuning ranges for hyperparameters in the RA-based charging strategy: RA_safe and RA_risk are varied in a sensitivity analysis with a step size of 0.05, with a reported default setting of (RA_safe, RA_risk) = (0.10, 0.70) and bounds 0 < RA_safe < RA_risk < 1. This indicates explicit parameter ranges were explored (although other parameters are kept fixed in the experiments)."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper does not document any hyperparameter tuning budget. It reports fixed algorithmic parameter settings (e.g., number of ants, iterations, and time limits) and uses parameter choices from prior work, but there is no described tuning process or budget for hyperparameter exploration."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper lists explicit final hyperparameter values used in experiments (Section 5.1.2), including: upper-level ACO: 10 ants, 60 iterations; lower-level ACO: 20 ants, 100 iterations; common ACO parameters \u03b1=1, \u03b2=2, \u03c1=0.1; VNS: Itermax=100, patience=20, Smax=20; RelocateSequenceBoundary: \u03b1_LS=0.5, \u03b3=0.3; RA-based charging: CS_limit=3 km, RA_safe=0.1, RA_risk=0.7. It also notes termination conditions and a 240-second time limit for fair comparison, confirming that final tuned hyperparameter values are reported."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper does not report any hyperparameter tuning process or a tuning seed. It fixes algorithm parameters (e.g., ACO and VNS settings) based on prior work and reports results over 20 independent runs with different random seeds, but it does not provide the specific seed value(s) used for tuning or reproducibility beyond mentioning that multiple seeds were used."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper states that each instance was solved 20 times with different random seeds, but it does not provide the actual seed values or a seed list (nor supplementary material listing seeds). Therefore final run seeds are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper states that each experiment was executed independently 20 times and results are reported as averages, i.e., 20 independent runs per instance (with different random seeds) for both the GBACO-VNS and baseline comparisons."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper lists explicit fixed parameter values (e.g., 10 ants and 60 iterations for the upper-level ACO; 20 ants and 100 iterations for the lower-level ACO; alpha=1, beta=2, rho=0.1; Itermax=100; patience=20; Smax=20; gamma=0.3; CS_limit=3 km; RA_safe=0.1; RA_risk=0.7) and performs a sensitivity analysis to select default RA values (0.10, 0.70). There is no mention of automated hyperparameter tuning tools (e.g., irace, SMAC, grid/random search, Bayesian optimization). Parameters are therefore chosen manually, with some defaults drawn from prior literature and preliminary experiments."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper provides explicit metric definitions in the evaluation sections. Table 1 captions define TD (total EV travel distance in km), TC (total distribution cost in yuan), EC (EV fixed dispatch cost in yuan), VC (vehicle travel cost in yuan), SC (customer service cost in yuan), CC (EV charging cost in yuan), EN (number of EVs), CN (total charging times), and RT (running time in seconds). The Gap metric is defined as Gap = (Avg \u2212 MinAvg)/MinAvg \u00d7 100 in the text/caption of Table 2. The study also uses Avg/Best/Std statistics and discusses RA-related metrics such as the number of risk-charging events and opportunistic charging events. Hence, metrics are defined."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results. It states that experiments were run 20 times per instance and reports average results (e.g., AVG values in Table 1, Avg. and Std. in Table 2, and the Gap). This indicates the use of aggregated statistics (means, standard deviations, and performance gaps) rather than only raw results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper reports aggregated timing statistics in seconds. It provides per-instance running times and an overall average running time (e.g., AVG RT = 9.83 s in Table 1). It also includes runtimes for ablation variants (e.g., \u2013GB, \u2013VNS, and \u2013RA-based-charging) and mentions a 240-second time limit for fair comparison."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper reports results as averages with standard deviations over 20 independent runs and uses a gap metric for comparison, but it does not perform any statistical significance tests (no p-values, t-tests, Wilcoxon, ANOVA, etc.) to compare methods."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper does not report any significance level or formal statistical testing. Results are presented as averages with standard deviations over 20 independent runs, but no p-values, confidence levels, or alpha values are provided."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper reports only descriptive statistics (Best/Avg/Std) and a computed gap across algorithms, with no statistical hypothesis testing or p-values reported. There is no mention of applying multiple testing corrections (e.g., Bonferroni, Holm, FDR), so no established multiple-testing correction scenario is present."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

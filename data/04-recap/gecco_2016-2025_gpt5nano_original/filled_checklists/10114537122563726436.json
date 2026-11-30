@@ -1,0 +1,170 @@
+{
+  "To Repair or Not to Repair? Investigating the Importance of AB-Cycles for the State-of-the-Art TSP Heuristic EAX": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Jonathan Heins \u2014 Technical University of Dresden (TU Dresden), Friedrich List Faculty of Transport and Traffic Sciences; Darrell Whitley \u2014 Colorado State University, Fort Collins, CO, USA; Pascal Kerschke \u2014 Technical University of Dresden, Friedrich List Faculty of Transport and Traffic Sciences, and ScaDS.AI Dresden/Leipzig. All authors are affiliated with academic institutions (universities or research centers)."
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Nominated in the ECOM track: 'To Repair or Not to Repair? Investigating the Importance of AB-Cycles for the State-of-the-Art TSP Heuristic EAX' by Jonathan Heins, Darrell Whitley, Pascal Kerschke. This paper appears in the GECCO 2025 Best Paper Nominations list under the ECOM track."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in the GECCO 2025 Best Paper Awards list. The Best Paper Awards page enumerates winners across BBSR + ENUM Tracks, CS + NE Tracks, ECOM Track, EML Track, EMO Track, GA + SI Tracks, GECH + THEORY Tracks, GP Track, L4EC Track, and RWA Track; the provided paper title \u201cTo Repair or Not to Repair? Investigating the Importance of AB-Cycles for the State-of-the-Art TSP Heuristic EAX\u201d does not appear among these winners."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper discusses EAX and related algorithms and provides detailed procedural descriptions, but there are no explicit pseudocode blocks or algorithm environments (no Algorithm/Procedure listings) in the provided text; methods are described textually and via figures and theoretical statements rather than formatted pseudocode."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides a natural-language description of the combinatorial optimization problem: it introduces the Traveling Salesperson Problem (TSP) as a classical NP-hard combinatorial optimization problem and formally describes the problem in words and with a graph-based formulation (V, E, c) and the objective to find a Hamiltonian cycle visiting each node exactly once with minimum total cost."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper formalizes a combinatorial optimization problem (TSP) using precise graph-theoretic constructs related to AB-cycles within the EAX crossover: definitions of the parent edge sets E_A and E_B, the union graph G_AB, AB-cycles c_AB with edges E_cAB, and the resulting offspring E-set construction. It introduces internal/external edges, portals (C-vertices), and the process to form a valid Hamiltonian tour, including equations for E_C = (E_A \bigl(E_A \u2229 E_cAB) ) \u222a (E_B \u2229 E_cAB) and explicit constraints (e.g., the number of C-vertices determines the maximal number of subtours m \u2264 |C|/2). It also proves a theorem stating necessary and sufficient conditions to determine if an AB-cycle yields a valid tour, thus providing formal mathematical formulations for the objective/feasibility structure of the combinatorial problem within the TSP crossover context."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "Experiments were conducted (benchmarking EAX variants on 10,000 TSP instances) but the paper does not provide explicit hardware/OS details (CPU model, RAM, OS, or machine configuration). It only notes that computations were run on a high-performance computer at the NHR Center of TU Dresden."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper conducts experiments on a benchmark of 10,000 evolved TSP instances and discusses ablations of EAX variants and parameter settings. There is no explicit training (or tuning) dataset separate from a testing/validation dataset, and no learning model is trained on a dataset."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments on a benchmark of 10,000 evolved TSP instances and does not mention a training phase or a separate hold-out test/validation set. Results are evaluated on this benchmark across multiple instance sizes and categories (e.g., EAX-friendly vs LKH-friendly), but there is no explicit separation between training data and testing data. Thus, no separate testing dataset is documented."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper text provided does not include links to code repositories (e.g., GitHub/GitLab), data repositories (e.g., Zenodo), or supplementary materials. No explicit supplementary material section or repository is visible, and while it describes experiments (e.g., 10,000 TSP instances), it does not provide artifacts for reuse. Therefore artifacts are not provided, though the work includes reproducible methodological details in the narrative."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper documents baselines and compares against them in experiments. It references the state-of-the-art EAX baseline (vanilla EAX+Restart) and includes external baselines from the literature, notably LKH (with simple and sophisticated variants) in its benchmarking figures, indicating explicit baseline methods that are named and described for comparison."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "No automated hyperparameter tuning tool (e.g., irace, SMAC, Optuna) is mentioned. The authors perform manual ablations and benchmarking to select settings (e.g., fixing the number of offspring to 20 in stage II), indicating manual tuning rather than automated tuning."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents hyperparameter tuning ranges/choices for the EAX restart variants. It reports discrete options tested for the number of offspring produced per parent pair (as shown in Figure 8: 1, 10, 100, 1000) and states the optimal setting found (20 offspring) which is adopted for stage I, with stage II fixed at 20 (and the vanilla baseline using 30). It also discusses different configurations (only-complete, ratio-based) and explains how tuning choices were evaluated across instance sizes, indicating explicit parameter ranges and observed values used in the experimental study."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents a tuning budget. It reports explicit experimental budgets and hyperparameter settings: vanilla EAX+Restart uses 30 offspring, the authors propose variants and fix the number of offspring for stage II at 20, and experiments involve multiple configurations run (e.g., 4 EAX variants) with 10 repetitions on 100 instances per group. A time budget is defined via a cutoff of one EAX hour and PAR10 metrics are used, indicating a documented tuning budget and configurations evaluated."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports a final tuned hyperparameter value: it experimentally determines an optimal number of offspring per parent pair (20) for stage II of EAX+Restart and adopts it as the fixed parameter for stage II; it also notes the vanilla setting uses 30 as a baseline."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper does not report any hyperparameter tuning seed. It uses fixed, predefined parameter settings (e.g., 20 offspring in stage II, vanilla EAX+Restart with 30 offspring) and compares configurations without detailing any tuning procedure or random seeds."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports multiple experimental runs (e.g., \u201ceach run 10 times on 100 instances\u201d), but it does not list any random seed values, seed lists, or ranges. There is no explicit seed information in the reproducibility section or supplementary materials based on the provided text."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports repetitions: in Figure 8 it states 'each run 10 times on 100 instances of the respective group', indicating that each experimental configuration was repeated 10 times. (Additionally, the study uses 10,000 evolved instances across four sizes, but the explicit repetition count per run is 10.)"
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper relies on default settings proposed by Nagata and Kobayashi for EAX and reports its own empirical experiments to fix the number of offspring for stage II (20). There is no mention of using automated hyperparameter tuning tools (e.g., irace, SMAC, grid/random search, Bayesian optimization). Parameters are thus set manually based on prior work and preliminary experiments."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines and uses explicit evaluation metrics: (i) PAR10 (penalized average runtime) with a stated cutoff time, where a timeout is penalized by setting the runtime to ten times the cutoff (one hour in their experiments); they report mean PAR10 across runs; (ii) a 'success rate' for AB-cycle applications, defined as the percentage of AB-cycle offspring that are selected to replace their parent; (iii) timing metrics for AB-cycle checking and repairing (Table 1), i.e., average time per instance to check whether an AB-cycle yields a valid tour and to repair an invalid tour; and (iv) supplementary analysis metrics such as the number of portals/subtours and gains/losses of optimal edges used to compare AB-cycle types. In short, the metrics are defined or clearly described. "
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics (means). For example, Table 1 lists average times per instance, and the text states that a mean over all runs per instance is computed; Figures 8 and 9 report mean (PAR10) scores across runs/instance groups."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper provides aggregated timing data with units: Table 1 reports average time (in seconds) per instance for two subroutines (checking AB-cycles and repairing invalid tours) across four instance sizes, and PAR10-based runtimes are reported later in experiments, indicating aggregated timing statistics."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper reports empirical benchmarks comparing EAX variants and reports average performance (e.g., mean PAR10) over multiple runs and instance sizes, but there is no mention of statistical hypothesis tests (no p-values, t-test/Wilcoxon/ANOVA, etc.). Comparisons are discussed qualitatively with performance differences rather than formally tested for statistical significance."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No statistical tests are described in the provided text, and there is no mention of alpha, p-values, or confidence levels. Results are reported using PAR10 and runtimes without significance testing."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The study reports experimental comparisons across multiple EAX variants and instance groups but does not describe any statistical hypothesis testing or report p-values. Consequently, there is no documented use (or need) for a multiple testing correction (e.g., Bonferroni, Holm, FDR); thus this is a non-statistical/NA scenario."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "Unbalanced mallows models for optimizing expensive black-box permutation problems": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Ekhine Irurozki: Telecom Paris, Basque Center for Applied Mathematics; Manuel L\u00f3pez-Ib\u00e1\u00f1ez: University of Malaga"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Unbalanced mallows models for optimizing expensive black-box permutation problems' was not found in the list of Best Paper Nominations for GECCO 2021 provided in the website content. The listed nominations include papers from tracks such as ECO, CS, EML, RWA, GP, ENUM, NE, GA, GEC, ACO-SI, Theory, EMO, and others, but none match the specified title."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Unbalanced mallows models for optimizing expensive black-box permutation problems' was not found in the list of Best Paper Award recipients for GECCO 2021. The list includes papers from tracks such as ACO-SI + ENUM + THEORY, CS, ECOM, EML + GECH + NE, EMO, GA, GP, and RWA, but the specific paper title and authors do not appear in any of the listed awards."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains a formatted algorithm block labeled 'Algorithm 1 UMM: Unbalanced Mallows Model Algorithm' on Page 4. This block lists the step-by-step pseudocode for the proposed algorithm, including initialization, learning steps, sampling steps, and the return statement."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with combinatorial optimization problems, specifically the Linear Ordering Problem (LOP) and the Permutation Flowshop Scheduling Problem (PFSP). In Section 4 ('Experimental Setup'), under the 'Benchmark problems' subsection, the paper provides a natural language description of both problems. It describes LOP as minimizing a function involving a matrix [a_i,j] and PFSP as finding a permutation to minimize the makespan (C_max) given processing times, explicitly stating the objective: 'The objective of the PFSP is to find... min f(sigma) = C_n,M'. This constitutes a clear natural language description of the optimization problems being addressed."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides explicit mathematical formulations for the combinatorial optimization problems addressed (Linear Ordering Problem and Permutation Flowshop Scheduling Problem). Specifically, Equation (6) defines the LOP objective function with constraints over the permutation space $S_n$, and Equation (7) defines the PFSP with its objective function (makespan $C_{n,M}$) and a system of constraints defining the completion times $C_{i,j}$. These formulas formally describe the variables, objective functions, and constraints of the optimization tasks."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the hardware and operating system used for experiments in Section 4 (Experimental Setup), under the subsection 'Computing environment'. It states: 'Experiments were run on Intel Xeon Ivybridge E5-2650v2 CPUs at 2.60 GHz, 64 GB RAM running CentOS Linux release 7 (Core).'"
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper proposes an optimization algorithm (UMM) and evaluates it on specific benchmark instances (LOP and PFSP datasets like N-p40-01, reC05, etc.). The experiments measure the performance (fitness value) of the optimization process on these fixed instances. There is no mention of splitting any dataset into a training set and a testing set, nor is there any machine learning model training phase where a separate tuning dataset is used. The 'learning' in UMM is part of the iterative optimization process itself (updating the probabilistic model based on evaluated solutions), not a separate training phase on a dataset distinct from the evaluation instances. The parameter analysis (tuning r1, r2) is described as a preliminary experiment to select a configuration, but it does not involve a separate 'training dataset' in the sense of supervised learning data splits; rather, it tests different parameter settings on the same benchmark instances to determine a good default configuration."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not document a separate testing or validation dataset. The experimental setup uses benchmark instances (LOP and PFSP) to evaluate the performance of the proposed UMM algorithm and the comparison algorithm CEGO. In this context (evolutionary/optimization algorithms for black-box functions), the instances serve directly as the test cases to measure algorithm quality and runtime. There is no mention of splitting data into training and testing sets, nor is there a 'tuning' phase on one set and a 'testing' phase on another; the parameter analysis (r1, r2) is done on the same instances to select default parameters, and the final results are reported on these same instances. This is a standard benchmarking approach in combinatorial optimization, not a machine learning train/test split scenario."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides a link to a Zenodo repository (doi: 10.5281/zenodo.4500974) in the 'Reproducibility' section at the end of the paper. It states that 'Source code, datasets and scripts necessary to reproduce the results are available' at this link. Additionally, this DOI is referenced in Section 5.1 regarding supplemental material."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares the proposed method (UMM) against the Combinatorial Efficient Global Optimization (CEGO) algorithm. Section 4 ('Experimental Setup') provides a detailed description of the CEGO baseline, including its parameters and implementation details. Section 5 presents experimental results comparing UMM against two variants of CEGO: the original version (CEGOori) and a modified version (CEGOinv). Results are presented in Figures and Tables 1, 2, and 3, showing statistical comparisons and runtime differences."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not use an automated hyperparameter tuning tool (such as irace, SMAC, or Optuna). The authors manually selected the hyperparameters $r_1$ and $r_2$ for the UMM algorithm based on a preliminary manual analysis (Section 5.1), where they tested specific values and chose the configuration $r_1 = 0.1, r_2 = 0.9$ as the default because it performed well across instances. The authors explicitly state: 'Although automatic parameter tuning may likely provide even more fine-tuned settings... automatically tuning the parameters of CEGO is not computationally feasible. For consistency... we run UMM with this parameter configuration.' This indicates a manual selection process rather than an automated tool-based search."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents the specific ranges searched for the hyperparameters r1 and r2 in Section 5.1. It explicitly states: 'Thus, we tried values r1 = {0.1, 0.2, ..., 0.5} and r2 = {0.6, ..., 0.9, 0.99}.' This grid search space is also visualized in Figure 1."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents the computational budget for hyperparameter tuning in Section 5.1 ('Analysis of r1 and r2 parameters'). It states that the authors 'tried values r1 = {0.1, 0.2, . . . , 0.5} and r2 = {0.6, . . . , 0.9, 0.99}'. This specifies a grid of 5 x 5 = 25 configurations. The text further indicates that for each configuration, the algorithm was run 'averaged over 10 runs' on specific instances, providing a clear count of the evaluations performed during the tuning process to select the default parameters (r1=0.1, r2=0.9)."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly identifies the final hyperparameter configuration used for the UMM algorithm in Section 5.1. After analyzing the sensitivity of parameters r1 and r2, the authors state: 'Over all the instances, we observe that the configuration r1 = 0.1, r2 = 0.9 has good performance... we recommend this configuration as the current default of UMM.' These specific numeric values are then used for all subsequent experimental results."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly performs a hyperparameter tuning analysis for the parameters $r_1$ and $r_2$ in Section 5.1 ('Analysis of $r_1$ and $r_2$ parameters'). The text states that they 'tried a few different values' and averaged the results over '10 runs' (see Figure 1 caption: 'Mean fitness (over 10 runs)'). However, the paper does not specify the random seeds used for these 10 independent runs during the tuning or the final experiments. While a link to supplementary material is provided for reproducibility, the specific seed values are not reported in the paper text itself."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results based on multiple independent runs (specifically 10 runs per instance, as stated in Section 5.1 and Section 5.3), mentioning that 'different random seeds' were used. However, the specific values of these random seeds are not listed in the text, tables, or the reproducibility section. The paper provides a DOI for supplementary material to reproduce results, but does not explicitly list the seeds within the provided paper text."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5.1 that results are 'averaged over 10 runs'. Additionally, the captions for Table 1, Table 2, and Table 3 all specify that the data represents results from '10 independent runs' for each problem instance."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The parameters r1 and r2 were selected manually. The authors state that they 'tried a few different values of parameters r1 and r2 in all the instances' (a grid of values: r1={0.1,...,0.5}, r2={0.6,...,0.99}) and observed that 'low values of r1 and high values of r2 almost always produce the best results'. They explicitly mention that 'automatic parameter tuning may likely provide even more fine-tuned settings' but chose to use the manually identified good configuration (r1=0.1, r2=0.9) for consistency and to recommend it as a default. While theta is set automatically by the algorithm during execution, the key hyperparameters governing the learning rate were chosen by hand based on preliminary experimental observation rather than an automated optimization tool."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the metrics used in the experimental evaluation. The primary metric is the objective function value (fitness) for the two benchmark problems: the Linear Ordering Problem (LOP) and the Permutation Flowshop Scheduling Problem (PFSP). Equations (6) and (7) explicitly provide the mathematical formulas for calculating the fitness for LOP and PFSP, respectively. Additionally, the Kendall's-tau distance, used within the algorithm and for comparisons, is defined in Equation (1). The results are reported as the mean fitness of the best solution found, along with standard deviations and confidence intervals, all of which rely on these defined objective functions."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics for its experimental results. Section 5.3 mentions plotting the 'mean fitness... over 10 runs' with 'one standard deviation'. Furthermore, Tables 1 and 2 present the 'Mean fitness (and standard deviation)' of the best solutions found over 10 independent runs. Table 1 also includes 95% confidence intervals for the mean difference between algorithms, and Table 3 reports mean runtime."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics in Table 1 (mean runtime in hours) and Table 3 (mean runtime in minutes) for all benchmark instances. The text in Section 5.3 also explicitly discusses the runtime comparison, stating that UMM runs take less than one hour while CEGO takes more than 22 hours on average."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly uses statistical tests to compare the performance of UMM and CEGO. Specifically, Table 1 reports '95% confidence interval' values based on a 'two independent samples t-test' on the mean difference between the fitness of CEGOinv and UMM400. The text also discusses statistical significance based on these intervals."
+      },
+      "significance_level_reported": {
+        "value": "N",
+        "disambiguation": "The paper reports statistical significance using 95% confidence intervals for the differences in mean fitness between algorithms (Table 1). While a 95% confidence interval implies a significance level (alpha) of 0.05, the text does not explicitly state the alpha value used for the statistical tests (e.g., 'with alpha = 0.05' or 'p < 0.05'). It relies on the implicit convention of 95% CIs. Therefore, it is classified as 'N' because the explicit alpha value is not specified in the text."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple statistical tests by comparing the performance of UMM and CEGO across 10 different problem instances (6 LOP and 4 PFSP) using two-sample t-tests, as indicated by the 95% confidence intervals in Table 1. The results are discussed instance-by-instance (e.g., 'Except for PFSP instances rec05 and rec31, the differences are statistically significant'), but no multiple testing correction (such as Bonferroni or Benjamini-Hochberg) is applied to account for the family-wise error rate across these 10 independent comparisons."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://cran.r-project.org/package=CEGO', 'https://doi.org/10.5281/zenodo.4500974']"
+      },
+      "availability_persistent": {
+        "value": "Y",
+        "disambiguation": "The paper provides a DOI link (https://doi.org/10.5281/zenodo.4500974) pointing to Zenodo, which is a persistent archival repository. Additionally, the CEGO package link points to CRAN, a stable repository for R packages. The presence of the DOI satisfies the persistence criteria."
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "Effective 2- and 3-Objective MOEA/D Approaches for the Chance Constrained Knapsack Problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Optimisation and Logistics, School of Computer and Mathematical Sciences, The University of Adelaide, Adelaide, Australia (applies to all authors: Ishara Hewa Pathiranage; Frank Neumann; Denis Antipov; Aneta Neumann)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2024 Best Paper Nominations list. The page lists tracks and nominated papers (e.g., EMO, ECOM, GPL, etc.), but the given title 'Effective 2- and 3-Objective MOEA/D Approaches for the Chance Constrained Knapsack Problem' is not present."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2024 Best Paper Awards page. Searched across all listed tracks (CS + L4EC Tracks, ECOM, EML, EMO, ENUM + SI Tracks, GA + THEORY Track, GECH + NE Track, GP Track, RWA Track); the paper 'Effective 2- and 3-Objective MOEA/D Approaches for the Chance Constrained Knapsack Problem' does not appear among the Best Paper Award recipients."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit algorithm blocks with pseudocode: Algorithm 1 The GSEMO and Algorithm 2 The MOEA/D, each listing step-by-step procedures for the respective algorithms."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit natural-language and mathematical description of the combinatorial optimization problem: a chance-constrained knapsack problem with n binary items; weights w_i are independent and normally distributed with mean \u03bc_i and variance \u03c3_i^2; profits p_i; knapsack capacity B; decision x_i \u2208 {0,1}; objective to maximize profit f(x) = \u2211 p_i x_i subject to Pr(w(x) \u2264 B) \u2265 \u03b1; includes 2-objective and 3-objective formulations (involving \u03bc(x) and v(x)) and discussion of feasibility/penalties. This is a clear natural-language description of the combinatorial optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides explicit mathematical formulations for the Chance Constrained Knapsack Problem. It defines: n items with stochastic weights w_i ~ N(mu_i, sigma_i^2) and deterministic profits p_i; decision variables x_i in {0,1}; objective to maximize profit p(x) = sum p_i x_i subject to Pr(w(x) \u2264 B) \u2265 alpha. It gives the exact reformulation w_alpha(x) = mu(x) + K_alpha sqrt(v(x)) and uses it to derive a 2-objective formulation (f_p(x), f_w(x)) with penalties for infeasibility, and a 3-objective formulation (f1(x), f2(x), f3(x)) that includes mean mu(x) and variance v(x) as objectives. It also describes the MOEA/D decomposition framework and scalar sub-problems, providing thorough mathematical definitions and equations (e.g., equations (1)-(9))."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes the experimental setup (algorithm configurations, instance classes, evaluation budget, and number of runs) but does not report any hardware details such as CPU/GPU, RAM, operating system, or computing platform used for the experiments."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "No separate training (or tuning) dataset is documented. The experimental setup uses fixed benchmark knapsack instances with stochastic weights and a fixed budget of fitness evaluations per run. For the 3-objective formulation, results cover all \u03b1 in a single run; for the 2-objective formulation, results for different \u03b1 are obtained via separate runs. There is no mention of a distinct training/validation split or a separate tuning dataset."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "No separate testing (or validation) dataset is described. The experiments use synthetic benchmark knapsack instances (uncorrelated and boundingly correlated variants from eli101) across item counts (300, 500, 1000) with multiple runs for performance evaluation. There is no train/test split or dedicated held-out test set mentioned."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No artifacts (no supplementary materials, code repositories, or data links) are provided in the paper. The article describes methods and experimental setup in detail, which could in principle enable replication, but no code or supplementary artifacts are shared."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and uses baselines for comparison. It introduces the GSEMO as a baseline algorithm to compare against the MOEA/D variants, provides a detailed description (Algorithm 1) of GSEMO, and presents results (Table 1) comparing GSEMO with MOEA/D under 2- and 3-objective formulations. Therefore, baseline methods are named, described, and used for comparison."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper uses manually chosen MOEA/D parameters (e.g., population sizes n and 2n, neighborhood size 10%, max replaced solutions 1% of population, crossover prob 0.8, mutation 1/n) and a fixed budget of 1,000,000 fitness evaluations per run. There is no mention of automated hyperparameter tuning tools (such as irace, SMAC, Optuna) or an automated parameter search process."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper uses fixed experimental settings for MOEA/D and GSEMO (e.g., mutation probability 1/n, crossover probability 0.8, population sizes n for 2D and 2n for 3D, neighborhood size 10% of population, 1% max replacements, 1M fitness evaluations, and specific alpha values). It does not report any hyperparameter tuning procedure or a search over a tunable parameter range, so no tuning ranges are documented."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper specifies an explicit budget of 1,000,000 fitness evaluations per run. For the 3-objective MOEA/D formulation, results for all considered \u03b1 values are obtained within a single 1M-evaluation run. For the 2-objective formulation, the 1M budget is divided across 5 independent runs (one per \u03b1). They also report results over 30 runs for statistics. These statements document the tuning budget used in the experiments."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper reports the final hyperparameter values used in experiments, including MOEA/D settings: mutation probability 1/n, crossover probability 0.8, population size N=n for the 2-objective setting and N=2n for the 3-objective setting, neighborhood size 10% of N, maximum replacements 1% of N, and the use of uniform crossover with probability 0.8. They also specify a 1,000,000 fitness-evaluation budget per run and describe how alphas are handled for 2D vs 3D formulations."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform hyperparameter tuning and thus does not report a tuning seed. It uses fixed algorithmic settings (e.g., mutation rate 1/n, crossover probability 0.8, population sizes, etc.) and evaluates over multiple runs, but there is no described tuning process or seed specific to tuning. Therefore, a tuning seed is not applicable."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports results averaged over 30 runs but does not provide the actual random seed values or a seed list; there is no reproducibility section or supplementary material listing seeds."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper states that results are averaged over 30 independent runs (mean and standard deviation reported). It also specifies a fixed evaluation budget per run (1,000,000 fitness evaluations) and describes how runs are allocated (e.g., 5 runs for 2-objective across \u03b1 values, while 3-objective results can cover all \u03b1 within a single run, but statistics are still based on 30 runs). Therefore, the number of repetitions is specified as 30."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper specifies explicit, fixed hyperparameter settings (e.g., mutation probability 1/n, crossover probability 0.8, MOEA/D parameter choices such as using the Tchebycheff decomposition, population sizes n for 2-objective and 2n for 3-objective, neighborhood size 10% of population, max replaced solutions 1% of population, and a budget of 1M fitness evaluations) and does not report using any automated hyperparameter tuning tools (e.g., irace, SMAC, grid/random search, Bayesian optimization). This indicates manual selection rather than automated tuning."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the core metrics used in evaluation. It provides explicit mathematical definitions for profit p(x), weight w(x) and its components \u03bc(x) and v(x), and formulates the chance constraint through w_\u03b1(x) \u2264 B (via K_\u03b1, Equation 3). It then defines two-objective and three-objective formulations with objective functions f_p, f_w, f1, f2, f3 (Equations 4\u20139) and penalty terms e(x), e\u2032(x) for infeasible solutions. In the experiments, it reports standard evaluation statistics (mean and standard deviation of the best obtained profits across runs) and uses the best profit from the Pareto front across confidence levels, along with Kruskal\u2013Wallis tests with Bonferroni post-hoc comparisons for significance."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics: it states that mean and standard deviation are computed over 30 runs to compare algorithms, and Table 1 presents Mean and Std along with statistical test results (Kruskal-Wallis with Bonferroni post-hoc) for comparisons across methods and settings."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports results in terms of fitness evaluations, population sizes, and profit statistics, not wall-clock timing. No aggregated runtime statistics (in seconds, minutes, etc.) are provided."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper reports statistical comparisons of results. It computes mean and standard deviation over 30 runs and uses the Kruskal-Wallis test with a 95% confidence interval and Bonferroni post-hoc test to compare multiple solutions (algorithms and formulations) across instances."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports statistical comparisons using the Kruskal-Wallis test with a 95% confidence interval and Bonferroni post-hoc testing. A 95% CI corresponds to a significance level of \u03b1 = 0.05, so the significance level is effectively stated/used (though not explicitly written as '\u03b1 = 0.05')."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper reports using the Kruskal-Wallis test with a 95% confidence interval and applies a Bonferroni post-hoc test to compare multiple solutions across algorithms, which constitutes a multiple testing correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

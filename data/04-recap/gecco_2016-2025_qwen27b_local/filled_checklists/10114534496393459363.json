@@ -1,0 +1,170 @@
+{
+  "Evolutionary diversity optimization and the minimum spanning tree problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "University of M\u00fcnster, The University of Adelaide"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Evolutionary diversity optimization and the minimum spanning tree problem' was not found in the list of Best Paper Nominations for GECCO 2021. The list contains a different paper with a similar theme in the GA track titled 'Analysis of Evolutionary Diversity Optimisation for Permutation Problems', but not the specific paper queried."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Evolutionary diversity optimization and the minimum spanning tree problem' was not found in the GECCO 2021 Best Paper Awards list provided in the text. The listed winners include papers in tracks such as ACO-SI + ENUM + THEORY, CS, ECOM, EML + GECH + NE, EMO, GA, GP, and RWA, but the specific title in question does not appear in any of these categories."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly presents 'Algorithm 1: Diversity maximising (\u00b5 + 1)-EA' on Page 3, which contains step-by-step procedural instructions (lines 1-6) formatted as pseudocode."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly deals with the Minimum Spanning Tree (MST) problem, which is a combinatorial optimization problem. In Section 2 ('Problem Formulation'), the authors provide a clear natural language description of the problem: 'The Minimum Spanning Tree (MST) problem is a fundamental combinatorial optimization problem on graphs... A ST T* is a minimum spanning tree if its sum of weights is minimal across the set of all possible spanning trees'. They also define the specific diversity optimization variant, stating the goal is 'to find a \u00b5-size population P of spanning trees which is maximal with respect to some diversity measure' while meeting quality criteria."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides mathematical formulations for the Minimum Spanning Tree (MST) problem. Section 2 defines the MST objective function as $T^* = \\arg \\min_{T \\in \\mathcal{T}} \\sum_{e \\in E(T)} c(e)$. It also formally defines the diversity measure $D_o(P)$ in Equation (1) as $\\mu(\\mu-1)(n-1) - \\sum_{i=1}^{\\mu} \\sum_{j=1, j\\neq i}^{\\mu} o(T_i, T_j)$, which serves as the optimization objective for the diversity problem. Additionally, constraints such as the quality threshold $c(T) \\leq (1+\\alpha) \\cdot OPT$ are mathematically defined."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "Section 4.1 (Reproducibility) explicitly states: 'All experiments have been conducted on a HPC cluster with Intel Xeon Gold 6140 18C 2.30GHz (Skylake) CPUs and 16GB RAM.' It also mentions the use of R version 3.6.0 for implementation."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "This paper presents a theoretical and empirical study of an evolutionary algorithm for the Minimum Spanning Tree (MST) problem. It is not a machine learning paper, and no training process is involved. The 'experiments' described in Sections 4 and 5 are performance evaluations where the algorithm is run on specific problem instances (complete graphs and random Euclidean graphs) to measure how quickly it finds diverse solutions. There is no distinction between a training dataset and a testing dataset; the algorithm is applied directly to the instances to generate solutions, not trained on data to learn a model."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper is a theoretical and experimental study on combinatorial optimization (Minimum Spanning Tree) using evolutionary algorithms. It does not use a supervised machine learning approach with a separation into training and testing datasets. The experiments are conducted on synthetically generated graphs (complete graphs and random Euclidean graphs) to evaluate the algorithm's performance (runtime and diversity). While there are different instances for unconstrained and constrained cases, there is no mention of a separate held-out 'testing' or 'validation' dataset distinct from the 'training' or 'tuning' data, as the concepts of training/test splits do not apply to this type of algorithm analysis."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.1 (Reproducibility) that 'Code and data are available in a public GitHub repository' and provides the link: https://github.com/jakobbossek/GECCO2021-mst-diversity."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares specific baseline configurations of the (\u00b5 + 1)-EA algorithm. In the experimental sections (4 and 5), the authors compare the performance of different mutation strategies/sampling methods: 'Uniform[1]' (single edge exchange), 'Uniform[2]', 'Uniform[3]', and 'Poisson' (multiple edge exchanges). These methods serve as baselines/competitors against each other in the results tables (Table 1 and Table 3) to determine which configuration is most effective for diversity optimization. The paper explicitly uses statistical tests (Wilcoxon-Mann-Whitney) to compare these methods."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on the theoretical analysis and experimental evaluation of a specific (\u00b5 + 1)-EA for the Minimum Spanning Tree problem. The parameters tested (population size \u00b5, graph size n, sampling strategies, quality threshold \u03b1) are fixed by the experimental design to test algorithmic properties, not optimized via an automated hyperparameter tuning tool. No mention of tools like irace, SMAC, or Optuna is present, and the experimental setup describes manual selection of these parameters for comparative study rather than automated search."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly specifies the ranges and discrete values for the parameters tested in the experimental sections. Specifically, in Section 4.2 (Unconstrained Diversity Optimization), the text states: \"We consider complete graphs ... with n \\in \\{50, 100, 200, 400\\} ... and \\mu in the range between 2 and \\lfloor n/2 \\rfloor.\" It also specifies the mutation parameters: \"number of swaps is sampled from \\{1, . . . , l\\} for l = 1, 2, 3 uniformly at random\" and \"Poisson distribution with rate \\lambda = 1\". In Section 5 (Constrained Diversity Optimization), the ranges are again listed: \"n \\in \\{50, 100, 200, 400\\}, \\mu \\in \\{2, 10, 25, 50, 100, 200\\} ... and \\alpha \\in \\{0.05, 0.10, 0.5, 1\\}\". These are clearly documented parameter search spaces/ranges."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper does not document a hyperparameter tuning budget (such as the number of configurations searched or time spent on tuning). The experimental setup explicitly defines the parameters used (e.g., population size $\u0003$, mutation sampling strategies like Uniform or Poisson, and quality threshold $\u0003$) as fixed variables for comparison rather than optimizing them via a search algorithm. The only budget mentioned is the function evaluation limit (\u0003n\u0002) used as a termination criterion for the evolutionary algorithm's runtime, not a budget for tuning the algorithm's hyperparameters."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly lists the specific parameter values used in the experimental study. In Section 4.2 (Unconstrained) and Section 5 (Constrained), the authors state the ranges and specific values for the graph size (n), population size (\u00b5), mutation strategies (Uniform[1], Uniform[2], Uniform[3], Poisson with \u03bb=1), and quality threshold (\u03b1). Tables 1 and 3 present results for these specific configurations."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper performs experimental evaluations of evolutionary algorithms, which involve stochastic processes (random sampling of edges/trees). The 'Reproducibility' section (Section 4.1) states that code and data are available in a public GitHub repository and mentions relying on the random number generator adopted by the R package `batchtools`. However, the paper text itself does not specify a fixed random seed value used for the experiments or for any hyperparameter tuning process. Therefore, while reproducibility is aided by code availability, the specific seed is not reported in the document."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports that experiments were conducted with 30 runs per instance/parameter combination (Section 4.2 and 5). While it mentions using a random number generator from the 'batchtools' R package and provides a link to the code/data on GitHub (Section 4.1), it does not explicitly list the specific random seeds used for these final experimental runs in the text."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper specifies the number of repetitions in Section 4.2 ('For each (n, \u00b5, sampling)-combination we run (\u00b5 + 1)-EA 30 times for statistical soundness') and Section 5 ('(\u00b5 + 1)-EA is run 30 times on each generated instance'). It also notes in Section 4.2 that 'all 30 runs consistently hit the imposed FE-limit'."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper does not employ an automated parameter tuning tool (such as irace or SMAC). Instead, specific parameter values were chosen manually by the authors for the experimental setup. For instance, the mutation rates/sampling strategies were explicitly defined as 'Uniform[1]', 'Uniform[2]', 'Uniform[3]', or 'Poisson' with a rate of \u03bb=1. The quality threshold parameter \u03b1 was manually selected from a fixed set of values: \u03b1 \u2208 {0.05, 0.10, 0.5, 1}. The population sizes and graph sizes were also manually specified for the experiments."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the primary metric, 'overlap diversity' ($D_o(P)$), in Equation (1) on Page 4. It provides the formula $D_o(P) := \\mu(\\mu-1)(n-1) - \\sum_{i=1}^\\mu \\sum_{j=1, j \\neq i}^\\mu o(T_i, T_j)$ and explains the component $o(T_1, T_2)$ as the number of shared edges. Additionally, for the secondary metrics used in Tables 2 and 4 (diversity with respect to maximum degree, number of leaves, and diameter), the text on Page 7 defines these measures as 'the fraction of distinct values in the final populations' relative to the maximally achievable value."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for its experimental results. Table 1 explicitly presents the mean and standard deviation (std) of the number of iterations for various configurations, based on 30 runs. Table 3 and Table 4 also report mean and standard deviation values for diversity metrics and other structural features. Additionally, Wilcoxon-Mann-Whitney test results are provided to indicate statistical significance."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper conducts experiments and reports statistics on the number of function evaluations (iterations) required to reach a solution, providing mean and standard deviation (e.g., in Table 1 and Table 3). However, it does not report wall-clock runtime or computational cost in standard time units (seconds, minutes, hours). While it provides hardware specifications (Intel Xeon Gold 6140), it does not convert the function evaluation counts into time metrics."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that it uses Wilcoxon-Mann-Whitney tests to compare the results of different sampling strategies. This is evidenced in the text on Page 6 ('...a plus symbol shows that the zero hypothesis... was rejected by the Wilcoxon-Mann-Whitney test at a significance level of 5%') and in the captions for Table 1 and Table 3, which include a 'stat' column displaying the results of these tests."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports the significance level in Section 4.2, where it describes the results of the Wilcoxon-Mann-Whitney tests shown in Table 1. The text states: 'a plus symbol shows that the zero hypothesis... was rejected by the Wilcoxon-Mann-Whitney test at a significance level of 5%.'"
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple pairwise comparisons between four different sampling strategies (Uniform[1], Uniform[2], Uniform[3], and Poisson) across various parameter settings (n and \u03bc). It uses the Wilcoxon-Mann-Whitney test for these comparisons, reporting significance at a 5% level. However, the paper does not mention any correction for multiple comparisons (such as Bonferroni, Holm, or Benjamini-Hochberg) to account for the large number of statistical tests performed."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/jakobbossek/GECCO2021-mst-diversity']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL is a link to the main page of a GitHub repository (https://github.com/jakobbossek/GECCO2021-mst-diversity). It does not point to a specific commit hash, a tagged release, or a DOI. Since the content of the main branch can change or the repository can be deleted without a permanent archival guarantee comparable to a DOI or Zenodo deposit, it is considered not persistent in this context."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "The paper provides a link to a public GitHub repository (https://github.com/jakobbossek/GECCO2021-mst-diversity). The repository contains the R source code implementing the proposed Diversity Maximising (\u00b5+1)-EA (specifically the `EAdiversity` function in `src/utils.R`), mutation operators (`src/mutation.R`), execution scripts (`ex01...`, `ex02...`), and the data instances used in the experiments."
+      },
+      "pre_post_processing_code": {
+        "value": "Y",
+        "disambiguation": "The repository contains code for generating the input data (instances) used in the experiments. Specifically, the file `ex00_generate_instances.R` uses the `grapherator` library to generate Euclidean and random complete graphs, which are saved into the `instances` folder. Additionally, `src/runners.R` contains code that reads these graph files and converts them into the format required by the `mcMST` library before running the optimization. This constitutes data preprocessing (generation and conversion of input graphs)."
+      },
+      "analysis_code": {
+        "value": "Y",
+        "disambiguation": "The repository contains R scripts that generate the figures and tables presented in the paper. Specifically, `ex03_analyse_unconstrained.R` uses `ggplot2` to create the boxplots shown in Figure 3 and `kableExtra` to generate the LaTeX tables (Tables 1 and 2). Similarly, `ex04_analyse_constrained.R` generates the data for Table 3 and Table 4. Additionally, `test.R` and `src/visualization.R` contain code for generating the superimposed edge visualizations shown in Figure 4. The raw data (CSV files) and graph instances used to produce these results are also included in the repository."
+      },
+      "raw_results_objective": {
+        "value": "Y",
+        "disambiguation": "The repository contains raw data files in the `data/` directory, specifically `results_unconstrained_overlap_with_fixed_budget.csv` and `results_constrained_overlap_with_fixed_budget.csv`. These files contain per-run results (30 repetitions per configuration) including the objective value `PD` (pairwise diversity, which is the function being maximized) for each individual run, allowing for the verification of individual objective values."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The repository contains the experimental code, instance files (graphs), and CSV files with aggregated result metrics (diversity scores, runtime, standard deviations). However, the raw solution data (the specific spanning trees/populations generated) are not included in the repository. The code in 'src/runners.R' indicates that full results including the populations ('res$P') were saved to local RDS files in an 'output' directory ('saveRDS(res, file = fn)'), but these files are not committed to the repository. Only the summary statistics derived from these solutions are provided in the 'data' folder."
+      },
+      "raw_results_time": {
+        "value": "Y",
+        "disambiguation": "The repository contains raw data files `data/results_unconstrained_overlap_with_fixed_budget.csv` and `data/results_constrained_overlap_with_fixed_budget.csv`. These files list individual run results (identified by `job.id` and `repl`) including a `time.passed` column (wall-clock time in seconds) and `evals` (function evaluations) for each specific instance and algorithm configuration."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The repository provides the source code, instance data, and a README that explains the execution order (ex00-ex04). However, it lacks a dependency manifest (e.g., renv.lock, requirements.txt, or a full list of R packages with versions) and does not clearly document how to install critical custom/internal dependencies, such as the 'mcMST' package (which seems to be custom or a specific version required) and the local 'tblutils' package which is loaded via a hard-coded absolute path ('load_all(\"~/repos/software/r/tblutils\")') in the analysis scripts. Without instructions on how to obtain or set up these specific local/custom packages, a user cannot easily reproduce the code solely based on the provided documentation."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "The artifacts are consistent with the paper. The repository contains the R scripts implementing the (\u03bc+1)-EA described in Algorithm 1, specifically with the One-Edge-Exchange (1-EX) mutation operator and the diversity measure based on pairwise edge overlap (minimizing overlap is equivalent to maximizing the D_o diversity defined in Eq 1). The `src/mutation.R` file correctly implements the sampling strategies (Uniform and Poisson) mentioned in Section 4.2. The `src/defs.R` file specifies the experimental parameters (n, \u03bc, \u03b1) matching the ranges used in Sections 4 and 5. The `instances/` folder contains the Euclidean and random graph files corresponding to the experimental setup in Section 5. The data files and LaTeX table generation scripts correspond to the results presented in Tables 1-4. The use of the `mcMST` and `grapherator` libraries aligns with the description of using R with C++ interfacing."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The repository contains the source code (R scripts, instance generators, analysis scripts) and some data files. However, it relies on a custom R package named `mcMST` (seen in library calls like `library(mcMST)` and usage of `mcMST:::grapheratorToGraph`) which is not provided in the repository and is not a standard CRAN package. Without the source code or installation instructions for this specific package, the core functionality of the EA (graph handling, MST calculation, edge exchange mutation) cannot be executed, making the artifacts insufficient for reproduction."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "The repository provides R code (the paper states Algorithm 1 was implemented in R 3.6.0, with C++ interfacing) along with data files, graph instances, and pre-computed result CSVs. I attempted to verify executability of the entry points (test.R, ex00-ex04). The code depends on a large set of R packages: mcMST, grapherator, BBmisc, batchtools, extraDistr, data.table, dplyr, tidyverse, ggplot2, gridExtra, kableExtra, RColorBrewer, and a non-standard personal package tblutils. I checked the sandbox (R 4.5.0) and none of these packages (mcMST, grapherator, batchtools, BBmisc, extraDistr, data.table, tidyverse) are installed, and there is no requirements file (no .Rprofile, no install script, no requirements.txt) provided to install them. The code also references a local personal repository via load_all(\"~/repos/software/r/tblutils\") in ex03/ex04, which is not part of the artifact and cannot be obtained. In addition, the runner files ex01/ex02 call helper functions findNotDone() and the batchtools workflow, and src/utils.R depends on the mcMST C++-backed class interface (mcMST:::grapheratorToGraph, $getMSTByWeightedSumScalarization, $getMSTByEdgeExchange, etc.) which is provided by the binary mcMST package; without that package (and its C++ compilation), the EAdiversity core cannot run. Because the critical dependencies (especially mcMST and the personal tblutils package) are unavailable and there is no provided installation path, the code cannot be executed in this environment. The provided data/CSV files are pre-computed outputs, not runnable artifacts. Therefore the artifacts are not successfully executable."
+      },
+      "reusable": {
+        "value": "N",
+        "disambiguation": "The provided artifacts are functional and support the paper's claims by including a full experiment pipeline (instance generation, execution, and analysis) along with raw data. However, they are not easily reusable for other contexts or general application due to several significant issues: 1) The core algorithm is tightly coupled to the internal, non-exported functions of the `mcMST` R package (accessed via `mcMST:::`), making it difficult to run or modify without that specific dependency. 2) The scripts (e.g., `ex03_analyse_unconstrained.R`) contain hard-coded absolute paths (e.g., `load_all(\"~/repos/software/r/tblutils\")`), which breaks portability. 3) There is no single executable entry point, and the README acknowledges this, requiring users to manually chain scripts together. 4) The code is written in an interactive, exploratory style with frequent `stop()` commands and commented-out debugging lines, which is typical for research notebooks but unsuitable for robust, reusable library-style code."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The repository provides the instance files, the core algorithm implementation, and the raw data results, along with analysis scripts. However, full reproduction is not possible purely from the provided artifacts due to two main issues: \n1. **External Private Dependency**: The analysis scripts (`ex03_analyse_unconstrained.R`, `ex04_analyse_constrained.R`) rely on a private package `tblutils` loaded via `load_all(\"~/repos/software/r/tblutils\")`. This package contains custom functions (e.g., `test.pairwise`, `widen`, `highlight`) required to generate the tables and figures in the paper. Since this package is not included in the repository, the analysis steps cannot be executed to verify the statistical tests and table formatting.\n2. **Complex Execution Workflow**: The execution scripts (`ex02`, `ex01`) rely on `batchtools` with specific Slurm resources and complex registry management that is described in the code but requires specific environment setup (HPC cluster) as noted in the paper. While the raw data is present to verify the final numbers, the inability to re-run the analysis pipeline from the raw data due to the missing `tblutils` package prevents a complete independent verification of the paper's derived tables and figures."
+      }
+    }
+  }
+}

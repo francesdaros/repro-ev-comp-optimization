@@ -1,0 +1,170 @@
+{
+  "Evolutionary algorithms for the chance-constrained knapsack problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: The University of Adelaide, School of Computer Science, Adelaide, SA, Australia (all authors: Yue Xie, Oscar Harper, Hirad Assimi, Aneta Neumann, Frank Neumann)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2019 Best Paper Awards nominations; I searched all nomination lists (CS/GECH, DETA/SBSE/THEORY, ECOM, ENUML, EMO, EML, GA, GP, RWA) for the title 'Evolutionary algorithms for the chance-constrained knapsack problem' and did not find a match."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2019 Best Paper Awards list. The page lists winners per track (CS+GECH, DETA+SBSE+Theory, ECOM, EML, EMO, ENUM, GA, GP, RWA) and there is no entry for 'Evolutionary algorithms for the chance-constrained knapsack problem'."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes algorithmic pseudocode blocks: Algorithm 1 (1+1) EA and Algorithm 2 GSEMO with explicit steps for initialization, mutation (flip each bit with probability 1/n), and selection/dominance rules."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly describes the combinatorial optimization problem in natural language, e.g., \"the objective is to find a set of items of maximal profit such that the probability that the weight of the selected items exceeds the capacity bound is at most \u03b1\". It also defines the decision variables X \u2208 {0,1}^n, the weight W(X) = \u2211 wi xi, the expected weight EW(X), and the variance VarW(X), outlining the constraint Pr(W(X) \u2265 B) \u2264 \u03b1. This provides a clear natural-language description of a knapsack-type combinatorial optimization problem (chance-constrained knapsack)."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a full mathematical formulation of the chance-constrained knapsack problem. It defines binary decision variables x_i for items, stochastic weights W(X) = sum_i w_i x_i with w_i as random variables, and derives EW(X) = sum_i a_i x_i (expected weight) and VarW(X) = sum_i \u03c3_i^2 x_i (weight variance). The objective is Maximize P(X) = sum_i p_i x_i (total profit) subject to the chance constraint Pr(W(X) \u2265 B) \u2264 \u03b1. It also presents the fitness function for single-objective (f(X) = (u(X), v(X), P(X)) with u(X) = max{EW(X) \u2212 B, 0} and v(X) = max{Pr(W(X) > B) \u2212 \u03b1, 0}) and a multi-objective formulation, plus probabilistic bounds (Chebyshev/Chernoff) and their respective equations to estimate constraint violations. These constitute formal problem definitions, objective(s), and constraints."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes experimental setup (number of runs, fitness evaluations, instance types, and evaluation methodology) but does not report hardware specifications (CPU, RAM, GPU), operating system, or machine configurations. No such details are found in the provided text."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments evaluating evolutionary algorithms on randomized chance-constrained knapsack instances, with results averaged over multiple runs. There is no mention of a separate training/tuning dataset used for model training; instead, a fixed experimental setup and instance sets (with varying \u03b4/\u03b1 or \u03b2) are used for evaluation, and hyperparameters are not learned from a separate dataset."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "No separate testing (or validation) dataset was documented. The paper reports experiments on adapted benchmark instances with random weight distributions and multiple runs (30 independent runs per instance), and compares against a deterministic optimum from dynamic programming. There is no train/test split or held-out test set."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper does not provide links to code repositories, supplementary materials, or other artifacts. It describes the algorithms ((1+1) EA and GSEMO) and experimental setup but does not supply downloadable code, data, or supplementary files. Therefore, artifacts are not provided, though the work includes reproducible algorithm descriptions and experimental methodology."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper reports baselines and compares against them: (i) the deterministic knapsack optimum computed by dynamic programming (labeled 'Optimal'), and (ii) a deterministic-weight baseline (labeled 'Deterministic (1)'); results tables include these baselines alongside the chance-constrained EA results, enabling direct comparison to baselines."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not report using any hyperparameter optimization or automated tuning tool. It employs fixed EA settings (e.g., mutation rate 1/n) and compares approaches ((1+1) EA and GSEMO) with different constraint-estimation methods, without employing automated hyperparameter tuning tools."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning is reported. The paper uses fixed algorithm settings (e.g., mutation probability 1/n for the (1+1)EA and the GSEMO) and varies problem-uncertainty parameters (\u03b1, \u03b4, \u03b2) in the experiments to model weight randomness. There is no documented search space or ranges for tuning EA hyperparameters, so tuning parameter ranges are not provided."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents the tuning budget in the experimental setup: 30 independent runs with 100000 fitness evaluations per run for each algorithm on each instance. This provides an explicit budget for configurations evaluated during tuning/evaluation."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper reports results for multiple hyperparameter configurations (varying \u03b1, \u03b4, \u03b2) and provides some fixed setup details (e.g., mutation rate 1/n, \u03b3 = 100, up to 100000 fitness evaluations, 30 runs), but it does not present a single final tuned parameter configuration or a dedicated \u201cbest configuration\u201d section. Results are compared across several settings in Tables 1\u20132 and discussed in Section 5, so no final tuned hyperparameter values are listed."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper uses fixed algorithm parameters (e.g., mutation rate 1/n) and reports results over 30 independent runs, but it does not describe any hyperparameter tuning process or provide a tuning seed. There is no explicit seed value for tuning, and no supplementary material cited here that lists a tuning seed."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports results from 30 independent runs but does not list any random seeds, seed lists, or seed ranges for the final evaluation runs. There is no explicit reproducibility section or supplementary material provided in the text that includes seeds."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper states that results were obtained from 30 independent runs per instance (with 100000 fitness evaluations per run), e.g., 'We obtain the results from 30 independent runs, with 100000 fitness evaluations for each algorithm on each instance.'"
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The authors used fixed, manually chosen parameter settings (e.g., mutation probability 1/n for (1+1)EA, GSEMO, a fixed budget of 100000 fitness evaluations per run, and a gamma adjustment \u03b3=100). They explored specific ranges for \u03b1, \u03b4, and \u03b2 and did not report using automated hyperparameter tuning tools (e.g., grid search, random search, irace, SMAC, Bayesian optimization). No parameters were tuned by an automated process; settings were selected by the authors."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper provides explicit definitions for the metrics used in evaluation and search guidance. Key definitions include: u(X)=max(EW(X)\u2212B,0) and v(X)=max(Pr(W(X)\u2265B)\u2212\u03b1,0) for the single-objective fitness f(X)=(u(X),v(X),P(X)), with EW(X) the expected weight and VarW(X) the weight variance, and P(X)=\u2211i p_i x_i the total profit. It also defines Pr(W(X)\u2265B) and its bounds via Chebyshev\u2019s inequality (Theorem 3.1 and Equations (6)-(9)) and the Chernoff bound (Theorem 3.3 and Equation (11)) under different weight distributions. For the multi-objective approach, it defines \u04341(X) and \u04342(X) (Equations (4)-(5)) and the domination relation \u227dGSEMO. These provide complete definitions for the evaluation metrics and the constraint-violation assessments used throughout the methodology and results sections."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics: Tables present mean values (mean value) over 30 independent runs, and the text states that results are obtained from 30 runs with 100000 fitness evaluations per run. They also perform and report statistical tests (Kruskal\u2013Wallis and Tukey\u2013Kramer) to compare methods, indicating aggregation and significance testing beyond raw results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results (mean profits, etc.) and uses terms like '30 independent runs' and '100000 fitness evaluations' per run, but it does not provide timing runtimes in seconds/minutes/hours or any aggregated timing statistics."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper performs formal statistical comparisons: it reports using the Kruskal-Wallis test (with 95% confidence) to compare results across algorithms, followed by Tukey-Kramer post-hoc tests for multiple comparisons. Tables include a 'stat' column detailing significance relationships between methods, and results are based on 30 independent runs, indicating explicit use of statistical tests to validate results."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the use of statistical tests with a 95% confidence level (Kruskal\u2013Wallis test with Tukey\u2013Kramer post-hoc tests), which corresponds to a significance level alpha = 0.05 for the comparisons."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The authors report using Kruskal-Wallis test for comparing algorithms and then apply Tukey-Kramer statistical tests for multiple comparisons across solutions, which adjusts for multiple testing (i.e., a post-hoc correction)."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

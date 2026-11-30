@@ -1,0 +1,170 @@
+{
+  "Q-Learning Ant Colony Optimization supported by Deep Learning for Target Set Selection": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Tecnologico de Monterrey (Jairo Enrique Ram\u00edrez S\u00e1nchez); Artificial Intelligence Research Institute (IIIA-CSIC) (Camilo Chac\u00f3n Sartori; LANIEY). Locations: Monterrey, Mexico; Bellaterra/Cerdanyola del Vall\u00e8s, Barcelona, Spain."
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Nominated in ECOM track. Paper 'Q-Learning Ant Colony Optimization supported by Deep Learning for Target Set Selection' by Jairo Enrique Ram\u00edrez S\u00e1nchez, Camilo Chac\u00f3n Sartori, and Christian Blum appears in GECCO 2023 Best Paper Nominations list under the ECOM track."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in the GECCO 2023 Best Paper Awards page. The Best Paper Awards list shows specific tracks (CS, ECOM, EML, EMO, GECH + Theory, ENUM, GA, GP, NE + SBSE, RWA, ACO-SI) with the listed papers, and the given title \u201cQ-Learning Ant Colony Optimization supported by Deep Learning for Target Set Selection\u201d is not among them."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes an explicit algorithm block labeled Algorithm 1 'Construction of a Solution' in Section 4.1, detailing step-by-step procedures (initialization of S and C, loop over choosing a node from V\\C, updating C and S, and probabilistic selection). This presentation constitutes pseudocode describing the algorithmic construction process. "
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides a clear natural-language description of the combinatorial optimization problem. It introduces the Target Set Selection (TSS) problem as finding a minimum-size subset of nodes in a graph such that their influence spreads to all nodes under the Linear Threshold diffusion model; it notes NP-hardness and discusses related ILP formulations and heuristic approaches. This constitutes a natural language description of the problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper formalizes a combinatorial optimization problem (Target Set Selection, TSS) with explicit mathematical definitions and equations. It defines a graph G=(V,E), thresholds theta:V\u2192N with theta(v)\u2264deg(v), and target sets S\u2286V. It describes the LT diffusion model via the cascade F_theta_t(S) and the propagation rule, giving equations such as F_theta_t(S)=F_theta_{t-1}(S) \u222a {v in N(u): |N(v)\u2229F_theta_{t-1}(S)|\u2265theta(v)}; a time when the entire graph is influenced; and the objective of finding a minimum-size S that influences all nodes. It also provides objective functions used in their deep-learning/GA component (f(I), with equations (7)\u2013(11)) and the MMAS/ACO construction rules (e.g., equations (3)\u2013(6)) describing probabilities, pheromone, and node selection. These collectively constitute explicit mathematical formulations of the combinatorial optimization problem and its constraints/objective.\u201d} ) ]} } )]} } )?Oops. Wait. Final content should be clean JSON. The extra text at end is accidental. Let's provide clean final.}]} } (I need to correct). I'll provide final with just proper JSON. Ensure there is no extraneous punctuation. Let's rewrite.}}"
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "Hardware and computational resources are documented: experiments were run on a cluster of machines with Intel Xeon CPU 5670 CPUs with 12 cores at 2.933 GHz and a minimum of 32 GB RAM. The OS is not specified in the text."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper uses a separate offline training phase for SAGE: 20 scale-free graphs (each with 1000 nodes) are generated and used as training instances to train the GCN via a genetic algorithm. The final evaluation is performed on 27 real-world social networks (testing), and an additional set of 18 Erd\u0151s random graphs is used to monitor overfitting (validation-like). This demonstrates a clearly documented separate training (tuning) dataset apart from the testing data."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly separates training data from evaluation data. It trains the SAGE GCN on 20 scale-free networks (training set; Sec. 5.1), uses 18 Erd\u0151s random graphs to test for overfitting (over-fit test, Sec. 5.2), and conducts final evaluation on 27 real-world SNAP networks (external benchmarks) in the experimental section (Sec. 6). This shows a separate testing/benchmark dataset in addition to the training data."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to supplementary materials, code repositories, or downloadable artifacts are provided in the paper. It describes the methodology (MMAS, Q-Learning integration, SAGE features) and experimental setup in detail and includes algorithm descriptions and parameters, but does not offer code, data, or supplementary materials for download."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and uses explicit baselines for comparison: Mds (Maximum Degree heuristic), Sage (deterministic evaluation using node-probabilities from SAGE), and Brkga (biased random-key genetic algorithm from prior work). Results are presented comparing the proposed Mmas and Mmas-Learn against these baselines (Table 2 and discussion in Section 6), with baselines clearly named and described."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that the scientific tuning tool irace was used to obtain well-working parameter values for Mmas, including a budget of 2000 algorithm runs, indicating automated hyperparameter optimization rather than manual tuning."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "Tuning was performed (they state using irace and provide the final tuned values for parameters such as na=4, drate=0.0, rho=0.22, and alpha=0.32), but the paper does not document the full search ranges or the discrete/min-max values tested (no explicit ranges for na, drate, rho, alpha, etc.)."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents tuning budget and limits: it states that irace was used to obtain parameter values with a budget of 2000 algorithm runs (for the Mmas configuration), reporting tuned values (e.g., na=4, drate=0.0, rho=0.22) and that Mmas-Learn was tuned similarly (alpha=0.32). It also enforces a time budget per run: max{100, |V|/100} CPU seconds. Thus, both a tuning budget (number of configurations tried) and a time budget are explicitly documented."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper reports final tuned hyperparameters: for Mmas (na = 4, drate = 0.0, \u03c1 = 0.22) and, with the same settings, for Mmas-Learn the learning rate \u03b1 = 0.32. It also states that irace with a budget of 2000 runs was used to obtain these values."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper reports that irace was used for tuning hyperparameters (e.g., n_a=4, d_rate=0.0, rho=0.22; alpha=0.32 for Mmas-Learn) but does not specify any random seed used for the tuning runs or for reproducibility of the tuning process. Therefore, the tuning seed is not reported."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "No final-run seeds are reported. The paper describes multiple runs (e.g., BRKGA results over 10 runs) and uses stochastic elements in the MMAS/learning components, but it does not list random seeds or seed ranges for the final evaluation runs, nor provide reproducibility materials in the available text."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The experimental evaluation states that BRKGA, Mmas, and Mmas-Learn results are given as the best results over 10 runs (best over 10 runs, plus the average results and average times), indicating the experiments were repeated 10 times per network."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper reports using the automatic tuning tool irace to configure MMAS parameters (budget: 2000 runs). It provides the tuned values (na = 4, drate = 0.0, rho = 0.22) and notes that Mmas-Learn uses the same settings, with alpha tuned to 0.32. This indicates parameter choices were determined via automated configuration rather than manual hand-tuning."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines and uses explicit evaluation metrics. The primary objective of Target Set Selection (TSS) is to find a target set S of minimum size |S| that influences all nodes under the LT diffusion model (Section 2), and experimental results report target-set sizes (Best/Average/Result) and computation times (Time) across methods (Table 2). In addition, the paper introduces a custom learning objective for SAGE-based training, f(I), which combines SL(G,I) (the resulting target-set size under graph G) and a diversity term C(L(G,I)) with a weight \u03b1, including the definitions of SL, C, and the inverse-frequency weights w1, w0 (Section 5). Therefore metrics are clearly defined (or well-known) and used in the results."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics. In the experimental evaluation (Table 2), the results for Mmas and Mmas-Learn are given as the best results over 10 runs and as the average results, along with the average computation times (Avg. Time). The text explicitly states that BRKGA, Mmas, and Mmas-Learn results are reported as best results over 10 runs and as average results, indicating aggregation across multiple runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics with units (seconds). In Table 2, time values are reported for each network (Best/Average Time) and an 'Avg. Time' column indicates average computation times across runs; the experimental section also states a maximum CPU time limit, confirming reporting of aggregated timing statistics."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper performs comparative experiments (best/average results over 10 runs) across several methods, but it does not report any statistical significance tests (no p-values, t-tests, Wilcoxon, ANOVA, etc.) to validate whether observed differences are statistically significant."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No statistical hypothesis tests or alpha significance levels are reported. The experimental evaluation presents best/average results with run times, but no p-values, confidence intervals, or significance tests are described. (Note: the paper uses an alpha-like weight \u03b1 in the objective and learning formulas, but this is not a statistical significance level.)"
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "No statistical hypothesis testing or p-values are reported in the paper. While multiple algorithms and datasets are compared, there is no mention of statistical significance testing or multiple testing corrections (e.g., Bonferroni, Holm, FDR). Therefore, this is a no-statistical-testing scenario rather than a corrected multiple-comparisons scenario."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['http://snap.stanford.edu/data']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The URL http://snap.stanford.edu/data points to Stanford's SNAP data portal, which is not a DOI or an archival repository. It is a general data homepage without a persistent artifact DOI or a specific archived version (e.g., a DOI or a committed GitHub hash)."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The provided repository contents include only SNAP datasets (http://snap.stanford.edu/data) and no code files or public repository links. The paper describes implementing the Q-Learning ACO with deep learning for Target Set Selection and mentions components (MMAS in C++, Sage GCN in PyTorch Geometric), but no publicly available code artifacts or links are present in the given repository data. Therefore, algorithm code is not publicly available in the supplied artifacts."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No data preprocessing or postprocessing code artifacts are provided. The repository listing contains only a data source URL (SNAP) and no code/files, and the paper describes methods (SAGE, GA, MMAS, Q-learning integration) but does not provide downloadable preprocessing/postprocessing scripts."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "Figures and tables exist in the paper, but the provided repository contains only the SNAP data resource link (http://snap.stanford.edu/data) and no source code or scripts for generating figures/tables or reproducing results. Therefore, analysis/visualization code is not available."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated experimental results (best/average target set sizes and computation times across runs) and does not publish per-run or per-instance raw objective values. There is no artifact in the provided repository that contains raw objective data. While the paper defines the objective function f(I) and uses it for evaluation, it does not provide the raw per-run objective values (or a file with such data)."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper reports best-found objective values (target set sizes) per instance across several methods, but it does not provide raw solution data (the actual target sets or node selections). The repository content shows no solution files or artifacts storing raw solutions; only dataset references (SNAP) and no per-instance solution representations are available."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper GECCO \u201923 provides aggregated timing information (Best, Average, and Avg. Time) in Table 2 for multiple networks, but it does not include per-run or per-instance runtimes. There are no raw timing artifacts in the given repository (file_count=0), and no per-run timing data is available."
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No code repository is provided in the paper's listed artifacts. The only repository URL shown is a data portal (SNAP data), and there are no code files or README/docs present to evaluate; thus unable to assess documentation for running the code."
+      },
+      "functional_consistency": {
+        "value": "N",
+        "disambiguation": "The paper uses multiple artifacts to support its methodology, including: (i) 27 real-world social networks from SNAP for evaluation, (ii) Erd\u0151s random graphs for overfitting checks, (iii) scale-free networks for training the SAGE GCN, (iv) PyTorch Geometric-based SAGE implementation, and (v) the MMAS-based ACO with a Q-learning integration (code and experiments). The provided repository contents show only a SNAP data URL and no actual dataset files, trained models, code, or first-1000-token samples of repository files (file_count is 0). There is no evidence of Erd\u0151s graphs, SAGE training data, MMAS/QLearning implementation, or experiment scripts, which are essential to reproduce or verify the paper\u2019s methodology. Thus, artifacts are insufficient and inconsistent with the paper\u2019s described approach. "
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The provided artifacts are insufficient for reproduction. The repository contents show only a data source URL (SNAP data) and no actual code, data files, configuration or parameter files, or first-1000-token excerpts of repository files. The paper describes a complex pipeline (MMAS-based ACO with Q-learning integration and SAGE-based DL information, plus GA-based SAGE training) and experiments on SNAP networks and generated scale-free graphs, but no accompanying code, data, or runnable configurations are supplied. Without these artifacts, reproducing the results is not possible."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No executable code artifacts were found in the provided repo. The sandbox shows /workspace/cloned_repo does not exist and the repository contents indicate only data sources (e.g., SNAP datasets) with no runnable code, scripts, or requirements. Therefore execution cannot be attempted or verified; this is Not Applicable (NA)."
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No artifacts are provided in the given repository. The paper text exists, but the repository listing shows no code, data, or runnable artifacts to reuse; only a data URL (SNAP data) is present."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "Not reproducible purely from the artifacts provided with the paper. The submission includes only a reference to SNAP data via a link and no actual code, data files, or environment specifications. Reproducing the reported results requires: (i) the MMAS-based ACO implementation with the deep-learning integration, (ii) the SAGE/GNN training pipeline (including the single-layer SAGE, the five node features, and the GA-based training of W1/W2), (iii) the data generation steps and training graphs (20 scale-free graphs of 1000 nodes with specific densities and lambda, plus Erd\u0151s graphs for overfitting checks), (iv) the exact parameter settings and the irace-tuned configurations, and (v) the evaluation pipeline and dependencies (PyTorch Geometric, C++ MMAS in Hypercube Framework, irace, etc.). While SNAP data is publicly available, and the paper provides methodological detail, the authors do not provide the necessary code base, trained models, or containerized environment to enable a full, independent re-run of the results without re-implementing substantial components from scratch. Therefore, the evidence supports a conclusion of N (not reproducible purely from provided artifacts)."
+      }
+    }
+  }
+}

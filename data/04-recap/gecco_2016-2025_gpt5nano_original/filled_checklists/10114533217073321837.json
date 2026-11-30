@@ -1,0 +1,170 @@
+{
+  "When resampling to cope with noise, use median, not mean": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Benjamin Doerr: \u00c9cole Polytechnique, CNRS, Laboratoire d\u2019Informatique (LIX), Palaiseau, France; Andrew M. Sutton: Department of Computer Science, University of Minnesota Duluth, Duluth, MN, USA."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in the GECCO 2019 Best Paper Awards nominations list. I scanned the Nominations section for tracks CS/GECH, DETA/SBSE/THEORY, ECOM, EML, EMO, ENUM, GA, GP, and RWA and did not find a paper titled 'When resampling to cope with noise, use median, not mean'. Therefore the paper did not appear as a Best Paper candidate."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2019 Best Paper Awards winners list. The official page lists winners for CS+GECH, DETA+SBSE+Theory, ECOM, EML, EMO, ENUM, GA, GP, and RWA tracks; the title 'When resampling to cope with noise, use median, not mean' is not among them."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "Algorithm 1: The (1+1) EA maximizing a noisy function \u02dcf is presented, with explicit pseudo-code showing the input, initialization, loop, mutation, and selection steps."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper describes a combinatorial optimization setting: maximize a discrete fitness function f over X = {0,1}^n using a (1+1) EA with noise \u02dcf(x) = f(x) + Dx; it discusses standard benchmark problems such as OneMax and LeadingOnes and uses terminology 'search points', 'mutate', and 'optimum' in a discrete domain."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper formalizes a combinatorial optimization setting: discrete search space X = {0,1}^n, a true fitness function f: X \u2192 N and a noisy version \u02dcf(x) = f(x) + D_x, uses the (1+1) EA (Algorithm 1) to maximize f, defines the optimization time as the number of fitness evaluations, and analyzes median vs mean resampling with rigorous theorems (e.g., Theorems 3.1, 3.2, 4.2\u20134.4). It explicitly discusses concrete problems such as OneMax and LeadingOnes within this formal framework."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "NA",
+        "disambiguation": "The paper is theoretical (no experiments are reported). It discusses theoretical results and mentions that experimental comparisons on real-world problems are an open problem; no hardware/OS or machine configurations are documented."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "The paper presents theoretical results and proofs about median vs mean resampling for noisy optimization and does not report any experiments or use a dataset with training/testing splits."
+      },
+      "testing_instances": {
+        "value": "NA",
+        "disambiguation": "The paper is theoretical and does not report any experiments or use a separate testing/validation dataset. It analyzes and proves properties of median vs. mean resampling for noisy optimization and discusses potential experimental comparisons as future work, but no empirical benchmark or held-out test data is described."
+      },
+      "artifacts_provided": {
+        "value": "NA",
+        "disambiguation": "No artifacts (code, data, or supplementary materials) are provided or linked. The paper is theoretical and focuses on median resampling; there is no reference to supplementary materials, appendices, or external repositories in the provided text. There is no code or dataset shared beyond the paper itself."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents a baseline method: mean-resampling, described as the traditional approach for estimating true fitness by averaging multiple samples. It also defines and contrasts median-resampling as the proposed method and provides formal theoretical comparisons (theorems) between the two. There are no experiments or result tables, but the baseline method is named and discussed with explicit comparison to the proposed method."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "No automated hyperparameter tuning tool is mentioned or used. The paper focuses on theoretical analysis and design of median-based resampling, including adaptive strategies for choosing the number of samples (k) and a doubling approach), rather than employing external hyperparameter optimization tools (e.g., irace, SMAC, Optuna)."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper is theoretical and does not perform hyperparameter tuning or report search ranges. It derives formulas for the number of samples k as a function of \u03b5 and \u03b4 (and a runtime target T) to guarantee certain success probabilities, but it does not document a hyperparameter search space or tuned parameter ranges as part of experiments."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal budget for the resampling-based tuning process: it derives the number of samples k to use per fitness evaluation as k = 1/(2 \u03b5^2) ln(2 T_\u03b4 / \u03b4) (Theorem 3.1), and it bounds the total number of fitness evaluations needed as at most (T \u03b5^\u22122 / 2) ln(4 T / \u03b4) under a given runtime T. It also presents an adaptive 'doubling' strategy that achieves similar guarantees without prior knowledge of T_\u03b4 (Theorem 3.2). These constitute documented budgets for hyperparameter tuning (the tuning is done via resampling, not the algorithm's optimization configurations)."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "The paper is theoretical and does not report final tuned hyperparameter values or a best-configuration section. It provides formulas for setting the resampling parameter k (e.g., k = 1/(2\u03b5^2) ln(2T\u03b4/\u03b4) and related adaptive schemes) but does not present empirically determined final values or a reported final configuration."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper is theoretical and does not report any random seed or hyperparameter tuning process. It analyzes resampling strategies and provides proofs with parameters (e.g., k, epsilon) but does not perform tuning experiments that would require a seed."
+      },
+      "final_run_seeds": {
+        "value": "NA",
+        "disambiguation": "The GECCO \u201919 paper is theoretical and does not report any final experimental runs or random seeds. It provides analytic results for a median-based resampling strategy and discusses the (1+1) EA, but no experiments or seed values are listed."
+      },
+      "number_of_repetitions": {
+        "value": "NA",
+        "disambiguation": "The paper is theoretical and reports no empirical experiments or repetitions. It provides mathematical theorems and analyses (e.g., Theorems 3.1\u20133.2, 4.4) about median vs mean resampling and discusses runtime in terms of fitness function calls. The authors explicitly frame experimental comparison as an open problem and future work."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper derives and prescribes the resampling parameter k (number of samples) using theoretical formulas (e.g., k = 1/(2\u03b5^2) ln(2T\u03b4/\u03b4) in Theorem 3.1 and an adaptive schedule k(i) = 1/(2\u03b5^2) ln(2\u00b72^{\u230alog2 i\u230b+1}/\u03b4) in Theorem 3.2). There is no evidence of using automated hyperparameter tuning tools (grid search, random search, SMAC, irace, etc.). Thus, parameter settings are determined via analytical derivations/manual analysis rather than automated tuning."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the evaluation metrics used in its analysis. It introduces the optimization time as the total number of noisy fitness evaluations required to find the true optimum, the cost metric as the number of fitness function evaluations, and the probability of success (with parameters \u03b4, T\u03b4) used in the theorems (e.g., Theorem 3.1, 3.2). It also defines the notion of \u03f5-concentrated noise and uses these concepts to compare median vs mean resampling. Although there are no empirical experiments reported, the performance metrics are explicitly defined for the theoretical results."
+      },
+      "aggregated_statistics": {
+        "value": "NA",
+        "disambiguation": "The paper is theoretical with no experiments; no aggregated statistics (mean/median/std/CI) or results tables are reported; results are presented as theorems and proofs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "NA",
+        "disambiguation": "No experimental timing measurements (e.g., seconds/minutes) are reported. The paper is theoretical and discusses runtime in terms of the number of fitness evaluations/iterations and asymptotic bounds, not aggregated timing statistics."
+      },
+      "statistical_test_used": {
+        "value": "NA",
+        "disambiguation": "The article is a theoretical work with mathematical proofs (e.g., Theorems 3.1, 3.2, 4.4) about median vs mean in noisy optimization. It does not report empirical experiments, statistical hypothesis tests, p-values, or other statistical tests to validate results."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No statistical significance level (alpha) is reported. The paper is a theoretical study of resampling (median vs mean) for noisy optimization and provides probabilistic guarantees (e.g., \u03b5-concentrated noise, \u03b4 failure probabilities) and bounds, but does not perform statistical hypothesis tests or report a significance level or confidence level."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper is theoretical and analyzes median vs mean in resampling for noisy optimization. It does not perform multiple statistical tests, report p-values, or include multiple pairwise comparisons that would require correction (e.g., Bonferroni, BH). Therefore, no multiple testing correction is applied or needed."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

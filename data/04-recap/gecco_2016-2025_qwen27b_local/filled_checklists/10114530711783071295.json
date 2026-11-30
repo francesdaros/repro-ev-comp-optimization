@@ -1,0 +1,170 @@
+{
+  "Community structure detection in multipartite networks: a new fitness measure": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Babe\u015f-Bolyai University (Centre for the Study of Complexity)"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Community structure detection in multipartite networks: a new fitness measure' was not found in the GECCO 2017 Best Paper Award Winners or Nominations list provided."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Community structure detection in multipartite networks: a new fitness measure' was not found in the list of Best Paper Award winners or nominations for GECCO 2017."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly presents pseudocode in 'Algorithm 1 NoisyEO algorithm' and 'Algorithm 2 \u03baEO(s,sbest ) iteration' on page 4, detailing the procedural steps for the optimization method used to maximize the proposed fitness function."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the community structure detection problem in multipartite networks, which is a combinatorial optimization problem (partitioning nodes to maximize a fitness function). The paper provides a clear natural language description of this problem in the Introduction and Abstract. Specifically, the Abstract states: 'Multipartite networks are a special type of network in which nodes are divided into partitions such that there are no links between nodes in the same partition. However, such nodes may belong to the same community, making the identification of the community structure of a multipartite network computationally challenging.' The Introduction further elaborates: 'The problem consists in finding groups of nodes in a network that are more densely connected to each other than to other nodes in the network... However, there are very few methods and results extending to multipartite networks... A general approach to the community structure detection problem consists in the optimization of a fitness function...' This constitutes a natural language description of the problem being treated."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper presents a detailed mathematical formulation for the community structure detection problem in multipartite networks. Specifically, it defines a new fitness measure $M_\\alpha(C)$ (Equation 6) as the objective function to be maximized. This measure is built upon several formally defined components: the modified node degree $d_{i,\\alpha}$ (Equation 3), the inner degree $k_\\alpha(i|C)$ (Equation 4), and the community fitness $f_\\alpha(C)$ (Equation 5). The problem is explicitly framed as optimizing these functions to identify community structures, which constitutes a combinatorial optimization task."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper conducts numerical experiments on synthetic benchmarks and real-world data (Section 4). However, the text does not specify the hardware (CPU, GPU, RAM) or operating system used to run these experiments. It only lists the algorithm parameters (e.g., population size, generation count) in Section 4.1."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not utilize a separate training or tuning dataset. The experiments involve applying an optimization algorithm (NoisyEO) directly to test networks (synthetic benchmarks and a real-world bank marketing dataset) to detect community structures. The algorithm parameters (such as population size and shift probability) are fixed for the experiments and are not tuned on a separate training set. The synthetic networks have known ground truth structures used for evaluation (via NMI), rather than being used for model training in the supervised learning sense."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly separates its experimental data into two distinct types: 1) Synthetic benchmarks with known ground-truth community structures (generated via a Monte Carlo approach) which are used to test and evaluate the algorithm's performance by comparing results to the known structure using Normalized Mutual Information (NMI); and 2) A real-world dataset (Bank Marketing from UCI) which is used as an application case study. The synthetic benchmarks serve as the testing/evaluation instances because their ground truth is known a priori, allowing for quantitative validation of the proposed fitness measure, whereas the real-world data does not have a pre-defined 'true' community structure to test against in the same way."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper proposes a new fitness measure and uses a specific algorithm (NoisyEO) to detect community structures. It includes detailed algorithm descriptions (Algorithms 1 and 2), parameter settings, and results on synthetic benchmarks and a real-world dataset (Bank Marketing from UCI). However, the text does not contain any links to a code repository (GitHub, etc.), supplementary materials, or the implementation of the proposed fitness measure. Therefore, while the paper has reproducible components (algorithms and parameters), no artifacts are directly provided."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares against several baseline methods. Specifically, in Section 4.1, the authors state they compare their new multipartite community fitness measure (M) against Newman's modularity (QN), Barber's bipartite modularity (QB) for bipartite networks, and the Fast projection (FP) method from reference [5]. The results in Figure 2 and Table 2 explicitly present the performance (NMI values) of these baselines alongside the proposed method, with statistical significance testing applied."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper uses manual parameter settings. In Section 4.1 ('Parameter Settings'), the authors explicitly state the fixed parameters used for the NoisyEO algorithm (population size 30, p_shift = 1, G = 45, etc.) and test a small, fixed set of values for the sensitivity factor alpha ({0, 0.025, 0.05}). There is no mention of automated hyperparameter optimization tools (such as irace, SMAC, or Optuna) or automated search strategies for these parameters."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that the NoisyEO algorithm parameters were set to specific values (population size 30, p_shift=1, G=45, etc.) and notes that 'NoisyEO is not tuned for any type of modularity'. It also lists the tested values for the sensitivity factor alpha as {0, 0.025, 0.05}. However, the paper does not document a search range or grid used to select these specific NoisyEO parameter values (e.g., it does not state that population size was searched between 10 and 100). Since the hyperparameters are fixed at specific values without reporting the ranges searched to determine them, the ranges are not documented."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "Hyperparameter tuning was performed. The paper explicitly states, 'We tested for \u03b1 \u2208 {0, 0.025, 0.05}', indicating that three specific configurations of the sensitivity factor \u03b1 were evaluated to determine the best performing value. However, the paper does not document the computational budget (such as total time, number of function evaluations, or resource limits) used to arrive at this specific set of tested values or for the overall tuning process."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly lists the parameter settings used for the NoisyEO algorithm in Section 4.1 ('Parameter Setings'): population size 30, p_shift = 1, G = 45, total number of shifts 30, and expected number of communities between 2 and 8. Additionally, it reports the specific sensitivity factor \u03b1 values tested (0, 0.025, 0.05) and identifies \u03b1 = 0.05 as yielding the best results for multipartite networks in the results section."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes using the NoisyEO algorithm for optimization (tuning/search for community structure). The text specifies algorithm parameters such as population size, shift probability, and number of generations (Section 4.1). It mentions 'randomly initialize' in the algorithm description and using a 'Monte Carlo approach' for generating benchmarks, implying stochastic processes were involved. However, no random seed value is reported in the experimental setup, results, or anywhere else in the paper to ensure reproducibility of the random initializations or network generation."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes numerical experiments using a stochastic algorithm (NoisyEO) and reports results averaged over multiple runs (e.g., '10 independent runs', boxplots). However, the text does not specify the random seeds used for these final experimental runs."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper specifies the number of repetitions in the 'Experimental set-up' and 'Bank marketing data' sections. Specifically, it states: 'For each seting we generated 10 networks' for the synthetic benchmarks, and 'We performed 10 independent runs of NoisyEO for each network' for the real-world bank data analysis. Additionally, the results tables (Table 2) report mean and standard deviation (e.g., '0.67\u00b10.20'), which implies multiple runs, consistent with the explicit mention of 10 runs."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states in Section 4.1 ('Parameter Settings') that 'For NoisyEO we used the following parameters: population size 30, pshif t = 1, G = 45, total number of shifs 30, expected number of communities between 2 and 8.' Additionally, for the sensibility factor alpha, the authors state: 'We tested for alpha \u2208 {0, 0.025, 0.05}.' There is no mention of using automated tuning tools like grid search, random search, or Bayesian optimization to determine these hyperparameters; they were selected manually for the experiments."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the metrics used. The proposed fitness measure, 'Multipartite Community Fitness' ($M_\\alpha$), is derived step-by-step with formulas for modified degree ($d_{i,\\alpha}$), inner degree ($k_\\alpha(i|C)$), and community fitness ($f_\\alpha(C)$) in Section 3. Additionally, the standard evaluation metric, Normalized Mutual Information (NMI), is described in Section 4.1 with a reference provided, and Newman's Modularity ($Q_N$) and Barber's Modularity ($Q_B$) are defined with their respective equations in Section 2."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "Table 2 explicitly reports mean and standard deviation (e.g., '0.99\u00b10.01') for the NMI values across multiple runs on synthetic benchmarks. Additionally, the text mentions using boxplots (Figure 2 and Figure 6) to visualize the distribution of results, which is a form of aggregated statistical summary."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments with aggregated quality statistics (NMI, mean \u00b1 standard deviation) in Table 2 and Figures 2, 3, and 6. However, it does not report any runtime or computational cost statistics (e.g., execution time in seconds or minutes)."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.1 that 'Statistical significance of differences between methods is evaluated by using a Wilcoxon sum-rank test with a significance level of 0.05.' Additionally, Table 2 uses asterisks (*) to indicate statistical significance of differences in results based on this test."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states on Page 5 that 'Statistical significance of differences between methods is evaluated by using a Wilcoxon sum-rank test with a significance level of 0.05.'"
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple statistical tests. Specifically, it uses the Wilcoxon sum-rank test to evaluate the statistical significance of differences between the proposed method and baseline methods across various network configurations (bipartite and multipartite, different p_in/p_out values, and alpha values). These comparisons are repeated for numerous conditions (e.g., 12 bipartite setups, 36 multipartite setups in Table 2). However, the paper does not mention applying any correction for multiple comparisons (such as Bonferroni, Holm, or Benjamini-Hochberg) to adjust the significance level for these multiple tests."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

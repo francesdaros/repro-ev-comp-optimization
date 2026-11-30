@@ -1,0 +1,170 @@
+{
+  "Fitness comparison by statistical testing in construction of SAT-based guess-and-determine cryptographic attacks": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: ITMO University, Saint Petersburg, Russia (all authors: Artem Pavlenko, Maxim Buzdalov, Vladimir Ulyantsev)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper was not found in the GECCO 2019 Best Paper nominations list. I scanned the nominations across all tracks (CS/GECH, DETA/SBSE/THEORY, ECOM, EML, EMO, GA, GP, ENUM, RWA) and did not find a paper with the title 'Fitness comparison by statistical testing in construction of SAT-based guess-and-determine cryptographic attacks'."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Paper not found in GECCO 2019 Best Paper Awards list. Searched the Best Paper Awards page; no matching title among CS/GECH, DETA/SBSE/THEORY, ECOM, EML, EMO, ENUM, GA, GP, or RWA tracks."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains an explicit algorithm block labeled 'Algorithm 1 (1 + 1) EA with Statistical Testing' that presents pseudocode for an evolutionary algorithm used to compare fitness with statistical testing, including variable definitions, initialization, mutation, mutation steps, statistical comparison, and replacement logic."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper describes the combinatorial optimization task of selecting a guessed bit set B for guess-and-determine attacks. It discusses how 2^|B| subproblems are generated, the objective to minimize attack time (via a fitness function EA(S) for a given B), and it presents an evolutionary-algorithm framework to search over B, including fitness evaluation, statistical comparison, and the modeling of attack time. This constitutes a natural language description of the combinatorial optimization problem and its methodology."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit mathematical formulations of the combinatorial optimization problem. It defines the fitness of a guessed bit set B for guess-and-determine attacks via equations such as E\u2032(S) (expected attack time under a sequence of outcomes) and EA(S) (attack time estimate), introduces a probabilistic model with p and time limit T, and uses these to optimize over B. It also presents a formal (1+1) evolutionary algorithm with statistical testing to compare candidate B, including an objective function, time constraints, and Monte-Carlo-based fitness evaluation. These elements constitute a formal mathematical formulation of the optimization problem over combinatorial choices of B."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The Experimental Setup (Section 4.1) reports that evaluations were run on five identical cluster nodes, each with an Intel Xeon E5-2695 v4 processor, 2.1 GHz, 18 physical cores and 36 threads. This provides explicit hardware details. The paper does not specify the operating system or RAM configuration."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "No separate training (or tuning) dataset is documented. The paper describes fitness evaluation via Monte Carlo sampling and statistical testing within an evolutionary optimization loop, plus multiple experimental runs on several ciphers, but it does not report a distinct training/validation/test data split."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "No separate testing (or validation) dataset is described. The experiments use Monte Carlo sampling to estimate fitness and repeat multiple independent runs (five per cipher) with no train/test split or held-out test set. Evaluation data appears to be generated on the fly rather than a distinct testing dataset."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No artifacts (no supplementary files, code repositories, or data links such as GitHub/Zenodo) are provided. The paper describes the methodology and provides experimental setup details and results, but does not release code, data, or supplementary materials, nor include external artifact links."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and uses baselines for comparison: it references prior works (e.g., Semenov et al. [37], [38]) and discusses earlier fitness evaluation methods (e.g., fixed sample size N in [38]). It presents experimental comparisons against these baselines, including attack times and number of evaluations, and notes that it achieves similar or better results (best known for Trivium-96). It also contrasts its approach with and without the proposed statistical testing, effectively treating prior methods as baselines for evaluation."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The study uses evolutionary optimization (GA and (1+1) EA) with fixed, manually chosen hyperparameters (e.g., population size, batch size Q, max measurements Nmax, time limit, p-value threshold). No automated hyperparameter optimization tool (e.g., IRACE, SMAC, Optuna) is mentioned or used."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper uses fixed configurations for its evolutionary approach (e.g., Q=100, Nmax=500, p-value=0.05, solver time limit T=10s, GA population N=10, mutation/crossover settings) and only mentions that the time limit T is later optimized per guessed bit set after re-evaluation. However, it does not report any documented search spaces or ranges explored for these hyperparameters. Therefore, there is no documented hyperparameter tuning range in the paper."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents explicit budgets for the hyperparameter optimization/evolutionary search used to discover guessed bit sets. Specifically: batch size for measurements Q = 100, maximum measurements per individual Nmax = 500, SAT solver time limit T = 10 seconds, p-value significance threshold 0.05, and a setup of five independent experiments per cipher with a wall-clock budget of 12 CPU-hours per experiment (distributed over five identical cluster nodes). The study also reports the number of evaluated individuals (#evals) under both with- and without-statistics regimes. These details constitute a clear tuning budget for the optimization process."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform hyperparameter tuning to obtain final parameter values. It reports a fixed experimental setup with specified values (e.g., GA population N=10, batch size Q=100, max measurements Nmax=500, p-value threshold 0.05, SAT solver time limit T=10 seconds) and presents results, but there is no 'best configuration' or 'optimal parameters' listing of final tuned values."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper uses fixed evolutionary algorithm settings (GA with specified population size, mutation, crossover) and Monte Carlo sampling; there is no hyperparameter tuning procedure reported, and no random seed for tuning is provided in the text or supplements."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper uses stochastic methods (genetic algorithm, Monte Carlo sampling) and reports five independent experiments per cipher, but it does not provide explicit random seeds or a seed list for the final evaluation runs."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The Experimental Evaluation section states that for each cipher, five independent experiments were performed, explicitly giving the repetition count used in the study. (There is also a later re-evaluation step with a larger number of measurements, but the key repetition count specified is five independent runs.)"
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper specifies fixed experimental hyperparameters for the evolutionary algorithm and evaluation (e.g., population size N=10, batch size Q=100, maximum measurements Nmax=500, p-value threshold 0.05, crossover probability 0.2, restart after 300 iterations, SAT solver time limit 10 seconds, five-node cluster setup). There is no description of using automated hyperparameter tuning tools (e.g., IRACE, SMAC, grid/random search) to select these values. An occasional post-hoc per-guess time-limit optimization is mentioned, but it is not presented as an automated tuning procedure with a tuning tool. Therefore the parameter settings appear to be manually chosen."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines a custom fitness metric for evaluating a guessed-bit-set in Section 2.4. It introduces EA(S), the expected attack time for a given sequence of events, with an explicit formula (Equation 1) and definitions of T, B, p, N, N+, and how p is estimated via Monte Carlo (p = m1/m). It also provides a variant E\u2032(S) and discusses how to compare sets of different sizes by scaling with |B2|/|B1|. Therefore, metric definitions are provided. (Note: Wilcoxon/Barnard tests are used for statistical comparison, not as the primary fitness metric.)"
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics. It uses non-parametric statistical tests (Wilcoxon rank-sum test and Barnard\u2019s test) to compare fitness measurements and provides aggregated results across five independent runs per cipher (e.g., Table 2 shows counts of cases across runs, p-value thresholds, and test outcomes). It also discusses overall significance and reports summarized metrics in tables, indicating aggregation of results rather than only raw data."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports timing data with units. It provides time-related measurements (time limit on SAT solver in seconds, attack times, and aggregated run budgets such as 12 CPU-hours per experiment) and discusses results over multiple runs (five independent experiments), indicating explicit aggregated runtime statistics."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly uses statistical tests to compare fitness measurements: primarily the Wilcoxon rank-sum test (also known as the Mann-Whitney U test) and they additionally report Barnard\u2019s test as a cross-check. They adopt a p-value threshold of 0.05 and present results (e.g., in Table 2) across multiple experiments, using test outcomes to guide selection in the evolutionary algorithm (1+1 EA) and to assess the impact of the statistical testing approach."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the significance level as p = 0.05 (alpha = 0.05) used for the statistical tests (e.g., Wilcoxon rank-sum test; Barnard\u2019s test) in the experimental setup."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper uses Wilcoxon rank-sum tests (and also reports Barnard\u2019s test) to compare fitness across many evolutionary comparisons and uses a fixed p-value threshold of 0.05 for significance. There is no mention of applying any multiple-testing corrections (e.g., Bonferroni, Holm, FDR). The authors even note that the lack of corrections is acceptable here because the statistical tests are used as a heuristic to reduce evaluations rather than as formal hypothesis tests."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "Ants can Learn from the Opposite": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Universidad T\u00e9cnica Federico Santa Mar\u00eda (also referred to as Federico Santa Mar\u00eda Technical University)"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Ants can Learn from the Opposite' does not appear in the provided list of Best Paper Nominations for GECCO 2016."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Ants can Learn from the Opposite' was not found in the list of Best Paper Award winners for GECCO 2016. The listed winners include papers on Black-Box Complexity, Game Balancing, Multi-Objective Evolutionary Algorithms, Geometric Semantic GP, CMSA Extension, Inspection Path Planning, Antimicrobial Resistance, Real-World Optimization, and Pipeline Optimization, but do not include this title."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains two distinct algorithm blocks presented in a formal pseudocode format: 'Algorithm 1: Ant Solver algorithm' on page 5 and 'Algorithm 2: Antipheromone strategy algorithm' on page 6. These blocks use numbered steps, inputs/outputs, and control structures (while, for) to describe the procedural logic of the methods."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with combinatorial optimization problems, specifically Constraint Satisfaction Problems (CSPs). In Section 4, titled 'ANTS FOR CONSTRAINT SATISFACTION PROBLEMS', there is a clear natural language description of the problem: 'A Constraint Satisfaction Problem (CSP) is composed of a set of variables X = {X1, . . . , Xn}, their related domains D1, . . . , Dn and a set C containing z constraints on these variables. The domain of a variable is a set of values to which the variable may be instantiated. ... A solution to the CSP consists of an instantiation of all the variables which does not violate any constraint.' Additionally, Definition 3.1 formally describes the 'Full Opposite Combinatorial Problem'."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the combinatorial problem (Constraint Satisfaction Problem/COP) using mathematical notation. Specifically, Definition 3.1 formally defines a Combinatorial Problem (COP) as a tuple COP = {X, D, C, F}, where X represents variables, D their discrete domains, C the set of constraints, and F the function to be minimized. Additionally, the paper provides mathematical formulas for the objective function components, such as the transition probability (Equation 1), the heuristic factor (Equation 2), and the pheromone update amount (Equation 3). This constitutes a formal mathematical formulation of the problem and the algorithm's decision process."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes the experimental setup in Section 6.2, detailing the algorithm parameters, the stopping criteria (number of constraint checks), and the software used for statistical analysis (PSPP). It also mentions using code provided by Christine Solnon. However, the paper does not specify the hardware (CPU, GPU, RAM) or the operating system on which the experiments were conducted."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 6.2 (Experimental Setup) that parameter values were tuned 'considering as training set a selection of 10 problem instances'. The testing/evaluation phase then used a separate, larger set of 100 solvable CSP instances (as described in Section 7). Thus, a distinct training (tuning) dataset was used and documented."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not document a separate testing dataset distinct from the evaluation instances. Section 6.2 states that a selection of 10 problem instances was used as a 'training set' for tuning parameter values. However, Section 7 states that the algorithms were evaluated using a total of 100 solvable CSP instances. The text does not specify that these 100 evaluation instances are different from or held out from the 10 tuning instances, nor does it describe a standard train/test split protocol. In the context of black-box algorithm optimization on benchmark sets, 'tuning' is often done on a subset of the same benchmark pool, and without explicit documentation that a separate, untouched test set was used to report the final results, it cannot be confirmed that a separate testing dataset exists. The results are reported on the general set of 100 instances, implying the evaluation set is the primary benchmark, with a subset potentially used for parameter selection, but no distinct 'test' phase on unseen data is documented."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper does not provide links to its own code repository, supplementary materials, or data files. However, the paper produces reproducible algorithms (SOL-AS and WOL-AS) based on existing code (Ant Solver) and mentions in the acknowledgments that they used code provided by Christine Solnon. Since no direct artifacts (like a GitHub link) are shared by the authors in the text, but the work is algorithmic and reproducible given the description and base code, it falls under 'No artifacts are provided but the paper has reproducible components'."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly uses 'Ant Solver' (referred to as AS) as the baseline method for comparison. The authors state in Section 6.2 that they used the code of Ant Solver as introduced in previous work and maintained its original parameter settings for the second phase to ensure fair comparison. The results in Tables 2 and 3 compare the performance of the proposed methods (SOL-AS and WOL-AS) directly against Ant Solver (AS), and statistical tests (Wilcoxon test in Table 4) are performed to compare the proposed approaches against the Ant Solver baseline."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper states in Section 6.2 that the authors 'tuned the parameter values of our approaches considering as training set a selection of 10 problem instances'. They report specific tuned values for parameters like alpha, beta, rho, and tau_max in Table 1. However, the text does not mention any specific automated hyperparameter optimization tool (such as Optuna, SMAC, irace, etc.), implying the tuning was performed manually or via a standard grid/random search without a named automated framework."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that parameters were tuned (Section 6.2: 'We tuned the parameter values of our approaches considering as training set a selection of 10 problem instances'). It provides the final tuned values in Table 1 (e.g., alpha=2.00, beta=10.00, rho=0.00, tau_max=2.00, Budget=0.05 for SOL-AS). However, it does not document the search ranges, bounds, or discrete options from which these values were selected (e.g., it does not state that alpha was searched in [1, 10] or that Budget was tested in {0.01, 0.05, 0.10}). Therefore, the ranges are not specified."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper states that hyperparameters (specifically for the antipheromone step: alpha, beta, rho, tau_max, and Budget) were tuned using a training set of 10 problem instances (Section 6.2). However, it does not specify the computational budget for this tuning process, such as the number of configurations evaluated, the search space size, or the time/iterations spent on tuning. It only reports the final selected values in Table 1."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the final tuned parameter values in Section 6.2 (Experimental Setup). Table 1 lists the specific numeric values for parameters (alpha, beta, rho, tau_max, Budget) used for the proposed algorithms (SOL-AS and WOL-AS) after tuning. Additionally, the text specifies the fixed parameter values used for the original Ant Solver in the second phase (e.g., nbAnts=8, alpha=2.00, beta=10.00, etc.)."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 6.2 that hyperparameter tuning was performed ('We tuned the parameter values of our approaches considering as training set...'). While the paper reports using '20 different seeds per instance' for the experimental evaluation (Section 7), it does not specify which random seed (or range of seeds) was used during the tuning process itself to determine the parameter values presented in Table 1."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports in Section 7 (Results) that 'Each algorithm was tested using 20 different seeds per instance.' However, the specific values of these random seeds are not listed in the methodology, results, or any supplementary information provided in the text. Therefore, while seeds were used, they are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper specifies the number of experimental repetitions in Section 7 (Results). It states: 'Each algorithm was tested using 20 different seeds per instance.' Additionally, it mentions that a total of 100 solvable CSP instances were used. This confirms that the number of repetitions (runs/seeds) is explicitly listed."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper states in Section 6.2 (Experimental Setup) that 'We tuned the parameter values of our approaches considering as training set a selection of 10 problem instances'. It further notes that they 'considered the same parameter values proposed in [20] for the second phase'. This indicates that the parameters were determined manually by the authors using a training set and prior literature, rather than through an automated optimization algorithm like irace or Bayesian optimization."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the evaluation metrics used in the experiments. In Section 7 (Results), it explicitly defines 'successful execution' as when 'the algorithm solves the problem instance'. It also defines the metric in Table 3 as 'Average number of unsatisfied conflicts of non-solved problems'. Furthermore, the use of the 'Wilcoxon non-parametric test' for statistical significance is described in Section 7.1."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in Section 7. Table 2 presents the 'Percentage of Successful Executions' and Table 3 presents the 'Average number of unsatisfied conflicts' for 100 instances with 20 runs per instance. Additionally, the Wilcoxon test results in Table 4 provide p-values, indicating statistical significance based on these aggregated results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper presents experimental results (Tables 2 and 3) based on the quality of solutions (percentage of successful executions and average number of unsatisfied conflicts) and statistical significance (Wilcoxon test). The stopping criteria is defined as a fixed number of constraint checks (4 x 10^9), not wall-clock time. While the paper discusses 'effort' and 'resources' in terms of constraint checks and mentions that the goal is to be more efficient, it does not report aggregated timing statistics (e.g., mean/median runtime in seconds, minutes, or hours) for the algorithms."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 7.1 that the 'pair-wise Wilcoxon non-parametric test with the Bonferroni correction' was used to compare the performance of Ant Solver (AS) with the proposed approaches (SOL-AS and WOL-AS). Table 4 presents the results of these tests, including p-values."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports the use of a 95% confidence level for the statistical tests (Wilcoxon test with Bonferroni correction) in Section 7.1. A 95% confidence level corresponds to a significance level (alpha) of 0.05."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 7.1 (Wilcoxon Test) that they used the 'pair-wise Wilcoxon non-parametric test with the Bonferroni correction for comparing the performance of AS with each our opposite-based approaches.' This indicates that multiple testing corrections were applied to the statistical comparisons."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

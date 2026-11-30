@@ -1,0 +1,170 @@
+{
+  "Additional Dimensions to the Study of Funnels in Combinatorial Landscapes": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: 1) University of Stirling, Stirling, Stirlingshire, United Kingdom. 2) Computing Science and Mathematics, University of Stirling, Stirling, FK9 4LA, Scotland, United Kingdom."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in the GECCO 2016 Best Paper Nominations; reviewed the nominations list across GP, GA, CS, EM, ECOM, RW A, DET A, THEORY; no entry matching 'Additional Dimensions to the Study of Funnels in Combinatorial Landscapes' was found."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in the GECCO 2016 Best Paper Awards list on the official page. The listed winners across tracks ACO-SI + CO + THEORY, DETA + PES + SBSE, EMO, GP, ECOM, RWA, CS, GA, and EML do not include the paper \u201cAdditional Dimensions to the Study of Funnels in Combinatorial Landscapes\u201d (2016)."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains a clearly labeled pseudocode block (Algorithm 1: Local optima network sampling combining 1000 runs) describing LO/Eesc data structures and the sampling procedure using Chained-LK, including a Data/Result header and for-loops with assignments, making it explicit pseudocode."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper analyzes a combinatorial optimization problem (the Traveling Salesman Problem, TSP) and provides natural-language descriptions of it, e.g., 'A tour is a local optimum if no tour in its neighbourhood is shorter than it,' and discusses TSP fitness landscapes, local optima networks, and related concepts in plain language."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper treats the Traveling Salesman Problem (TSP) and provides formal definitions relevant to its combinatorial structure: local optima LO, escape edges Eesc, and Local Optima Network LON = (LO, Eesc) with directed, weighted edges representing transition probabilities between optima; it defines a neighborhood via Lin\u2013Kernighan k-exchanges and double-bridge kicks and uses a formal criterion for a local optimum (no shorter tour in its LK neighborhood). It also includes a pseudo-code Algorithm 1 for sampling the network and discusses objective (minimizing tour length/fitness) and measurement constructs (modularity, communities). These constitute explicit mathematical formulations/definitions for the combinatorial optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper mentions that results were obtained on the ARCHIE-WeSt High Performance Computer, but it does not provide explicit hardware/OS details (such as CPU models, RAM, OS version, or cluster configuration). Hence hardware/OS specifications are not documented in detail."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "No separate training (or tuning) dataset is documented. The paper conducts experiments on several TSP instances (DIMACS/TSPLIB) and gathers data via multiple runs of the Chained-LK heuristic to construct local optima networks. There is no explicit train/test split or dedicated tuning dataset; analyses use the same instances and the collected data."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not use a separate testing (or validation) dataset. It analyzes multiple TSP benchmark instances (DIMACS/TSPLIB) and performs 1000 runs of Chained-LK per instance to study local optima networks, without a train/test split or held-out test set. The benchmarks serve as evaluation cases, not a separate testing dataset for predictive modeling."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper states that all data generated during the research are openly available from the Stirling Online Repository for Research Data (http://hdl.handle.net/11667/73), including local optima network data and funnel analyses. This provides concrete data artifacts via a link. No explicit code repository link (e.g., GitHub) is mentioned, but data artifacts are provided."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents baselines: (1) Concorde TSP solver results used as ground-truth optimums and reference runtimes (Table 1; described in Sec 3.1), (2) internal comparative variants of the proposed approach (e.g., perturbation strength p=1 vs p=2,3,4 in Tables 5 and 6) to assess performance, and (3) two starting mechanisms (Quick-Bor\u016fvka-based vs random) used for sampling networks as experimental baselines. Baselines are named and results are reported."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "Manual tuning and exploratory parameter studies were performed (e.g., testing p in {2,3,4} and l from 0 to 300; running 1000 chained-LK trials) without mention of any automated hyperparameter optimization tool (e.g., SMAC, IRACE, Optuna)."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents hyperparameter tuning ranges for the perturbation operator in Chained-LK. They test pairwise combinations with p \u2208 {2, 3, 4} and l \u2208 {0, 50, 100, 150, 200, 250, 300} (increments of 50), across 1000 runs, and report results in Tables 5 and 6. This provides explicit ranges used for tuning the double-bridge perturbation (p) and the non-improving-iteration limit (l). Additional run-time settings (e.g., 1000 runs, 10n iterations) are described, but the documented tuning ranges of p and l address hyperparameter search ranges."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents the tuning budget: 1000 independent runs of Chained-LK per TSP instance (Algorithm 1) with i = 10 \u00d7 n iterations per run, and additional experiments varying perturbation parameters p \u2208 {2,3,4} and l \u2208 {0,...,300} (Table 5), effectively outlining the number of configurations evaluated and the iteration limits used in tuning the method."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports final tuned hyperparameters. In Table 5, for each TSP instance (E570.0, E670.0, att532, gr666, u574, d657), the best perturbation strength p that yields the highest success rate is listed (p=2,3,2,2,4,3 respectively). They also state that l=0 (no non-improving iterations) was always the best among the tested values, indicating the final configuration uses p per instance with l fixed at 0."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "Tuning/instrumentation of the algorithm includes exploring parameters p (perturbation level) and l (non-improving iterations) with multiple runs (e.g., 1000 chains per instance). However, the paper does not report any random seed used to initialize the RNG for these tuning runs. They specify instance seeds (e.g., DIMACS seed noted as 1000) but do not provide a tuning-specific random seed, hindering exact reproducibility of the tuning process."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes performing 1000 independent runs of Chained-LK with random components (random initializations, double-bridge kicks, etc.) but does not report any specific random seeds or a seed list for the final performance evaluation runs."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper specifies the number of repetitions: it conducts a thousand independent runs of Chained-LK per TSP instance (Section 3.3: \u201cA thousand independent runs of Chained-LK are executed for each TSP instance.\u201d) and reports results based on these 1000 runs (Tables 3\u20136)."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper conducts an automated grid-search-like exploration of perturbation parameters for the Chained-LK enhancement. They test all combinations of p in {2,3,4} and l in {0,50,100,150,200,250,300} across 1000 runs and report results, concluding that higher p improves success and l=0 is best. This indicates parameter settings were determined via an automated tuning process rather than manual selection (though default settings are used for several other components)."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the metrics it uses and describes how they are computed or interpreted. It defines Local Optima Network (LON) terminology (nodes LO, edges Eesc, directed and weighted), and reports metrics such as number of vertices (n), number of edges (m), mean incoming strength (s\u0302), and average path length to a global optimum (l\u0302). It also uses connectivity and community metrics (weak components cp, number of communities cm, and modularity mod) and employs Infomap for community detection. Funnel-specific metrics are defined/used, including ufit and usol (numbers of unique fitness evaluations and unique solutions among top fitness levels), and %succ (percentage of runs reaching the global optimum). The methodology provides clear descriptions of how these metrics are calculated (e.g., Algorithm 1 for data gathering) and interprets them in the results, distinguishing between custom (LON-based) and standard metrics (e.g., modularity, Infomap)."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper reports aggregated statistics for results, including mean metrics such as mean incoming vertex strength (\u02c6s) and average path length to a global optimum (\u02c6l) in Table 2, and summary statistics across runs (e.g., ufit, usol counts, n, m, cp, cm, mod) in Tables 3\u20136, indicating use of aggregated quantities rather than only raw results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports runtime measurements (Table 1: Run time) for the Concorde solver across several TSP instances, i.e., timing statistics with units (implicitly seconds). Although it does not provide a mean/median over multiple runs for these runtimes, explicit per-instance run-time data are presented, satisfying the timing statistics requirement."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper reports using a statistical test to compare distributions: Table 5 states that values marked as underlined are significantly different from the original distribution with p-value < 0.001, using the Wilcoxon\u2013Mann\u2013Whitney test and Bonferroni-Holm correction. This shows explicit use of a non-parametric statistical test for comparisons."
+      },
+      "significance_level_reported": {
+        "value": "N",
+        "disambiguation": "Statistical tests (Wilcoxon\u2013Mann\u2013Whitney with Bonferroni\u2013Holm correction) are reported and p-values are mentioned (e.g., p < 0.001) in Table 5, but the paper does not explicitly state an alpha significance level (e.g., \u03b1 = 0.05) used for these tests."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper reports significance testing with Bonferroni-Holm correction for multiple comparisons in Table 5, where p-values comparing distributions under different perturbation strengths (p>1) are adjusted. The authors note that underlined values reflect significant differences using the Wilcoxon\u2013Mann\u2013Whitney test with this correction, indicating explicit use of a multiple testing correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['http://dimacs.rutgers.edu/Challenges/TSP/download.html', 'http://hdl.handle.net/11667/73']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The two artifact URLs are: 1) http://dimacs.rutgers.edu/Challenges/TSP/download.html \u2014 a ordinary web page (not a DOI or archival repository); 2) http://hdl.handle.net/11667/73 \u2014 a Handle System URL providing a persistent identifier, but it is not a DOI and not an explicit archival repository. Since no artifact links are DOIs or hosted in an archival repository, the overall persistence assessment is not affirmative under the given criteria."
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "The paper presents a data-driven study of funnels using Local Optima Networks and a modified Chained Lin-Kernighan heuristic, but it does not publicly provide author-made algorithm code in a repository. It relies on Concorde's LK implementation (a public tool) and reports data availability through the Stirling Repository, but there is no public link to the authors\u2019 own code artifacts for the funnel-analysis algorithm. Therefore, no author-created algorithm code is publicly available from the paper's artifacts."
+      },
+      "pre_post_processing_code": {
+        "value": "Y",
+        "disambiguation": "The repository includes data preprocessing and postprocessing code relevant to the paper's data processing and analysis workflows. In particular, the norm/ directory provides a data-processing suite (norm1.c, norm2.c, alg.c, algcomp2.c) along with norm/README and norm/Makefile that describe and implement normalization, comparison, and post-processing steps for benchmark results. Additionally, the codes/ directory contains utilities for reading TSPLIB instances (Instance.c/.h), distance computations, and related processing (gmain.c, length.c, Utilities.c), which support data preparation and evaluation workflows. This indicates availability of data cleaning/transformation and result-processing code associated with the data in the paper."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper provides data artifacts (Local Optima Networks data: sols, nodes, edges, edge_history, node_history) for eight TSPLIB instances and discusses visualizations (3D LON, funnel floors/basins) and community detection (Infomap), but there is no explicit code in the provided artifacts to reproduce the figures/tables. The repository contains data files and some unrelated TSP benchmarking code, but nothing that directly generates the paper's figures or tables from the data (no 3D plotting script, no Infomap workflow, etc.)."
+      },
+      "raw_results_objective": {
+        "value": "Y",
+        "disambiguation": "The paper's artifacts include per-run/per-instance raw objective values. In the provided data, there are per-node FITNESS values (raw objective values) for local optima across multiple TSP instances, e.g., GECCO2016-data/d657/d657.tsp.s1_R6570_r1000_x0_h-1_u0_z2_w0.nodes lists the ID and FITNESS for each local optimum. Similar per-node fitness entries exist for other instances (att532, d657, gr666, u574, etc.), and the repository also contains per-run data in edge_history and node_history files, as well as per-solution data in sols files. This shows raw objective values are available, not just aggregated summaries."
+      },
+      "raw_results_solutions": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper\u2019s data repository includes raw solution data for the studied TSP instances. The GECCO 2016 data release provides per-instance datasets that include sols (raw solutions), as well as nodes, edges, edge_history, and node_history. The accompanying README explains that the sols file contains the list of solutions (ID and the tour representation). Therefore raw solution data is available in the artifacts."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated timings (e.g., Concorde run times for finding optima) but does not provide raw per-run timing data for the 1000+ Chained-LK runs described in the study. No per-run timing artifacts are evident in the provided repository data. Therefore, only aggregated timing data appears to be available."
+      },
+      "functional_documentation": {
+        "value": "Y",
+        "disambiguation": "The repository includes runnable code with a Makefile and multiple C sources (e.g., gmain.c, Instance.c, Utilities.c) along with a README (root README.txt and codes/README) outlining program purpose, usage, and data organization. It also provides TSPLIB data samples and a data directory (norm, GECCO2016-data) with documentation clarifying the data formats and workflows. While some components are dated, there is enough documentation to install, build, and run the code and reproduce experiments described in the paper."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "The repository contains artifacts that match the paper's methodology and datasets. Specifically:\n- The eight TSP-related instances studied in the paper are present (att532, gr666, u574, d657, and the synthetic E570/E670, C570/C670). These appear in the GECCO2016-data and norm data directories, with corresponding LETON/LO data structures (nodes, edges, edge_history, node_history) that align with sampling Local Optima Networks via chained Lin\u2013Kernighan (Chained-LK) as described in the paper.\n- Data files include LO (local optima) sets, Eesc (escape edges), and weights, consistent with the LON construction methodology in Section 3.2\u20133.4 of the paper. The paper\u2019s funnel floors and funnel basins analyses are supported by the network subgraphs and 3D visualizations described in the text (e.g., 3D LON representations, communities detected, modularity values).\n- The datasets include metrics and tables corresponding to funnel floors/basins (e.g., number of nodes, edges, communities, modularity) and example funnel floor/basin visualizations. The presence of Infomap-based community groupings and modularity measures aligns with the paper\u2019s approach to identifying funnels.\n- Additional dataset artifacts (norm/ datafiles, TSPLIB/DIMACS instance generation, and Concorde/LK-related code references) are present to support replication and methodology described, though there are many extra benchmarking artifacts that are ancillary to the main funnel analysis. These do not contradict the paper\u2019s scope.\nOverall, the artifacts are consistent with the paper\u2019s scope, methodology (LONs via Chained-LK sampling), datasets, and claims about multi-funnel structures in TSP landscapes."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The repository contains a substantial collection of artifacts related to the paper, including the paper text, TSPLIB instance data, and a suite of C/C scripts and auxiliary data used for generating and analyzing local optima networks (LONs) for TSP instances. However, the critical reproduction component appears to be missing: the actual Concorde solver binary (and its specific 3rd-party LK/Chained-LK integration) needed to generate the local optima networks and perform the sampling described in the paper. The provided artifacts refer to Concorde and its LK variant, but there is no self-contained, license-agnostic, runnable version of Concorde or a fully explicit build/deployment guide that guarantees reproducibility of the reported results. While data files (norm/*, GECCO2016-data/*) and generation scripts exist, without the Concorde binary and the precise runtime environment, replicating the exact experimental workflow is not feasible. Hence, the artifacts are not sufficient for reproduction, though they are highly supportive and partially reusable for component-based replication."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "I attempted to verify executability but could not locate a runnable entry point in the sandbox. The repo was not found at /workspace/cloned_repo (the shell showed No such file or directory). In /workspace, only data and archives exist (e.g., GECCO2016-data.zip) and there is no self-contained executable script (e.g., main.py) or buildable entry point provided that would run out of the box. While there are numerous C sources and data artifacts intended for building/run with external tools (e.g., Concorde/TSP benchmark code), setting up and compiling those dependencies in this sandbox would require a substantial, multi-step environment configuration not feasible within the given time. Consequently, the artifacts cannot be executed here (N). If a minimal, self-contained runnable script or a mounted clone of the repository at /workspace/cloned_repo with clear build/run instructions is provided, I can re-check and report Y."
+      },
+      "reusable": {
+        "value": "Y",
+        "disambiguation": "The artifacts from the paper are well-structured and modular enough to be reused. The repository includes a modular C codebase (codes/, Instance.h, Utilities.c/.h, and related Makefiles), data generation and parsing components, and a sizable collection of TSPLIB/DIMACS/TSP-related data (norm/ and GECCO2016-data/*). There is explicit documentation in norm/README and a data organization scheme that separates instances (e.g., att532, d657, gr666, u574, etc.) and analysis outputs (sols, nodes, edges, edge_history, node_history). The data files and accompanying scripts enable reproduction of experiments (Local Optima Networks, funnel floors/basins visualization, 3D plotting) and can be adapted to new instances or extended analyses. While some legacy coding styles and external dependencies exist (e.g., Concorde references, older C code), the overall architecture is sufficiently modular to facilitate re-use, extension, and updating by researchers. "
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper\u2019s empirical results rely on sampling a large local-optima-network (LON) for TSP instances using Concorde\u2019s Chained-LK heuristic, plus 3D visualisation and community detection. The provided artifacts include a substantial collection of data files (TSPLIB/DIMACS instances, per-run LO/edge histories, node lists, fitness values, and some norm/compare tooling) and several code pieces (e.g., wrapper components, instance readers, and basic utilities). However, the artifacts are not a self-contained, reproducible pipeline: the critical component \u2014 the modified Concorde/Chained-LK sampling implementation used to generate the LO and Eesc data \u2014 is not included, and the Concorde source/executable itself is not provided. Reproducing the exact results would require obtaining and building Concorde (and its LK implementation), applying the paper\u2019s modifications, and running thousands of LK/kick-rollouts on 500\u2013700 city TSPs, plus the downstream 3D visualization and Infomap/modularity steps with external libraries. While you could potentially verify some aspects using the supplied data (e.g., the published funnels/basins and precomputed networks), a full rerun without the missing Concorde-based tooling and environment is not supported by the current artifacts."
+      }
+    }
+  }
+}

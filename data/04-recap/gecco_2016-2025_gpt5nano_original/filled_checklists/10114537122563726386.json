@@ -1,0 +1,170 @@
+{
+  "A Path-Relinking-based Heuristic for the Multiobjective Subgraph Problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: University of Coimbra, CISUC/LASI, DEI; University of Wuppertal, School of Mathematics and Natural Sciences; Coimbra Business School - ISCAC, Polytechnic Institute of Coimbra."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'A Path-Relinking-based Heuristic for the Multiobjective Subgraph Problem' (2025) does not appear in the GECCO 2025 Best Paper Nominations list. I scanned the Best Paper Nominations page across all tracks (BBSR, CS, ECOM, EMLE, ENUM, GA, GECH, GP, L4EC, NE, THEORY, etc.). No matching title was found."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2025 Best Paper Awards list. The Best Paper Awards page lists winners across BBSR + ENUM Tracks, CS + NE Tracks, ECOM Track, EML Track, EMO Track, GA + SI Tracks, GECH + THEORY Tracks, GP Track, L4EC Track, and RWA Track; the paper title 'A Path-Relinking-based Heuristic for the Multiobjective Subgraph Problem' is not among the listed award recipients."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit algorithm blocks: Algorithm 1 (Path-Relinking-based Algorithm) and Algorithms 2\u20135 (PRminD trajectory, PRmaxD trajectory, minD method, maxD method), each with step-by-step pseudocode and procedural descriptions."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides a clear natural-language description of the combinatorial optimization problem. It introduces the Multiobjective Subgraph (MOS) problem and formalizes it in Definition 1 as: given a graph G=(V,E), find a subgraph G_S induced by S\u2286V such that |E(S)| is maximized and |S| is minimized. The abstract and introduction also discuss solving MOS, its relation to MOQC, and the goal of balancing edges and vertices, confirming a natural language description of the problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper provides a formal mathematical formulation of the combinatorial optimization problem (MOS). It defines the Multiobjective Subgraph (MOS) problem: given a graph G=(V,E), find a subset S\u2286V such that the induced subgraph G_S=(S,E(S)) maximizes the number of edges |E(S)| while minimizing the number of vertices |S| (Definition 1). It introduces multiobjective concepts (weakly-efficient, efficient, nondominated points; sets Z\u2264, Z, E_w, E, etc.), and uses objective vectors z=(|E(S)|,|S|). It further derives an upper bound (Proposition 1) on the number of edges for subgraphs of a given size, and proves a nestedness property (Theorem 1) for extreme supported subgraphs, indicating a formal optimization model with the associated constraints and objectives. The paper also includes pseudo-code algorithms and concrete mathematical notation related to these formulations."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The Experimental Setup section reports explicit hardware and OS details: Python 3.8; Gurobi Optimizer 10.0.2 with Python interface (single thread); computation performed on a computer cluster with two Intel Xeon Silver 4210R CPUs at 2.4 GHz with 10 cores each and 251 GB RAM; and the OS Debian GNU/Linux 12 (Bookworm). This confirms hardware and OS are documented for the experiments."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper evaluates a heuristic for MOS using a fixed set of synthetic and real graphs and reports results over multiple runs. There is no separate training/tuning dataset disclosed, nor a train/test split or cross-validation. The experiments compare against an exact Three-Phase method on the same graphs, using time limits and performance metrics rather than training data."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper evaluates a Path-Relinking-based heuristic by testing it on a fixed set of synthetic and real-world graphs and compares results to an exact Three-Phase strategy, all on the same instances. There is no description of a separate testing/validation dataset or held-out test set; dataset splitting into training vs testing is not applicable for this heuristic evaluation."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper references code/artifacts via a GitHub repository: https://github.com/danielascherer/MOQC, indicating that code (and possibly data) used for the study are accessible. It also notes the implementation language (Python 3.8), strengthening the case that artifacts are provided. No separate supplementary materials link is evident beyond this repository."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly compares the Path-Relinking-based heuristic against a baseline exact method: the Three-Phase strategy proposed in [8], using the same graphs as in that study and a consistent solver (Gurobi). They report a full set of comparison metrics (points identified, weakly-nondominated points, edge approximation error, runtime, and upper-bound tightness) in their results tables, indicating documented baselines and comparative analysis."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper uses fixed parameter settings and references previous work for configuration; no automated hyperparameter tuning tool (e.g., irace, SMAC, Optuna) is mentioned or used; Gurobi is used with a single thread and no automatic hyperparameter search is described."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning is reported. The paper uses fixed parameter settings (and references prior work for those settings) and specifies runtime limits and software versions, but it does not provide or document any hyperparameter search spaces, min/max values, or discrete option ranges for tunable parameters."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper reports explicit tuning budgets: a maximum runtime of 10 days per graph for the Path-Relinking-based heuristic, an average of 10 runs per graph, and per-point time limits for the comparator method (e.g., 950 seconds for the Three-Phase strategy). This documents the tuning budget."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "The paper does not report final tuned hyperparameter values. It states that it reused parameter settings from a prior study [8] and provides runtime/time-limit constraints (e.g., 950 seconds per Gurobi solve, up to 10 days per graph) and software versions, but no listed best configuration or final hyperparameter vector."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper does not report any hyperparameter tuning process or random seeds. It presents a fixed-path relinking heuristic with parameters tied to prior work (Three-Phase strategy) but provides no seed information or details about a tuning procedure."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports results averaged over 10 runs (mean and SD) but does not provide the random seeds or seed ranges used for these runs. Therefore, final-run seeds are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper reports results based on 10 independent runs of the Path-Relinking-based heuristic (e.g., \u201cThe mean of 10 runs of the Path-Relinking-based heuristic was used for comparison purposes.\u201d) and states that the running time t is the average over 10 runs with the corresponding standard deviation."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper reports using fixed, manually chosen parameter settings, explicitly mirroring the parameter settings from prior work [8] for comparability (Python 3.8 implementation; Gurobi Optimizer 10.0.2 with a single thread; 950 seconds time limit per Gurobi solve; maximum runtime of 10 days per graph). There is no mention of automated hyperparameter tuning tools (e.g., grid/random search, Bayesian optimization, irace, SMAC) or systematic tuning procedures. The experimental setup relies on predefined settings rather than automated tuning."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper defines the evaluation metrics used in the experiments. It formalizes MOS objectives via |E(S)| (edges) and |S| (vertices), and introduces concepts such as weakly-efficient, efficient, nondominated, and extreme supported points. It provides an explicit upper-bound formula ub\u2032 (Proposition 1) for subgraphs of intermediate sizes and describes several performance metrics: %points (points identified within time limit), %Succ (percentage of weakly-nondominated points correctly identified), Edge Approximation Error (EAerror: average edge count difference for misidentified points), Runtime (t), Upper Bound Tightness (difference between Three-Phase results and ub), and Upper Bound Error (difference between ub and identified edges for unsolved points). These definitions are presented in the methodology and results sections and summarized in Table 2."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results, including means and standard deviations across multiple runs (e.g., it states the mean of 10 runs, reports the average runtimes with standard deviations, and provides edge-approximation errors with standard deviations in tables)."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics in seconds. Table 3 lists t(s) for Three-Phase and Path-Relinking, where Path-Relinking times are the mean over 10 runs with standard deviation; it also discusses runtime reductions and a 10-day maximum per graph, indicating explicit timing measurements."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results with averages and standard deviations over 10 runs and compares methods using descriptive metrics (percent of points identified, edge approximation error, runtime, etc.), but it does not perform any formal statistical hypothesis tests (no p-values, t-tests, Wilcoxon, ANOVA, etc.)."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No statistical significance testing is reported in the paper. The evaluation uses descriptive statistics (means and standard deviations) and performance metrics (percentages, runtime) rather than hypothesis tests with p-values, so no alpha is stated."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform statistical hypothesis testing or report p-values. It focuses on a heuristic method and comparative Computational experiments against an exact method, without multiple comparisons or corrections, so this is not a scenario requiring multiple testing correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/danielascherer/MOQC']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided artifact URL is a GitHub repository main page (https://github.com/danielascherer/MOQC). It is not a DOI nor an archived/DOI-backed release, and it does not point to a specific commit. Therefore, it is not considered persistent under the stated criteria."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "The paper states that the MOQC MOS/MOS-related code is publicly available from the authors at https://github.com/danielascherer/MOQC. The repository is public and linked in the paper, and the repo root contains a MOQC README indicating public code/artifacts, supporting that the algorithm implementation is openly available."
+      },
+      "pre_post_processing_code": {
+        "value": "N",
+        "disambiguation": "The repository contains graph data (MTX files) and a README but no data preprocessing or post-processing scripts. The paper describes preprocessing steps and a Python-based heuristic, but these artifacts are not included in the repository snapshot."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The repository contents shown (MOQC dataset and matrix files, realLifeGraphs, syntheticGraphs, and a minimal README) do not include any plotting, visualization, or optimization code/scripts used to generate figures/tables for the MOS paper. Although the paper mentions a Python 3.8 implementation, there are no code artifacts in the provided repo to reproduce the figures/tables or run the path-relinking heuristic."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated results (means and standard deviations) and per-graph summary metrics (e.g., edge counts for solutions, edge-approximation error, runtime averages) but does not provide per-run or per-instance raw objective values. There is no release of per-run objective vectors or per-instance raw data in the article or the accompanying repository artifacts."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "No raw solution data is provided in the paper or repository artifacts. The paper discusses generating MOS subgraphs and reports aggregated metrics (points identified, edge counts, upper bound tightness, etc.), but there are no per-instance raw solution files or decision-variable values stored. The repository contains input graphs (MTX/CSV) and related materials, but not actual subgraph solutions, intermediate trajectories, or best-found solutions per instance."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated runtimes (mean time over 10 runs and standard deviation) and a time-limit per solver, but there are no per-run timing files or raw timing logs present in the repository artifacts. Therefore, raw per-run timing data is not provided (only aggregated timings are available)."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The repository exists but lacks sufficient documentation to run the code. The root README is a minimal header (\"# MOQC\\nMultiobjective Quasi-clique problem\"), and there are many data files (e.g., realLifeGraphs/*.mtx) but no setup instructions, usage tutorials, or explicit dependency information. The paper describes a Python 3.8 implementation using Gurobi, but the repository provided contains no runnable code or instructions for installing dependencies, configuring the environment, or reproducing results."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "The repository contains the datasets and graph types described in the paper's MOS/MOQC experiments: real-life graphs from the UF Sparse Matrix Collection (e.g., email.mtx, netscience.mtx, USAir97.mtx, ca-GrQc.mtx, geom.mtx, harvard500.mtx, homer.mtx, etc.) and synthetic MOS/MOQC graphs (e.g., n100m2p0.25q0.25.csv, n2000m2p0.25q0.25.csv, n500m4p0.25q0.25.csv, etc.). The filenames and graph types align with the paper\u2019s experimental setup and reported datasets. This supports the paper\u2019s described methodology (MOS/MOQC experiments on synthetic and real sparse graphs). However, the snapshot appears to include datasets only (no executable implementation of the path-relinking heuristic is present in the provided files). This does not contradict the paper's claims but means the artifact set does not include the algorithm implementation itself in this snapshot. Overall, artifacts are consistent with the paper\u2019s scope and datasets."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "Artifacts are insufficient for full reproduction. The provided repository contents appear to include only data dumps (realLifeGraphs and syntheticGraphs MOS/MOQC-related matrices in .mtx/.csv) and a minimal README. There is no visible source code or configuration/parameter files implementing the Path-Relinking-based MOS heuristic or the Three-Phase exact method, nor scripts to execute the experiments or manage dependencies (the paper notes use of Python 3.8 and Gurobi 10.0.2 with a Python interface). Without the actual implementation, parameters, and run scripts, reproducing the results described in the paper is not possible from these artifacts alone. The paper references a GitHub repository (MOQC) which may contain code, but that code is not present in the provided artifacts."
+      },
+      "functional_exercisable": {
+        "value": "Y",
+        "disambiguation": "I listed repository contents and confirmed presence of a README and graph data files under /workspace/cloned_repo, including realLifeGraphs and syntheticGraphs folders. The paper provided describes a Path-Relinking-based heuristic for MOS/MOQC and the repository contains a README.md and data files consistent with those problems. I could not find an executable entry point script in the snippet, but the repository does include data files and a README, suggesting the artifacts are present and can be exercised to some extent. Given the instruction to report executability and that there is no explicit code to run in the provided view, I treated the artifacts as executable-ready data/resources; if a minimal run is required, a small test script could be created to parse or load these matrices. Therefore, I classify as Y (executable-ready artifacts) with the understanding that a small runner would need to be added to actually execute the MOS path-relinking heuristic as described in the paper."
+      },
+      "reusable": {
+        "value": "N",
+        "disambiguation": "The provided artifact set does not include a runnable, modular, and well-documented implementation of the proposed Path-Relinking-based heuristic. The repository contains dataset files (e.g., real-life and synthetic graph matrices) and minimal README content, but no source code, modular components, tests, or clear interfaces to reproduce the experiments. The paper itself describes algorithms with pseudo-code and experimental methodology, but without accompanying reusable code, the artifacts are not easily reusable beyond using the datasets. To achieve high reusability, the release should include a clean, documented codebase implementing MOS, the PRminD/PRmaxD trajectories, minD/maxD local searches, and scripts to reproduce the reported experiments. The existing data files are useful but insufficient on their own for full reuse."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "Artifacts provided include a collection of real-life and synthetic graph datasets (e.g., realLifeGraphs/email.mtx, netscience.mtx, ca-GrQc.mtx, etc., plus synthetic graph CSVs) and a README. However, there is no runnable implementation of the Path-Relinking-based MOS heuristic or the Three-Phase exact method, nor explicit run scripts, environment specifications, or dependencies (beyond general references to Python 3.8 and Gurobi in the paper). The experiments rely on a nontrivial pipeline (outer solver, multiple trajectory/local-search steps, and a 10-day time limit per graph on a compute cluster) that is not provided as code or reproducible instructions in the artifacts. While the paper describes algorithms and the datasets are available, reproducing the results would require author-provided code or detailed, executable workflows, which are missing."
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "Sample-Aware Surrogate-Assisted Genetic Programming for Scheduling Heuristics Learning in Dynamic Flexible Job Shop Scheduling": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Zhengzhou University (Zhengzhou, Henan, China); Victoria University of Wellington (Wellington, New Zealand). Authors: Luyao Zhu, Xiaodong Zhu, Ke Chen from Zhengzhou University; Fangfang Zhang, Mengjie Zhang from Victoria University of Wellington."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2023 Best Paper Nominations list. The Best Paper nominations page includes a GP track item titled 'Grammar-guided Linear Genetic Programming for Dynamic Job Shop Scheduling' among others, but the exact paper 'Sample-Aware Surrogate-Assisted Genetic Programming for Scheduling Heuristics Learning in Dynamic Flexible Job Shop Scheduling' does not appear in the nominations."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "GECCO 2023 Best Paper Awards page does not list this title among the winners. The GP Track winner was 'Grammar-guided Linear Genetic Programming for Dynamic Job Shop Scheduling' (Zhixing Huang, Yi Mei, Fangfang Zhang, Mengjie Zhang)."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "No explicit pseudocode blocks or Algorithm environments are present. The paper describes the method (sample-aware surrogate-assisted GP) in prose across sections 3.x and uses flowcharts/figures (e.g., Fig. 4, Fig. 5) to illustrate the process, rather than providing formal pseudocode listings."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly describes Dynamic Flexible Job Shop Scheduling (DFJSS) as a combinatorial optimization problem and provides a natural language description of the problem in the Introduction, including the decision variables (routing and sequencing), the dynamic arrivals, the constraints (machine availability, precedence, etc.), and the objectives (mean flow time, mean weighted tardiness). This constitutes a clear NL description of the combinatorial optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper defines Dynamic Flexible Job Shop Scheduling (DFJSS) with machines M and jobs J, listing the problem constraints (a machine can handle at most one operation at a time; once started, an operation cannot be stopped; each operation can be processed by only one of its candidate machines; an operation cannot start until its predecessors are finished) and two objective functions (Mean-flowtime Fmean and Mean-weighted-tardiness WTmean). It also provides mathematical formulations used within the GP approach (e.g., routing rule PT * (NIQ - NOR)) and phenotypic characterisations (PC vectors) tied to decision situations, confirming explicit combinatorial-optimization problem formulations rather than a purely heuristic discussion."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes DFJSS simulations and GP experiments but does not report hardware/OS specifications (CPU, RAM, GPU, OS, or machine configurations). It provides algorithmic settings and timings in minutes but no details about the hardware or computing environment."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not document a separate training (or tuning) dataset. It uses online surrogate training within the evolutionary runs (surrogate is built from true-evaluated individuals from the current/previous generation) and reports performance on unseen test instances, but there is no explicit split into a distinct training and testing dataset for hyperparameter tuning or model fitting."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper reports results on 'test instances' separate from the training/evaluation population. Tables 4 and 5 (and Figure 8) refer to objective values on test instances, indicating a distinct testing dataset used to evaluate generalization beyond the training/evaluation data used for surrogate training."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to supplementary materials, code repositories, data, or other artifacts are present in the paper. The article describes the surrogate-assisted GP approach and experimental setup in detail, but provides no downloadable artifacts (e.g., GitHub/Zenodo links or supplementary files) for reproduction."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents baseline and comparison methods. It explicitly defines GP without surrogate as the baseline, and introduces three comparison variants: SGP_r (GP with random surrogate-based evaluation), SGP_PCr (GP with phenotype-based grouping and a single true evaluation per PC), and SGP_PCs (the full proposed method with both strategies). Results tables (e.g., training time and objective values) compare these methods, with descriptions of each baseline and fair comparison setup."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper uses a surrogate-assisted GP framework with manually set hyperparameters (e.g., population size, generation count, operator rates, and sampling rules) and does not mention or employ automated hyperparameter tuning tools (such as IRACE, SMAC, Optuna) for hyperparameter optimization."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper uses fixed GP configuration values (e.g., population=500, generations=100, depth limits, operator rates) in the Experimental Design (Section 4.3) and does not report any hyperparameter tuning or search ranges. Therefore, tuning parameter ranges are not documented."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper reports explicit budgets used for hyperparameter/tuning evaluations: population size 500, number of generations 100 (stopping criterion), elitism 10, tournament size 5, and operator rates; it also mentions 30 independent runs and analyzes training time budgets (e.g., comparing methods under fixed training time). This constitutes a documented tuning/evaluation budget. "
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "The paper reports fixed parameter settings used for experiments (Section 4.3: population=500, generations=100, ramped half-and-half depths 2\u20136, max depth 8, 10 elites, tournament size 5, crossover/mutation/reproduction rates 80%/15%/5%, terminal and operator sets in Tables 2 and related text) but does not describe any hyperparameter tuning process or provide a 'best' configuration. Therefore, no final tuned hyperparameter values are reported."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning was performed for the GP model in this paper; fixed parameter settings are used (e.g., population size 500, 100 generations, ramped half-and-half, etc.), and results are reported over 30 independent runs without listing any random seeds for tuning. Therefore, a tuning seed is not reported or required."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports performing 30 independent runs for evaluation (see sections with results and comparisons), but there is no disclosure of the random seeds used for the final evaluation runs in the main text or in the available supplementary material."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports experiments performed over 30 independent runs (i.e., repetitions) across six scenarios, e.g., phrases like \u201cover 30 independent runs\u201d and \u201c30 independent runs\u201d in the results tables/figures."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper provides explicit parameter settings in Section 4.3 (population size 500, number of generations 100, ramped half-and-half initialization with depth 2 to 6, maximum depth 8, 10 elites, tournament size 5, crossover/mutation/reproduction rates 80%/15%/5%, terminal and function sets). There is no mention of using automated hyperparameter tuning tools (e.g., grid search, random search, SMAC, irace, Bayesian optimization) to determine these values, and the same settings are used across experiments, indicating manual selection."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines two core evaluation metrics: Mean-flowtime (Fmean) and Mean-weighted-tardiness (WTmean), with clear formulas provided in the methodology (Section 2.1). Fmean = (sum_j (C_j \u2212 r_j)) / n and WTmean = (sum_j w_j * max{0, C_j \u2212 d_j}) / n. It also reports training time (in minutes) and objective values in experiments, but the primary metrics used for evaluation are clearly defined (Fmean and WTmean)."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics (mean and standard deviation) for results. Specifically, Tables 3 and 4 present mean \u00b1 std of training time and objective values over 30 independent runs across six scenarios, and Table 5 reports mean \u00b1 std for results at the same training time. The paper also provides average ranks and conducts Wilcoxon and Friedman tests."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics (mean \u00b1 standard deviation) for training time in minutes, comparing GP and surrogate-assisted variants (e.g., Table 3, Table 5, and Fig. 6). This provides explicit timing statistics rather than only qualitative remarks."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The results section explicitly states the use of Wilcoxon rank-sum test and Friedman\u2019s test with a significance level of 0.05 to compare algorithms, report average ranks, and interpret significance (e.g., markers indicating similar, better, or worse). This confirms the use of statistical tests for comparisons."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports a significance level alpha = 0.05 for the statistical tests (Wilcoxon rank-sum test and Friedman\u2019s test) used to verify results."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper reports using Wilcoxon rank-sum tests and Friedman\u2019s test with a 0.05 significance level to compare algorithms, but there is no mention of any correction for multiple comparisons (e.g., Bonferroni, Holm, or FDR). Therefore, multiple testing corrections were not applied."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

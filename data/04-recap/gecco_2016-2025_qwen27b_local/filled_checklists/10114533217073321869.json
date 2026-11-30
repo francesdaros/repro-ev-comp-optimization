@@ -1,0 +1,170 @@
+{
+  "Evolutionary algorithms for the chance-constrained knapsack problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "University of Adelaide"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Evolutionary algorithms for the chance-constrained knapsack problem' was not found in the Best Paper Awards or Nominations list for GECCO 2019. The nominations list includes papers from tracks such as ECOM, EML, EMO, GA, GP, RWA, ENUM, CS, GECH, DETAR, and SBSE, but this specific title does not appear in any of them."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper \"Evolutionary algorithms for the chance-constrained knapsack problem\" was not found in the GECCO 2019 Best Paper Awards list or the Nominations list provided on the official website. The awards were given to papers in tracks such as CS+GECH, DETA+SBSE+Theory, ECOM, EML, EMO, ENUM, GA, GP, and RWA, but the title and authors of the queried paper do not appear in any of these categories."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains two distinct algorithm blocks presented in pseudocode format. Specifically, 'Algorithm 1' describes the (1+1) EA procedure and 'Algorithm 2' describes the GSEMO procedure, both found in Section 2 (Problem Formulation and Algorithms) on page 4 of the provided text."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the chance-constrained knapsack problem, which is a combinatorial optimization problem. Section 2.1, titled 'Chance-Constrained Knapsack Problem,' provides a clear natural language description of the problem: 'In the chance-constrained knapsack problem, the input is given by n items with weight and profit and the bound B of the knapsack... The objective of this problem is to select a subset of items where the profit is maximized subject to the chance constraint...'"
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the chance-constrained knapsack problem using mathematical notation. In Section 2.1, it provides the objective function to maximize profit P(X) = sum(p_i x_i) and the constraint Pr(W(X) >= B) <= alpha, where W(X) is defined as the sum of stochastic weights w_i x_i. Additionally, the paper derives and presents mathematical bounds for the probability constraints using Chebyshev's inequality and Chernoff bounds (Equations 6-11), which constitutes a formal mathematical formulation of the optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes experimental investigations (Section 5) including specific instances, number of runs (30), and fitness evaluations (100,000). However, it does not specify the hardware (CPU, GPU, RAM) or the operating system used to conduct these experiments."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper applies evolutionary algorithms to solve a combinatorial optimization problem (chance-constrained knapsack). There is no model training process involving a separate training dataset. The experiments are conducted by running the algorithms on specific benchmark instances (Uncorrelated and Bounded Strongly Correlated) to evaluate solution quality against optimal solutions or compare algorithm variants. The data used for the experiments are the test instances themselves; there is no distinct training set used to tune or fit the algorithms prior to testing."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper applies evolutionary algorithms (a form of direct search/optimization heuristic) to combinatorial optimization instances. In this context, there is no 'training' phase where the algorithm learns from data to be tested on unseen data. The experiments evaluate the performance of the algorithms on specific benchmark instances by comparing them against deterministic optimal solutions (ground truth) and using statistical tests to compare different algorithm variants and inequality bounds. The 'instances' are the problem definitions being solved, not a dataset split into training and testing subsets for learning purposes. Therefore, the concept of a separate held-out testing dataset distinct from training data is not applicable or documented in the standard machine learning sense."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper presents new algorithms (modifications of (1+1) EA and GSEMO) and provides detailed pseudo-code (Algorithm 1 and 2) as well as specific experimental settings and benchmarks. However, the text contains no links to external code repositories (such as GitHub, GitLab, or Zenodo) or supplementary material files where the actual implementation code is hosted. Since the paper involves software implementation of algorithms that could be shared but no links are provided, it is classified as N."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares against multiple baseline methods. Specifically, it compares the proposed evolutionary algorithms ((1+1) EA and GSEMO) using two different probabilistic bounds (Chebyshev's inequality vs. Chernoff bound) as well as a deterministic baseline. The experimental results (Tables 1 and 2) explicitly list 'Deterministic', 'Chebyshev inequality', and 'Chernoff bound' variants for both algorithms, and statistical tests (Tukey-Kramer) are used to compare their performance against each other and against the optimal deterministic solution."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not mention any automated hyperparameter tuning tools (such as irace, SMAC, or Optuna). The experimental setup specifies fixed parameters for the algorithms, such as a mutation rate of 1/n and a stopping criterion of 100,000 fitness evaluations. There is no description of a search process to optimize these algorithmic hyperparameters; they are set based on standard conventions or theoretical definitions for the specific evolutionary algorithms used ((1+1) EA and GSEMO)."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper does not describe any hyperparameter tuning process for the evolutionary algorithms. The algorithms used, (1+1) EA and GSEMO, have fixed, theoretical mutation rates (1/n) specified in the algorithm descriptions (Section 2.2 and 2.3). The parameters varied in the experiments ($\\alpha$, $\\delta$, $\\beta$) are problem instance parameters defining the stochastic knapsack setup, not hyperparameters of the optimization algorithm itself. The stopping criterion (number of fitness evaluations) is fixed at 100,000. Therefore, there are no hyperparameter search ranges to document."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper documents the computational budget for the experimental runs (30 independent runs with 100,000 fitness evaluations for each algorithm on each instance), but it does not document the budget for hyperparameter tuning. The algorithms ((1+1) EA and GSEMO) use fixed, standard parameters (e.g., mutation rate 1/n) without any mention of a search process or number of configurations evaluated to tune them."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper uses evolutionary algorithms ((1+1) EA and GSEMO) which have inherent hyperparameters, specifically the mutation rate. The paper explicitly states that these algorithms 'flip each bit of x independently with probability of 1/n'. This is a standard setting for these theoretical EAs on the knapsack problem. While the specific value (1/n) is mentioned in the algorithm description, the paper does not report a search or tuning process to determine 'final tuned hyperparameter values' (e.g., it does not say they tested rates 0.5/n, 1/n, 2/n and selected 1/n as the best). The parameters are fixed by the definition of the standard algorithms used, and no table or section reports 'best configuration' values resulting from a tuning procedure. However, since the question asks if final tuned values are reported, and the paper uses standard fixed settings without a tuning study, 'N' is appropriate if one considers the lack of a tuning *result* table, or 'NA' if one considers that no *tuning* was performed. Given the distinction in the schema: 'N: Tuning was performed but final values not listed' vs 'NA: No hyperparameter tuning was performed'. The paper does not describe performing a hyperparameter tuning search (like varying mutation rate, population size, etc.). It simply applies standard (1+1) EA and GSEMO. Therefore, no tuning was performed."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments using evolutionary algorithms ((1+1) EA and GSEMO), which involve randomized processes (initialization and mutation). The experimental setup mentions 30 independent runs and specific parameters for the problem instances, but there is no mention of a specific random seed used to initialize the random number generators for the algorithm runs or the generation of stochastic weights in the experimental section or elsewhere in the text. Therefore, hyperparameter tuning/execution was performed, but the seed was not reported."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results from '30 independent runs' (Section 5.2, Page 7) but does not specify the random seeds used for these runs. There is no mention of specific seed values, ranges, or a list of seeds in the experimental setup or anywhere else in the document."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5.2 (Experimental Results) that 'We obtain the results from 30 independent runs' for each instance. Additionally, Tables 1 and 2 indicate that the 'mean' column represents the mean value of these 30 runs."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper specifies that the evolutionary algorithms (1+1 EA and GSEMO) use a standard mutation probability of 1/n, which is a fixed theoretical setting rather than a tuned parameter. The experimental parameters (confidence level \u03b1, uncertainty \u03b4, and \u03b2) are set manually to specific values (e.g., \u03b1 \u2208 {0.0001, 0.001, 0.01}, \u03b4 \u2208 {25, 50}, \u03b2 \u2208 {0.01, 0.05, 0.1, 0.15}) to systematically investigate the impact of these factors on performance. There is no mention of any automated parameter tuning tools (like irace, SMAC, etc.) being used to optimize the algorithm's settings."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the evaluation metrics and the probabilistic estimation methods used in the experiments. Specifically, in Section 2.1, the objective function (profit P(X)) and the chance constraint (probability of weight exceeding bound) are defined. In Section 3, the paper explicitly provides formulas for calculating the upper bound of the probability of constraint violation using Chebyshev's inequality (Equations 6-9) and the Chernoff bound (Theorem 3.3, Equation 11). The experimental results in Section 5.2 are evaluated based on the mean profit obtained, which is the objective function defined in the problem formulation, and statistical tests (Kruskal-Wallis and Tukey-Kramer) are referenced for comparison."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in Tables 1 and 2. Specifically, the tables include columns labeled 'mean' which represent the mean value of 30 independent runs for each instance and algorithm configuration. The text also explicitly states, 'The column mean denotes the mean value of 30 runs.' Additionally, statistical tests (Kruskal-Wallis and Tukey-Kramer) are reported, which are based on aggregated data from multiple runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results for evolutionary algorithms (Tables 1 and 2), specifically focusing on the mean objective function values (profit) and statistical significance of solution quality across different parameter settings. While the number of fitness evaluations (100,000) and number of runs (30) are specified, the paper does not report any actual runtime, execution time, or computational cost in time units (such as seconds or minutes). Therefore, experiments were run, but timing statistics were not reported."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5.1 that 'Kruskal-wallis test' and 'Tukey-Kramer statistical tests' were used for statistical validation. Additionally, Tables 1 and 2 include a column labeled 'stat' that reports the significance of results (e.g., '2(+), 3(+)') for multiple comparisons between different algorithm configurations."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports the use of statistical tests in Section 5.1 ('Experimental Setting'). Specifically, it states: 'For statistical validation, we use the Kruskal-wallis test with 95% confidence for the solutions obtain from both algorithms.' A 95% confidence level corresponds to a significance level (alpha) of 0.05. Furthermore, the results in Tables 1 and 2 indicate statistical significance (+/-) based on these tests."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5.1 that for statistical validation, the authors use the Kruskal-Wallis test followed by the Tukey-Kramer statistical tests, which are designed for multiple comparisons. The results in Tables 1 and 2 present significance indicators (e.g., '+', '-') for pairwise comparisons among multiple algorithm variants (Deterministic, Chernoff, Chebyshev) across multiple instances and parameters, indicating that corrections for multiple testing were applied."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

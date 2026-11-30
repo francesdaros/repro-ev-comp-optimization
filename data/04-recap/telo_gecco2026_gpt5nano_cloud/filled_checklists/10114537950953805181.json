@@ -1,0 +1,170 @@
+{
+  "A Heterogeneous Ant Colony Framework with Semantic Manifold Learning for Dynamic Ore-Flow Blending": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Hao Tang \u2014 School of Automation, China University of Geosciences, Wuhan, China; Hubei Key Laboratory of Advanced Control and Intelligent Automation for Complex Systems, Wuhan, China; Engineering Research Center of Intelligent Technology for Geo-Exploration, Ministry of Education, Wuhan, China; Changhe Li*, Guoyu Chen, Shoufei Han \u2014 State Key Laboratory of Digital Intelligent Technology for Unmanned Coal Mining, Anhui University of Science & Technology, Huainan, China; School of Artificial Intelligence, Anhui University of Science & Technology, Hefei, China; Michalis Mavrovouniotis \u2014 ERATOSTHENES Centre of Excellence, Cyprus University of Technology, Limassol, Cyprus; Miqing Li \u2014 School of Computer Science, University of Birmingham, Birmingham, UK."
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Found on the GECCO 2026 Best Paper Nominations page; track: ECOM. Paper listed: A Heterogeneous Ant Colony Framework with Semantic Manifold Learning for Dynamic Ore-Flow Blending."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "GECCO 2026 Best Paper Awards page. The title 'A Heterogeneous Ant Colony Framework with Semantic Manifold Learning for Dynamic Ore-Flow Blending' does not appear among the listed Best Paper award recipients across all tracks (BBSR+ENUM, CS+NE, ECOM, EML, EMO, GA+SI, GECH+THEORY, GP, L4EC, RWA)."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "No explicit pseudocode blocks or algorithm listings are present in the paper. The content uses mathematical equations and descriptive, prose-style procedure descriptions (e.g., offline semantic manifold learning via GP-MAP-Elites, online heterogeneous ACO with MMAS updates) rather than formatted pseudocode or Algorithm blocks."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly describes the ore-flow blending task as a dynamic scheduling/combinatorial optimization problem. It provides a natural-language framing (e.g., \u201cOre-flow blending in open pit mining is a stringent dynamic scheduling problem\u2026\u201d) and a formal objective (minimize the RMSE of ore flow grade across time windows) with decision variables (truck routes, truck/shovel interactions, loading/unloading points, road network topology) and constraints. It also discusses the dynamic uncertainties and scenarios, typical of a combinatorial optimization setting, in sections such as 2 (Problem framing) and 3 (Algorithm Framework)."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly formulates a combinatorial optimization problem (dynamic ore-flow blending) and provides explicit mathematical formulations: (i) objective function min f(x) in equation (1) for RMSE of ore grade over time windows, with stochastic vector \u03be(t) and sets O, Q_o; (ii) GP-HHH encoding with function and terminal sets and equation (3) for action selection and equation (4) for fitness normalization; (iii) semantic distance in equation (5); (iv) semantic manifold embedding via anchors in equations (6)-(7); (v) CVT-MAP-Elites archive update in equation (8); (vi) online heterogeneous ACO with softmax normalization (equation (9)) and local pheromone scaling (equation (10)); (vii) probabilistic transition probability (equation (11)); (viii) pheromone update via Max-Min Ant System (equation (12)). These constitute formal mathematical formulations of the optimization problem and the algorithmic framework, indicating clear treatment of a combinatorial optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes simulation experiments with datasets and parameter settings but does not list any hardware/OS specifications (e.g., CPU/GPU, RAM, OS, or machine configurations) used to run the experiments."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly describes an offline training phase (Phase I) using a training set Dm of M problem instances to evolve a diverse elite-rule library via GP-HHH and CVT-MAP-Elites. This offline training dataset is distinct from the online evaluation phase, which tests on 60 test scenarios (C1\u2013C3 with E1\u2013E5 variations). Hence a separate training (tuning) dataset is documented."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper includes an offline training phase (Phase I) using a training set Dm to build a semantic manifold and an elite rule library, followed by online evaluation on a separate test suite of 60 scenarios (across road topologies C1\u2013C3 and disturbance scenarios E1\u2013E5, with configurations D1\u2013D4). This indicates a held-out testing dataset distinct from the training data. The paper does not report a separate validation dataset."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper references Supplementary Material 1 and Supplementary Material 2, indicating that artifacts (detailed constraints, mine datasets, etc.) accompany the publication. Although no explicit GitHub/Zenodo links are shown in the excerpt, the existence of supplementary materials qualifies as shareable artifacts."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper includes a Baseline Methods section (4.3) listing seven baselines (EA, ACO, MMAS-LS, MACO, ACFGA, DPCGA, DRL) and provides a results table (Table 2) comparing GP-ACO to these baselines across 60 scenarios; baselines are named and described with references."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper reports fixed, manually selected parameter settings for offline (GP-HH, MAP-Elites) and online (ACO) phases (e.g., N_gp=100, Gmax=1000, p_c=0.9, p_m=0.1, D_tree=10-15; N_cells=200, K=5, P_large=10000, E=2000, gamma=50%; N_ant=40, L=5, alpha=1.0, beta=4.0, rho=0.3) and discusses varying the strategy library size and other hyperparameters during experiments. It does not mention using any automated hyperparameter optimization tools (e.g., Optuna, SMAC, irace) to tune these hyperparameters automatically."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper provides parameter settings in Table 1 for GP-ACO, and at least one parameter has an explicit tuning range: the offline GP tree depth D_tree is specified as 10-15. Other parameters are given as fixed values. While there is no full description of a complete tuning search process, the presence of a documented parameter range (D_tree) satisfies the criterion of documented tuning ranges."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper documents tuning budgets for both offline and online phases, plus baseline budgets: offline GP uses N_gp=100 individuals evolved over Gmax=1000 generations (implying up to ~100,000 GP evaluations); MAP-Elites settings include Ncells=200, Plarge=10,000, E=2,000, and a fitness gating threshold; online phase uses N_ant=40 and L=5 elites; Baselines are configured with a maximum of 100,000 evaluations. These details collectively constitute explicit tuning budgets (configurations, generations, and evaluation counts)."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports explicit final hyperparameter values in Table 1 for GP-ACO, covering offline GP-HH settings (Ngp=100, Gmax=1000, pc=0.9, pm=0.1, Dtree=10\u201315), MAP-Elites settings (Ncells=200, K=5, Plarge=10000, E=2000, gamma=50%), and online ACO settings (Nant=40, L=5, alpha=1.0, beta=4.0, rho=0.3). These are the final tuned values used in the experiments, indicating tuning was performed and the values are reported."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper provides extensive hyperparameter settings for offline GP (e.g., Ngp=100, Gmax=1000, pc=0.9, pm=0.1, Dtree=10-15), MAP-Elites (Ncells=200, K=5, Plarge=10000, E=2000, gamma=50%), and online ACO (Nant=40, L=5, alpha=1.0, beta=4.0, rho=0.3), but does not report any random seed used to drive hyperparameter tuning or the stochastic components. There is no reproducibility statement mentioning seeds, and while randomness is described (e.g., loading times ~ Normal(\u03bc=6.80, \u03c3=0.97) and a deep predictor for travel times), no seed value is provided."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments with stochastic elements (e.g., stochastic shovel loading times, travel times, dynamic scenarios) and provides mean \u00b1 std results across test scenarios, but it does not specify any random seeds used for the final evaluation runs. There is no seed list or seed range mentioned in the main text (supplementary materials are referenced for data but seeds are not stated)."
+      },
+      "number_of_repetitions": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments across multiple topologies, configurations, and scenarios with aggregated results (e.g., mean objective values and Wilcoxon tests), but it does not state the exact number of repetitions/trials or the number of random seeds per run. Therefore, the repetition count is not specified."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper provides explicit hyperparameter values (e.g., GP-HH population, generations, crossover/mutation rates; MAP-Elites Ncells, K, Plarge, E, gamma; Online ACO Nant, L, alpha, beta, rho) in Table 1 and describes baseline parameters as configured from literature and empirical tuning. There is no mention of using automated hyperparameter optimization tools (grid search, random search, Bayesian optimization, irace, SMAC) to choose these settings. The learning components (GP-HH, MAP-Elites) are described as automated processes, but their own hyperparameters appear to be manually set by the authors."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines evaluation metrics: (i) Average Optimality Gap (Gap), defined in Equations (13) alongside the objective RMSE (Section 4.5), as the mean percentage deviation between an algorithm\u2019s solution and the best-known solution for each instance; and (ii) Semantic Diversity (Div), defined in Equation (14) as the average pairwise semantic distance between offline-evolved elite rules, where semantic distance is given in Equation (5) as the probability that two rules select different actions in the same state. These definitions appear in the methodology/results sections, so metrics are clearly defined (not merely used)."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results. In Table 2 it presents mean and standard deviation (Mean \u00b1 Std) for the relative gap (Gap/%) across the 60 test scenarios, and also provides mean objective values (Obj) with accompanying win/tie/loss counts (Overall W/T/L), indicating aggregated results over multiple experiments and scenarios."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "Experiments are reported with performance metrics (Gap, Div), convergence curves, number of evaluations, and dataset/topology scenarios, but there are no aggregated runtime statistics (e.g., seconds/minutes, CPU time) or timing comparisons included in the paper."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper uses pairwise Wilcoxon signed-rank tests (\u03b1=0.05) to compare GP-ACO against seven baseline methods, reporting Wins/Ties/Losses and an overall win rate, indicating a statistical comparison method was employed to validate results."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper states in Table 2 caption that pairwise Wilcoxon signed-rank tests were used with a significance level of \u03b1 = 0.05 for comparisons against the other 7 algorithms."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper reports pairwise Wilcoxon signed-rank tests (\u03b1=0.05) comparing GP-ACO to other baselines across many scenarios, but there is no mention of applying any multiple testing correction (e.g., Bonferroni, Holm, BH). Therefore, multiple testing corrections are not applied."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

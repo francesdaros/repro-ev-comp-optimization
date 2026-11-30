@@ -1,0 +1,170 @@
+{
+  "A Species-based Particle Swarm Optimization with Adaptive Population Size and Deactivation of Species for Dynamic Optimization Problems": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Mashhad Branch, Azad University; University of Technology Sydney; British Antarctic Survey; University of Leeds; Obuda University; Southern University of Science and Technology; University of Birmingham"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'A Species-based Particle Swarm Optimization with Adaptive Population Size and Deactivation of Species for Dynamic Optimization Problems' was not found in the GECCO 2023 Best Paper Nominations list provided. The list includes nominations for tracks such as GA, Theory, RWAA, CS, GA (Discovery), GECH, ACO-SI, ECOM, SBSE, ENUM, GP, RWA, ACO-SI (Robot), EML, ECOM (Q-Learning), NE, EML (Fuzzy), GP (LLM), CMA, EML (Interactive), EMO, but does not contain the specific title or authors of the queried particle swarm optimization paper."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'A Species-based Particle Swarm Optimization with Adaptive Population Size and Deactivation of Species for Dynamic Optimization Problems' was not found in the list of best paper awards for GECCO 2023. The listed award winners do not include this title or the authors associated with it."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains two explicit pseudocode blocks labeled as 'ALGORITHM 1' (Pseudo code of the population clustering component) and 'ALGORITHM 2' (Pseudo code of SPSO+AD+AP) on pages 8 and 14, respectively."
+      },
+      "cop_natural_language_description": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on Single-Objective Continuous Dynamic Optimization Problems (DOPs). The search space is defined as continuous (x = {x1, ..., xd} with continuous bounds), and the problem is formulated as maximizing a continuous function f(x, alpha(t)). It does not deal with combinatorial optimization problems, which involve discrete decision variables (e.g., traveling salesman, scheduling, knapsack). Therefore, the condition for dealing with combinatorial optimization is not met."
+      },
+      "cop_mathematical_formulation": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on single-objective continuous dynamic optimization problems (DOPs), specifically using Particle Swarm Optimization (PSO) in continuous search spaces. The problem definition in Equation (1) describes continuous variables $x \\in \\mathbb{R}^d$ and continuous constraints. The paper does not treat a combinatorial optimization problem (which involves discrete variables and structures like graphs, permutations, or sets), nor does it provide a mathematical formulation for one. Therefore, the value is NA."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper mentions using MATLAB (R2021a) as the software environment in Section 3.4, but it does not specify the hardware (CPU, GPU, RAM) or the operating system used to run the experiments."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper describes a study on dynamic optimization problems (DOPs) using benchmark functions (Generalized Moving Peaks Benchmark). The methodology involves running the proposed algorithm and comparison algorithms on these benchmark instances to evaluate performance metrics (offline-error). There is no supervised learning or model training phase where a dataset is split into training and testing sets. The parameters for the algorithm were set based on a sensitivity analysis, not on a separate training dataset distinct from the testing instances. Therefore, no separate training dataset is documented."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "This paper presents an optimization algorithm (SPSO+AP+AD) for Dynamic Optimization Problems (DOPs). The experiments involve evaluating the performance of this algorithm on specific benchmark problem instances (GMPB Scenario 1 and Scenario 2) by comparing it against peer algorithms. There is no process of training a model on a specific dataset and then testing it on a separate held-out dataset. The 'testing' refers to the evaluation of the algorithm's performance on the defined benchmark instances, not the use of a separate validation dataset distinct from training data in the machine learning sense."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 3.4 that the MATLAB source code of the proposed method (SPSO+AP+AD) is available. Additionally, the references section includes a citation for Delaram Yazdani (2023) titled 'SPSO+AP+AD: A species-based PSO for dynamic optimization problems [Source Code]' with a direct link to CodeOcean (https://codeocean.com/capsule/1977861/tree) and a DOI (https://doi.org/10.24433/CO.3072519.v1)."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares the proposed method (SPSO+AP+AD) against eight specific baseline algorithms in Section 4.1.3 and Table 1. These baselines include ACFPSO, psfNBC, mDE, ImQSO, CPSO, FTMPSO, CDE, and mCMAES, each with its corresponding reference and optimizer type listed. Furthermore, Sections 4.2.1 and 4.2.2 provide detailed experimental results in Tables 4, 5, 6, 7, and 8, comparing the performance metrics (Offline Error) of the proposed method against these named baselines."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states in Section 4.1.4 that the parameters were set based on a manual 'sensitivity analysis' and values suggested in original references. It does not mention the use of any automated hyperparameter tuning tools (such as irace, SMAC, or Optuna). Instead, automated tuning is listed as a future research direction."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents the specific values used for the algorithm's parameters in Table 3 (e.g., \\rho=0.7, \\gamma=0.1, \\mu=0.2, m=5, Nmax=30) and explicitly states that these values were determined via a sensitivity analysis. While the full range of tested values is in the supplementary document, the final tuned values are clearly specified and documented in the main text and Table 3, satisfying the requirement for documenting parameter settings resulting from tuning."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents the parameter tuning process in Section 4.1.4 ('Parameter Settings'). It states that the parameters (rgenerate, m, \u03c1, \u03b3, \u03bc, rexcl, and Nmax) were set 'based on a sensitivity analysis we conducted'. The text explicitly references 'Section S.2 of the supplementary document' for the 'detailed results and analysis of this study'. The term 'sensitivity analysis' and the context of evaluating different parameter combinations to select the best settings implies a documented tuning process where specific configurations were evaluated to determine the final values listed in Table 3."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the final parameter settings in Table 3 ('SPSO+AP+AD Parameter Settings'). The text in Section 4.1.4 confirms that the remaining parameters were determined based on a sensitivity analysis, and Table 3 lists specific numeric values for parameters such as \u03c1 (0.7), \u03b3 (0.1), \u03bc (0.2), m (5), and Nmax (30)."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper reports that experiments were conducted 31 times with different random seed values (Section 4.2), indicating that random seeds were used for the performance evaluation runs. However, the paper does not specify which seeds were used, nor does it report the random seed used for the parameter tuning/sensitivity analysis (Section 4.1.4 and Section S.2 of the supplementary document). The parameter values were determined based on a sensitivity analysis, but the specific seed or reproducibility details for that tuning process are not listed in the provided text."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports that experiments were conducted 31 times with different random seed values (Section 4.2), but it does not specify or list the actual values of these seeds. Therefore, while multiple runs are acknowledged, the specific seeds used for the final reported results are not provided."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.2 (Experimental Results) that 'All experiments in this section are done 31 times with different random seed values'. Additionally, Figure 1 caption mentions that sub-figures are illustrated according to the average of the current errors for '31 independent runs'."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper states in Section 4.1.4 that the parameters for SPSO+AP+AD (specifically rgenerate, m, rho, gamma, mu, rexcl, and Nmax) were 'set based on a sensitivity analysis we conducted' and references figures/tables in the supplementary document for this analysis. Additionally, PSO parameters were taken directly from Eberhart and Shi [2001], and comparison algorithm parameters were taken from their original references. No automated tuning tools (e.g., irace, SMAC) were used."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the performance metric 'offline-error' (EO) in Section 4.1.2. It explicitly states that EO is used to measure performance and provides Equation (7) which calculates the average error of the best found position over all fitness evaluations."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.2 that experiments were run 31 times and reports the 'average EO (and standard error in parenthesis)' in the results tables (Tables 4-8). Additionally, statistical significance tests (Wilcoxon rank-sum test) are applied to compare the aggregated results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports extensive experimental results based on the 'Offline-error' (EO) metric, which measures the quality of solutions found over fitness evaluations (computation budget). It compares the proposed method against several peer algorithms on the Generalized Moving Peaks Benchmark (GMPB). However, the paper does not report the wall-clock execution time (runtime in seconds/minutes) for any of the algorithms. Therefore, experiments were run, but timing statistics were not reported."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.2 (Experimental Results) that statistical tests were used: 'the symbols +, -, and \u2248 indicate that the compared algorithm is statistically significantly better than SPSO+AP+AD... based on the Wilcoxon rank-sum test with Holm\u2013Bonferroni p-value correction and \u03b1 = 0.05.' This confirms the use of the Wilcoxon rank-sum test with p-value correction for comparing results."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the significance level used for statistical tests. In Section 4.2 (Experimental Results), the text states that comparisons are based on the 'Wilcoxon rank-sum test with Holm\u2013Bonferroni p-value correction and \u03b1 = 0.05'. This statement is also repeated in the footnotes of Tables 4, 5, 6, 7, and 8."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.2 (Experimental Results) that statistical significance was determined using the 'Wilcoxon rank-sum test with Holm\u2013Bonferroni p-value correction' with alpha = 0.05. This correction is applied to handle the multiple comparisons made between the proposed algorithm and eight peer algorithms across various benchmark configurations."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://codeocean.com/capsule/1977861/tree']"
+      },
+      "availability_persistent": {
+        "value": "Y",
+        "disambiguation": "The provided URL points to a CodeOcean capsule (https://codeocean.com/capsule/1977861/tree). CodeOcean capsules are designed for reproducibility and often have associated DOIs (e.g., doi:10.24433/CODEOCEAN.XXXX) or are treated as archival artifacts with stable identifiers, making them persistent resources for academic research."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 3.4: 'The MATLAB (R2021a) source code of SPSO+AP+AD can be found in Yazdani [2023].' The reference list includes this link: 'Delaram Yazdani. 2023. SPSO+AP+AD: A species-based PSO for dynamic optimization problems [Source Code]. https://codeocean.com/capsule/1977861/tree'. The provided repository information confirms this URL is accessible and not listed as inaccessible. Although the file listing in the prompt is empty, the presence of a valid, cited public repository link containing the source code satisfies the condition for the algorithm code being publicly available."
+      },
+      "pre_post_processing_code": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that 'The MATLAB (R2021a) source code of SPSO+AP+AD can be found in Yazdani [2023]' and provides a CodeOcean URL (https://codeocean.com/capsule/1977861/tree). However, the repository content provided in the input contains no files ('file_count': 0). Therefore, while the code is claimed to be available externally, it is not present in the provided artifacts to verify the availability of preprocessing/postprocessing logic. Since no artifacts were provided to check, and the paper is an algorithmic contribution typically involving experimental setup code which would reside in the missing repository, it is not possible to confirm the presence of such code."
+      },
+      "analysis_code": {
+        "value": "Y",
+        "disambiguation": "The paper includes figures and tables (e.g., Figure 1, Tables 4-8). The text explicitly states: 'The MATLAB (R2021a) source code of SPSO+AP+AD can be found in Yazdani [2023]'. The reference [Yazdani 2023] points to a CodeOcean capsule (https://codeocean.com/capsule/1977861/tree). Although the provided repository file list is empty (likely due to the specific format of CodeOcean capsules not being parsed as standard git files in the input), the presence of the code repository URL linked in the text confirms that the code to generate the results and figures is available."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated results (average EO and standard error) in Tables 4-8, derived from 31 independent runs. While a repository URL (CodeOcean) is provided, no files were accessible or parsed to verify the presence of raw per-run data files. Therefore, only aggregated results are confirmed available in the provided text."
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "The paper references a CodeOcean capsule containing the source code for the proposed algorithm (SPSO+AP+AD). However, no files from the repository were accessible for analysis (file_count is 0). Furthermore, for dynamic optimization problems, 'raw solutions' are typically not stored as static artifacts because the solution changes over time; the standard metric is the offline error (EO) reported in the tables. Since no artifacts were provided to check for solution logs or specific decision variable values, the applicability of solution storage cannot be confirmed, and no raw solution data is visible in the text or provided files."
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "The repository URL provided in the paper (CodeOcean capsule 1977861) could not be accessed, resulting in 0 files found. Consequently, no artifacts, including raw timing data or aggregated results, are available to verify."
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "The repository URL provided in the paper (https://codeocean.com/capsule/1977861/tree) is present, but the repository contents are inaccessible or empty in the provided context (file_count is 0 and the files dictionary is empty). Therefore, there is no code or documentation available to assess for functionality."
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository files were provided for analysis. The repository URL points to a CodeOcean capsule, but the file content is empty (file_count: 0), making it impossible to verify the consistency between the code and the paper's methodology."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The paper references a source code repository at CodeOcean (https://codeocean.com/capsule/1977861/tree). However, the provided repository file list is empty (`"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No executable artifacts are available in the repository. The repository contains no files (file_count: 0) and points only to an external CodeOcean capsule URL (https://codeocean.com/capsule/1977861/tree). The /workspace/cloned_repo directory does not exist, and /workspace/data and /workspace/uploads are empty. Attempting to download from the CodeOcean URL via curl only returned a ~919-byte HTML/placeholder page, not the actual code capsule contents. The paper itself (Section 3.4) explicitly states that the MATLAB R2021a source code is hosted on CodeOcean and not bundled with the paper. Since no code files, scripts, or data are present in the repository to be executed, this is a Not Applicable case."
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No artifacts provided. The repository URL points to a CodeOcean capsule, but no files were retrieved or provided for analysis. The paper text mentions the code availability (Ref: Yazdani [2023]), but without access to the actual file contents, it is impossible to assess the code structure, modularity, or documentation quality. Thus, the value is set to NA."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper does not provide the source code for the proposed algorithm (SPSO+AP+AD) or the comparison algorithms within the artifacts provided to the evaluator (repository is empty/inaccessible in this context). Although a link to CodeOcean is mentioned in the paper (Yazdani [2023]), the reproducibility check relies on the artifacts available. Without the implementation code for the new adaptive components and the specific setup for the GMPB benchmark scenarios described, the results cannot be independently reproduced purely from the provided materials."
+      }
+    }
+  }
+}

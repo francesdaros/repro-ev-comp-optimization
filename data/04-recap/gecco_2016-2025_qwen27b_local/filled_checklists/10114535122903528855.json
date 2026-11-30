@@ -1,0 +1,170 @@
+{
+  "Evolving labelings of graceful graphs": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "University of Minnesota Duluth"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Evolving labelings of graceful graphs' was not found in the list of best paper nominations for GECCO 2022 provided on the website. The nominated papers include titles such as 'Diversifying behaviors for learning in Asymmetric Multiagent Systems', 'Transformation-Interaction-Rational Representation for Symbolic Regression', and others, but none match the title or authors of the query paper."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Evolving labelings of graceful graphs' was not found in the list of best paper awards for GECCO 2022. The awarded papers include titles such as 'Hierarchical Quality-Diversity for Online Damage Recovery' (CS Track) and 'Simple Genetic Operators are Universal Approximators...' (GA Track), but none match the query paper."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit pseudocode listings for three algorithms: Algorithm 1 ((1+1) EA), Algorithm 2 (Symmetry-breaking restart framework), and Algorithm 3 ((1+1) EA with partial labeling). These are formatted in standard algorithm blocks with inputs and step-by-step procedural instructions."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly deals with a combinatorial optimization problem. In Section 2, titled 'Evolving Graceful Labelings', the authors state: 'we pose the problem of finding graceful labelings as an instance of combinatorial optimization in which the permutations of vertex labelings are searched to maximize the number of unique induced edge labels.' They further define the fitness function and constraints, providing a clear natural language description of the problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly formulates the graceful labeling problem as a combinatorial optimization task. In Section 2, it defines the search space as permutations of vertex labels, introduces the objective function to maximize the number of unique induced edge labels, and provides a formal mathematical definition for the weighted fitness function f(x) = \u0003 w_i \u0004_i(x). It also defines the indicator functions and label counts that constitute the constraints/objective components."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "Section 4 (Experiments) explicitly states that the experiments were run on a 'heterogeneous HPE cluster with AMD ROME compute nodes' and used 'GNU Parallel' for distributing runs. This documents the hardware (HPE cluster, AMD ROME) and the software environment (GNU Parallel), satisfying the criteria for hardware/OS documentation."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "The paper applies a standard evolutionary algorithm (a randomized search heuristic) to combinatorial optimization instances (graph labeling). It does not use a machine learning paradigm involving supervised or unsupervised training on labeled datasets. Therefore, the concept of a 'training dataset' is not applicable."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper presents a runtime analysis of an evolutionary algorithm for a combinatorial optimization problem (graph labeling). The experiments involve running the algorithm on various graph classes (paths, stars, bicliques, etc.) to measure execution time. There is no machine learning training phase, and thus no separation of data into training and testing sets. The 'data' consists of generated graph instances used for benchmarking the algorithm's performance, not a dataset split for model validation."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper presents a theoretical runtime analysis and empirical results for an evolutionary algorithm on graceful graphs. It does not contain any links to supplementary materials, GitHub repositories, or code. While the algorithms are described in detail (Algorithm 1, 2, and 3) and could be reproduced by a reader, no artifacts are explicitly provided via links."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares its proposed evolutionary algorithms against a baseline method. Specifically, in Section 4 (Experiments), the authors state they 'compared the evolutionary algorithms with a complete constraint solver' and identify the baseline as the 'GECODE constraint solver' [15]. Figures 5, 6, 7, and 8 explicitly plot the runtime of the proposed algorithms alongside the 'CSP solver' (Constraint Satisfaction Problem solver, i.e., GECODE) to demonstrate performance differences."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not use automated hyperparameter tuning tools. The authors manually selected specific parameters and configurations for their evolutionary algorithms, such as the Poisson mutation strength ($\\lambda = 1$), specific fitness functions ($f_{unit}, f_{lin}, f_{exp}$), and partial labeling strategies. The experiments compare these fixed configurations against a constraint solver, but no process of automated search over the parameter space is described or used."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper does not describe a hyperparameter tuning process for the evolutionary algorithm. The parameters, such as the Poisson distribution parameter \u0004=1 (fixed by convention for the (1+1) EA with element exchange) and the fitness function weights (defined structurally as unit, linear, or exponential), are fixed design choices rather than values searched over specific ranges. The experiments compare different fixed configurations (algorithms/fitness functions) against each other but do not involve tuning these parameters to find optimal ranges."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents the computational budget for the experimental evaluation in Section 4 ('Experiments'). It explicitly states that for each graph size, 'we collected 50 trials of each search algorithm, with a two hour cutoff.' This specifies both the number of configurations/trials (50) and the time limit (2 hours) per trial, constituting a documented tuning/computational budget for the empirical runs."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "The paper presents a rigorous theoretical runtime analysis of a simple evolutionary algorithm ((1+1) EA) and provides empirical comparisons. The algorithm's parameters, such as the Poisson distribution parameter for mutation (lambda = 1) and the choice of fitness functions (unit, linear, exponential), are defined as part of the experimental setup or theoretical model rather than being tuned via a search process (like grid search or hyperparameter optimization) to find a 'best' configuration. The paper does not report a set of tuned hyperparameters derived from a tuning phase; instead, it analyzes the performance of these fixed, standard configurations."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper presents a theoretical runtime analysis of a simple evolutionary algorithm (1+1 EA) and empirical comparisons of its runtime. The hyperparameters for the evolutionary algorithm (such as the Poisson parameter \u0002\u001e \u0003 = 1 for the mutation strength) are fixed constants derived from the algorithm definition, not values selected through a hyperparameter tuning process (e.g., grid search, random search, or Bayesian optimization). Therefore, there is no 'tuning' phase for which a random seed would need to be reported."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes experimental runs involving a stochastic evolutionary algorithm (Section 4: 'we ran experiments... we collected 50 trials of each search algorithm'). However, the text does not specify the random seeds used for these runs, nor does it provide a list of seeds or mention a fixed seed in the methodology or experimental sections. Therefore, the seeds are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper specifies in Section 4 (Experiments) that 'For each n, we collected 50 trials of each search algorithm, with a two hour cutoff.'"
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper employs the (1+1) Evolutionary Algorithm with a fixed mutation rate parameter (Poisson distribution with lambda = 1), which is a standard default derived from prior literature (Scharnow, Tinnefeld, and Wegener, 2004). The authors manually select specific fitness functions (f_unit, f_lin, f_exp) and partial labeling strategies based on theoretical insights and empirical comparisons, rather than using an automated hyperparameter tuning tool to search for optimal settings."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the evaluation metrics used in the experimental section. In Section 4 (Experiments), it states that the primary metric is 'wall clock time' and that data was collected for 'running time'. Additionally, Section 2 formally defines the fitness functions ($f_{unit}$, $f_{lin}$, $f_{exp}$) with specific formulas (Equation 1 and surrounding text) which serve as the objective function for the algorithms being evaluated. The results are presented as plots of time vs. graph size, consistent with the defined metric."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4 (Experiments) that 'For each n, we collected 50 trials of each search algorithm'. The results are presented in Figures 5 through 8. In these plots, the y-axis represents the time (likely the median or mean of the 50 trials), and vertical bars extend above and below the main line points. These bars represent aggregated statistics (such as interquartile range or standard deviation) across the multiple runs, rather than plotting every individual raw data point. Therefore, aggregated statistics are reported."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper includes an experimental section (Section 4) that reports runtime statistics. Specifically, Figures 5 through 8 plot 'wall clock time' or 'running time' in seconds ('time [sec]') against the number of vertices (n) for various graph classes (paths, bicliques, cycles, wheels) and different algorithms. The text also explicitly mentions collecting data with a 'two hour cutoff' and refers to the timing data in the captions of the figures."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper presents an empirical comparison between the proposed evolutionary algorithms and a complete constraint solver, reporting wall clock time for various graph classes (paths, cycles, wheels, bicliques). However, the experimental results are presented solely through plots (Figures 5-8) without any mention of statistical tests (such as t-tests, Wilcoxon, etc.), p-values, or confidence intervals to validate the significance of the performance differences."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper presents a theoretical runtime analysis of an evolutionary algorithm and empirical timing comparisons against a constraint solver. It does not employ statistical hypothesis tests (such as t-tests or ANOVA) to compare the mean performance of the algorithms, nor does it report p-values or specify a significance level (alpha) for any statistical test. The results are presented as runtime bounds and timing plots."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on the theoretical runtime analysis and empirical performance evaluation of evolutionary algorithms for a combinatorial optimization problem (graph labeling). The analysis consists of mathematical proofs (using drift theorems and probability) rather than statistical hypothesis testing (e.g., t-tests, ANOVA) that would require multiple comparison corrections. The experimental section compares wall-clock times across different algorithms and graph sizes using plots and descriptive observations, but does not perform statistical tests on groups that would necessitate corrections like Bonferroni or Holm."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

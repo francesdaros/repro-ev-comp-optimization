@@ -1,0 +1,170 @@
+{
+  "Solving the single row facility layout problem by differential evolution": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "VSB \u2013 Technical University of Ostrava"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Solving the single row facility layout problem by differential evolution' was not found in the provided list of best paper nominations for GECCO 2020. The list includes nominations from tracks such as ACO-SI, CS, ECOM, EML, EMO, ENUM, GA, GECH, GP, RWA, SBSE, and THEORY, but this specific title is not among them."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Solving the single row facility layout problem by differential evolution' was not found in the list of best paper award recipients for GECCO 2020. The awards listed include papers in the GECH, ECOM, EMO, EML, GA, GP, RWA, SBSE/ENUM/THEORY, and ACO-SI/CS tracks, none of which match the title or authors of the query paper."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper proposes the application of Differential Evolution variants (specifically /DE/rand/1, SHADE, and MGBBDE) combined with random key encoding to solve the Single Row Facility Layout Problem. While the paper describes the algorithmic operations (mutation, crossover, adaptation) mathematically using equations (e.g., eqs. 4-15) and provides a procedural description in Section 4, it does not contain a formatted pseudocode block (such as an 'Algorithm 1' environment) outlining the step-by-step execution flow of the proposed method."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the Single Row Facility Layout Problem (SRFLP), which is a combinatorial optimization problem. Section 2 ('SINGLE ROW FACILITY LAYOUT PROBLEM') contains a clear natural language description of the problem, defining it as a 'linear placement problem that looks for an arrangement of a set of facility elements... on a straight line that would minimize the sum of weighted distances (transportation costs) between every two of them'. It also formally defines the inputs (set of elements, lengths, cost matrix) and the objective."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical formulation of the Single Row Facility Layout Problem (SRFLP) in Section 2. It defines the problem using a set of facility elements $F$, a vector of lengths $L$, and a cost matrix $C$. Specifically, Equations (1), (2), and (3) define the objective function $f_{SRFLP}(\bar{\bar{\boldsymbol{\\pi}}})$ to be minimized and the distance metric $d(\bar{\bar{\\pi}}_i, \bar{\bar{\\pi}}_j)$, clearly outlining the combinatorial optimization structure."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes computational experiments (Section 5) where the algorithms were implemented in C++ and run 31 times independently. However, the text does not specify the hardware (CPU, GPU, RAM) or the operating system used to perform these computations."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper applies differential evolution to solve the Single Row Facility Layout Problem (SRFLP), which is an optimization task, not a supervised machine learning classification or regression task. Therefore, there is no concept of a 'training dataset' versus a 'testing dataset' in the machine learning sense. The paper uses a parameter tuning (grid search) on a single instance ('60dept_01') to find optimal DE parameters, but this is algorithm configuration, not model training on a separate dataset of labeled instances. The experiments evaluate the algorithm's performance on a set of 43 benchmark instances, but no separate training set is used to learn a model."
+      },
+      "testing_instances": {
+        "value": "NA",
+        "disambiguation": "This paper proposes a metaheuristic algorithm (Differential Evolution) for solving a combinatorial optimization problem (Single Row Facility Layout Problem). In this context, there is no 'training' or 'tuning' dataset in the machine learning sense; rather, the algorithm is evaluated on a set of standard benchmark instances. While the authors used one instance (60dept_01) for parameter tuning (grid search) and the rest for evaluation, the concept of a 'separate testing dataset' distinct from training data does not apply to single-pass optimization algorithms. The experiments are benchmark runs, not supervised learning experiments with train/test splits."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper presents a novel application of Differential Evolution variants (SHADE, MGBBDE, /DE/rand/1) to the Single Row Facility Layout Problem (SRFLP). It contains reproducible components (algorithm descriptions, parameter settings, and experimental results on standard benchmark instances), but the text does not provide any links to code repositories (e.g., GitHub, GitLab) or supplementary materials where the implementation is available for download."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares multiple baseline methods. Specifically, it evaluates the proposed differential evolution (DE) variants (/DE/rand/1, SHADE, MGBBDE) against each other. Additionally, the results are compared against the 'best-known solutions' for the test instances (referenced in Table 3), which serve as reference baselines derived from previous state-of-the-art methods (e.g., genetic algorithms, hybrid metaheuristics). The paper explicitly states that the solutions were compared to these best-known solutions to assess performance via error percentage."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper explicitly describes an 'extensive grid search procedure' in Section 5.1 to tune the parameters F and C for the /DE/rand/1 variant. This is a systematic, automated parameter search method. However, no specific automated tuning tool (such as Optuna, SMAC, or irace) is mentioned; the authors simply state they conducted the grid search themselves."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents the parameter ranges searched during the hyperparameter tuning in Section 5.1. Specifically, it details a grid search for the scaling factor (F) and crossover probability (C). The first round searched values in the vector (0.1, 0.2, ..., 0.9, 0.99) for both F and C, and the second round refined the search with values in the vector (0.01, 0.02, ..., 0.09, 0.1) for both parameters. These discrete ranges are explicitly listed in equations (19) and (20)."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the tuning budget in Section 5.1. It describes a two-round grid search procedure for the /DE/rand/1 algorithm. In the first round, it evaluated all combinations of 10 values for F and 10 values for C (100 configurations), with each configuration run 31 times. In the second round, it refined the search with 10 values for F and 10 values for C (100 configurations), also repeated 31 times. The total number of evaluations and the specific parameter grids are detailed."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the final tuned hyperparameter values for the /DE/rand/1 variant. In Section 5.1, the authors describe a grid search process that resulted in the selection of specific parameters: scaling factor F = 0.07 and crossover probability C = 0.03. These values are referred to as the configuration '/DE/rand/1/opt' and are used in the subsequent experiments."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly describes a hyperparameter tuning process for the /DE/rand/1 algorithm using a grid search (Section 5.1) to determine optimal values for F and C. While the paper reports that experiments were conducted 31 times independently and provides the tuned parameters, it does not specify the random seed(s) used for initialization or the stochastic operators during these runs or the tuning process itself."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes running experiments 31 times independently (Section 5) and uses stochastic algorithms (Differential Evolution variants), but it does not specify the random seeds used for these runs or provide a list of seeds in the methodology or supplementary materials."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5 (Experiments and Results) that 'all experiments were conducted 31 times independently.' Additionally, Section 5.1 mentions that the grid search was repeated 31 times, and Table 1 notes that results were obtained from '31 independent optimization runs'."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper explicitly states that for the baseline algorithm /DE/rand/1, the parameters (scaling factor F and crossover probability C) were determined using an 'extensive grid search procedure' on a selected instance (60dept_01) to find the optimal combination (F=0.07, C=0.03). While SHADE and MGBBDE used self-adaptive mechanisms or literature-recommended values, the primary parameter setting process for the main fixed-parameter variant described in Section 5.1 is an automated systematic search (grid search)."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the evaluation metric used, which is the fitness function for the Single Row Facility Layout Problem (SRFLP). In Section 2, equations (1) through (3) formally define $f_{SRFLP}(\boldsymbol{\\pi})$ as the sum of weighted distances (transportation costs), including the calculation of distance $d(\boldsymbol{\\pi}_i, \boldsymbol{\\pi}_j)$ based on facility lengths. The experimental results in Section 5 report the 'fitness' values (minimum, mean, maximum) and compare them against best-known solutions to calculate error percentages in Table 3."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics in Table 1, which lists the minimum, mean, and maximum fitness values for 31 independent runs of each algorithm on every test instance. Additionally, Figure 3 displays boxplots with notches representing 95% confidence intervals around means, and Figure 4 shows confidence bands. Table 2 provides a summary of statistical significance tests."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports extensive experimental results on solution quality (fitness values, errors, and statistical significance) across 43 test instances. However, it does not report any computational runtime statistics (such as execution time in seconds, minutes, or CPU time) or aggregated timing data."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5.2 that 'A statistical analysis of the results is summarized in table 2. The solutions evolved by all algorithms for all test SRFLP instances were mutually compared with the help of Student\u2019s t\u2013test'. Additionally, Table 2 reports the number of instances with significantly better results at a significance level of \u03b1 = 0.001."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the significance level used for the statistical tests in the caption of Table 2 on page 7: 'The number of SRFLP instance for which an algorithm evolved solutions with significantly better (lower) fitness than other algorithms at significance level \u03b1 = 0.001.'"
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs statistical hypothesis testing (Student's t-test) to compare the performance of four different algorithms (DE variants) across 43 problem instances. Table 2 summarizes the number of instances where significant differences were found using a significance level of \u03b1 = 0.001. However, the text does not mention any correction for multiple comparisons (such as Bonferroni, Holm, or Benjamini-Hochberg) which is standard practice when conducting many pairwise statistical tests to control the family-wise error rate. The use of a low \u03b1 (0.001) suggests an attempt to mitigate Type I error, but it is not a formal multiple testing correction method."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "Repository URLs found but not accessible: [{'url': 'http://grafo.etsii.urjc.es/optsicom/srflp/', 'error': 'Not accessible'}]"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

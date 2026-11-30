@@ -1,0 +1,170 @@
+{
+  "Letting a Large Neighborhood Search for an Electric Dial-A-Ride Problem Fly: On-The-Fly Charging Station Insertion": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Mixed",
+        "notes": "Maria Bresich and G\u00fcnther R. Raidl are affiliated with Vienna University of Technology (TU Wien). Steffen Limmer is affiliated with Honda Research Institute Europe GmbH. Note: While Honda Research Institute is a company research lab, standard classification for author affiliations often distinguishes 'University/Academic' from 'Corporate/Industry'. However, the prompt guidance states 'Company research labs (e.g., Honda Research Institute Europe) \u2192 Academic'. \n\nRe-evaluating based on specific guidance:\n'Company research labs (e.g., Honda Research Institute Europe) \u2192 Academic'\n'Universities, colleges \u2192 Academic'\n\nBoth affiliations fall under 'Academic' according to the provided classification guidance.\n\nTherefore, all authors are classified as Academic."
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Nominated in ECOM track"
+      },
+      "best_paper": {
+        "value": "Y",
+        "source": "Won best paper in ECOM track"
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains 'Algorithm 1: OTF charging stop insertion and evaluation' on page 7 (in the PDF text provided, this appears in the section before Section 5, specifically described in Section 4.4). This block is formatted as pseudocode with numbered lines (1-21), input/output specifications, and algorithmic logic (loops, conditionals), explicitly referred to in the text as 'Algorithm 1 shows the main steps of this procedure in pseudo-code.'"
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly deals with the Electric Autonomous Dial-A-Ride Problem (E-ADARP), which is a combinatorial optimization problem. In Section 3 ('FORMAL DEFINITIONS') and Section 1 ('INTRODUCTION'), the authors provide a detailed natural language description of the problem. They describe the goal (finding minimum cost routes serving transportation requests), the decision variables (routes and schedules), and the specific constraints (time windows, battery levels, vehicle capacity, maximum user ride time, etc.). Although mathematical formulations are also provided, the natural language text clearly explains the nature of the optimization task."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides explicit mathematical formulations for the Electric Autonomous Dial-a-Ride Problem (E-ADARP). Specifically, Section 3.2 defines the objective function (Equation 1) as a weighted sum of routing costs and excess ride time. Section 3.3 presents a Linear Programming (LP) formulation for optimizing fragments (Equations 2-5). Furthermore, Section 4.4 provides a detailed Mixed Integer Linear Programming (MILP) formulation for the charging station insertion subproblem, including the objective function (Equation 6) and a set of constraints (Equations 7-17) governing service times, battery levels, and variable domains."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents the hardware specifications in Section 5 (Experimental Analysis). It states: 'All experiments were performed on single cores of 2.4 GHz Intel Xeon E5-2640 v4 processors and with a memory limit of 20 GB.' It also mentions the software environment: Julia 1.10.0 and Gurobi 10.0.3."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the use of a separate dataset for parameter tuning distinct from the benchmark instances used for final evaluation. In Section 5 (Experimental Analysis), the authors state: 'Robust settings for the noise rate \u03b7 as well as the degrees of destruction \u03bar and \u03bas are identified through parameter tuning with SMAC3 [20] by running 10000 trials on ten representative instances.' These ten representative instances were used to tune the hyperparameters, while the final results reported in Tables 1 and 2 are on specific Cordeau and Ropke benchmark instances (14 and 10 instances respectively). Although the exact overlap between the 'representative' tuning instances and the final test instances is not explicitly listed as disjoint, the process of parameter tuning (analogous to training) is clearly separated from the final testing phase, fitting the definition of a separate training/tuning dataset in the context of algorithmic experimentation."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "This paper addresses a combinatorial optimization problem (Electric Dial-A-Ride Problem) using a heuristic algorithm (Large Neighborhood Search), rather than a machine learning model. There is no 'training' data in the sense of supervised learning. The experiments are conducted on standard benchmark instances (Cordeau and Ropke instances) that serve as the test sets. Parameter tuning (hyperparameter optimization) was performed on a subset of 'ten representative instances,' but the paper does not explicitly document a strict separation of a held-out test set distinct from the tuning instances, nor does it employ a validation/test split protocol typical of data-driven modeling. The instances are used to evaluate the algorithm's performance against known best results or previous methods, which is standard for combinatorial optimization but does not fit the 'separate testing dataset' definition in the context of training vs. testing data separation."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper provides a link to the benchmark instances used in the experiments in footnote 3 on page 7: 'Available under https://github.com/HRI-EU/e_adarp_material'. This repository contains the supplementary data (instances) required to reproduce the experimental results."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly compares the proposed LNS approaches (Direct and On-The-Fly) against three baseline methods from the literature in Section 5.1 and Tables 1 and 2: the two-indexed MILP formulation 'e-ADARP2' by Bongiovanni et al. (2019) [3], the Deterministic Annealing (DA) metaheuristic by Su et al. (2023) [37], and the Bilevel Large Neighborhood Search (BI-LNS) by Limmer (2023) [19]. The results tables report objective values and run times for these competing methods alongside the new approaches."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5 (Experimental Analysis) that 'Robust settings for the noise rate \u03b7 as well as the degrees of destruction \u03bar and \u03bas are identified through parameter tuning with SMAC3'. SMAC3 is a well-known automated hyperparameter optimization tool based on Bayesian optimization. Reference [20] also cites the SMAC3 package."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that hyperparameter tuning was performed using SMAC3 for the parameters: noise rate (\u03b7), degree of destruction for requests (\u03bar), and degree of destruction for charging stations (\u03bas). It reports the final values found (\u03b7 = 0.014, \u03bar = 15, \u03bas = 2 or 0.54) and the number of trials (10000). However, it does not document the specific search ranges (e.g., min/max bounds) for these parameters that were explored during the tuning process."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents the tuning budget in Section 5 (Experimental Analysis). It states that 'Robust settings for the noise rate \u03b7 as well as the degrees of destruction \u03bar and \u03bas are identified through parameter tuning with SMAC3 by running 10000 trials on ten representative instances.'"
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "Section 5 (Experimental Analysis) explicitly states that parameter tuning was performed using SMAC3. The text reports the resulting configuration: 'The resulting configuration further used is \ud835\udf02= 0.014, \ud835\udf05r = 15, and \ud835\udf05s = 2 for \ud835\udc5bs = 1 and \ud835\udf05s = 0.54 for \ud835\udc5bs = \u221e.'"
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 5 (Experimental Analysis) that parameter tuning was performed using SMAC3 by running 10000 trials to determine robust settings for parameters such as the noise rate (\u03b7) and degrees of destruction (\u03ba_r, \u03ba_s). However, the paper does not report the random seed used for this tuning process or the subsequent experimental runs, despite mentioning random components in the LNS framework (e.g., uniform random selection of operators, random noise in repair)."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results based on 30 independent runs for each instance and configuration (Section 5, 'For each instance and configuration, we perform 30 runs...'). However, the specific random seed values used for these runs are not listed or specified in the experimental methodology or any other part of the paper."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5 (Experimental Analysis): 'For each instance and configuration, we perform 30 runs of our solving approaches with a time limit of 300 s per run.' Additionally, the results tables report statistics based on these 30 runs (e.g., '30/30' feasibility counts and mean/std dev calculations)."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper explicitly states in Section 5 (Experimental Analysis) that 'Robust settings for the noise rate \u03b7 as well as the degrees of destruction \u03bar and \u03bas are identified through parameter tuning with SMAC3 by running 10000 trials on ten representative instances.' SMAC3 is an automated hyperparameter optimization tool based on Bayesian optimization."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the primary objective function used for evaluation in Section 3.2 (Objective). Equation (1) provides the formula for the total cost as a weighted sum of total travel time and total user excess ride time. Additionally, the user excess ride time is defined with a specific formula in the text following Equation (1). The experimental results in Section 5.1 report values for this objective function, which is a standard and well-defined metric in this field."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in Tables 1 and 2. Specifically, the results include columns for 'Obj min' (minimum), 'Obj mean' (mean), and 'Obj sd' (standard deviation) for the proposed approaches (Direct Approach, OTF Approach MILP, and OTF Approach Heuristic) across 30 runs per instance. Additionally, 'RT mean' (mean runtime) is reported for the DA approach."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports runtime statistics for the compared algorithms (e-ADARP2 and DA) in Tables 1 and 2. Specifically, the column 'RT [min]' (Run Time in minutes) provides mean execution times for these methods on various instances. Additionally, the text mentions a fixed time limit of 300 seconds (5 minutes) for the proposed approaches."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper performs extensive computational experiments comparing the proposed approaches against state-of-the-art methods (DA, BI-LNS, e-ADARP2) on 48 benchmark instances. However, the evaluation relies entirely on deterministic metrics: minimum objective values, average objective values, standard deviation, and run times. The text does not mention any statistical hypothesis tests (such as Wilcoxon, Friedman, or paired t-tests) to determine if the observed performance differences are statistically significant."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on the development and comparative evaluation of heuristic algorithms (Large Neighborhood Search) for a combinatorial optimization problem. The experimental results are presented in tables comparing objective function values (minimum, mean, standard deviation) and runtimes across different methods. The authors do not employ statistical hypothesis tests (such as t-tests, Wilcoxon tests, or ANOVA) to compare the performance of their proposed approaches against state-of-the-art methods, and consequently, no significance level (alpha) or p-values are reported."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper presents a combinatorial optimization study (metaheuristics) for the Electric Dial-A-Ride Problem. The evaluation involves comparing the objective function values (costs, ride times) of the proposed Large Neighborhood Search (LNS) approach against existing methods (MILP, DA, BI-LNS) on benchmark instances. The results are reported as mean, minimum, and standard deviation of the objective values. No statistical hypothesis tests (e.g., t-tests, Wilcoxon signed-rank tests) are performed to compare the performance distributions, and consequently, no multiple testing corrections (such as Bonferroni, Holm, or FDR) are applied or required."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/HRI-EU/e_adarp_material']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL (https://github.com/HRI-EU/e_adarp_material) points to a GitHub repository but does not specify a commit hash, DOI, or archival release. As a mutable main branch link, it is not considered persistent for archival purposes."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The repository linked in the paper (https://github.com/HRI-EU/e_adarp_material) contains only problem instance data (in the 'instances' folder) and known optimal solutions (in the 'optimal_solutions' folder). The README confirms these contents but does not mention or provide the Julia code for the proposed Large Neighborhood Search (LNS) algorithms, the OTF charging station insertion heuristic, or the labeling algorithm described in the paper. No executable algorithm code is present in the repository."
+      },
+      "pre_post_processing_code": {
+        "value": "N",
+        "disambiguation": "The paper describes specific data preprocessing steps in Section 5, including 'time window tightening and arc elimination' to reduce instance complexity. However, the provided repository (https://github.com/HRI-EU/e_adarp_material) only contains raw benchmark instance files (.txt), optimal solution files, and a README describing the format. It does not contain the code (scripts or software) used to perform these preprocessing transformations or the LNS algorithm implementation itself."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The repository contains only problem instance data files and optimal solution files (text data), but no code scripts (e.g., Python, Julia, C++) for generating the figures or tables presented in the paper. The paper includes tables (Table 1 and Table 2) with experimental results, but the code to produce these visualizations or statistical summaries is not provided in the repository."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The repository provides instance data and optimal solutions (with specific objective values for those instances), but it does not contain raw output logs or data files for the heuristic runs performed in the paper. The paper reports only aggregated results (min, mean, standard deviation) over 30 runs for each instance. Therefore, raw per-run objective values are not available."
+      },
+      "raw_results_solutions": {
+        "value": "Y",
+        "disambiguation": "The repository 'e_adarp_material' contains an 'optimal_solutions' directory with text files (e.g., '3-24-0.7.txt', '4-24-0.7.txt'). The README confirms these files contain the route specifications for the corrected global optima. The files list the sequence of locations, service times, and charging durations for each vehicle, along with the objective value. This constitutes raw solution data."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper provides only aggregated timing data. Table 1 reports the mean run time ('RT mean') for the Deterministic Annealing (DA) approach over 50 trials and a single run time for the MILP solver. For the authors' own proposed approaches (Direct, OTF MILP, OTF Heuristic), the run time was fixed to 5 minutes (300s) per trial, so no variable raw runtime per run is reported; instead, objective values and feasibility counts are provided. The repository contains only instance files and optimal solution files, with no per-run log files containing individual timing measurements."
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "The paper proposes a novel algorithm (LNS) implemented in Julia, but it does not provide a link to the source code repository for this implementation. The only URL found in the paper (https://github.com/HRI-EU/e_adarp_material) refers to 'material' which contains benchmark instances and optimal solutions for comparison, not the executable code or setup instructions for the proposed method. Therefore, no code repository with documentation for running the code is provided."
+      },
+      "functional_consistency": {
+        "value": "N",
+        "disambiguation": "The paper describes a methodological contribution involving a Large Neighborhood Search (LNS) algorithm implemented in Julia, specifically detailing destroy/repair operators, a labeling algorithm, and a novel on-the-fly charging station insertion heuristic (Algorithm 1). The provided repository (https://github.com/HRI-EU/e_adarp_material) contains only the benchmark instance data and some optimal solutions (labeled as 'corrected global optima', likely from previous works cited in the paper). It does not contain the source code for the LNS, the labeling algorithm, or the OTF heuristic described in the paper. Therefore, the artifacts do not include the primary methodological code required to reproduce the paper's results or verify the described algorithms."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The repository provides the benchmark instances and optimal solutions for comparison, but it does not contain the source code implementing the proposed Large Neighborhood Search (LNS) algorithm, the specific destroy/repair operators, the labeling algorithm, or the on-the-fly charging station insertion heuristic/MILP solver described in the paper. Without the implementation of the main contributions, the results cannot be reproduced."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "The repository (https://github.com/HRI-EU/e_adarp_material) contains only data files, no executable code. It includes: (1) README.txt with documentation about instance and solution file formats, (2) instances/ directory with E-ADARP benchmark problem instance files (text format), and (3) optimal_solutions/ directory with solution files. While the paper states the approaches are implemented in Julia 1.10.0 with Gurobi 10.0.3, no Julia source files, build scripts, or any other executable artifacts are provided in the repository. The repository is purely a data/material repository with no code to execute."
+      },
+      "reusable": {
+        "value": "N",
+        "disambiguation": "The repository (https://github.com/HRI-EU/e_adarp_material) provides problem instances and optimal solutions, which are useful data artifacts. However, it does not contain the source code for the proposed Large Neighborhood Search (LNS) algorithm or the On-The-Fly (OTF) charging insertion heuristic described in the paper. While the data files are well-documented in the README, the core algorithmic contribution (the code) is missing, limiting the reusability of the artifact for implementing or extending the specific methods proposed in the paper."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The repository provided (https://github.com/HRI-EU/e_adarp_material) contains the benchmark instances (Ropke instances with E-ADARP enhancements) and some known optimal solutions, but it does **not** contain the source code for the algorithms proposed in the paper (the LNS framework, the 'Direct Approach', or the 'On-The-Fly' OTF heuristic/MILP). The paper explicitly states that the implementation was done in Julia 1.10.0 and used Gurobi, but no `.jl` files, `Project.toml`, or `Manifest.toml` are present in the repository artifacts provided. Without the actual algorithmic code, the experimental results (Tables 1 and 2) cannot be reproduced purely from the provided artifacts."
+      }
+    }
+  }
+}

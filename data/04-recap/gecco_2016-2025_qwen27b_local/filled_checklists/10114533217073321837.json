@@ -1,0 +1,170 @@
+{
+  "When resampling to cope with noise, use median, not mean": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Benjamin Doerr: \u00c9cole Polytechnique, CNRS, Laboratoire d\u2019Informatique (LIX), Palaiseau, France; Andrew M. Sutton: Department of Computer Science, University of Minnesota Duluth, Duluth, MN, USA"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'When resampling to cope with noise, use median, not mean' was not found in the list of Best Paper Award winners or nominations provided for GECCO 2019. The nominations list includes papers from tracks such as RWA, GP, ENUM, EMO, EML, GECH, DETA, SBSE, ECOM, GA, Theory, and CS, but the specified title and authors do not appear among them."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'When resampling to cope with noise, use median, not mean' was not found in the list of Best Paper Award winners or nominations for GECCO 2019."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains 'Algorithm 1: The (1+1) EA maximizing a noisy function \u02dcf.' on page 3 (Section 2, Preliminaries). This is a clearly formatted algorithm block listing the steps for the resampling process."
+      },
+      "cop_natural_language_description": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on the theoretical analysis of evolutionary algorithms (specifically the (1+1) EA) for robustness against noisy fitness evaluations. It does not treat a specific combinatorial optimization problem (such as TSP, Knapsack, etc.) as its primary subject, but rather uses standard artificial benchmark functions (OneMax, LeadingOnes) to analyze the statistical properties of resampling strategies (median vs. mean) under noise. Therefore, it does not fit the criteria for treating a combinatorial optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "NA",
+        "disambiguation": "The paper analyzes the performance of a randomized search heuristic (the (1+1) EA) on noisy objective functions like OneMax and LeadingOnes. While it involves mathematical notation, probability theory, and runtime bounds, it does not present a formal combinatorial optimization problem definition (e.g., integer linear programming formulation, graph coloring constraints, knapsack constraints). The problems treated are theoretical test functions used to study the behavior of evolutionary algorithms under noise, not specific combinatorial optimization instances with defined sets, decision variables, and constraints in the standard combinatorial optimization sense."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "NA",
+        "disambiguation": "The paper is a theoretical work that provides mathematical proofs and runtime analyses for resampling strategies in noisy optimization. It does not report on any empirical experiments, simulations, or benchmarking studies. Consequently, there are no sections detailing hardware, operating systems, or computational resources used for running code."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "The paper is a theoretical study on randomized search heuristics (specifically the (1+1) EA) analyzing the runtime properties of using the median versus the mean for resampling noisy fitness evaluations. The results are derived via mathematical proofs (Theorems 3.1, 3.2, 4.2, 4.3, 4.4, 5.3, and Corollary 5.4) rather than empirical experiments on datasets. Consequently, there is no training dataset, testing dataset, or machine learning model training process involved."
+      },
+      "testing_instances": {
+        "value": "NA",
+        "disambiguation": "The paper is a theoretical work focused on runtime analysis and probabilistic proofs. It analyzes the performance of the (1+1) Evolutionary Algorithm on standard theoretical benchmark functions (OneMax, LeadingOnes) under different noise models (Cauchy noise, bit-wise prior noise). The results are derived mathematically (e.g., proving exponential vs. polynomial runtime), and there is no experimental section involving empirical datasets, training/testing splits, or validation sets."
+      },
+      "artifacts_provided": {
+        "value": "NA",
+        "disambiguation": "The paper is a theoretical work providing mathematical proofs and runtime analyses for optimization algorithms under noise. It does not present new code implementations, datasets, or experimental results that would require supplementary artifacts. The authors explicitly state in the conclusion that experimental comparisons are future work for applied researchers. Therefore, no artifacts are produced or expected to be shared."
+      },
+      "baselines_documented": {
+        "value": "N",
+        "disambiguation": "The paper conducts theoretical experiments (runtime analysis proofs) comparing a proposed 'median-resampling' strategy against the standard 'mean-resampling' (average) strategy. While the baseline method (mean-resampling) is clearly identified and mathematically compared against the new method in theorems (e.g., Theorem 4.2 vs Theorem 4.4, Theorem 5.3 vs Corollary 5.4), the paper does not include empirical results tables, named specific competing algorithms (beyond the generic '(1+1) EA'), or a standard description of baselines in a results section. The comparison is purely theoretical between two variants of the same algorithm. Therefore, baselines are not 'documented' in the sense of a standard empirical evaluation with named references and results tables."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper is a theoretical analysis of the robustness of using the median versus the mean for resampling in noisy optimization. It provides mathematical proofs and runtime analyses for the (1+1) EA on theoretical functions like OneMax and LeadingOnes. There are no experimental sections involving actual algorithm execution where hyperparameters would need to be tuned. The choice between using the mean and the median is the subject of the theoretical comparison, not a result of automated hyperparameter tuning. No tuning tools (e.g., Optuna, SMAC) or automated search methods are mentioned."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper is a theoretical analysis of resampling strategies (mean vs. median) for handling noise in evolutionary algorithms. It derives mathematical bounds on the number of samples required (e.g., logarithmic factors depending on confidence parameters like \u03b4 and \u03b5) rather than performing empirical hyperparameter tuning. There are no search spaces, ranges, or discrete options explored for algorithm parameters in the context of an optimization/tuning process; the parameters are fixed theoretically or used in specific theoretical proofs."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper is a theoretical analysis of resampling strategies (mean vs. median) for noisy optimization. It does not perform empirical experiments or hyperparameter tuning. The parameter 'k' (number of samples) is determined analytically via theorems (e.g., Theorem 3.1, 3.2, 4.4, 5.4) based on problem properties like epsilon-concentration and runtime T, rather than being tuned via a search process with a computational budget."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "This paper is a theoretical analysis of noisy optimization, specifically comparing the use of sample mean versus sample median as fitness estimators for evolutionary algorithms (like the (1+1) EA) on theoretical benchmark functions (OneMax, LeadingOnes). It does not present empirical results on real-world datasets where hyperparameter tuning would typically be performed. The 'parameters' discussed (such as the number of samples k, noise strength p/q, or Cauchy scale \u03b3) are theoretical variables used in proofs and asymptotic analysis, not tunable hyperparameters for a specific machine learning model that require final optimization values."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper is a theoretical analysis of noisy optimization using the (1+1) EA. It does not perform empirical hyperparameter tuning; rather, it provides mathematical proofs regarding the sample size 'k' required for resampling strategies to be effective. Consequently, there is no hyperparameter tuning process for which a random seed would be reported."
+      },
+      "final_run_seeds": {
+        "value": "NA",
+        "disambiguation": "The paper is a theoretical study focused on runtime analysis and mathematical proofs regarding the robustness of median versus mean resampling in noisy optimization. It does not contain an experimental section, empirical results, or any report of randomized runs where specific seeds would be applicable. The authors explicitly state in the conclusion that an experimental comparison on real-world problems is a future open problem, confirming that no experiments were run in this paper."
+      },
+      "number_of_repetitions": {
+        "value": "NA",
+        "disambiguation": "The paper is a theoretical analysis of resampling strategies (mean vs. median) for noisy optimization. It presents mathematical theorems, proofs, and probabilistic bounds regarding runtime and robustness. The authors explicitly state in the conclusion that an 'experimental comparison' is left for future work ('we hope that this work motivates applied researchers to conduct a meaningful study in this direction'). There are no empirical experiments conducted or reported in this specific paper."
+      },
+      "parameter_setting": {
+        "value": "NA",
+        "disambiguation": "The paper is a theoretical work analyzing the running time of the (1+1) Evolutionary Algorithm under noisy fitness evaluations. It proposes using the median instead of the mean for resampling. The 'parameters' discussed (such as the number of samples k) are derived analytically via probability bounds (e.g., Hoeffding's inequality) to guarantee a certain success probability with high probability. There is no experimental section, empirical tuning, or use of automated hyperparameter optimization tools. The values are set manually through mathematical derivation to prove theoretical guarantees, not through an automated search process on a specific instance."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper is a theoretical work that does not use standard empirical evaluation metrics like accuracy or F1-score. Instead, it defines its evaluation criteria in the Preliminaries section (Section 2). Specifically, it defines 'optimization time' as 'the number of iterations until the first time the true optimum is generated' and defines the resampling statistic used for fitness estimation (the median and mean) with clear mathematical descriptions and formulas. These definitions constitute the metric framework used in the analysis."
+      },
+      "aggregated_statistics": {
+        "value": "NA",
+        "disambiguation": "The paper is a theoretical analysis. It provides mathematical proofs, theorems, and bounds regarding the running time of the (1+1) EA using median vs. mean resampling under noisy conditions (e.g., Theorem 3.1, 4.2, 5.3). It does not report empirical experimental results, such as tables of means, medians, or standard deviations from multiple runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper is a theoretical work that analyzes the running time of evolutionary algorithms under noise. It reports runtime statistics in terms of the number of fitness function evaluations (iterations), providing asymptotic bounds (e.g., polynomial, exponential, O(n^2)). However, it does not report actual empirical timing measurements in physical time units (seconds, minutes, hours). The authors explicitly state in the conclusion that an experimental comparison is an open problem for future work, confirming that no empirical timing experiments were conducted or reported."
+      },
+      "statistical_test_used": {
+        "value": "NA",
+        "disambiguation": "This is a theoretical computer science paper that provides mathematical proofs for the runtime analysis of optimization algorithms (specifically the (1+1) EA) under noisy fitness functions. The 'comparisons' between the mean and median strategies are made through rigorous theoretical bounds (e.g., proving one strategy has polynomial runtime while the other has super-polynomial/exponential runtime) rather than through empirical experiments with statistical hypothesis tests. There are no experimental datasets, no p-values, and no statistical tests (like t-tests or Wilcoxon) used to validate the results."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper is a theoretical work focused on runtime analysis and probability bounds for stochastic processes (specifically the (1+1) Evolutionary Algorithm under noise). It does not present empirical experiments or data analysis requiring hypothesis testing (e.g., t-tests, ANOVA). Consequently, there is no reported significance level (alpha) or p-value threshold; 'statistical significance' in the frequentist hypothesis testing sense is not used."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper is a theoretical work on runtime analysis for evolutionary algorithms. It provides probabilistic bounds and mathematical proofs (using tools like the union bound, Chebyshev's inequality, and Chernoff bounds) regarding the performance of median vs. mean resampling strategies. It does not involve experimental data analysis, hypothesis testing, or pairwise statistical comparisons where multiple testing corrections (like Bonferroni or FDR) would be applicable."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

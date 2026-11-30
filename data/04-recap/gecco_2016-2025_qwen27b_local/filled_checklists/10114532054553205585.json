@@ -1,0 +1,170 @@
+{
+  "Algorithm selection on generalized quadratic assignment problem landscapes": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Andreas Beham: Research Group HEAL, FH Upper Austria; Institute for Formal Models and Verification, Johannes Kepler University Linz. Stefan Wagner: Research Group HEAL, FH Upper Austria. Michael Affenzeller: Research Group HEAL, FH Upper Austria; Institute for Formal Models and Verification, Johannes Kepler University Linz."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Algorithm selection on generalized quadratic assignment problem landscapes' was not found in the list of Best Paper Winners or Best Paper Nominations for GECCO 2018. The provided list includes papers from tracks such as CS, DETA, ECOM, EML, EMO, ENUM, GA, GP, RWA, and Theory/GECH, but the specific title in question does not appear in any of the nominated or winning slots."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Algorithm selection on generalized quadratic assignment problem landscapes' was not found in the GECCO 2018 Best Paper Awards list."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains a specific pseudocode block labeled 'Algorithm 1 Discrete Location Crossover (DLX)' on page 5. This block uses standard algorithm formatting (line numbers, keywords like 'procedure', 'for', 'if', 'end if', 'end for') to describe the steps of the crossover operator used in the proposed method."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly addresses the Generalized Quadratic Assignment Problem (GQAP) in Section 2, titled 'GENERALIZED QUADRATIC ASSIGNMENT'. The text provides a clear natural language description of the problem components, stating that it is an NP-hard combinatorial optimization problem involving assigning tasks N to resources M based on demands, capacities, installation costs, and communication efforts. It also includes the formal mathematical formulation, confirming the presence of a comprehensive description."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides a mathematical formulation for the Generalized Quadratic Assignment Problem (GQAP) in Section 2. It defines the objective function (Equation 1) to minimize installation and communication costs, and lists the constraints (Equations 2-4) regarding resource capacity, task assignment, and binary decision variables."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "Section 4 (EXPERIMENT SETUP AND EXECUTION) explicitly documents the hardware and operating system used for the experiments. It specifies the target machine as an 'Intel\u00aeXeon\u00aeE5-2660 running at 2.0 Ghz' with '125Gb RAM, and 28 cores'. It also states that a 'Windows 10 (version 1607) virtual machine (VM)' was deployed on this hardware for the tests."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not use a separate training dataset for the algorithm selection model. The selection method is a k-nearest neighbor (k-NN) approach, which is an instance-based learning algorithm that does not require a distinct training phase. The authors evaluate the performance using Leave-One-Out Cross-Validation (LOOCV) on the same set of 189 benchmark instances used for the general performance analysis. In LOOCV, each instance serves as a test case while the others serve as the reference set for the 'training' phase in that specific fold, meaning no static, separate training dataset is documented."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not document a separate held-out testing dataset distinct from the training/tuning set. The experiments use a total of 189 problem instances (21 from Cordeau et al. and 168 generated). The algorithm selection performance (k-NN) is evaluated using leave-one-out cross-validation (LOOCV) on these 189 instances, meaning the model is trained on 188 and tested on the remaining 1 in each fold. While LOOCV is a rigorous evaluation technique that prevents data leakage for a specific prediction, it does not constitute the use of a separate, static testing dataset (e.g., a benchmark suite disjoint from the training pool) as typically defined in this context. The instances used for training the correlation model or clustering are the same instances used for the final evaluation via cross-validation."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that 'All generated instances are available online' and 'The experiment data is available online', both referencing the URL 'dev.heuristiclab.com/AdditionalMaterial' (Footnotes 1 and 4). This provides direct access to the data and benchmark instances used in the study."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares multiple baseline methods. In Section 3 ('Algorithm Instances'), the authors list and describe 12 specific algorithm instances used for comparison, including Iterated Local Search (ILS), Multi-Start Local Search (MLS), Late-acceptance Hill Climber (pLAHC-s), Evolution Strategy (ES), Iterated Genetic Algorithm (OSGA), Age-Layered Population Structure (ALPS), Greedy Randomized Adaptive Search Procedure (GRASP), Linearized Integer Programming models solved by CPLEX, and Hybrid Mathematical Programming Solver models solved by LocalSolver. Additionally, Random Search (RS) is explicitly included 'to act as a baseline.' Results comparing these methods are presented in Table 2 and Figure 1."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that the parameters for the Iterated Local Search (specifically the probabilistic reassignment ratio) and the Evolution Strategy (population size, offspring count, etc.) were determined using 'irace 2.4'. This is mentioned in Section 3 under the descriptions for 'Iterated Local Search' and 'Evolution Strategy'."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the parameter ranges and values used for tuning via irace 2.4. Specifically, for the Iterated Local Search (ILS) instance, it states the probabilistic reassignment was set to 'on average 10% of the tasks' determined by irace. For the Evolution Strategy (ES) instance, it specifies parameters '\u00b5 = 10, \u03bb = 1000' and an additive mutation scheme, also determined by irace on several benchmark instances. These specific values represent the result of the tuning process and are clearly stated in the text."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the budget used for tuning specific algorithm instances using the 'irace' tool. In Section 3, under 'Iterated Local Search', it states: 'The value of 10% was determined using irace 2.4 on several benchmark instances in 5,000 experiments.' Similarly, under 'Evolution Strategy', it states: 'The parameters \u00b5 = 10, \u03bb = 1000... was determined by irace 2.4 on several benchmark instances in 5,000 experiments.' This specifies the number of experiments (budget) used for hyperparameter optimization."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports specific parameter values for the algorithm instances used. For example, in the 'Iterated Local Search' section, it states that the 10% reassignment value for the second instance was determined using irace. In the 'Evolution Strategy' section, it lists specific parameters (\u00b5 = 10, \u03bb = 1000) determined by irace. The 'ALPS' section lists specific configuration values (10 layers, 100 solutions per layer, age gap 20, selection pressure 4). The 'GRASP' section lists default parameters used (\u03b7 = 50%, elite set size = 10, etc.). Although the k-NN algorithm selection component uses a fixed k=1, the individual algorithm instances within the portfolio have their final tuned/configured parameters explicitly listed in the text."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper reports that hyperparameter tuning was performed for specific algorithm instances. For example, the perturbation size for one ILS instance (10%) and the parameters for the Evolution Strategy instance were determined using 'irace 2.4' with 5,000 experiments. However, the paper does not specify the random seed used for these tuning runs or the subsequent experimental runs."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports conducting experiments with '30 to 45 repetitions' for open source instances and mentions that generated instances are available online. However, it does not specify the random seeds used for initializing the algorithms (e.g., ILS, ES, OSGA, etc.) or for the random walks in the fitness landscape analysis. While reproducibility is aided by data availability, the specific seeds for the final run simulations are not listed in the text."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly specifies the number of experimental repetitions in Section 4 (Experiment Setup and Execution). It states: 'We performed 30 to 45 repetitions per algorithm / problem instance combination for the open source implementations and a single repetition for the commercial solvers.' Additionally, it notes that 'more than 60,000 runs have been recorded'."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper explicitly states that parameters for the Iterated Local Search (specifically the perturbation rate) and the Evolution Strategy (population size, offspring number, etc.) were determined using the automated tuning tool 'irace' ('determined using irace 2.4 on several benchmark instances'). While other algorithms used default values or parameters from prior literature, the use of an automated tool for a significant portion of the experimental setup classifies the parameter setting as automated."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the metrics used for evaluation. Section 4.1 defines the performance measure 'Expected Runtime (ERT)' by referencing Hoos and St\u00fctzle [15] and describing how algorithm instances are clustered based on log10(ERT). Section 6.1 explicitly defines the metrics used to evaluate the recommendation algorithm: Normalized Discounted Cumulative Gain (NDCG) and Spearman's \u03c1. It describes NDCG as a measure from information retrieval that normalizes Discounted Cumulative Gain (DCG) by the ideal DCG (iDCG), noting its range [0; 1]. Spearman's \u03c1 is a standard statistical measure for rank correlation, which is sufficiently well-known to be referenced without a full formula, but its application is clearly stated."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in several places. Specifically, Table 1 and Table 3 present correlation coefficients (Spearman's rho) with significance levels (p-values), which are statistical summaries of the relationships between features and performance across the 189 instances. Additionally, Table 2 summarizes the 'Percentage of achieved ranks' for each algorithm instance, which is an aggregation of the 60,000+ runs into summary percentages. The text also mentions averaging results for directed walks and fitness landscape analysis features (e.g., 'averaged the results of 30 independent walks')."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports runtime measurements. In Section 4 ('Experiment Setup and Execution'), it states that 'run-length was measured in elapsed wall clock time' and that 'All algorithm instances were given a maximum execution time of 1 minute'. Additionally, Section 4.1 ('Performance Measurement') describes calculating the 'Expected Runtime (ERT)' and mentions clustering instances by their 'log10(ERT) performance values'. Figure 1 also displays 'ECDF graphs of the algorithms' performances' which relate to runtime/fitness."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly uses Spearman's rank correlation coefficient to analyze relationships between fitness landscape features, problem characteristics, and algorithm performance. Statistical significance is reported using p-values with multiple comparison corrections (Bonferroni adjustment), as indicated in the captions of Table 1 and Table 3 ('***' indicate p-value < 1e-6, 'p-values are Bonferroni-adjusted')."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports the significance level in the caption of Table 1 (Page 5). It states: '\"***\" indicate a p-value < 1e\u22126, \"**\" indicates p < 1e\u22123, \"*\" indicates p < 0.05. All p-values are Bonferroni-adjusted.' This explicitly defines the thresholds for statistical significance used in the correlation analysis."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper performs multiple correlation tests in Table 1 and Table 3 to analyze relationships between fitness landscape characteristics and algorithm performance. The caption for Table 1 explicitly states: 'All p-values are Bonferroni-adjusted.' This indicates that the authors applied a multiple testing correction (Bonferroni) to account for the large number of pairwise comparisons performed."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://dev.heuristiclab.com/AdditionalMaterial']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL (https://dev.heuristiclab.com/AdditionalMaterial) points to a development subdomain of a personal or institutional group website, not a persistent archival repository. It lacks a DOI and does not specify a version or commit, making it susceptible to breakage or content changes (bit rot). Therefore, it is not considered persistent."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The paper references a URL (https://dev.heuristiclab.com/AdditionalMaterial) for additional material, including generated instances and experiment data. However, no repository files were accessible or provided in the input to verify the presence of the algorithm code (such as the implemented heuristics: ILS, LAHC, ES, OSGA, ALPS, GRASP, etc.). Since no code artifacts are available to confirm the implementation of the algorithms described, the value is N."
+      },
+      "pre_post_processing_code": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that 'All generated instances are available online' and 'The experiment data is available online' at https://dev.heuristiclab.com/AdditionalMaterial. However, the repository analysis shows 0 files were accessible or retrieved (file_count: 0). Since the data artifacts (instances) and likely the preprocessing/extraction code are hosted there but could not be verified as available in the provided file list, the code for data preparation (instance generation and feature extraction) is referenced but not provided in the accessible artifacts."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper contains figures (Figure 1: ECDF graphs) and multiple tables (Tables 1-4) generated from experimental data. The paper text explicitly states that generated instances and experiment data are available online at 'dev.heuristiclab.com/AdditionalMaterial'. However, the provided repository metadata indicates that the URL is listed but no files are accessible or present in the repository snapshot provided for analysis (file_count: 0). Therefore, the raw data might be accessible externally, but the specific code scripts for generating the visualizations and statistical tables are not provided in the accessible artifacts."
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "The paper states that experiment data is available online at 'dev.heuristiclab.com/AdditionalMaterial', but the provided repository analysis indicates that this URL yielded 0 files and is effectively inaccessible or empty in the context of this check. Since no raw data files (such as CSVs or logs containing per-run objective values) are accessible for verification, the value is NA."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper provides a link to online data (dev.heuristiclab.com/AdditionalMaterial) which contains the experiment data (best fitness values and wall clock times) and problem instances. However, the repository content provided in the context is empty (0 files), and the paper text itself only reports aggregate statistics (correlations, NDCG, ranks) and objective values (best-found fitness). It does not provide the raw solution vectors (assignment of tasks to resources) for the best-found solutions per instance within the paper or the accessible repository artifacts provided for analysis."
+      },
+      "raw_results_time": {
+        "value": "Y",
+        "disambiguation": "The paper states in Section 4 ('Experiment Setup and Execution') that 'The experiment data is available online' and provides a link (dev.heuristiclab.com/AdditionalMaterial) where the raw data, including wall clock times and fitness values for over 60,000 runs, can be found. Although the repository files are not directly visible in the input provided, the paper explicitly confirms the availability of the raw experimental data (per-run timing and results) at the cited URL."
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "The paper references additional material at 'https://dev.heuristiclab.com/AdditionalMaterial', but no code repository (such as a GitHub link or a repository containing source code) is provided. The repository analysis indicates 0 files were retrieved, meaning no source code or documentation (README, setup instructions) exists in the accessible repository context."
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "The paper mentions that benchmark instances and experiment data are available at 'dev.heuristiclab.com/AdditionalMaterial'. However, the provided repository analysis shows 0 files and no accessible file contents to compare against the paper's methodology. Therefore, it is not possible to verify consistency, resulting in a 'No Artifacts' (NA) status."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The paper references an online repository (https://dev.heuristiclab.com/AdditionalMaterial) containing the generated benchmark instances and experiment data. However, the provided repository contents show 0 files and no source code. Since the paper involves complex custom implementations of heuristics (ILS, ES, OSGA, etc.), specific fitness landscape analysis code, and data files that are not present in the provided artifact structure, full reproduction is not possible based on the available artifacts."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "The repository provides no actual code artifacts. The repository metadata shows file_count: 0 with only a URL (https://dev.heuristiclab.com/AdditionalMaterial) and no files. The paper states the code was implemented in C# using .Net Framework 4.5 and run on a Windows 10 VM with commercial solvers (CPLEX, LocalSolver) requiring academic licenses. The experiment data and generated instances are said to be available online at dev.heuristiclab.com/AdditionalMaterial, but the sandbox has no cloned files to execute. No Python/executable source code, no scripts, no entry points, and no dependencies were provided in the repository, so there are no artifacts to execute."
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "The paper provides a URL (https://dev.heuristiclab.com/AdditionalMaterial) where the generated benchmark instances and experiment data are supposedly available. However, no repository URLs or files were successfully retrieved for analysis (file_count is 0). Since no actual code or artifacts were provided to evaluate for modularity, documentation, or reusability, the assessment is N/A."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper references a URL (dev.heuristiclab.com/AdditionalMaterial) for the generated benchmark instances and experiment data. However, the repository analysis shows that no files were successfully retrieved (file_count: 0), and the repository URL is likely defunct or requires specific access not provided in the current state. Furthermore, the experimental setup involves proprietary commercial solvers (IBM CPLEX and LocalSolver) for which academic licenses are required and time-limited (LocalSolver is 1 month), and the specific source code for the custom heuristics (implemented in C#) is not provided in the repository. Without the code to run the open-source algorithms and the specific generated data files (since the link is inaccessible/empty), the results cannot be independently reproduced purely from the provided artifacts."
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "Multi-Objective Evolutionary Algorithms with Sliding Window Selection for the Dynamic Chance-Constrained Knapsack Problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: The University of Adelaide, Adelaide, Australia; Optimisation and Logistics, School of Computer and Mathematical Sciences, The University of Adelaide, Adelaide, Australia. Authors: Kokila Kasuni Perera and Aneta Neumann (both affiliated with The University of Adelaide; specifically the Optimisation and Logistics group)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2024 Best Paper Nominations list. I scanned the Best Paper Nominations page; while it lists tracks such as EC, EMO, GPL, etc., the title 'Multi-Objective Evolutionary Algorithms with Sliding Window Selection for the Dynamic Chance-Constrained Knapsack Problem' does not appear among the nominated papers."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in the GECCO 2024 Best Paper Awards list. Searched all tracks (CS + L4EC Tracks, ECOM, EML, EMO, ENUM + SI Tracks, GA + THEORY Track, GECH + NE Track, GP Track, RWA Track) for the title 'Multi-Objective Evolutionary Algorithms with Sliding Window Selection for the Dynamic Chance-Constrained Knapsack Problem' and found no match."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit pseudocode blocks: Algorithm 1 GSEMO, Algorithm 2 Sliding window selection, and Algorithm 3 Modified GSEMO for dynamic weight bound; these are clearly presented as procedural algorithm listings."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides a natural-language description of the combinatorial optimization problem. It defines the knapsack with stochastic profits under a dynamic weight bound, including the binary decision vector x \u2208 {0,1}^n, weight and profit calculations w(x) and p(x), the objective to maximize a profit bound P subject to a chance constraint Pr(p(x) < P) \u2264 \u03b1 and the weight constraint w(x) \u2264 B, plus the dynamic extension where B changes over time. This constitutes a clear, prose-based description of the combinatorial optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical formulation of the knapsack problem with stochastic profits under both static and dynamic (time-varying) weight constraints. It defines the decision variable x \u2208 {0,1}^n, weight w(x), profit p(x), and a profit-based chance constraint: max P subject to Prob(p(x) < P) \u2264 \u03b1 and w(x) \u2264 B. It derives bounds P_Cheb(x, \u03b1) and P_Hoeff(x, \u03b1) (Equations 4\u20135), and introduces bi- and three-objective fitness formulations based on \u03bc(x) and v(x) (and optionally w_st(x) for the 3-objective case). It also defines dynamic weight bounds Bt with changes every \u03c4 evaluations (Equations 9\u201313). These collectively constitute formal problem definitions, objective functions, and constraints for a combinatorial optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments using MOEAs and mentions 'supercomputing resources provided by the Phoenix HPC service at the University of Adelaide' in the acknowledgments, but it does not provide CPU/GPU/RAM specifications, OS, or explicit machine configurations. Therefore hardware/OS details are not documented."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper uses fixed benchmark knapsack instances (uncorr-100/300/500, strong-100/300/500) and dynamic settings for evaluation across multiple runs; there is no explicit separation into a training/tuning dataset versus a testing/validation dataset. Some preliminary tuning (e.g., selecting the sliding window length lensw) is mentioned, but this tuning is not performed on a separate dataset and no train/test split or cross-validation is described."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments on benchmark knapsack instances with stochastic profits under static and dynamic weight bounds. There is no explicit train/validation/test split; results are averaged over multiple runs on fixed benchmark instances, and no separate testing dataset is documented."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to code repositories (GitHub/GitLab) or supplementary materials are provided in the paper. Although Algorithms 1\u20133 contain pseudo-code and the experimental setup is described, there are no downloadable artifacts (code, data, or supplementary files) linked or referenced for sharing."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and uses a baseline GSEMO with standard (uniform random) parent selection (referred to as GS-2D and GS-3D for bi- and three-objective formulations). It also introduces sliding-window variants (SW-2D and SW-3D) and explicitly compares these baselines against the sliding-window approaches in results figures/tables, naming and describing each method and its fitness formulation."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "No automated hyperparameter tuning tool is mentioned or used. The paper uses manual parameter selection (e.g., choosing the sliding window length lensw after preliminary experiments) and reports standard algorithmic configurations without employing tools like irace, SMAC, or Optuna for automated hyperparameter optimization."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper documents ranges/settings used for tuning hyperparameters in experiments: dynamic weight-change parameters \u03c4 and \u03b3 have values {1000, 2000} and {500, 1000} respectively; the sliding window length lensw is chosen as the average item weight (varying by benchmark, not fixed a single value); profit-constraint evaluation uses \u03b1 values spanning from 0.1 down to 0.0001; and initial weight bound B0 follows the static-bound scenario. They also note preliminary experiments to select lensw. Thus, the ranges/values actually searched or used are reported, indicating documented tuning ranges."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states a stop criterion based on a maximum number of fitness evaluations per run (t_max) and mentions the number of runs (30) along with other budget-like experimental settings (e.g., \u03c4, \u03b3, and sliding window length lensw). This indicates a documented tuning budget (configurations evaluated and iteration budget) for hyperparameter tuning and experiments."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper discusses hyperparameter choices and tuning steps (e.g., setting the sliding window length to the average item weight, and using \u03c4 = 1000/2000 and \u03b3 = 500/1000 in experiments) but does not provide a consolidated table or explicit final numeric values for all tuned hyperparameters. There is no explicit 'best configuration' section or listing of the final parameter vector used across experiments."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes experimental setups and parameter choices (e.g., lensw, \u03c4, \u03b3, number of runs) but does not report any random seed used for hyperparameter tuning or provide a reproducibility statement mentioning seeds. There is no explicit tuning-seed value or code repository reference with seeds."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper states results from 30 algorithm runs but does not list the random seeds used for these runs. There is no reproducibility section or supplementary material that provides seed values or a seed range/list."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the number of repetitions: it performs 30 algorithm runs for each experiment setting (e.g., 'To summarise the results from the 30 algorithm runs for all experiment settings')."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper sets hyperparameters (notably the sliding window length lensw) based on preliminary experiments and problem characteristics (e.g., choosing lensw as the average weight of all items). No automated hyperparameter tuning tools (grid search, random search, Bayesian optimization, IRACE, SMAC, etc.) are mentioned. Hence, parameter settings were determined manually."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines and uses explicit metrics for evaluation: (i) mu(x) (expected profit) and v(x) (variance) in the bi- and tri-objective fitness formulations (equations 6\u20137, 11\u201312 for dynamic settings), (ii) P_Cheb(x, \u03b1) and P_Hoeff(x, \u03b1) as maximal profit estimates under the chance constraint based on Chebyshev and Hoeffding bounds (equations 4\u20135), and (iii) an offline error metric defined as the distance between the deterministic optimum P_opt (computed via SCIP) and the best current bound (max over solutions of P_Chat or P_Hoeff) at time t. The paper uses these definitions to report results (profits and offline errors) across \u03b1 values and dynamic settings."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics by computing and presenting average values across multiple runs (e.g., '30 algorithm runs' and 'average offline errors' for dynamic and static settings), indicating mean statistics are provided for the results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports results in terms of fitness evaluations and problem-specific units (e.g., t_max, tau, gamma) and uses offline/error metrics. There are no wall-clock runtime measurements (seconds/minutes) or aggregated timing statistics (mean/median runtime) reported."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper reports results using averaged metrics (profits, offline errors) over multiple runs (e.g., 30 runs) and compares methods qualitatively/empirically. There is no mention of formal statistical hypothesis tests (e.g., t-tests, Wilcoxon, ANOVA) or p-values to assess significance of observed differences."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper does not report a significance level for statistical hypothesis testing. While it discusses alpha (\u03b1) as a probability/confidence level in the chance-constrained knapsack problem and explores several \u03b1 values (e.g., \u03b1 between 0.1 and 0.0001) for profit estimates, there is no mention of a significance level used for statistical tests."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper reports empirical results (averages/offline errors) across several MOEA variants and problem instances but does not describe any statistical hypothesis testing or multiple pairwise comparisons, nor any correction for multiple testing (e.g., Bonferroni, Holm, BH). Therefore, there is no multiple-testing scenario requiring corrections in the reported analysis."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

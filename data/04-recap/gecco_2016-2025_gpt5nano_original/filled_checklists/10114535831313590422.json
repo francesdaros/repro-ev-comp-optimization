@@ -1,0 +1,122 @@
+{
+  "Local Optima Markov Chain: A New Tool for Landscape-aware Analysis of Algorithm Dynamics": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: University of M\u00e1laga (Universidad de M\u00e1laga; including ITIS Software, Universidad de M\u00e1laga); University of Stirling; INRIA (Institut National de Recherche en Informatique et Automatique); CNRS (Centre National de la Recherche Scientifique); Univ. Lille (University of Lille); Inria; Centrale Lille; UMR 9189 CRIStAL (CRIStAL)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in the GECCO 2023 Best Paper Nominations list as provided; a search of all tracks in the official Best Paper Nominations page did not reveal 'Local Optima Markov Chain: A New Tool for Landscape-aware Analysis of Algorithm Dynamics'."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in the GECCO 2023 Best Paper Awards page. The page lists winners across CS, ECOM, EML, EMO, GECH + Theory, ENUM, GA, GP, NE + SBSE, RWA, and ACO-SI tracks, and none correspond to 'Local Optima Markov Chain: A New Tool for Landscape-aware Analysis of Algorithm Dynamics'."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper includes explicit algorithm blocks presented as pseudocode: Algorithm 1 (Family of ILS Algorithms), Algorithm 2 (Computation of 1), and Algorithm 3 (Computation of 2). These are step-by-step procedure listings that constitute pseudocode, not just narrative descriptions."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper analyzes a combinatorial optimization problem: maximizing a pseudo-Boolean objective over binary strings (NKQ Landscapes). It provides natural-language descriptions of the problem setup in multiple places (e.g., \u201cThe goal in our experiments is to maximize the objective function,\u201d Section 4.1 Methodology; Section 2 through 2.1\u20132.2 describe landscapes, neighborhoods, and local search). The problem is framed in textual terms alongside formal definitions, and the experimental study explicitly states the optimization goal and instance construction."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper includes formal mathematical formulations of a combinatorial optimization problem. It defines the landscape as a triple (X, f, N) with X the search space, f the objective to maximize, and N a neighborhood, and models Local Optima Networks (LONs) and Local Optima Markov Chains (LOMAs) with an explicit transition matrix T, initial distribution, and hitting-time analysis. It provides equations for state transition probabilities, stationary distributions, and expected hitting times (e.g., equations (1)-(5)), and gives concrete objective functions for NKQ landscapes (5(G) = sum of subfunctions 5_i(G)) and details the operators (perturbation, hill climber, crossover, acceptance) that determine the dynamics. This constitutes a full mathematical formulation of a combinatorial optimization problem and analysis framework."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "Experiments were conducted (LOMA analysis on NKQ landscapes with DRILS and ILS), but the paper does not document hardware/OS details (no CPU, RAM, OS, or machine configuration mentioned). It only acknowledges that computational resources were provided by SCBI, Universidad de M\u00e1laga, without specifics."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The experiments use 120 NKQ landscape instances and perform exact LOMA computations on small instances. No train/test or separate tuning dataset is described. Parameter tuning (e.g., optimizing the perturbation strength U) is performed across the same experimental instances, not on a separate training dataset, and there is no explicit data split into training/testing."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "No separate testing (or validation) dataset is documented. The experiments use synthetic NKQ landscape instances and deterministic or gray-box operators, often with full enumeration for small instances. There is no train/test split or external benchmark held-out test set described."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper mentions a replication package available at Zenodo (https://doi.org/10.5281/zenodo.7851465) accompanying the paper; this package presumably contains data and code to reproduce the Local Optima Markov Chain analysis."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and describes two baseline/competing algorithms, Iterated Local Search (ILS) and DRILS, and presents experimental results comparing them (e.g., first hitting time, stationary distribution, LOMA graphs). It also situates LOma against Local Optima Networks (LONs) as a prior landscape analysis method."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "No automated hyperparameter tuning tool is mentioned or used. The paper studies and reports the optimal perturbation strength U by manual analysis and grid-like exploration across values of U, using exact LOMA computation on small instances. References include automated configuration tools (irace) in general, but not employed in this work."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines a perturbation strength parameter U for the perturbation operator (flipping U variables) and reports experiments across a range of U values. The problem instances use sizes n = 10, 15, 20, and U is varied over discrete values (with results discussing U in this range and identifying an optimal U per instance). Table 1 lists the median optimal U values across instance groups, and the text discusses the impact of extreme U values (e.g., U = 1 and U = n) on performance. Thus, the tuning parameter space and the ranges tested are documented."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper performs a parameter study by varying the perturbation strength U and reports the median optimal U across instance groups, but does not document an explicit hyperparameter-tuning budget (e.g., number of configurations tried or a time budget for tuning). They state the total number of LOMAs computed (3360) and the number of instances (120) for analysis, which pertains to LOMA computation rather than a tunable-budget for hyperparameter optimization."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports the final tuned hyperparameter values for the perturbation strength U. In Section 4.3 and Table 1, they present the median optimal values of U across NKQ landscape instances for DRILS and ILS, indicating explicit final parameter values used in their experiments."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper does not report a seed used for hyperparameter tuning. It discusses generating NKQ landscape instances with different random seeds (for instance generation), and analyzes a perturbation parameter U, but there is no tuning process described that uses a specific tuning seed."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes running experiments (120 NKQ landscape instances with 10 seeds per combination) but does not list the actual seed values in the text. There is a reference to a replication package, but the provided material does not include the final-run seed values. Therefore, final run seeds are not reported in the paper (at least in the excerpt available here)."
+      },
+      "number_of_repetitions": {
+        "value": "N",
+        "disambiguation": "The paper reports results across multiple problem instances (120 NKQ landscapes with 10 seeds per setting) and presents statistics (medians, etc.), but it does not state a fixed number of repeated runs per instance of the algorithm. Therefore, the repetition count is not specified."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper studies and reports on the perturbation strength parameter U for the algorithms (ILS/DRILS) and selects its values based on manual, exploratory experiments and analysis (e.g., reporting median optimal U in Table 1). There is no indication of an automated hyperparameter tuning tool or systematic search (e.g., irace, SMAC, grid/random/Bayesian optimization) being used to determine parameters."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines and uses multiple metrics and provides explicit formulas and procedures for them. Specifically, it defines Local Optima Markov Chain (LOMA) metrics such as: (i) the transition probability matrix among local optima and the initial distribution (Sections 3.1\u20133.2), (ii) expected first hitting time to reach a set of states (Eq. 5) and to reach a global optimum, (iii) stationary distribution over local optima (Eqs. 2\u20133 and discussion in Section 4.4), (iv) probability to reach each global optimum before others (described in Section 4.4), (v) expected hitting times conditioned on particular global optima, and (vi) the number of communicating components of the LO MAs (Section 4.5 and Table 2). It also defines basin sizes (Eq. 23) and provides algorithms (Algorithms 2\u20133) to compute the required quantities. Therefore definitions for all metrics used in their experiments are provided.}"
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results, e.g., Figure 1 shows the expected hitting time with a median and the first-to-third quartiles (IQR), Table 1 reports medians of the optimal perturbation value U, Table 2 reports counts and average number of communicating components aggregated over instances and parameter settings, and additional metrics (stationary distribution, etc.) are discussed as aggregated results across multiple NKQ instances."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports timing-related metrics such as expected hitting times and stationary distributions, but these are expressed in terms of iterations/steps (not wall-clock time). There are no aggregated runtime statistics reported in standard time units (seconds/minutes/hours); computational cost is discussed in terms of algorithmic steps and operation counts rather than measured runtime."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper presents an experimental study with metrics (e.g., expected first hitting time, stationary distribution, basin sizes) computed across 120 NKQ landscape instances with 10 seeds and summarizes results using medians/quartiles. There are no p-values, no statistical significance tests (t-test, Wilcoxon, ANOVA, etc.) reported. A brief reference to statistical fluctuation is informal and not a formal statistical test."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper describes an experimental study comparing DRILS and ILS on NKQ landscapes, reporting medians and qualitative observations. There is no mention of any statistical significance tests, p-values, confidence intervals, or alpha levels. The only statistical reference is a note that a median value could be due to statistical fluctuation, but no formal significance testing is described."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper does not report statistical hypothesis tests or p-values, nor does it perform multiple hypothesis testing requiring corrections. The experimental work uses exact computations and descriptive statistics (e.g., medians, quartiles) across 120 NKQ landscape instances, without any reported multiple testing corrections (Bonferroni, Holm, BH, etc.)."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://doi.org/10.5281/zenodo.7851465']"
+      },
+      "availability_persistent": {
+        "value": "Y",
+        "disambiguation": "The URL is a DOI resolving to a Zenodo record (https://doi.org/10.5281/zenodo.7851465). DOIs and Zenodo records are persistent archival repositories, so the artifact URL is persistent."
+      }
+    }
+  }
+}

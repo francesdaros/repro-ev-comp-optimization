@@ -1,0 +1,170 @@
+{
+  "Efficient Multi-Fidelity Neural Architecture Search with Zero-Cost Proxy-Guided Local Search": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: VNUHCM - University of Information Technology, Ho Chi Minh City, Vietnam; Vietnam National University Ho Chi Minh City, Vietnam (for Quan Minh Phan and Ngoc Hoang Luong; page 2)."
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Paper appears in GECCO 2024 Best Paper Nominations under the ECOM track: Efficient Multi-Fidelity Neural Architecture Search with Zero-Cost Proxy-Guided Local Search by Quan Minh Phan and Ngoc Hoang Luong."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper was not found in the GECCO 2024 Best Paper Awards list on the official page. The page lists award recipients across tracks (CS+L4EC, ECOM, EML, EMO, ENUM+SI, GA+THEORY, GECH+NE, GP, RWA) and the title \u201cEfficient Multi-Fidelity Neural Architecture Search with Zero-Cost Proxy-Guided Local Search\u201d does not appear among the listed winners."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes an explicitly labeled algorithm block (Algorithm 1: Multi-Fidelity Local Search Successive Halving (MF-NAS)) that provides pseudocode with inputs, outputs, and step-by-step procedures for the two-stage MF-NAS framework (zero-cost proxy-guided local search followed by successive halving)."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper addresses Neural Architecture Search (NAS), a combinatorial optimization problem of selecting a high-performing neural network architecture from a discrete search space. It provides natural-language descriptions of NAS in the abstract and introduction, e.g., defining NAS as searching for architectures whose performance is estimated via training-based metrics or zero-cost proxies, and discussing evaluation strategies and search procedures. This constitutes a natural language description of the combinatorial optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper treats neural architecture search (NAS) as a combinatorial optimization problem and provides formal mathematical constructs: (i) fitness landscape definitions with the solution set S (architectures), a neighborhood function N: S\u21922^S, and a fitness function f: S\u2192R; (ii) Local Optima Networks (LONs) to visualize the landscape; (iii) Algorithmic formulation of the two-stage MF-NAS framework (Algorithm 1) using variables such as M (max evaluations in the first stage), k (number of top architectures forwarded to the second stage), and B (budget). The first stage uses a zero-cost proxy Z for a local search to generate a candidate pool, and the second stage uses a training-based metric T (e.g., validation accuracy) with Successive Halving to select the final architecture. The objective is to guide search toward high-performing architectures under budget constraints, e.g., choosing the architecture with the highest validation accuracy after the second stage. These elements provide explicit mathematical formulations of the combinatorial optimization problem. "
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper discusses experimental setups and budgets (e.g., time budgets in seconds for CIFAR-10/100 and ImageNet16-120) and NAS benchmarks, but it does not specify the hardware or operating system used (CPU/GPU, RAM, OS)."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper uses standard NAS benchmarks (NAS-Bench-101/201/ASR) and datasets like CIFAR-10/100 and ImageNet-16-120 with their typical train/validation/test splits. It employs training-based metrics (e.g., validation accuracy) during a two-stage MF-NAS process, but there is no mention of a separate dataset reserved solely for training/tuning distinct from the evaluation (test/validation) datasets. Training occurs on the dataset's training split and evaluation on its validation/test splits."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper uses a validation accuracy metric in the second stage (SH) of MF-NAS, indicating use of a validation dataset separate from the training data. It also reports final test accuracies on NAS benchmarks, confirming evaluation on test data as well."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper provides access to artifacts via a code repository: Source code available at https://github.com/ELO-Lab/MF-NAS. The text also references a Supplementary/Appendix, but a direct URL is not shown in the excerpt; however, the code repository link is clearly provided."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares MF-NAS against multiple baselines. It lists and uses several baseline algorithms (random search, local search, Successive Halving, Regularized Evolution with and without warmup, FreeREA, NASWOT, EPE-NAS, etc.) and reports comparative results in tables (Table 2) across NAS-Bench-201, NAS-Bench-101, and NAS-Bench-ASR, with explicit discussion of their performance and characteristics. It also references supplementary comparisons to additional baselines (RankNOSH, etc.). Thus baselines are named, described, and used for comparison."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper uses an automated MF-NAS search procedure (hill climbing with escape plus successive halving) to optimize architectures, but it does not reference any external hyperparameter-tuning tool (e.g., Optuna, SMAC, irace)."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents explicit hyperparameter settings used in tuning: first-stage local search budget M = 2,000 evaluations and top-k selection k = 32; total budgets B per dataset (20,000s for CIFAR-10, 40,000s for CIFAR-100, 120,000s for ImageNet-16/120); existence of 13 MF-NAS variants (one per zero-cost proxy); two-stage MF-NAS workflow with SH in the second stage (settings listed in Appendix B). These concrete values constitute documented tuning ranges/parameters (with some details in the supplementary material)."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents a tuning budget: in Algorithm 1 the first stage has a maximum number of evaluations M (set to 2,000 in experiments), and a total budget B in seconds (20,000s for CIFAR-10, 40,000s for CIFAR-100, 120,000s for ImageNet-16-120). They also report using 500 independent trials. These details provide explicit budgets and iteration limits for tuning."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper indicates that hyperparameters for all algorithms are listed in the Supplementary Appendix B (including MF-NAS settings such as M, k, and the SH budget, as well as total budgets for CIFAR-10/100 and ImageNet16-120). Although a single \u2018best\u2019 configuration is not itemized in the main text, the final tuned hyperparameter values used in the experiments are provided in the supplementary materials."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper discusses multiple experimental runs and sampling strategies (local search with zero-cost proxies, random search variants, 500 trials, 15,625 hill-climbing attempts, etc.) but does not mention or disclose any random seed used to initialize or reproduce the tuning runs, neither in the main text nor in the Supplementary materials."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper states that each algorithm is run 500 times independently (Section 5), but it does not specify any random seeds or seed lists for these runs, and no seeds are mentioned in the provided text (supplementary material not included)."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper states that each algorithm is run 500 times independently (Section 5), indicating 500 repetitions per algorithm."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper specifies fixed experimental hyperparameters (e.g., M = 2000 local-search evaluations, k = 32 top candidates, and budget B values per dataset) and describes a two-stage MF-NAS pipeline with these settings, which are reported in the text and Appendix. There is no indication of using automated hyperparameter tuning tools (grid/random search, Bayesian optimization, irace, SMAC, etc.) to determine these parameters; instead, they are set manually for reproducibility and comparisons."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "N",
+        "disambiguation": "The paper uses various zero-cost proxies and training-based metrics (e.g., validation accuracy, validation loss, training loss) and cites them, but it does not provide explicit mathematical definitions or formulas for these metrics within the text. Definitions are left to prior work cited in the paper rather than being given anew in the methodology."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results, e.g., Table 2 presents Test accuracies with mean \u00b1 std for best architectures across CIFAR-10, CIFAR-100, and ImageNet-16-120, averaged over 500 trials. This constitutes aggregated statistics rather than only raw results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "Experiments were run (MF-NAS on NAS benchmarks with 500 trials), and the paper discusses time budgets in seconds per dataset (e.g., 20,000s CIFAR-10, 40,000s CIFAR-100, 120,000s ImageNet-16/120) and counts evaluations, but it does not report aggregated timing statistics (no mean/median runtimes or other summarized timing metrics)."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper reports results as mean \u00b1 standard deviation across multiple trials (e.g., 500 runs) and makes comparisons between methods, but it does not mention or report any statistical significance tests (no p-values, t-tests, Wilcoxon, ANOVA, etc.)."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No statistical significance level (alpha) is reported. The paper presents results as means and standard deviations across 500 trials and uses metrics such as validation accuracy, etc., but does not mention any hypothesis tests, p-values, or confidence level specifications."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "No statistical multiple-comparisons corrections are reported. The paper presents mean \u00b1 std results across multiple experiments/datasets (MF-NAS variants vs baselines) but does not perform or report hypothesis tests (p-values) or corrections (e.g., Bonferroni, Holm, FDR) for multiple comparisons."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/ELO-Lab/MF-NAS']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The repository URL https://github.com/ELO-Lab/MF-NAS is a general GitHub repository link (not a DOI) and is not tied to a specific commit or archival DOI. Therefore it is not a persistent archival artifact; persistence would require a DOI (e.g., via Zenodo/Figshare) or a commit-specific/archived URL."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "Publicly available MF-NAS code is provided by the authors at https://github.com/ELO-Lab/MF-NAS. The repository contains the MF-NAS implementation (two-stage MF-NAS: zero-cost proxy-guided local search followed by a Successive Halving with a training-based metric) and artifacts used in the paper's experiments (NAS-Bench-101/201/ASR). The paper itself also notes source code availability, reinforcing that artifacts are provided in a public repo."
+      },
+      "pre_post_processing_code": {
+        "value": "Y",
+        "disambiguation": "The repository includes data preprocessing utilities (e.g., data_transforms_cifar10 in search_spaces/darts/utils.py used by train_darts.py; CIFAR-10/100 and ImageNet16-120 data loading pipelines) and post-processing/evaluation code (e.g., evaluate.py and related scripts that compute/test performance and log results). This indicates both preprocessing and postprocessing artifacts are provided for the paper's experiments."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "No dedicated figure-generation or plotting scripts are present in the repository. The repo includes NAS algorithms, evaluation/experiment scripts, and data handling code, but there does not appear to be code specifically for generating the paper's figures/tables (e.g., Local Optima Networks plots, SH result plots, or the MF-NAS result charts). The figures are likely produced by external plotting scripts or notebook steps not included in the provided artifacts."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated results (e.g., mean \u00b1 std) for NAS benchmarks and discusses performance across multiple runs, but does not provide per-run or per-architecture raw objective values in the text. The repository contains code that could generate per-run data, but the published artifacts in the paper itself are aggregate metrics rather than raw per-run values."
+      },
+      "raw_results_solutions": {
+        "value": "Y",
+        "disambiguation": "Yes. The repository accompanying the paper includes raw solution artifacts, not only aggregated objective values. The MF-NAS code saves per-run raw data files such as results/search_results_run{run_id}.p (containing the searched architectures, their genotypes, and scores) and results/explored_networks_run{rid}.p (capturing the explored architectures and trajectories). These artifacts store raw solutions (architectures/genotypes) rather than only scalar objective metrics, enabling retrieval of the actual architectures evaluated during the experiments. This aligns with the two-stage MF-NAS workflow (ZC-proxy guided local search followed by training-based evaluation) and provides raw solution data beyond mere objective summaries."
+      },
+      "raw_results_time": {
+        "value": "Y",
+        "disambiguation": "The MF-NAS repository includes per-run timing artifacts: for each run there are files like search_results_run{run_id}.p that store search_cost (per-run timing) alongside the generated architecture, and the evaluation pipeline logs per-run timing metrics (e.g., 'Search Cost (GPU seconds)' in the JSON results). This indicates raw timing data is captured on a per-run basis, not solely aggregated budgets."
+      },
+      "functional_documentation": {
+        "value": "Y",
+        "disambiguation": "The MF-NAS repository includes a clear README with setup and reproduction steps, including:\n- A dedicated install script (install.sh) and a dependency file (requirement.txt) to install dependencies and download datasets.\n- Documentation files (docs/MF-NAS.md and docs/R-MF-NAS.md) detailing the MF-NAS framework and its robust variant.\n- Reproduction scripts for experiments (e.g., script/run_101_mfnas.sh, script/run_201_mfnas.sh, script/run_asr_mfnas.sh) and configuration files (configs/problem.yaml, configs/algo_101.yaml, configs/algo_201.yaml, configs/algo_asr.yaml).\n- A detailed README with setup steps, how to reproduce results, and example commands to run the various NAS spaces (NAS-Bench-101, NAS-Bench-201, NAS-Bench-ASR).\n- A clear dependency footprint via requirement.txt and an installation path that downloads datasets using gdown.\n\nOverall, there is sufficient, anchored documentation and runnable guidance to set up and execute experiments described in the paper. Note: PyTorch is not explicitly listed in requirement.txt (commented out), but the install script and configs imply PyTorch installation is expected; users should follow install.sh guidance to install missing deep learning dependencies."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "Artifacts align with the paper's methodology. The repo implements MF-NAS as a two-stage process: (1) stage-one uses a zero-cost proxy (ZC) guided local search to explore the space and logs M architectures, then selects the top-k (P) candidates; (2) stage-two applies a training-based metric with Successive Halving to pick the final architecture and fully train it. The code supports first-improvement hill climbing with an escape operator (e.g., Iterated Local Search variants) and includes multiple ZC proxies (e.g., Synflow, NWOT, Snip, Zen, EPE-NAS, Grad-norm, FLOPS, Params, etc.) as described in the paper. It evaluates on NAS-Bench-101, NAS-Bench-201, and NAS-Bench-ASR (the repository contains NB201/NB101/NBASR search spaces and related datasets), consistent with the experiments claimed in the paper. The datasets and benchmark interfaces (NAS-Bench-201/101/ASR) are present, along with the two-stage MF-NAS flow (stage1: ZC-guided local search; stage2: SH with training-based metric). The overall artifact set (algorithm descriptions, proxies, datasets, and two-stage procedure) matches the paper\u2019s scope and claims."
+      },
+      "functional_completeness": {
+        "value": "Y",
+        "disambiguation": "The repository provides comprehensive reproduction artifacts for the paper: full MF-NAS codebase with MF-NAS and R-MF-NAS, local search, successive halving, and zero-cost proxy workflow; problem/dataset interfaces for NAS-Bench-101/201/ASR; multiple search spaces (nb201(nb201), nb101(nb101), nats, and darts) with corresponding models and utils; configuration files (configs/problem.yaml, configs/algo_101.yaml, configs/algo_201.yaml, configs/algo_asr.yaml, configs/algo_darts.yaml); supporting scripts and docs (script/run_101_mfnas.sh, run_201_mfnas.sh, MF-NAS.md, etc.); installation script with download links for benchmark data (install.sh), and example run scripts. This enables reproduction, provided external benchmark data can be downloaded via the included scripts. Potential caveat: NAS benchmarks data are large and retrieved from external sources as per install.sh; otherwise all components needed for reproduction are present in the repository."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "What I observed: I tried to run the repo in the sandbox. The codebase compiles (py_compile /workspace/cloned_repo/main.py succeeds after installing dependencies), and a basic help invocation can be attempted. However, running the main entrypoint fails due to missing dependencies. The run path hits ModuleNotFoundError: torchvision when loading the DARTS-related components, and although I attempted to install requirements.txt (which includes many packages but not torchvision by default), torchvision remains missing. yaml is also required by the factory config path, but can be installed via the requirements (pyyaml), and I did install the requirements file. Despite these steps, the repository requires torchvision (and compatible PyTorch) to exercise the DARTS-based code, datasets, and zero-cost proxies. Since the sandbox cannot complete an end-to-end execution with all necessary dependencies, the artifacts cannot be executed as-is. Therefore the functional_exercisable value is N."
+      },
+      "reusable": {
+        "value": "Y",
+        "disambiguation": "The MF-NAS repository is highly reusable due to its clear modular structure and documentation: it separates concerns with abstract base classes (SearchSpace, Problem, Algorithm), adds concrete NAS spaces (NB-201/NB-101/NATS/DARTS), and provides a two-stage MF-NAS workflow with zero-cost proxies and training-based evaluation. The codebase includes multiple problem spaces, diverse NAS benchmarks, a reusable evaluation harness, config-driven YAML files, and accompanying documentation (MF-NAS.md, R-MF-NAS.md) plus scripts to reproduce experiments. This organization supports extensibility (adding new search spaces, new proxies, or new NAS tasks) and promotes reuse beyond the original paper. Potential drawbacks include the presence of large, interdependent modules and some content in the snippet appearing truncated, which could raise entry barriers for newcomers, but the overall design supports reuse and extension."
+      },
+      "reproducibility": {
+        "value": "Y",
+        "disambiguation": "The provided artifacts appear sufficient to recreate the paper\u2019s empirical results. Evidence: (1) A full MF-NAS codebase is present, including the two-stage MF-NAS algorithm, local search (first-improvement with escape), and successive halving for high-fidelity evaluation, aligned with the paper\u2019s methodology. (2) Implementations for NAS benchmarks NAS-Bench-201, NAS-Bench-101, and NAS-Bench-ASR are included (space definitions, model/devices, training/evaluation hooks). (3) Zero-cost proxy predictors (zc_predictors) and dependencies are provided, enabling replication of the proxy-guided local search and the two-stage MF-NAS pipeline. (4) Data access is supported via provided scripts/configs: install.sh downloads NAS-Bench data; problem/config YAMLs specify budgets, datasets, and metrics; the paper\u2019s reported benchmarks (CIFAR-10/100, ImageNet16-120, NAS-Bench-201/101/ASR) are reflected in the repo structure. (5) Reproducibility aids such as run scripts, config files, and evaluation utilities are present, and dependencies are listed in requirements.txt. Although exact numerical replication may depend on hardware (GPU/CPU availability, CUDA versions) and random seeds, the artifacts contain the necessary components to rerun experiments and reproduce the reported results."
+      }
+    }
+  }
+}

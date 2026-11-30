@@ -1,0 +1,170 @@
+{
+  "Ant Colony Optimization with Policy Gradients and Replay": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: William Jardee \u2013 Montana State University, Bozeman, MT, USA; John W. Sheppard \u2013 Montana State University, Bozeman, MT, USA."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2025 Best Paper Nominations list after scanning the Best Paper Nominations page; no paper with the title 'Ant Colony Optimization with Policy Gradients and Replay' appears in the provided nominations."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "GECCO 2025 Best Paper Awards page: the paper 'Ant Colony Optimization with Policy Gradients and Replay' was not found in the Best Paper Awards list across all tracks (BBSR+ENUM, CS+NE, ECOM, EML, EMO, GA+SI, GECH+THEORY, GP, L4EC, RWA)."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes an explicit algorithm block (Algorithm 1 PPOACO) with step-by-step, code-like structure (initialization, forward step, replay buffer update, mini-batch gradient computation with clipping, and parameter updates), indicating clear pseudocode presence."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit natural language descriptions of combinatorial optimization problems. In section 2.1, it defines Combinatorial Optimization Problems (COP) and, using Traveling Salesperson Problem (TSP) as an example, describes the graph G=(V,E), a Hamiltonian tour, feasibility constraints, and the objective J(w) to minimize, all in readable, natural-language form."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines a combinatorial optimization problem (COP) with objective J(w) subject to constraints \u03a9, using the Traveling Salesperson Problem as the exemplar COP. It introduces formal notation: COP (w, J, \u03a9), w \u2208 W, J( w ) to be minimized, and graph-based constraints on walks w; it provides the objective and constraints, plus a suite of mathematical formulations related to Ant Colony Optimization and Reinforcement Learning (e.g., pheromone updates T, policy gradient updates with Equation (1), importance sampling (Equation (3)), PPO clipping, and various definitions of the advantage/reward terms). This constitutes a full mathematical formulation of a COP and related optimization updates."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments on TSPLIB TSP instances with iterations, replay buffer sizes, and dataset details, but provides no hardware/OS specifications (e.g., CPU/GPU, RAM, operating system, cloud/cluster configuration) in the experimental setup sections of the provided text."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper performs experiments on TSPLIB TS problems (eight instances) and mentions hyperparameter tuning via Bayesian optimization, but it does not describe a separate training/tuning dataset distinct from the evaluation dataset. There is no explicit train/test split or cross-validation; the same TSPLIB instances are used for evaluation (ablation and comparative studies)."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The work reports experiments on eight TSPLib TSP instances; there is no explicit separate testing/validation dataset distinct from the training/tuning data. Hyperparameters were tuned via Bayesian optimization on the same problem set, and ablation/comparative evaluations are performed across these instances, with no held-out test set or external benchmark designated."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No external artifacts (code, data supplements, or links to repositories) are found in the provided text. The paper describes the PPOACO algorithm and reports parameter settings and experiments, which are reproducible from the description, but it does not provide downloadable code, datasets, or supplementary materials."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares against baselines: traditional Ant System (AS), Max-Min Ant System (MMACO/Max-Min AS), ACOSGD (Ant Colony Optimization with Stochastic Gradient Descent), and ADACO (Adaptive ACO with Policy Gradient). Results tables (e.g., Tables 1\u20133) show comparisons of the proposed PGACO and PPOACO against these baselines, and the text discusses these baseline methods and their roles, indicating clear naming and description of baselines."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper states that several hyperparameters (\u03c1, |D|, u, and \u03b5) were tuned with Bayesian optimization [2], indicating automated hyperparameter tuning was used. They report specific values chosen by the optimizer (e.g., \u03c1 \u2248 0.2 for AS and MaxMin-ACO, \u03c1 \u2248 3 for PGACO and PPOACO; replay buffer size |D| = 20; \u03b5 = 0.2), which confirms an automated tuning tool rather than manual tuning."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper states that \u03c1, |D|, u, and \u03b5 were tuned with Bayesian optimization and provides the resulting values (e.g., \u03c1 \u2248 0.2 for AS/MaxMin-ACO; \u03c1 \u2248 3 for PGACO/PPOACO; replay size and update size = 20; \u03b5 = 0.2). However, it does not report the full search spaces or min/max ranges (or discrete option sets) used during tuning, i.e., the parameter search ranges are not documented."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper states that hyperparameters (rho, |D|, u, epsilon) were tuned with Bayesian optimization, but it does not report the tuning budget (e.g., number of configurations evaluated, time budget, or iterations dedicated to tuning). It only provides the iteration budgets used for experiments (e.g., 1,000\u20139,000 iterations per problem), which are separate from hyperparameter tuning budget."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports final tuned hyperparameters in Section 5.1. It lists base parameters \u03b1=1, \u03b2=2, m=10; and states that \u03c1, |D|, u, and \u03b5 were tuned via Bayesian optimization. It provides final values: \u03c1 \u2248 0.2 for AS and MaxMin-ACO, and \u03c1 \u2248 3 for PGACO and PPOACO; replay buffer size |D| and update size u both set to 20; clipping bound \u03b5 = 0.2. These constitute the final tuned parameter values used in experiments."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "Hyperparameters (\u03c1, |D|, u, \u03b5) were tuned with Bayesian optimization, indicating tuning occurred, but the paper does not report the random seed used for the hyperparameter tuning. They do mention seeds for the experimental runs, and that seeds were chosen to avoid overlap with the ablation study seeds, but no specific seed values or a reproducibility appendix/code repository with seeds are provided in the text."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper states that each of the ten runs per problem was seeded and that seeds were chosen to avoid overlap with the ablation study seeds, but it does not disclose any actual seed values or a seed list in the text available."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states repetition counts: the comparative study ran each algorithm for ten independent runs over eight TSPLIB problems (Table 3 shows \u201cover ten runs\u201d). The ablation study ran each algorithm for five repetitions (section 5.2 notes \u201cfive times\u201d). Thus, the number of experimental repetitions is specified."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper reports a mixed approach: \u03b1=1, \u03b2=2, and m=10 were chosen 'following trends in previous literature,' i.e., manual/semi-informed choices, while \u03c1, |D|, u, and \u03b5 were tuned using Bayesian optimization. They also tuned replay size/updating and clipping bound (\u03b5=0.2) via optimization. This indicates automated tuning was used for several key hyperparameters, with some manual choices based on prior work."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the evaluation metrics. The core metric is the TSP path length J(w) = sum of edge weights, with edge weights being distances in Euclidean graphs, i.e., the tour length to be minimized. Notation also defines L(\u03c4) as a path length for a construction trace. The experiments report performance as the average best solution length (average final path length) across runs, and compare to known TSPLIB optima. They also provide statistical metrics (p-values from Wilcoxon signed-rank tests) and ablation measures (percentage improvement). Thus metrics are explicitly defined or clearly described."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results: e.g., Table 1 shows average best solutions over five runs across problem instances and buffer sizes; Table 3 shows averages over ten runs; and Table 2 provides p-values from Wilcoxon tests, indicating summary statistics across multiple runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results over multiple TSPLIB instances and iteration counts but does not present any aggregated timing statistics in standard time units (seconds/minutes). There are no mean/median execution times reported; only iterations, problem sizes, and discussions of theoretical computational costs (O(u\u00b7n), O(|D|\u00b7n)) and qualitative runtime considerations."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper performs statistical hypothesis tests (Wilcoxon signed-rank tests, two-sided to assess the impact of adding a replay buffer, and one-sided tests for model comparisons) and reports p-values in the results (e.g., Table 1 and Table 2, with discussion of significance), indicating use of statistical tests to compare results."
+      },
+      "significance_level_reported": {
+        "value": "N",
+        "disambiguation": "The paper reports p-values from Wilcoxon signed-rank tests (Tables 1 and 2) but does not specify an alpha significance level (e.g., \u03b1 = 0.05). They discuss significance but do not state the alpha used."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper reports multiple Wilcoxon tests (two-sided for ablation, one-sided for comparisons) across several problems and algorithm variants. There is no explicit mention of applying any multiple-testing correction (e.g., Bonferroni, Holm, BH). Therefore, multiple testing corrections were not applied."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

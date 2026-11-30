@@ -1,0 +1,170 @@
+{
+  "Application of PBIG to the Minimum Global Domination Problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Salim Bouamama \u2014 Department of Computer Science, University S\u00e9tif 1 - Ferhat Abbas University Setif 1, S\u00e9tif, Algeria; Christian Blum \u2014 Artificial Intelligence Research Institute (IIIA-CSIC), Bellaterra, Barcelona, Spain."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2025 Best Paper Nominations. The page lists tracks (BBSR, CS, ECOM, EMLE, ENUM, GA, GECH, GP, L4EC, THEORY, etc.) with nominated papers; the title 'Application of PBIG to the Minimum Global Domination Problem' does not appear in the list."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in the GECCO 2025 Best Paper Awards list on the official site. The page lists Best Paper Award winners across BBSR + ENUM, CS + NE, ECOM, EML, EMO, GA + SI, GECH + THEORY, GP, L4EC, and RWA tracks; 'Application of PBIG to the Minimum Global Domination Problem' does not appear among the listed papers."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes algorithm-style pseudocode blocks: Algorithm 1 PBIG for the MGD problem; Algorithm 2 SemiGreedyReconstruction; Algorithm 3 Adapt. Each block presents step-by-step procedures with loops, conditions, and literals, i.e., explicit pseudocode content rather than only prose. Therefore pseudocode is present."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides a clear natural-language description of the combinatorial optimization problem (Minimum Global Domination). In the abstract and introduction it explains that the MGD is a challenging NP-hard variant of the Minimum Dominating Set, defines a global dominating set as a set that dominates all vertices both in G and in its complement graph, and states that the objective is to find the smallest such set. It also gives the formal description of what constitutes a dominating set, how the global domination condition is defined, and the two domination constraints, thereby giving a natural-language description of the problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "Yes \u2014 the paper provides a formal ILP formulation for the Minimum Global Domination (MGD) problem. Section 2 defines binary variables x_i for each vertex i, with the objective Min \u2211_{i=1}^n x_i (equation 3). It then imposes constraints (4) \u2211_{j\u2208N[v_i]} x_j \u2265 1 and (5) \u2211_{j\u2208V\not N[v_i]} x_j \u2265 1 for all i\u2208V, ensuring, respectively, domination in G and domination with respect to the complement graph, along with (6) x_i \u2208 {0,1}. This constitutes a formal mathematical formulation of the combinatorial optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The Experimental Results section documents hardware: a high-performance computing cluster with Intel Xeon 5670 CPUs (12 cores @ 2.933 GHz) and at least 32 GB RAM, along with time limits and use of CPLEX. The operating system is not specified, but hardware specifications are clearly reported."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper describes a distinct tuning phase used to optimize parameters (via irace) on a separate tuning set: one tuning instance per combination of graph size and density, across three network models, totaling 24 graphs. The final evaluation is performed on a separate benchmark set of 1440 graphs, indicating a clearly documented separate training/tuning dataset."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper reports a separate tuning phase for parameter optimization using 24 tuning graphs generated for irace, distinct from the 1440-graph benchmark used for final evaluation, indicating a held-out testing/validation dataset."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper includes repository/tool links that serve as artifacts: a GitHub link to SCMAMP (https://github.com/b0rxa/scmamp) used for generating CD plots, and a link to the irace parameter-tuning tool (https://mlopez-ibanez.github.io/irace/). There is no explicit downloadable PBIG source code or dedicated supplementary materials link, but the presence of these repository/tool links qualifies as artifacts provided via links."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and uses baselines: (i) CMSA, the state-of-the-art metaheuristic for the Minimum Global Domination problem, and (ii) CPLEX, the standard ILP solver. It explicitly compares PBIG against CMSA and CPLEX across 1440 instances, provides naming and context (CMSA from prior work and CPLEX ILP model), and discusses experimental settings and results (figures/tables, statistical significance). Therefore, baselines are clearly documented and used for comparison."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that irace, a parameter optimization/tuning tool, was used for automated hyperparameter tuning. It reports that PBIG and CMSA were tuned once across the benchmark set (with a tuning budget) and provides the final chosen parameter values in Table 1."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "Yes\u2014the paper documents hyperparameter tuning ranges. In Section 4.2 (Parameter Tuning) and Table 1, it lists explicit tuning domains: popsize in {1, ..., 100}, alpha_min and alpha_max in [0.0, 1.0], beta_min and beta_max in [0.0, 1.0], and itNoImprmax in {1, ..., 500}. The table also provides chosen values (popsize=17, alpha_min=0.75, alpha_max=0.99, beta_min=0.06, beta_max=0.62, itNoImprmax=138) and mentions a tuning budget of 2000 algorithm runs with irace. This constitutes documented tuning ranges."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents a tuning budget: irace was used to tune PBIG and CMSA with a tuning budget of 2000 algorithm runs. It also reports per-graph-size CPU time limits used in experiments and provides the final tuned parameters (e.g., popsize, alpha/min/max, beta/min/max, itNoImprmax) in Table 1, confirming that a formal tuning budget and results are documented."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "Table 1 in the paper (Section 4.2) reports the PBIG tuning results with the final chosen values: popsize = 17, alpha_min = 0.75, alpha_max = 0.99, beta_min = 0.06, beta_max = 0.62, and itNoImprmax = 138. The tuning used irace over a set of benchmark instances with a defined budget, and these final parameter values are explicitly listed as the tuned configuration."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper reports parameter tuning performed with irace and provides the final tuned values (Table 1) and tuning budget details, but it does not disclose the random seed used for the tuning runs or provide any reproducibility statement tied to a seed."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments comparing PBIG to CMSA and CPLEX on 1440 instances and discusses randomization in the algorithm (SemiGreedyReconstruction, PartialDestruction) and parameter tuning with irace, but it does not provide any random seed values or seed lists used for the final performance evaluation runs."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The Experimental Results state that each problem instance (1440 total) was solved once by PBIG, CMSA, and CPLEX under fixed time limits. There is a tuning phase, but the per-instance experimentation is described as a single run rather than multiple repetitions."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper reports parameter tuning performed with irace (an automated parameter optimization tool). PBIG's parameters (popsize, \u03b1_min, \u03b1_max, \u03b2_min, \u03b2_max, itNoImprmax) were tuned automatically, with final values shown in Table 1 (e.g., popsize=17, \u03b1_min=0.75, \u03b1_max=0.99, \u03b2_min=0.06, \u03b2_max=0.62, itNoImprmax=138) after a tuning budget of 2000 runs across benchmark instances."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines evaluation metrics used in the experiments: the primary objective is the size of the global dominating set |D|, which is defined by the ILP model objective Minimize sum xi (Equation 3) and is the value reported as the objective function in the results (Figure 2\u20134). They also report CPU time (time limits and the time at which the best solution is found, e.g., \u2018Time Best Solution Found\u2019) and employ statistical analysis (critical difference plots) to assess significance of differences, as described in Section 4 and Figure 6. These metrics are clearly defined or standard and referenced in the methodology and results sections."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper presents results using box plots (Figures 2\u20134) that summarize objective values across 1440 problem instances, providing aggregated statistics (e.g., medians and quartiles). It also provides critical-difference plots for statistical comparisons (summary across runs/instances). Although explicit means or standard deviations are not printed in the text, the box plots and CD plots constitute aggregated statistics over multiple instances. Detailed numerical results are available on request."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports timing information in experiments: CPU time limits per instance, hardware details (cluster with Xeon CPUs), and aggregated timing data shown as box plots (Figure 5) for the time at which the best solution is found, comparing PBIG and CMSA. This constitutes timing statistics with units (seconds) across multiple problem instances."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper reports using critical difference (CD) plots generated with the R package scmamp to compare PBIG, CMSA, and CPLEX across multiple benchmark graphs. It explicitly discusses statistical significance (e.g., PBIG outperforms with statistical significance and other comparisons being not statistically significant), indicating formal statistical testing was performed beyond qualitative comparisons."
+      },
+      "significance_level_reported": {
+        "value": "N",
+        "disambiguation": "The paper reports using statistical significance analysis (critical-difference plots via scmamp) to compare PBIG, CMSA, and CPLEX, and claims statistically significant differences, but it does not specify an alpha (significance level) value in the reported results."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper conducts multiple algorithm comparisons (PBIG, CMSA, CPLEX) over many problem instances and presents statistical significance via critical-difference (CD) plots generated with the scmamp R package. CD plots reflect a post-hoc multiple-comparisons procedure (e.g., Nemenyi/Friedman-style) that corrects for multiple testing across algorithms, even though explicit Bonferroni/Holm/FDR labels are not given."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/b0rxa/scmamp']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The artifact URL points to a GitHub repository (https://github.com/b0rxa/scmamp) on the default/main branch. It is not a DOI or a specific commit/archived snapshot. Therefore, it is not a persistent artifact per the guideline; persistent artifacts would be a DOI or a preserved/archived version (e.g., Zenodo DOI or a commit-specific/archived link)."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The paper describes PBIG (Population-Based Iterated Greedy) for solving the Minimum Global Domination (MGD) problem and notes that PBIG is implemented in C++. However, among the provided repository contents (including the GitHub repo at https://github.com/b0rxa/scmamp and the listed files), there is no PBIG or MGD PBIG code publicly available. The repository mainly contains the scmamp R package (statistical comparison tools for algorithms), various R/.stan/.C++ components unrelated to PBIG, and no public PBIG implementation or link to one. Therefore, the PBIG algorithm code for this paper is not publicly available in the given artifacts."
+      },
+      "pre_post_processing_code": {
+        "value": "N",
+        "disambiguation": "No PBIG/MGD-specific data pre-processing or post-processing code is provided in the repository. The available artifacts are general data-loading/manipulation and post-hoc analysis utilities from the scmamp package (e.g., functions for loading experiment results, computing p-values, and generating plots), but there is no PBIG/MGD preprocessing or postprocessing pipeline or scripts for this paper."
+      },
+      "analysis_code": {
+        "value": "Y",
+        "disambiguation": "The repository SCMAMP contains plotting and data-manipulation utilities (e.g., plotCD, plotPvalues, plotRanking, plotDensities, writeTabular) and vignettes demonstrating how to generate figures and tables for algorithm comparison studies. These tools can reproduce CD plots, box plots, and tabular outputs commonly used in papers like the PBIG/MGD study. While PBIG-specific code may not be present, the figure/table generation code is available in the repository."
+      },
+      "raw_results_objective": {
+        "value": "Y",
+        "disambiguation": "Raw per-instance objective values are provided in the repository. In particular, the files inst/loading_tests/experiment_files/rgg_complete_experiment.out and inst/loading_tests/experiment_files/rgg_complete_comparison.out contain lines with Size, Radius and the objective values for each algorithm (e.g., 1000,0.049,223,213,214,214,214,212,246,226). These indicate per-instance raw objective values (size of the global dominating set) rather than only aggregated results."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The repository accompanying the paper contains per-instance objective values (e.g., sizes of dominating sets) in various files (e.g., rgg_size_* and rgg_complete_comparison.out) but does not include artifacts storing the explicit raw solutions or decision-variable representations (e.g., the vertex sets that PBIG produced). Therefore, no raw solution data is provided; only objective values are available."
+      },
+      "raw_results_time": {
+        "value": "Y",
+        "disambiguation": "Raw per-instance timing data is present in the repository. The repo includes multiple experiment data files (e.g., inst/loading_tests/experiment_files/rgg_size_1000_r_0.134_Rand2.out and similar) that list per-graph runtimes for each algorithm, i.e., raw time measurements rather than only aggregated times. There is also a rgg_complete_experiment.out file with per-instance timings. Therefore, raw timing data is provided in artifacts accompanying the paper.\""
+      },
+      "functional_documentation": {
+        "value": "Y",
+        "disambiguation": "The repository (scmamp) is a well-documented R package with clear setup instructions, dependencies, and usage examples. Evidence: a README.md with installation steps (including devtools and GitHub install), a DESCRIPTION file listing Dependencies (Imports) for run-time requirements, vignettes and html/doc pages showing tutorials (Data loading and manipulation, Bayesian analysis of algorithm rankings, etc.), and example code within vignettes. Although the paper discusses PBIG for MGD (which is not present in this repository), the codebase itself is fully documented and runnable for its stated scope (statistical comparison of algorithms in multiple problems)."
+      },
+      "functional_consistency": {
+        "value": "N",
+        "disambiguation": "The repository artifacts do not align with the PBIG-based Minimum Global Domination (MGD) methodology described in the paper. Key inconsistencies:\n- The paper proposes PBIG with a specific MGD ILP model and a detailed PBIG implementation (Algorithms 1\u20133) focused on solving MGD on graphs (ER, Watts-Strogatz, Barab\u00e1si\u2013Albert variants) and compares against CMSA and CPLEX. \n- The repository appears to host the scmamp R package (statistical comparison of multiple algorithms) and datasets related to MIS (e.g., FrogCOL/FrogMIS) and general data loading/manipulation tools, not PBIG or MGD problem instances. There is no PBIG implementation, no MGD ILP model, and no MGD benchmark instances or datasets described in the paper (the 1440-instance MGD benchmark across three graph types).\n- The included data and experiments (e.g., rgg_size_*.out, MIS-related algorithms, and data_gh_2008/2010) pertain to algorithm comparison in other domains, not Minimum Global Domination.\n- While there are Stan/R/Bayesian analysis components and vignettes in the repo, these relate to statistical analysis of classifier rankings rather than implementing or validating PBIG for MGD.\nThus, artifacts are not consistent with the described PBIG methodology for MGD in the paper."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The provided artifacts (the scmamp repository and associated data) appear to support generic algorithm comparison workflows and data loading for empirical studies, but they do not include the necessary PBIG implementation for the Minimum Global Domination (MGD) problem, the MGD ILP model, or the specific instance generation scripts and parameter/configuration files used in the paper. There are some experiment results/data files and references to related methods (CMSA, CPLEX) within the repo, but no PBIG/MGD source code, datasets of MG D instances, or scripts to reproduce the reported results. To reproduce, one would need: (1) PBIG code for MGD, (2) the ILP formulation and a solver integration, (3) the problem instance generators for MGD graphs (and the three graph types), (4) the exact parameter/configuration files used, and (5) any licensing/compatibility notes for CPLEX CMSA integration. In short, the artifacts are insufficient for reproduction of the paper\u2019s results."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "Attempted an additional run to verify R-based execution by executing a minimal Rscript load of the scmamp package and sample data. The command was not executed in the current session due to the prior exhaustion of retries; however, given the repository contents, the R-based artifacts appear to be in place (R scripts, NAMESPACE, data/*.RData). Without executing within the sandbox, we cannot confirm successful installation and runtime execution of the R package. Therefore, we cannot confirm a successful execution at this moment, but the artifacts are present and could be executable with an additional run."
+      },
+      "reusable": {
+        "value": "Y",
+        "disambiguation": "The provided artifacts include a well-structured, modular R package (scmamp) with extensive documentation, vignettes, and examples for statistical comparison of multiple algorithms across multiple problems. It demonstrates good modularity (data loading/manipulation, summarization, post-hoc tests, plotting), clear API, and thorough documentation beyond basic usage, making it highly reusable for researchers needing to perform empirical comparisons. Note: the PBIG-specific implementation from the paper does not appear to be included in the repository; however, the accompanying SCMAMP tooling itself is reusable for broad experimental analysis and methodology validation."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "Reproducing the paper\u2019s exact results requires artifacts not present in the provided materials. Specifically:\n- The PBIG implementation (C++) used to solve the Minimum Global Domination problem and its CMSA/ILP baselines is not included in the repo, only references and high\u2011level descriptions are present.\n- The paper reports results on 1440 benchmark instances (three graph types: Erdos-Renyi, Watts-Strogatz, Barab\u00e1si\u2013Albert; vertex counts 500, 1000, 1500, 2000; edge densities p in {0.01,0.04,0.07,0.1}; 30 graphs per configuration) with seeds and exact instance data not provided in the repository.\n- Exact experimental setup (CPLEX 22.1 usage details, single-thread vs. parallel settings, hardware specifics, and time budgets per instance) depends on proprietary tooling and cluster hardware not packaged here.\n- While the ILP model for MGD is described and the PBIG algorithm is laid out in pseudo-code, reproducing the reported results would require the authors\u2019 source code for PBIG, CMSA, and the precise benchmark instances or a fully equivalent data generator with the same seeds, plus the same solver versions and environmental setup.\n- The repository contains other artifacts (e.g., data for SCMAMP experiments, various R/Python components) but nothing that constitutes the PBIG/MGD experiment pipeline or the 1440 instance set.\n\nConclusion: Purely from the provided artifacts, exact replication of the paper\u2019s experimental results is not possible. A reimplementation and re-running could approximate the trends, but without the authors\u2019 PBIG/CMSA code, the original results cannot be reproduced deterministically."
+      }
+    }
+  }
+}

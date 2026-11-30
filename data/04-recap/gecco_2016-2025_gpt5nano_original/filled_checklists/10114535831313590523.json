@@ -1,0 +1,170 @@
+{
+  "Estimation-of-Distribution Algorithms for Multi-Valued Decision Variables": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Firas Ben Jedidia \u2014 \u00c9cole Polytechnique; Institut Polytechnique de Paris; Benjamin Doerr \u2014 Laboratoire d\u2019Informatique (LIX), CNRS, \u00c9cole Polytechnique, Institut Polytechnique de Paris; Martin S. Krejca \u2014 Laboratoire d\u2019Informatique (LIX), CNRS, \u00c9cole Polytechnique, Institut Polytechnique de Paris. All authors are affiliated with academic institutions (universities/research labs)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Estimation-of-Distribution Algorithms for Multi-Valued Decision Variables' from 2023 does not appear in the GECCO 2023 Best Paper Nominations list as shown on the official page. I scanned the full nominations list across tracks (GA, Theory, RW, CS, ECOM, GP, ENUM, EMO, etc.) and did not find this title."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in the GECCO 2023 Best Paper Awards list. The Best Paper Awards page lists winners per track (CS, ECOM, EML, EMO, GECH + Theory, ENUM, GA, GP, NE + SBSE Tracks, RWA, ACO-SI), and the paper 'Estimation-of-Distribution Algorithms for Multi-Valued Decision Variables' does not appear among the listed Best Paper Award recipients."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit pseudocode blocks: Algorithm 1 (UMDA), Algorithm 2 (r-UMDA), Algorithm 3 (r-PBIL), and Algorithm 4 (r-cGA), each with step-by-step procedural descriptions and code-like formatting that define the multi-valued EDAs."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper discusses a combinatorial optimization problem framed as maximizing an r-valued fitness function f over n variables with domain {0,...,r\u22121}, i.e., f: {0,...,r\u22121}^n \u2192 R. It provides natural-language descriptions of the problem setting in the Abstract and Introduction (e.g., extending EDAs to multi-valued variables, the r-valued LeadingOnes benchmark) alongside formal definitions, indicating a natural-language description of the optimization problem. "
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical framework for multi-valued EDAs solving an r-valued optimization problem. It defines the problem class as maximizing an r-valued fitness function f: [0..r-1]^n -> R, introduces the probabilistic model p as an n x r frequency matrix with rows summing to 1, specifies how samples x are generated (Pr[x = y] expressed via p_{i,j}), and gives a concrete restriction (clamping) mechanism with equation (1) to keep frequencies in bounds. It also presents explicit algorithmic formulations (r-UMDA, UMDA, PBIL, cGA generalizations) including their update rules, margins, and convergence properties, all of which constitute a formal mathematical formulation of the combinatorial optimization problem under study."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "NA",
+        "disambiguation": "The paper is theoretical and provides runtime analyses and proofs for multi-valued EDAs; it reports no experiments or empirical evaluations, so no hardware/OS specifications are documented."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "The paper is theoretical and presents runtime analyses and proofs (e.g., Theorems 5.3, 6.1) for multi-valued EDAs on the r-LeadingOnes benchmark. It does not report experiments, training/testing data, or data splits, so there is no separate training (or tuning) dataset documented."
+      },
+      "testing_instances": {
+        "value": "NA",
+        "disambiguation": "The GECCO '23 paper is purely theoretical, focusing on runtime analyses and genetics-drift proofs for multi-valued EDAs. It does not report empirical experiments or use separate test/validation data, so no testing dataset is documented."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to supplementary materials, code repositories, or external artifacts are provided in the paper. The article offers theoretical results and pseudocode but does not include links to GitHub/GitLab, Zenodo, or other repositories, nor explicit supplementary files. A reference to an arXiv preprint appears in the references but is not an artifact hosted by the authors as supplementary material."
+      },
+      "baselines_documented": {
+        "value": "NA",
+        "disambiguation": "The paper is theoretical and provides runtime analyses for multi-valued EDAs (e.g., r-UMDA) on LeadingOnes, with no empirical experiments or results tables. There are no documented baseline methods or reference implementations used for comparison in experiments. It discusses prior work for context but does not document baselines to compare against."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper provides theoretical analysis and parameter recommendations for multi-valued EDAs (e.g., UMDA variants) but does not mention or use any automated hyperparameter-tuning tools (such as irace, SMAC, Optuna). Parameter choices arise from mathematical/runtime analysis rather than automated search."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper is theoretical and does not report any hyperparameter tuning experiments or ranges. It introduces and analyzes parameters (e.g., population size \u03bb, selection size \u03bc, r, margins a and b) and provides conditions (e.g., Theorem 6.1) for correctness and performance, but there is no empirical tuning or reported search ranges for these hyperparameters."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper provides a documented tuning budget in a theoretical sense: Theorem 6.1 shows that the r-UMDA requires a bounded number of fitness evaluations to reach the optimum (after lambda * n * log2(s(2r)) iterations, i.e., lambda * n * log2(s(2r)) fitness evaluations)), and it also prescribes parameter regimes for lambda and mu (lambda \u2265 3 \u03bc, \u03bc \u2265 24(n+1) r ln(n) (1 + log2 s(r))) to ensure this budget. There are no empirical tuning runs reported, but the budget and parameter choices are mathematically characterized."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "The paper is theoretical and does not report any final tuned hyperparameter values or a best configuration. It provides parameter regimes and sufficient conditions (e.g., \u03bb \u2265 3\u03bc, \u03bc \u2265 24(n+1) r ln n (1 + log2 s(r)), n \u2265 4r) for asymptotic results, not a finalized experimental configuration."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning experiments are described in the paper; it presents theoretical runtime analyses of multi-valued EDAs and specifies parameters like lambda, mu, and r, but does not report any tuning process or seeds."
+      },
+      "final_run_seeds": {
+        "value": "NA",
+        "disambiguation": "The paper is a theoretical/runtime-analysis study (no experimental methodology or final performance runs described), so no random seeds for final runs are reported."
+      },
+      "number_of_repetitions": {
+        "value": "NA",
+        "disambiguation": "The paper is a theoretical runtime-analysis study with no experimental campaign reported. It presents mathematical results (Theorems) and proofs rather than empirical experiments, so no repetition count is provided."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper treats all hyperparameters (e.g., population size \u03bb, selection size \u03bc, and border values a, b for restricting frequencies) as theoretical variables and derives explicit parameter regimes that guarantee performance (e.g., \u03bb \u2265 3\u03bc with \u03bc \u2265 24(n+1) r ln n ...). There is no report of using automated tuning tools (grid search, random search, SMAC, irace, Bayesian optimization) or empirical parameter sweeps. The work is analytical/theoretical, providing manual prescriptions rather than automated parameter optimization."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper provides formal definitions of the metrics and quantities used in its analysis. It defines the problem and metrics (e.g., the fitness function f: [0..r-1]^n -> R, r-LeadingOnes,  LeadingOnes, and the r-valued EDAs framework with frequency matrix p, population size \u03bb, selection size \u03bc, and margins). It also specifies runtime in terms of function evaluations and iterations, and gives theoretical bounds such as O(r (log r)^2 n^2 log n) function evaluations. Although the work is theoretical and contains no empirical experiments, the metrics used for measurement (runtime, iterations, probabilities, martingale/concentration bounds) are clearly defined and employed in the results."
+      },
+      "aggregated_statistics": {
+        "value": "NA",
+        "disambiguation": "The paper is a theoretical work with formal runtime analyses and proofs; there are no experiments or empirical results reported, hence no aggregated statistics (means, variances, etc.) are provided."
+      },
+      "aggregated_statistics_timing": {
+        "value": "NA",
+        "disambiguation": "No empirical timing experiments are reported. The paper provides theoretical runtime analyses (e.g., O(r (log r)^2 n^2 log n) function evaluations) and martingale/genetic-drift results, but does not present aggregated timing statistics in conventional time units."
+      },
+      "statistical_test_used": {
+        "value": "NA",
+        "disambiguation": "The paper is theoretical and provides mathematical runtime analyses and proofs (e.g., Theorems 5.2\u20136.1) for multi-valued EDAs. There are no reported experiments, data analyses, p-values, or statistical tests used to compare results. No empirical comparison or significance testing is presented."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper is theoretical and provides runtime analyses and proofs; no statistical hypothesis testing or empirical performance tests are reported, so no alpha level is specified."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper conducts a theoretical runtime and drift analysis using probabilistic bounds (Chernoff bounds, martingale concentration, union bounds). It does not perform statistical hypothesis testing or report p-values requiring corrections for multiple comparisons, so no multiple testing correction is applicable."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

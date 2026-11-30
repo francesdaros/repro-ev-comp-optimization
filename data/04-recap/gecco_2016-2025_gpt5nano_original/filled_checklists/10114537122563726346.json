@@ -1,0 +1,170 @@
+{
+  "Ant Colony Optimization Algorithm for Safest Path Computation in Presence of Correlated Failures in Backbone Networks": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Babe\u015f-Bolyai University, Cluj-Napoca, Romania (Zolt\u00e1n Tasn\u00e1di; No\u00e9mi Gask\u00f3; Bal\u00e1zs Vass); Budapest University of Technology and Economics, Hungary (Bal\u00e1zs Vass). All authors are affiliated with academic institutions (universities)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in the GECCO 2025 Best Paper Nominations list. The page shows nominees across tracks such as BBSR, CS, ECOM, EMLE, ENUM, GA, GECH, GP, L4EC, NEE, NE, RWA, SIC, and THEORY; the given title does not appear among these nominations."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in the GECCO 2025 Best Paper Awards list on the official awards page. The page lists Best Paper Award winners by track (e.g., BBSR+ENUM, CS+NE, ECOM, EML, EMO, GA+SI, GECH+THEORY, GP, L4EC, RWA) and none of the listed titles match \"Ant Colony Optimization Algorithm for Safest Path Computation in Presence of Correlated Failures in Backbone Networks\"."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit algorithm blocks written in pseudocode form: Algorithm 1 (Computing the availability of a path), Algorithm 2 (Shortest Path - Ant Colony Optimization SP-ACO), and Algorithm 3 (Path generation for SP-ACO). These are presented as step-by-step procedural descriptions resembling code."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper includes a clear natural language description of the combinatorial optimization problem: it introduces the Safest Path problem in backbone networks with correlated failures, states the objective (find an s-t path with the highest availability / lowest probability of failure after a disaster), and provides formal problem statements (Safest Path CFP FP Problems) with accompanying definitions (CFP, FP) and narrative explanations. It also includes NP-hardness proofs and example illustrations, alongside algorithmic details."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper contains formal mathematical formulations of the combinatorial optimization problem. It defines CFP/SFP/FP concepts and CFP[G], FP[G], and the cumulative availability A(P) via inclusion-exclusion (A(P)=\u2211_{S\u2286P}(-1)^{|S|}CFP(S); Eq. (2)), and also via FP/CFP. It presents Problem 1 (Safest Path CFP) and Problem 2 (Safest Path FP), proves NP-hardness (Theorem 2.4), and provides a detailed SP-ACO algorithm with explicit equations for heuristic \u03b7_ij (Eq. (5)), pheromone bounds (Eq. (6)-(7)), pheromone updates (Eq. (8)-(9)), and transition probabilities (Eq. (10)), as well as pseudocode for the algorithms."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents experimental hardware and OS: a Framework 13 Laptop with an AMD Ryzen 5 7640U CPU, 32 GB RAM, running Fedora Linux 41, used for the experiments."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper includes a parameter tuning (hyperparameter optimization) phase (Section 4.1.3) where \u03b1 and \u03b2 are tuned using a real-world janos_us graph. This tuning dataset is separate from the subsequent evaluation datasets (synthetic networks and other real-world networks) used to compare SP-ACO with other methods, indicating a separate training/tuning dataset used for hyperparameter selection."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "No separate testing (or validation) dataset is documented. The paper performs numerical experiments on synthetic and real-world network inputs within a single evaluation framework, with parameter tuning on one real-world graph; there is no description of a held-out test set, validation split, or external benchmark separate from training data."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to artifacts (GitHub/GitLab/Zenodo or supplementary materials) are provided in the paper. The article includes algorithm descriptions and experimental details with parameter settings and mentions an implementation in Julia, but does not supply or point to any code, data, or supplementary files."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and uses baseline/reference methods for comparison. In Section 4.2.1 (Comparisons with other methods) it describes two baseline methods: (i) Independent Method (indep), which assigns weight -log(CFP({e})) to each edge and runs Dijkstra, and (ii) Edge-Dual Method (edge-dual), which builds an edge-dual graph and uses a Dijkstra-based approach with weights derived from CFPs. These baselines are compared against SP-ACO in extensive experiments (tables/figures), and their origins are cited (reference [5]). Hence baselines are named, described, and used for evaluation. "
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper reports manual parameter tuning (grid search) over SP-ACO hyperparameters: alpha in {0.5,1,1.5,2} and beta in {0.5,1,1.5,2}, selects alpha=1.0 and beta=1.5, and uses fixed values for other parameters. There is no indication of any automated hyperparameter optimization tool (e.g., Optuna, SMAC, irace) being used."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper includes a parameter tuning section (4.1.3) where \u03b1 \u2208 {0.5, 1, 1.5, 2} and \u03b2 \u2208 {0.5, 1, 1.5, 2} are tested on the janos_us network; the final configuration used is \u03b1=1.0, \u03b2=1.5. Other parameters (number of ants, iterations, \u03b5, \u03c1) are reported but not tuned."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents parameter tuning in Section 4.1.3: a grid search over \u03b1 \u2208 {0.5,1,1.5,2} and \u03b2 \u2208 {0.5,1,1.5,2} (16 configurations), with 10 independent runs per configuration; final chosen values \u03b1=1.0 and \u03b2=1.5; and mentions other SP-ACO parameters (25 ants, 200 iterations, \u03b5=0.1, \u03c1=0.3)."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper includes a Parameter tuning section (4.1.3) where \u03b1 is tested in {0.5, 1, 1.5, 2} and \u03b2 in {0.5, 1, 1.5, 2}, shows results in Table 3, and explicitly states that the configuration ultimately used is \u03b1 = 1.0 and \u03b2 = 1.5. It also lists the other fixed parameters used for the remaining experiments: nrOfAnts = 25, nrOfIterations = 200, \u03b5 = 0.1, and \u03c1 = 0.3. Therefore the final tuned hyperparameter values are reported."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper documents a parameter tuning phase (\u03b1 and \u03b2 grids; 10 independent runs on janos_us; final choice \u03b1=1.0, \u03b2=1.5) but does not disclose any random seed(s) used for these tuning runs, nor provide supplementary materials or code listing seeds."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports multiple independent runs (e.g., 10 runs for parameter tuning, 30 runs in numerical evaluations) but does not provide any random seeds, seed lists, or ranges, nor a reproducibility or supplementary materials section listing seeds."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper reports explicit numbers of experimental repetitions: main results use 30 independent runs (Table 4), parameter tuning uses 10 independent runs (Table 3), and runtime measurements use 5 runs (Table 5). Therefore the repetition count is clearly specified."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper conducts parameter tuning by performing a systematic parameter sweep over \u03b1 in {0.5, 1, 1.5, 2} and \u03b2 in {0.5, 1, 1.5, 2}, using 10 independent runs on the janos_us real-world graph to identify optimal values (\u03b1=1.0, \u03b2=1.5). This grid-search style tuning constitutes an automated tuning process rather than manual ad hoc setting (even though no external tool is named)."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the key evaluation metrics used in the experiments: availability A(P) of a path P, defined via CFP[G] (Definition 2.1 and related discussion) and via the inclusion-exclusion expression A(P) = sum_S (\u22121)^{|S|} CFP(S) (Eq. 2). It also defines CFP and FP (Definitions 2.1 and 2.2), and unavailability U(P) = 1 \u2212 A(P) (stated in the text and used in results). The independent and edge-dual baselines are given with explicit formulas for A_indep(P) and A_edge-dual(P) (Eqs. 3\u20134). SP-ACO uses A(P) as the fitness (Eq. 9). The results also report real availability vs perceived availability and discuss runtime/downtime metrics in the case study. In short, the paper provides concrete, formula-based definitions for all metrics it uses."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics over multiple independent runs. Examples include: Table 3 presenting mean \u00b1 standard deviation over 10 independent runs for parameter tuning; Table 4 describing results based on 30 independent runs with mean and standard deviation in the captions; Table 5 giving runtimes as mean \u00b1 std over 5 runs. These indicate results are summarized rather than being presented only as raw per-run values."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper reports runtime measurements in seconds with aggregated statistics. In Section 4.2.3 (Runtime analysis) and Table 5, runtimes are provided as mean \u00b1 standard deviation for five runs for each method (Independent, Edge-Dual, SP-ACO), with the statement that results are presented in seconds."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "No statistical hypothesis tests or p-values are reported in the paper. Results are presented as means with standard deviations over multiple independent runs (and comparisons against other methods), but there is no evidence of formal statistical significance testing (e.g., t-tests, Wilcoxon, ANOVA)."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No statistical hypothesis tests are reported in the paper. The evaluation uses simulations with descriptive statistics (means, standard deviations, best results) across multiple runs, but no alpha levels, p-values, or confidence levels are stated."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "No statistical hypothesis testing with p-values or multiple comparisons is reported. The paper presents simulations and comparisons (SP-ACO vs Independent and Edge-Dual) across various networks and parameter settings but does not perform multiple pairwise statistical tests that would require corrections (e.g., Bonferroni, Holm, FDR)."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

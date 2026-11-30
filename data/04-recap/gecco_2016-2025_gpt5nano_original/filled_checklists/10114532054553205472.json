@@ -1,0 +1,170 @@
+{
+  "Multifractality and dimensional determinism in local optima networks": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: University of Stirling; Coastal University of Opal Coast; Universit\u00e9 du Littoral C\u00f4te d\u2019Opale."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in the GECCO 2018 Best Paper Nominations list. The nominations page enumerates nominees by track (e.g., GP, RW, EMO, ENUM, CSS, ECOM, CSE, GA, etc.) and their papers, but there is no entry matching 'Multifractality and dimensional determinism in local optima networks'."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Multifractality and dimensional determinism in local optima networks' (2018) does not appear in the GECCO 2018 Best Paper Awards list. The awards page lists the following Best Paper Award recipients: CS - Data-efficient Neuroevolution with Kernel-Based Surrogate Models; DETA+THEORY+GECH - Evolving Mario Levels in the Latent Space of a Deep Convolutional Generative Adversarial Network; ECOM - Enhancing Partition Crossover with Articulation Points Analysis; EML - Evolving Bagging Ensembles Using a Spatially-Structured Niching Method; EMO - A New R2 Indicator for Better Hypervolume Approximation; ENUM - PSA-CMA-ES: CMA-ES with Population Size Adaptation; GA - Tunneling Between Plateaus: Improving on a State-of-the-Art MAXSAT Solver using Partition Crossover; GP - Program Synthesis using Uniform Mutation by Addition and Deletion; RWA - Benchmarking Evolutionary Computation Approaches to Insider Threat Detection. No mention of the requested paper."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes an explicit pseudocode block for the Sandbox algorithm (Algorithm 1) in Section 2.3, titled \u201cSandbox Algorithm for Multifractal Analysis of a Local Optima Network.\u201d It provides initialization steps and nested loops (over q, r, and e) with concrete computations, which constitute a typical pseudocode listing."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper includes a clear, natural-language description of the Quadratic Assignment Problem (QAP) in Section 3.1: it explains that the problem assigns facilities to locations to minimize the sum over i,j of aij b\u03c0i \u03c0j, with A as distance and B as flow matrices, defines n, and describes instances from QAPLIB. This constitutes a natural language description of the combinatorial optimization problem and confirms the paper deals with a combinatorial optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper treats a combinatorial optimization problem (Quadratic Assignment Problem, QAP) and provides explicit mathematical formulations: the QAP cost function C(\u03c0) = \u2211_{i=1}^n \u2211_{j=1}^n a_{ij} b_{\u03c0_i \u03c0_j}, with A and B the distance/flow matrices, plus formal definitions of a fitness landscape and Local Optima Networks (LONs). It also includes mathematical methods and equations for fractal/dimensional analysis (e.g., sandbox algorithm and dim formulas), i.e., a structured mathematical treatment of the problem. "
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes experimental setup in terms of problem instances, LON extraction, and algorithms implemented in C, but does not provide hardware/OS specifications (CPU, RAM, GPU, OS version, or machine configurations)."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The study uses a set of QAP instances (benchmark and synthetic) and fits linear models to predict runtime from fractal features (Tables 2\u20133). There is no explicit train/test split or separate training (tuning) dataset reported; analyses are performed on the same instance collection without a distinct validation set."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "There is no separate testing/validation dataset reported. The experiments use multiple QAP instances (benchmark QAPLIB and synthetic, fully enumerated instances) to evaluate fractal analyses and metaheuristic performance, with no train/test split or held-out test set described."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper does not provide links to supplementary materials, code repositories, or data artifacts. It includes algorithm descriptions (e.g., Algorithm 1 Sandbox Algorithm) and methodological details, but no downloadable artifacts (GitHub/Zenodo links, supplementary files, or datasets) are provided within the text. It references external data sources (QAPLIB, etc.) but does not supply artifacts."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents baseline methods used for comparison: Robust Tabu Search (ROTS) and St\u00fctzle\u2019s Iterated Local Search (ILS) as competitive metaheuristics. Section 3.3 describes these baselines (ILS uses first-improvement local search with pairwise exchange and a 3n/4 perturbation; ROTS is a robust tabu search). Results compare the fractal analysis of Local Optima Networks against the performance of these baselines (Tables 2\u20133 and related figures), demonstrating documented baselines and comparative evaluation."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not mention any automated hyperparameter optimization tool (e.g., irace, SMAC, Optuna). It uses fixed configurations for two metaheuristics (ROTS and ILS) with specified parameters, and only varies analysis-related settings (e.g., \u03b2 in probabilistic dimensions) for methodological purposes, not as automated hyperparameter tuning of the algorithms."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents hyperparameter ranges used in the fractal analyses. Specifically, for the multifractal sandbox analysis, q values are drawn from -10 to 10 in unit steps, as referenced by the range suggested in the literature. For the probabilistic (edge-weight based) dimensions, \u03b2 is tested with values 0.90, 0.93, and 0.96. The authors also state that r (sandbox radius) and \u03f5 (fitness difference threshold) should be varied and that E (set of fitness difference values) is used in the sandbox algorithm; however, exact finite sets for r, \u03f5, and E are not enumerated in the excerpt. Overall, the key parameter ranges used in tuning are explicitly provided (q and \u03b2), with r/\u03f5/E described as variable but not exhaustively specified in the text."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform hyperparameter tuning. It evaluates two fixed metaheuristics (ILS and ROTS) with predefined settings and reports results across multiple runs. There is no explicit budget for hyperparameter tuning (e.g., number of configurations tried or a tuning time limit) described; the 1000 runs refer to performance evaluation, not tuning. The fractal analysis (sandbox algorithm parameters) are used for analysis, not for tuning solver parameters."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper does not report a single final tuned hyperparameter configuration. It performs multifractal and probabilistic dimension analyses using a sandbox algorithm with multiple parameter choices (e.g., q values, sandbox radii R, fitness-difference thresholds \u03f5, and probabilistic beta values). Results are presented for sets such as \u03b2 in {0.90, 0.93, 0.96} and for strict/lenient \u03b5, but no final, best-performing parameter configuration is listed as a single final value."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper does not report any hyperparameter tuning or a tuning procedure that would require a seed. It uses fixed methodological parameters (e.g., sandbox parameters q, r, \u03b5 and \u03b2 values) and does not describe a hyperparameter tuning process or seeds for optimization."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports running experiments (e.g., 1000 runs per problem instance) but does not list the random seeds used for those runs, nor provide a seed list or range. There is no reproducibility section or supplementary material listing seeds."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the number of experimental repetitions: the two metaheuristics (ILS and ROTS) were deployed 1000 times on each problem instance to evaluate performance and relate it to fractal dimensions."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper describes selecting parameters manually rather than via automated tuning: it uses predefined parameter ranges (e.g., \u03b2 values 0.90, 0.93, 0.96 chosen based on preliminary runs and edge-weight distributions; q in -10..+10 with step 1; and ranges for r and \u03b5) and references literature for guidance. There is no indication of using automated tuning tools (grid/random search, Bayesian optimization, irace, SMAC, etc.)."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines and describes the metrics it uses. It provides formal definitions and calculation procedures for: (i) fractal metrics including monofractal dimensions (det1, det2) via a box-counting approach with and without a fitness-discrepancy constraint; (ii) multifractal metrics (mf1, mf2, mf3, mf4) obtained via a Sandbox algorithm and the computation of the multifractal spectrum D(q) with the dim formula dim = log(detail^(q\u22121)) / ((q\u22121) log(scale)); (iii) probabilistic fractal dimensions using edge weights in the LON with a standardized weight sw = 1 \u2212 w and a probability threshold \u03b2; (iv) the local optima network (LON) construction details including edge definitions, sw and \u03b2, and the sandbox/box-counting radii and \u03b5 threshold for fitness differences; (v) the use of logarithmic returns for normalising fitness differences; (vi) performance metrics for the metaheuristics\u2014ILS.t, ILS.p, ROTS.t, ROTS.p\u2014and the number of local optima (optima); These definitions and formulas are provided in the methodology, with explicit references to how each metric is computed and used in the results."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper includes aggregated statistics in multiple places: it reports mean values (e.g., mean(sizes) in the sandbox algorithm), boxplot summaries, and regression/mixed-model results with coefficients, standard errors, p-values, and R-squared values. These constitute aggregated statistical reporting for results. "
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "Experiments report performance metrics in terms of iterations (e.g., ILS.t, ROTS.t) and quality measures, but no timing data in seconds/minutes/hours or time-based aggregated statistics are provided."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper uses statistical analyses to validate results, including Spearman correlation matrices with p-values (statistical significance noted), and linear/mixed regression models with coefficient estimates and p-values (e.g., Tables 2 and 3; Figure 5). This indicates formal statistical testing of relationships between fractal dimensions (monofractal, multifractal, probabilistic) and metaheuristic performance metrics."
+      },
+      "significance_level_reported": {
+        "value": "N",
+        "disambiguation": "The paper reports statistical analyses (linear models) and provides p-values (e.g., p < 0.001) but does not explicitly state the alpha significance level used (no \u03b1 = 0.05 or similar is mentioned). Therefore, tests are reported with p-values, but the alpha threshold is not specified."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper reports multiple statistical tests (e.g., correlations with p-values in Figure 5 and linear models/tables with p-values) but does not describe applying any correction for multiple comparisons (e.g., Bonferroni, Holm, or FDR). Thus, no multiple testing correction appears to be used."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

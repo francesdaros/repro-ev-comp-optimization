@@ -1,0 +1,170 @@
+{
+  "Just-in-time batch scheduling problem with two-dimensional bin packing constraints": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: The University of Adelaide; Kuwait University."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2017 Best Paper nominations. Searched across all tracks on the Best Paper Nominations page (ECOM, EML, EMO, ACO-SI, GA, RWA, GECH, CS, ENUM, GP, CSE, SBSE, DET, THEORY). The paper 'Just-in-time batch scheduling problem with two-dimensional bin packing constraints' does not appear."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2017 Best Paper Awards list. The Best Paper Award Winners and Best Paper Award Nominations pages do not include 'Just-in-time batch scheduling problem with two-dimensional bin packing constraints'; the listed papers are those in the provided winners/nominations sections."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper includes explicit pseudocode blocks, notably Algorithm 1 GroupFormation action of bin k and Algorithm 2 GroupJoin action of item i, which present step-by-step procedures with loops and conditionals (and references to PACK). These blocks illustrate the GroupFormation and GroupJoin algorithms used in the ABH heuristic, confirming the presence of pseudocode."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "Natural language description present: The abstract and introduction narratively define the Just-in-Time batch scheduling problem with two-dimensional bin packing constraints (JIT with BP). It describes items with width wi, height hi, due date di, and earliness/tardiness penalties, bins with 2D guillotine-cutting, batches formed by items from the same bin, completion times ck, earliness Ei and tardiness Ti, and the objective to minimize the weighted sum \u2211i (\u03b5i Ei + \u03c4i Ti). It also notes that the problem combines two NP-hard components (2D bin packing and single-machine batch scheduling) and outlines the CP and ABH solution approaches, providing a clear natural-language problem description."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical formulation of the optimization problem. It defines items, bins, and guillotine-cut regions, introduces decision variables and their domains, and presents a detailed CP model with constraints (1)-(17), (19)-(37) and an objective (Eq. 18) that minimizes the weighted sum of earliness and tardiness penalties. It also includes a separate linear program WET(N) for the scheduling subproblem, illustrating a complete mathematical formulation of the combinatorial optimization problem (two-dimensional bin packing constraints plus just-in-time batch scheduling)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The Computational Results section states that CPH and ABH are implemented in C#, run on a personal computer with 4GB of RAM and a 3.06GHz Dual Core processor, and that IBM ILOG CP Optimizer 12.6.2 was used. This provides explicit hardware and software details. The operating system is not specified in the text."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper evaluates two heuristics (CPH and ABH) on randomly generated benchmark instances. There is no separate training or tuning dataset or train/test split described; the 1000 instances are used as benchmarks for comparison rather than for training a model."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "No separate testing (or validation) dataset is documented. The paper evaluates two heuristics on randomly generated benchmark instances (n = 20,40,60,80,100 with 10 instances per class, total 1000 problems) and does not report a train/validation/test split. It mentions a public benchmark set availability, but this is for benchmarking rather than a distinct testing dataset separate from training/tuning data."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper provides external access to the full set of test instances at http://cs.adelaide.edu.au/~optlog/, which constitutes data/artifact sharing beyond the main text; no explicit code repository is provided in the paper."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper defines two comparison/baseline methods: CPH (constraint-programming based heuristic) and ABH (agent-based heuristic). It describes each method and provides a direct experimental comparison between them (their performance across instance sizes and densities). There is no external baseline reported, but the two proposed methods are named, described, and empirically compared."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper presents two heuristics (CPH and ABH) implemented with constraint programming and agent-based methods, using IBM CP Optimizer and CPLEX. It reports fixed runtime budgets and preset parameter values (e.g., r=40, \u03c1=3) but does not mention any automated hyperparameter tuning tool (e.g., irace, SMAC, Optuna) being used to search over hyperparameters."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper states that ABH parameters r (set to 40) and \u03c1 (set to 3) were chosen after extensive experiments, but it does not report the ranges tested or any grid/grid-search details. Therefore, explicit hyperparameter tuning ranges are not documented."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper reports explicit budgets for tuning: CPH experiments are run with 10 and 30 minutes time limits; ABH uses a 0.5 s limit for the CP packing feasibility checks (PACK) and the authors also report per-instance runtimes, indicating documented tuning budgets."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper reports final tuned parameter values: ABH uses r = 40 and \u03c1 = 3, with a 0.5 s runtime limit for the PACK feasibility checks; it also reports runtime budgets for the CP-based method (CPH10 and CPH30, i.e., 10 and 30 minutes). These values are stated as being set through extensive experiments and are used in the results."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "Tuning was performed (e.g., ABH parameters r=40 and \u03c1=3 chosen after extensive experiments; CP-based tuning with CPH10/CPH30), but the paper does not report a random seed for tuning or replication. No random seeds are mentioned for the randomness in instance generation or algorithm tuning."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments using randomly generated instances (varying n, item densities, due dates distributions, etc.) and compares two heuristics (CPH and ABH). However, it does not disclose random seeds or seed lists used to generate those instances or to run the final experiments, so the final run seeds are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments on 1000 randomly generated instances (10 per class across 10 classes) and provides aggregated results, but does not state any per-instance repetition count or repeated trials for the same instance."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper states that key tuning parameters (for ABH: r=40 and \u03c1=3; for ABH\u2019s PACK runtime: 0.5 seconds; and for CPH experiments: runtime budgets of 10 and 30 minutes) were chosen as a result of extensive experiments, i.e., manual tuning guided by empirical performance. There is no reference to automated tuning tools (irace, SMAC, grid search, random search, Bayesian optimization) or to using defaults from prior literature. Thus, parameters were determined manually through exploratory experimentation. "
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper defines the evaluation metric as the total weighted earliness-tardiness penalties. For each item i in a bin k, with due date d_i, earliness penalty \u03b5_i, tardiness penalty \u03c4_i, and bin completion time c_k, the earliness E_i = max(0, d_i \u2212 c_k) and tardiness T_i = max(0, c_k \u2212 d_i). The objective is the sum over all items: sum_{i\u2208N}(\u03b5_i E_i + \u03c4_i T_i) (Eq. 18). This is the primary metric used to compare approaches (CPH vs ABH). The results also report runtime and a derived performance ratio z_H (the ratio of a method\u2019s objective to the best objective among compared methods), defined in the text/figures. Hence, metrics are clearly defined."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics: mean performance ratios and mean runtimes are presented in tables/figures (e.g., heat maps of mean performance ratio, mean runtime plots), and it states 95% confidence intervals and uses statistical tests (paired tests, ANOVA) across a benchmark set generated from multiple instances (1000 problems)."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics with explicit time units (seconds). It presents mean runtimes (mean runtime in seconds) for the two heuristics (CPH and ABH) across instance sizes, including statements like 'The mean runtime (s) of ABH' and 'The maximal mean runtime of 203 s of ABH is far less than the allocated 10 minutes of CPH10.' Figures/tables labeled 'Mean runtime (s)' corroborate the aggregation and comparison of runtimes."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper reports statistical analyses of computational results, including a statement that all statistical inferences are valid at a 5% significance level, references a paired statistical test, and mentions a one-way ANOVA to assess the sensitivity of runtimes/performance. These indicate that statistical tests were used to compare results across methods/instances."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper states 'All statistical inferences are valid at a 5% significance level', indicating alpha = 0.05. It also notes the use of paired statistical tests in the analysis of results."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper reports multiple statistical analyses (paired tests, ANOVA) at a 5% significance level across various experiments, but does not mention applying any correction for multiple comparisons (e.g., Bonferroni, Holm, or FDR). Therefore, multiple testing corrections are not applied."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "Repository URLs found but not accessible: [{'url': 'http://cs.adelaide.edu.au/~optlog/', 'error': 'Connection failed'}]"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

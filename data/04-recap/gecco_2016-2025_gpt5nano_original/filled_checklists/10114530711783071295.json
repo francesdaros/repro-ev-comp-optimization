@@ -1,0 +1,170 @@
+{
+  "Community structure detection in multipartite networks: a new fitness measure": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Babes-Bolyai University, Centre for the Study of Complexity, Cluj Napoca, Romania (authors: No\u00e9mi Gask\u00f3, Florentin Bota, Mihai Suciu, Rodica Ioana Lung)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2017 Best Paper Nominations page. The nominations list includes tracks such as ECOM, EML, EMO, ACO-SI, GA, RWA, GECH, CS, ENUM, GP, CSE, and RW A, among others; the paper titled 'Community structure detection in multipartite networks: a new fitness measure' is not listed among the Best Paper Award Nominations."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2017 Best Paper Awards list. Checked the Best Paper Award Winners and Best Paper Award Nominations pages; no entry for 'Community structure detection in multipartite networks: a new fitness measure'."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper includes explicit pseudocode blocks: Algorithm 1 NoisyEO algorithm and Algorithm 2 \u03baEO(s,sbest) iteration, each with step-by-step instructions (initialization, noise handling, iterative search, and updates), described in the Method section and labeled as Alg. 1 and Alg. 2."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper provides a natural-language description of the combinatorial optimization problem: it defines the task as detecting community structure by finding groups of nodes that are more densely connected to each other than to the rest of the network, specifically for multipartite networks. It then frames this as an optimization problem of maximizing a fitness function M (with \u03b1) over partitions of the network and describes using an optimization-based heuristic (NoisyEO) to solve it."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper formulates a combinatorial optimization problem by defining a multipartite community fitness M_\u03b1(C) to be maximized over partitions of V. It provides explicit formulas: modified node degree d_i,\u03b1 (Eq. 3), inner degree k_\u03b1(i|C) (Eq. 4), community fitness f_\u03b1(C) (Eq. 5), and the overall fitness M_\u03b1(C) as the average over communities (Eq. 6). The problem is cast as maximizing M_\u03b1(C) using an extremal optimization heuristic (NoisyEO). The paper also discusses baseline modularity measures Q_N and Q_B (Eqs. 1\u20132) for comparison, reinforcing the optimization formulation of a combinatorial problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "Experiments described (NoisyEO on synthetic multipartite graphs and Bank Marketing data) but the paper does not report hardware specifications (CPU, RAM, OS, or hardware platform/cluster details)."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper performs experiments on synthetic multipartite benchmarks with known ground-truth communities and on a bank marketing dataset, but does not report any separate training/tuning dataset distinct from a testing/validation set. They optimize the fitness function using NoisyEO directly on each network and compare results; parameter exploration (\u03b1 values) is not performed on a held-out dataset."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "No separate testing (or validation) dataset is described. The paper uses synthetic benchmarks with known ground-truth communities and a real bank marketing dataset to illustrate performance, but there is no held-out test set or train/validation split reported; evaluation is performed on the same graphs/datasets (with ground truth for synthetic data) rather than on a distinct testing dataset."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No explicit links to supplementary materials, code repositories, or data files are provided in the paper. The manuscript describes the NoisyEO algorithm and experimental setup with parameter values, and uses the publicly available Bank Marketing dataset from UCI, but the authors do not share code or data artifacts via a repository or supplemental file in the article."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares against explicit baseline methods: (i) Newman\u2019s modularity for unipartite networks (QN) and (ii) Barber\u2019s bipartite modularity (QB) for bipartite networks, both described/formulated in the text, and (iii) the Fast Projection (FP) method with software provided by its authors. Results figures/tables (e.g., Figure 2, Table 2) show comparisons between the proposed multipartite fitness M (with varying alpha) and these baselines, and the FP baseline is additionally supported by an available reference implementation."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper uses an optimization heuristic (NoisyEO) to maximize the multipartite fitness M, and reports fixed hyperparameters (population size, G, NrShifts, etc.) and a manual test of \u03b1 values (0, 0.025, 0.05). There is no mention of automated hyperparameter tuning tools (e.g., IRACE, SMAC, Optuna); thus, hyperparameters are tuned manually rather than via an automated tool."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "Hyperparameter tuning ranges are documented: \u03b1 values tested are {0, 0.025, 0.05}; NoisyEO parameters are specified (population size 30, pshift = 1, G = 45, total number of shifts = 30) and the expected minimum/maximum number of communities (2 and 8) are stated."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents tuning budget: reports explicit hyperparameters used for NoisyEO (population size 30; G = 45; total shifts = 30; pshift = 1; expected number of communities 2\u20138) and a sweep over the multipartite sensitivity \u03b1 \u2208 {0, 0.025, 0.05}, plus multiple independent runs (e.g., 10 runs) per network."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports hyperparameter tuning for the multipartite fitness parameter \u03b1. It tests \u03b1 \u2208 {0, 0.025, 0.05} and explicitly states that \u03b1 = 0.05 yields the best results on the benchmark networks. It also lists the NoisyEO algorithm parameters used (e.g., population size 30, pshift 1, G = 45, nrShifts = 30), indicating the final configuration values for the experiments."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper conducts a parameter study (testing \u03b1 \u2208 {0, 0.025, 0.05}) and reports multiple randomized runs (e.g., 10 independent runs for bank data), but there is no mention of any random seed value used for tuning or experiments. Seed information is not provided in the text or supplementary materials visible."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental methodology and mentions numbers of independent runs (e.g., 10 runs for bank data) and random initialization, but it does not provide explicit random seed values or a seed list for the final evaluation runs."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper reports 10 independent runs of the NoisyEO algorithm for each bank marketing network (section 4.2). While synthetic benchmarks are also described (e.g., generating 10 networks per setup), the explicit repetition count is given for at least part of the experiments, satisfying the criterion for a specified number of repetitions."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The Experimental Setup lists explicit fixed parameter values for NoisyEO (population size 30, pshift=1, G=45, total number of shifts=30, and an expected number of communities between 2 and 8) and binary/augmented cases with \u03b1 \u2208 {0, 0.025, 0.05}. There is no reference to automated hyperparameter tuning tools (e.g., grid/random search, Bayesian optimization, irace, SMAC). Therefore, parameters were chosen manually rather than by an automated tuning process."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the proposed multipartite fitness measure M\u03b1(C) and all its components: di,\u03b1 = di + \u03b1 \u00b7 di(di\u22121)/2 (Eq. 3); k\u03b1(i|C) = k(i,C) + \u03b1 \u00b7 k(i,C)(k(i,C)\u22121)/2 (Eq. 4); f\u03b1(C) = (\u2211_{i\u2208C} k\u03b1(i|C)) / (\u2211_{i\u2208C} di,\u03b1) (Eq. 5); M\u03b1(C) = (1/|C|) \u2211_{C\u2208\ud835\udc9e} f\u03b1(C) (Eq. 6). It also discusses baseline modularities for multipartite networks (QN in Eq. 1 and QB in Eq. 2) and uses normalized mutual information (NMI) as an evaluation metric (cited [7]); the NMI formula is not rederived here since it is a standard metric. Therefore metrics are defined. "
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results, e.g., Table 2 shows results with mean \u00b1 standard deviation (e.g., 0.67\u00b10.20, 0.91\u00b10.19, etc.), and it mentions multiple independent runs (e.g., 10 runs for the bank marketing data) with boxplots and statistical tests (Wilcoxon). This indicates that aggregated statistics (mean, std, etc.) are provided alongside raw results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports numerical experiments (synthetic benchmarks and a real-world bank marketing dataset) and uses NoisyEO to maximize the multipartite fitness M, but it does not provide runtime measurements or aggregated timing statistics (no time units, means/medians, or related timing metrics are reported)."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper reports statistical testing to compare methods and specifically states that significance is evaluated using a Wilcoxon sum-rank test at a 0.05 level; Table 2 marks significant differences with an asterisk, indicating formal statistical comparison."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper states that statistical significance of differences between methods was evaluated by a Wilcoxon sum-rank test with a significance level of 0.05 (alpha = 0.05)."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper reports statistical significance using the Wilcoxon sum-rank test at a 0.05 level to compare methods, but it does not mention applying any correction for multiple comparisons (e.g., Bonferroni, Holm, FDR). Given multiple tests across configurations (different \u03b1, partitions, datasets), a correction would typically be expected, which is not described."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://archive.ics.uci.edu/ml/datasets/Bank+Marketing']"
+      },
+      "availability_persistent": {
+        "value": "Y",
+        "disambiguation": "The provided URL points to the UCI Machine Learning Repository (Bank Marketing dataset). This is an established archival data repository with long-term stability; while the URL is not a DOI, the repository itself is persistent and hosted by a reputable institution, making the artifact URL durable."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "No publicly available implementation of the paper's algorithm (NoisyEO-based multipartite community fitness) is found in the provided repository contents. The repository only contains Bank Marketing datasets from UCI (no code files or links to a public code repository) corresponding to the experiments described in the paper."
+      },
+      "pre_post_processing_code": {
+        "value": "N",
+        "disambiguation": "The paper discusses how to preprocess Bank Marketing data into a multipartite network (categorical variables as nodes and numerical variables via quantiles), i.e., data cleaning/transformation steps. However, the provided repository contains only data archives (bank.zip, bank-additional.zip, bank+marketing.zip) and no source code or scripts for preprocessing or postprocessing."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "No code artifacts for generating figures/tables are present in the provided repository. The paper describes the NoisyEO method and experimental setup but does not provide accompanying source code. The repository content consists only of Bank Marketing dataset binaries (zip files) with no scripts or source files for analysis or plotting."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper presents aggregated results (means and standard deviations) for the objective measures M, QN, and QB, and uses boxplots; it does not provide raw per-run or per-instance objective values. The repository artifacts shown contain only the Bank Marketing dataset (and related binary archives), not per-run logs or raw objective data."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper introduces a fitness measure M\u03b1 and uses NoisyEO to maximize it, but there is no provision of raw solution data or solution vectors in the paper or repository. The repository contains bank marketing datasets (binary zip files) used for experiments, and the results reported are aggregate metrics (e.g., NMI, modularity) and figures, not raw solutions or best-found solution representations per instance."
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "The paper reports performance in terms of clustering quality (NMI, boxplots) and provides algorithmic parameters, but there are no per-run timing recordings or raw time measurements reported. No timing artifacts or timing files are described or included in the accompanying repository (which contains the Bank Marketing dataset used for experiments)."
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "The provided repository contains only Bank Marketing data archives (bank+marketing.zip, bank-additional.zip, bank.zip) and no code, README, setup instructions, usage examples, or dependency information. Therefore there is no runnable code repository to evaluate for documentation sufficiency."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "Artifacts are consistent with the paper. The repository provides the Bank Marketing dataset (as described in the paper) via bank+marketing.zip, bank-additional.zip, and bank.zip, matching the experimental section using this data. The paper also describes the multipartite fitness function and NoisyEO optimization; while the repository does not include the implementation code, there is no mismatch between the described methodology and the available artifacts, and the data presence supports replication of the experiments."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "Artifacts are not sufficient for reproduction. The repository provides only Bank Marketing dataset archives and contains no source code, scripts, or configuration files to implement the Multipartite Community Score M\u03b1, the NoisyEO optimization algorithm, or the data processing pipeline described in the paper. While the paper details the fitness function, the optimization procedure, and experimental parameters (e.g., \u03b1 in {0, 0.025, 0.05}, population size 30, G=45, NrShifts=30), there is no runnable code to construct the multipartite network from the bank dataset, compute M\u03b1, run NoisyEO, or reproduce experiments. To reproduce, one would need: (i) an implementation of M\u03b1 and NoisyEO, (ii) code to construct the multipartite network from the Bank Marketing dataset (handling categories as nodes and quantiles of numerical variables as nodes), (iii) experiment scripts/configs with the specified parameter settings, and (iv) documentation on environment/dependencies."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No executable code artifacts were found in the repository. The available contents include only data files (Bank Marketing dataset archives) and the paper text; there are no runnable scripts, notebooks, or a requirements.txt/setup files to execute. Therefore, execution cannot be attempted."
+      },
+      "reusable": {
+        "value": "N",
+        "disambiguation": "The repository provides only binary Bank Marketing dataset archives (bank+marketing.zip, bank+marketing/bank-additional.zip, bank+marketing/bank.zip) and no code, modular components, or documentation. There are no reusable artifacts such as an implementation of the multipartite fitness function, NoisyEO algorithm, tests, or runnable examples to reproduce the paper\u2019s experiments. While the data may aid replication, the lack of code, interfaces, metadata, and documentation significantly limits reusability beyond obtaining the dataset itself."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper introduces and evaluates a new multipartite community fitness M optimized with NoisyEO. The provided artifacts include only the Bank Marketing dataset from UCI (three zip files) and the paper text. There is no source code or scripts for implementing NoisyEO, constructing the multipartite graphs from the data (defining partitions per variable categories and numerical variable quantiles), or the experimental pipeline (synthetic benchmark generation, parameter settings, random seeds, and result extraction). While the data are available, the full reproducibility of results requires code and a documented preprocessing/experimental workflow, which are not present. Therefore, results could not be reproduced purely from the provided artifacts."
+      }
+    }
+  }
+}

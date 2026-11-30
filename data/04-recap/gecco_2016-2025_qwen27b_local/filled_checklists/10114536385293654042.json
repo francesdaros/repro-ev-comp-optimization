@@ -1,0 +1,170 @@
+{
+  "Classical Thermodynamics-based Parallel Annealing Algorithm for High-speed and Robust Combinatorial Optimization": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Tokyo Institute of Technology, Institute of Science Tokyo"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Classical Thermodynamics-based Parallel Annealing Algorithm for High-speed and Robust Combinatorial Optimization' was not found in the GECCO 2024 Best Paper Nominations list."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Classical Thermodynamics-based Parallel Annealing Algorithm for High-speed and Robust Combinatorial Optimization' was not found in the list of Best Paper Awards for GECCO 2024 across any of the tracks (CS + L4EC, ECOM, EML, EMO, ENUM + SI, GA + THEORY, GECH + NE, GP, RWA)."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly contains pseudocode in three numbered algorithm blocks: Algorithm 1 (Mean Field Annealing) and Algorithm 2 (Parallel Mean Field Annealing) on page 4, and Algorithm 3 (pMFA with Verlet Method) on page 5. These blocks use standard pseudocode syntax including Input/Output declarations, for loops, parallel execution indicators, and variable assignments."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly deals with combinatorial optimization problems (COPs), as stated in the title and abstract. In Section 4 (Results), the paper provides clear natural language descriptions for each of the four specific COPs tested: \n1. **Maximum Cut Problem (MCP)** (Sec 4.1): 'MCP is the problem that maximizes the weight of edges between different groups when dividing a given set of vertices into two subsets.'\n2. **Graph Coloring Problem (GCP)** (Sec 4.2): 'GCP is the problem of painting vertices connected by edges with different colors from each other for a given graph.'\n3. **Maximum Independent Set Problem (MISP)** (Sec 4.3): 'MISP is defined as the problem of finding the largest vertex set where each vertex is not connected by an edge.'\n4. **Traveling Salesman Problem (TSP)** (Sec 4.4): 'TSP is the problem of finding the tour that travels through all cities exactly once and returns to the starting city with the lowest total travel cost.'\nThese descriptions constitute a natural language explanation of the combinatorial optimization problems treated in the paper."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides mathematical formulations for the combinatorial optimization problems it addresses. Specifically, it presents the QUBO (Quadratic Unconstrained Binary Optimization) objective functions for the Maximum Cut Problem (Eq. 12), Graph Coloring Problem (Eq. 15), Maximum Independent Set Problem (Eq. 16), and Traveling Salesman Problem (Eq. 17), including constraint penalty terms."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the hardware used for the experiments in Section 4 (Results). It states: 'The GPU used is an NVIDIA RTX 2080 Ti.' No specific operating system is mentioned, but the hardware specification is provided."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper proposes an algorithm (VMFA) for solving combinatorial optimization problems directly from their problem instances (formulated as QUBOs). There is no mention of a machine learning model being trained on a specific dataset. While the paper mentions tuning parameters (like temperature and step size) using grid search to obtain the best performance for the problems, it does not document a separate 'training dataset' distinct from the test/benchmark instances used for evaluation. The parameters are tuned generally or per problem class, but the core experimental setup does not involve a supervised or unsupervised learning process with distinct training and testing splits in the traditional sense."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper evaluates the proposed algorithm (VMFA) on standard benchmark instances for combinatorial optimization problems (MCP, GCP, MISP, TSP). It does not use a supervised learning framework where data is split into training and testing sets. Parameter tuning (grid search) and performance evaluation were conducted on the same sets of benchmark instances (e.g., instances from DIMACS, TSPLIB, Gset). There is no separate, held-out 'test' dataset distinct from the instances used for tuning or demonstration."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper presents a new algorithm (VMFA) and experimental results but does not provide links to any code repositories (e.g., GitHub, GitLab) or supplementary files containing the implementation. There are no footnotes, abstract statements, or conclusion sections indicating where the code or supplementary materials can be accessed. While the algorithm is reproducible based on the provided pseudocode (Algorithm 3) and parameter settings, the artifacts themselves are not linked."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper extensively documents and compares the proposed method (VMFA) against multiple baseline methods across four different combinatorial optimization problems. Specifically, it compares against: 1) Parallel Annealing Algorithms (PAAs) such as pMFA, RPA, SCA, MA, bSB (Simulated Bifurcation), dSB, and simCIM (for MCPs and TSPs); 2) Problem-specific metaheuristics such as GA with WAC (for GCPs), PHGA (for MISPs), swapSA, and GA (for TSPs); and 3) Other optimization approaches like Digital Annealer (DA). These baselines are named, their parameters are discussed, and their results are presented in tables (Tables 3-6) and figures (Figures 3-5) alongside the proposed method's results."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 4 (Results) that 'Regarding the other parameter settings of all PAAs, we conducted experiments by tuning them with grid search to obtain the best performance for all problems.' Grid search is an automated hyperparameter tuning method, but no specific external software tool (such as Optuna, SMAC, or irace) is mentioned as being used to perform this search."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper states that hyperparameter tuning was performed. Specifically, for the Maximum Cut Problems (MCPs), it notes that 'Tinit and Tfin settings of all PAAs... were tuned for the best performance' and 'Regarding the other parameter settings of all PAAs, we conducted experiments by tuning them with grid search to obtain the best performance for all problems.' However, the paper does not explicitly list the specific ranges, minimum/maximum values, or discrete search spaces used for these grid searches in the main text or tables. It only reports the final 'Best Nstep' or resulting performance metrics, but not the input parameter ranges that were explored to find them."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 4 that hyperparameters were tuned, specifically mentioning that 'T_init and T_fin settings... were tuned for the best performance' and that 'other parameter settings... were tuned with grid search'. However, the paper does not specify the computational budget for this tuning process, such as the number of configurations evaluated, the range of the grid search, or the total time/iterations spent on the tuning phase itself."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper states in Section 4 that 'we conducted experiments by tuning them with grid search to obtain the best performance for all problems' and reports 'Best Nstep' values in Tables 3-6 (e.g., 100, 200, 1000). However, the paper does not report the specific tuned values for the key algorithmic parameter \\u03b7 (time step size / proportional constant) or the specific temperature ranges (Tinit, Tfin) used for the 'best' results. While the temperature formula is given, the specific constants tuned via grid search are not explicitly listed in a table or text, only the resulting optimal Nstep is shown."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that hyperparameter tuning was performed. In Section 4 (Results), it mentions that 'Tinit and Tfin settings of all PAAs... were tuned for the best performance' and 'we conducted experiments by tuning them with grid search to obtain the best performance'. However, the paper does not report the specific random seed used for the stochastic components of the algorithm (such as the initial random selection of spin states or any stochastic elements in the trials) or the random seed used for the tuning process itself. While initial conditions are described (e.g., randomly selected to be 0.4 or 0.6), no specific seed value (e.g., 'seed=42') is provided to ensure reproducibility of the tuning results."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper conducts extensive experiments on four types of combinatorial optimization problems (MCP, GCP, MISP, TSP) involving multiple trials (e.g., 128 or 1024 trials per configuration). While the text specifies how initial values were selected (randomly 0.4 or 0.6, or 0.5), it does not report the specific random seeds used to generate these random initializations or any other stochastic elements in the algorithms. Therefore, the final run seeds are not specified."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly specifies the number of experimental repetitions (trials) in the 'Results' section. For the MCP experiments, it states '128 trials were executed' and later mentions '1024 trials'. For the GCP, MISP, and TSP experiments, it consistently states '128 trials each' or references the total execution time for '128 trials'."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper explicitly states in Section 4 (Results) that 'we conducted experiments by tuning them with grid search to obtain the best performance for all problems.' Additionally, for the Maximum Cut Problem (MCP) experiments, it notes that the initial and final temperature settings were 'tuned for the best performance'."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the specific evaluation metrics used in its experiments. In Section 4.1, the 'Step to Target (STT)' and 'Step to Solution (STS)' indicators are explicitly defined with formulas (Equation 14) and descriptions. In Section 4.4, the 'Opt-Gap' metric is defined with a formula (Equation 18). Other metrics such as 'Time per Trial' are clearly described in the text (e.g., Section 4 and table captions), and standard problem-specific evaluation scores (cut value, number of colors, tour length) are defined via the QUBO formulations provided for each problem type."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics including 'Mean' values and probabilities derived from multiple trials. Specifically, Table 3 lists 'Mean' cut values for MCP instances, Table 5 lists 'Mean' values for MISP instances, and Table 6 lists 'Mean' scores and 'Mean Opt-Gap [%]' for TSP instances. The text also mentions executing 128 or 1024 trials for these experiments."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports detailed timing statistics in multiple tables (Tables 3, 4, 5, and 6). Specifically, it lists 'Time per Trial' in milliseconds (ms) and 'Execution Time' in seconds (s) for the proposed algorithm (VMFA) and comparison algorithms across four types of combinatorial optimization problems (MCP, GCP, MISP, TSP). For example, Table 3 reports times like '0.23 ms' and Table 4 reports '0.006 s'."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper presents extensive experimental comparisons of the proposed algorithm (VMFA) against several baselines (pMFA, RPA, bSB, dSB, GA, etc.) across four combinatorial optimization problems (MCP, GCP, MISP, TSP). While the experiments involve multiple trials (e.g., 128 or 1024 trials) and report mean and best values, there are no mentions of statistical significance tests (such as t-tests, Wilcoxon, or ANOVA) or p-values to validate the superiority of the results. The comparisons rely on descriptive statistics (means, best scores, speed metrics) without formal statistical hypothesis testing."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper describes and evaluates a deterministic optimization algorithm (VMFA) for combinatorial optimization problems. The results section compares performance metrics such as solution quality (best/mean scores), computation time, and 'Step to Target' (probability of reaching a target within a fixed number of steps) across different algorithms and problem instances. There are no statistical hypothesis tests (e.g., t-tests, ANOVA) performed to compare groups with p-values or confidence intervals, and no significance level (alpha) is defined or reported."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper presents an algorithm for combinatorial optimization (VMFA) and evaluates its performance by comparing solution quality (e.g., cut values, tour lengths) and computation time against other algorithms (pMFA, RPA, bSB, etc.) on specific benchmark instances. The evaluation relies on deterministic or repeated trials to report best and mean scores, rather than performing statistical hypothesis tests (such as t-tests or ANOVA) to determine significance between groups. Consequently, there are no multiple statistical comparisons for which a correction method (like Bonferroni or FDR) is applicable or required."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

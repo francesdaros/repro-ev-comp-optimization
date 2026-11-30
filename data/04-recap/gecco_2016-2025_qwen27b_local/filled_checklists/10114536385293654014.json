@@ -1,0 +1,170 @@
+{
+  "The Chance Constrained Travelling Thief Problem: Problem Formulations and Algorithms": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Thilina Pathirage Don, Aneta Neumann, and Frank Neumann are all affiliated with The University of Adelaide (Optimisation and Logistics, School of Computer and Mathematical Sciences)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'The Chance Constrained Travelling Thief Problem: Problem Formulations and Algorithms' was not found in the GECCO 2024 Best Paper Nominations list provided."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'The Chance Constrained Travelling Thief Problem: Problem Formulations and Algorithms' was not found in the list of best paper award receivers for GECCO 2024. The listed winners are: 'Quality with Just Enough Diversity in Evolutionary Policy Search' (CS + L4EC), 'Letting a Large Neighborhood Search for an Electric Dial-A-Ride Problem Fly' (ECOM), 'Survival-LCS' (EML), 'Analysis of Real-World Constrained Multi-Objective Problems' (EMO), 'Markov Chain-based Optimization Time Analysis...' (ENUM + SI), 'Evolutionary Computation Meets Graph Drawing' (GA + THEORY), 'Tensorized NeuroEvolution of Augmenting Topologies' (GECH + NE), 'Learning Traffic Signal Control via Genetic Programming' (GP), and 'Quality Diversity Approaches for Time-Use Optimisation' (RWA)."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicitly formatted pseudocode listings. Specifically, on Page 5, 'Algorithm 1 Pack_SF(x, exp)' is presented in a code block format with steps like 'compute a score', 'while (W_hat_prime < B)', and 'if (W_hat_prime_new <= B) then'. Similarly, on Page 6, 'Algorithm 2 Pack_S(x, exp, samples)' is presented in a similar pseudocode block format."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly deals with the Travelling Thief Problem (TTP), a combinatorial optimization problem. Section 1 (Introduction) and Section 2 (Travelling Thief Problem) provide a detailed natural language description of the problem components, objectives, and constraints. For example, Section 1 describes 'a thief with a knapsack, who goes on a tour, to collect items available in multiple cities... The objective here is to find the optimal combination of the tour and the packing plan, that maximises the total profit while paying rent for the total travel time.' Section 2 further elaborates on the specific elements like cities, items, profits, weights, and the knapsack capacity."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides mathematical formulations for the chance constrained Travelling Thief Problem. In Section 2, it defines the deterministic TTP objective function (Equation 1) and the knapsack constraint (Equation 2). In Section 3, it formalizes the chance constrained variants using specific equations: Equation (3) defines the probabilistic constraint, Equations (4)-(7) derive surrogate-based constraints using Chebyshev's inequality and Hoeffding bound, and Equations (8)-(9) define the sampling-based feasibility condition and expected objective function."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes the experimental setup in Section 5.1, mentioning the use of Java (JDK 1.8.0) and that experiments were run with a time limit of 20 minutes. The acknowledgments section mentions using 'super-computing resources provided by the Phoenix HPC service at the University of Adelaide'. However, specific hardware specifications (such as CPU model, number of cores, RAM, or GPU) and the operating system are not explicitly listed in the text."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on combinatorial optimization (Travelling Thief Problem) using heuristic and metaheuristic algorithms, not machine learning. There is no model training phase involving a separate training dataset and testing dataset. The 'sampling' mentioned in the paper refers to Monte Carlo sampling of stochastic weights within the problem instances to evaluate constraints, not to the generation of training data for a learner. The experiments are conducted directly on benchmark instances to evaluate algorithm performance."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper addresses a combinatorial optimization problem (Travelling Thief Problem) using heuristic algorithms. In this context, there is no 'training' dataset in the machine learning sense where parameters are fitted to specific data points to be evaluated on a held-out 'test' set. The experiments are conducted on a set of 10 benchmark instances (described in Section 5.1), which are used to evaluate the performance of the proposed algorithms. The same set of instances is used for the evaluation reported in the results; there is no separate, distinct testing dataset held out from a tuning set. Therefore, a separate testing dataset is not documented."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper does not contain any direct links to code repositories (e.g., GitHub, GitLab, Zenodo) or supplementary material files. It mentions that the experimental implementation is in Java and acknowledges colleagues for sharing their TTP implementation, but no URL or citation link to the code or data is provided in the text, abstract, footnotes, or references. Since the paper involves algorithms and experiments, artifacts (code/data) could be shared, hence the value is N rather than NA."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares against baseline methods. In Section 4, the authors describe adapting existing high-performing heuristic algorithms for the deterministic Travelling Thief Problem (TTP), specifically referencing the 'Pack' algorithm, 'CLK' (Chained Lin-Kernighan), and 'Insertion' from Faulkner et al. [9]. They modify these into 'PackSF' and 'PackS' and compare their performance across four different algorithmic arrangements (S1, S5, C1, C5) in the experimental results (Table 1 and Figures 1-3). Although the paper introduces a new stochastic variant, it uses the established deterministic TTP heuristics as the baseline framework for comparison and evaluation."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not describe any hyperparameter tuning process (neither manual nor automated). The algorithms used are adopted from existing literature (Faulkner et al.), and the paper focuses on evaluating different algorithmic arrangements (S1, S5, C1, C5) and constraint models (surrogate vs. sampling) rather than optimizing internal algorithm parameters via tuning tools or search methods."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper does not describe any hyperparameter tuning process (e.g., grid search, random search, or Bayesian optimization) for the algorithms used. The control parameters (such as the frequency constant \u007f\u007f or exponent) are fixed based on the original algorithm definitions from the cited work (Faulkner et al., 2015). The experimental variables tested are problem-specific parameters (confidence level \u007f\u007f\u007f and uncertainty range \u007f\u007f\u007f) rather than algorithmic hyperparameters requiring tuning. Therefore, no parameter ranges for tuning are documented because no tuning was performed."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper employs heuristic algorithms that contain internal hyperparameters (e.g., the exponent `exp` in PackIterative, the integer constant `\u03c4` in Pack) and relies on established settings from prior literature [9]. While the experimental setup specifies a time limit of 20 minutes and 30 independent runs for the final comparisons, it does not document the computational budget or process used to tune these hyperparameters (e.g., number of configurations evaluated, grid search details, or time limits for the tuning phase)."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform hyperparameter tuning. The algorithms used (S1, S5, C1, C5) are fixed arrangements of existing heuristics (CLK, PackIterative, BitFlip, Insertion) adapted for the stochastic constraint. The experimental parameters such as confidence level (alpha), uncertainty (delta), and time limit are varied as experimental conditions to analyze performance, but they are not tuned to find a 'best' configuration for the algorithm itself. The paper reports performance results across these fixed settings rather than optimized hyperparameter values."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes running stochastic algorithms (heuristic search, sampling-based model with random weights) and mentions that experiments were run 30 times to obtain mean and standard deviation. However, the paper does not report the specific random seed(s) used to initialize these algorithms or generate the random samples, making full reproducibility impossible without the code."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results from stochastic optimization algorithms, stating that 'Each experiment is independently run for 30 times' to obtain mean and standard deviation (Section 5.1). However, the paper does not specify the random seeds used to generate these 30 independent runs or the random samples for the stochastic weights. No seed values or ranges are provided in the methodology, experimental setup, or supplementary materials."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5.1 (Experimental Setup) that 'Each experiment is independently run for 30 times'. Furthermore, Section 5.2 mentions that the mean objective score was obtained 'for 30 independent runs'."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states that the experiments used standard benchmark TTP instances and existing high-performing algorithms (Pack, CLK, etc.) from prior literature (Faulkner et al., Polyakovskiy et al.) without modifying their internal hyperparameters (such as population size or mutation rates, as these are deterministic heuristics or specific local search methods rather than evolutionary algorithms with tunable hyperparameters in this context). The specific parameters for the new chance-constrained model, such as the confidence level \u03b1, the uncertainty range \u03b4, and the number of samples K, were manually selected by the authors to define different experimental scenarios (e.g., \u03b1 \u2208 {0.9, 0.99, 0.999}, \u03b4 \u2208 {20, 50}, K=1000) to investigate the impact of uncertainty, rather than being tuned via an automated optimization process to maximize a performance metric."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the objective function and the evaluation metrics used in its experiments. In Section 2, Equation (1) defines the objective score z(x, y) for the deterministic Travelling Thief Problem (TTP). In Section 3, the paper introduces the chance-constrained variants and defines specific metrics for feasibility and objective evaluation under uncertainty. Equation (5) and (7) define the surrogate constraints (Chebyshev and Hoeffding bounds) used to evaluate feasibility in the surrogate-based model. Equation (8) defines the sampling-based feasibility metric C(y), which is the fraction of samples meeting the constraint. Equation (9) defines the expected objective score E[z(x, y)] used in the sampling-based model. The experimental results section (Section 5.2) confirms that the 'mean objective score' reported in Table 1 and the figures refers to these defined objective values."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in Table 1 and discusses them in the text. Specifically, Table 1 includes columns for 'mean' and 'std' (standard deviation) for each algorithm across different instances. The text in Section 5.1 states that 'Each experiment is independently run for 30 times and obtains the mean and the standard deviation of the resultant objective scores.' Figures 1, 2, and 3 also display error plots, which typically visualize mean values with confidence intervals or standard deviations."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments where algorithms were executed with a fixed time limit of 20 minutes (mentioned in Section 5.1: 'We execute each experiment for a maximum of 20 minutes'). However, the reported statistics in Table 1 and Figures 1-3 focus exclusively on the objective scores (mean and standard deviation of the resultant objective scores). There are no tables or plots reporting the actual execution time/runtime consumed by the algorithms in seconds or minutes as a measured outcome. The time is used as a stopping condition, not as a reported performance metric."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5.1 (Experimental Setup) that it performs statistical tests to verify the statistical significance of the results. Specifically, it uses the Kruskal-Wallis test to check for significant differences among the four algorithms and the Dunn test with Bonferroni correction for pairwise comparisons. The results of these tests are reported in Table 1 using symbols (+, -, *) to indicate statistical significance."
+      },
+      "significance_level_reported": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that statistical tests were performed: 'After obtaining the experimental results, we perform statistical tests to verify the statistical significance of the distribution of the objective scores. First, we perform the Kruskal-Wallis test... If a significance is indicated we then conduct the Dunn test using Bonferonni correction for the p-values'. However, the paper does not specify the significance level (alpha) used for these tests (e.g., \u03b1 = 0.05). The symbol \u03b1 is used in the paper, but it refers to the confidence level of the chance constraint (e.g., 0.9, 0.99), not the significance level for the statistical hypothesis tests."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5.1 (Experimental Setup) that after performing the Kruskal-Wallis test, 'we then conduct the Dunn test using Bonferonni correction for the p-values to do a pair-wise comparison among all four algorithms.' This confirms that multiple testing correction (Bonferroni) was applied to the pairwise comparisons."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

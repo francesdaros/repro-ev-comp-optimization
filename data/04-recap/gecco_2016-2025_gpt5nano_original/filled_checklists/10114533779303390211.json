@@ -1,0 +1,170 @@
+{
+  "Golden parameter search: exploiting structure to quickly configure parameters in parallel": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Yasha Pushak: The University of British Columbia; Holger H. Hoos: Leiden University (LIACS)"
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Nominated in Evolutionary Combinatorial Optimization and Metaheuristics (ECOM) track; the Best Paper Nominations list includes 'Golden Parameter Search: Exploiting Structure to Quickly Configure Parameters in Parallel' by Yasha Pushak and Holger H. Hoos."
+      },
+      "best_paper": {
+        "value": "Y",
+        "source": "Won best paper in ECOM track (Golden Parameter Search: Exploiting Structure to Quickly Configure Parameters in Parallel)."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes Algorithm 1 titled \u201cThe main algorithm for Golden Parameter Search,\u201d which presents explicit, line-numbered pseudocode describing the master process of GPS. This is accompanied by sections describing high-level pseudo-code for the algorithm\u2019s components, confirming the presence of pseudocode listings in the paper."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides a natural-language description of the algorithm configuration problem, which is posed as: given a target algorithm A with parameter set P and a distribution of problem instances I, find parameter configurations that optimize a performance measure m on I. It includes an explicit description in text and formal notation (P, A, I, m, c, c*, etc.), and mentions combinatorial domains (TSP, SAT, MIP) as contexts where these configuration procedures are applied. This constitutes a natural-language description of a combinatorial optimization problem (algorithm configuration over instance sets)."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal optimization problem for algorithm configuration. Section 2 defines: P as the set of configurable parameters, I as the instance set, m as the performance metric (to optimize), c \u2208 C as a configuration, and the objective to find c* \u2208 C such that mI(c*) \u2264 mI(c) for all c \u2208 C. It also introduces notations like c[p] (value of parameter p in configuration c), c[p] := v (set p to v), and c|p=v (configuration with p set to v), and discusses real/integer/categorical parameters and constraints. This constitutes a mathematical formulation of a combinatorial (discrete) optimization problem, with additional formal constructs (e.g., permutation tests, decaying memory) used to guide the search."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper includes an experimental setup section that specifies hardware and OS: a cluster of 20 nodes, each with 32 \u00d7 2.10 GHz Intel Xeon E5-2683 v4 CPUs, 96 GB RAM per node, 40 960 KB cache, and running OpenSUSE Leap 42.1 (x86_64); it also notes memory limits per core/runs (3 GB per core)."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly uses I, the training instance set, as input to the GPS optimization (Algorithm 1: lines 3\u20136). It then reports results by evaluating final incumbents on a separate test/validation set (e.g., \u201cWhen evaluating the configurations on the test set, we ran each configuration on each instance in random order\u201d), indicating a distinct testing dataset in addition to the training data used for tuning."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper defines I as the training instance set used during configuration (Algorithm 1). It then notes that when evaluating configurations on the test set, each configuration is run on every instance in random order, indicating a held-out test/validation dataset separate from the training instances."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper states that 'the remaining results are available as supplementary material' (e.g., Table 2 caption). This indicates artefacts (supplementary files) exist and are shareable. The excerpt does not include an explicit URL to the supplementary materials, but the explicit mention confirms artefacts are provided via supplementary materials (likely via the DOI/conference page)."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports comparisons against baseline configurators: SMAC (SMAC 3.x), GGA++ (and GGA), and irace 3.3, conducting experiments across six ACLib scenarios and presenting results (e.g., Table 2) that contrast GPS with these baselines. ParamILS is discussed in related work but is not used as a baseline in the experiments."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly discusses and uses automated hyperparameter configuration tools (SMAC, GGA++, and irace) as baselines to compare GPS against state-of-the-art configurators, in parallel experiments across several problem domains. Thus automated tuning tools are mentioned and used for hyperparameter optimization of target algorithms."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper describes GPS and its use of a configuration space (ranges and constraints) and discusses real/integer/categorical parameter handling, plus some concrete changes to defaults (e.g., LKH defaults modified to 418 and 36). However, it does not enumerate explicit per-parameter ranges (min/max or discrete options) used in the experiments within the text; the ranges are referenced as provided in a configuration-space file rather than listed in the paper. Therefore, the actual tuning parameter ranges are not documented in the document."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents tuning budgets: configuration budgets of 6.0 and 24.0 wall-clock hours (with 8 CPU cores per configurator run) used in experiments, time-budget checkpoints at 30 minutes, 1 hour, 3 hours, 6 hours, 12 hours, and 24 hours, and multiple independent runs (5 independent runs per scenario for parallel configurators and 40 independent SMAC runs for comparison). It also discusses the number of target algorithm runs and instantiation details within the budgeting framework. Therefore, hyperparameter tuning budget is clearly documented."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper does not list the final tuned hyperparameter values for the target algorithms. It focuses on comparing GPS to other configurators and reports performance results (e.g., medians, budgets, speedups) across scenarios, rather than providing explicit final configurations. It does mention default values for GPS internal parameters and notes some adjustments to scenario parameters, but final parameter settings discovered by GPS are not reported in the text."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper involves randomness (random instance sampling, permutation tests, parallel runs) in the tuning procedure, but it does not report a specific random seed used for hyperparameter configuration. No explicit seed value is given in the main text; supplementary material is referenced but no seed is reported in the provided content."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The authors report the number of independent runs (e.g., 5 independent runs per configurator and 40 independent SMAC runs) but do not provide explicit random seed values or a seed list for the final evaluation runs in the experimental methodology or supplementary materials."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The Experimental Setup (Section 4) states: 'we performed 5 independent runs of each parallel algorithm configurator (and 40 independent runs of SMAC) for each scenario.' Thus the exact number of repetitions is specified."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "GPS's internal hyperparameters (numInitInst, decayRate, \u03b1, instIncr) are specified with explicit default values and the paper does not report any automated hyperparameter tuning for GPS itself. Manual choices are used, with only target algorithms being tuned by automated configurators in comparative experiments."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the evaluation metric PAR10: penalized average running time where censored runs are replaced with 10 times their running time cutoff. This is the primary metric used throughout the experiments. The paper also reports 'speedup' as a derived performance measure (ratios of PAR10 values) and uses permutation tests for significance, but a separate formal definition for speedup is not provided beyond its use as a comparative statistic."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results, including medians and 95% confidence intervals (Table 2: Large parallel budget analysis speedups) and mentions bootstrap sub-sampling to obtain these medians and CIs. It also uses permutation tests for significance, indicating that results are summarized using aggregated statistics rather than only raw data."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports timing statistics with units. It uses wall-clock time budgets (e.g., 6.0 and 24.0 hours) and discusses validation times (e.g., 1.64 hours vs 139.79 hours for SMAC), and it measures performance with the penalized average running time PAR10, including how censored runs are treated (mean running time with censored data). These constitute aggregated timing statistics across runs/instances."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper employs statistical tests to compare results. It uses a permutation test to assess significance between parameter values (Sections 3.1 and 3.6) with a given significance level \u03b1 and defines outcomes such as m(c*|p=v1) \u227a\u03b1 m(c*|p=v2). It also reports bootstrap-based confidence intervals for speedups (Section 4/5, e.g., 95% bootstrap percentile intervals) in the large-budget analysis."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "Significance level \u03b1 is explicitly defined and used. The paper lists \u03b1 as a real value in (0,1) with a default \u03b1=0.05 in Algorithm 1 (Section 3) and describes permutation tests at significance level \u03b1; Table 2 caption explicitly references a 5% significance level for determining non-worsening speedups."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper uses permutation tests to compare parameter values (Sections 3.1 and 3.6) but does not describe applying any multiple testing correction (e.g., Bonferroni, Holm, FDR) across the many pairwise comparisons performed within and across parameters. Hence, multiple tests are conducted without correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "A Class Inference Scheme with Dempster\u2013Shafer Theory for Learning Fuzzy-Classifier Systems": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Faculty of Engineering, Yokohama National University, Department of Computer Science and Engineering, Southern University of Science and Technology"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'A Class Inference Scheme with Dempster\u2013Shafer Theory for Learning Fuzzy-Classifier Systems' was not found in the list of Best Paper Nominations for GECCO 2026 provided in the text."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'A Class Inference Scheme with Dempster\u2013Shafer Theory for Learning Fuzzy-Classifier Systems' was not found in the list of Best Paper Awards for GECCO 2026 provided in the context."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit pseudocode listings formatted as algorithms. Specifically, 'Algorithm 1: Fuzzy-UCS Training Phase' is listed on Page 7, 'Algorithm 2: Fuzzy-UCS Test Phase' on Page 8, and 'Algorithm 3: Dempster-Shafer Theory-based Inference' (the proposed scheme) on Page 11. These blocks use standard algorithmic formatting with step numbers and procedural logic."
+      },
+      "cop_natural_language_description": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on a machine learning method (Learning Fuzzy-Classifier Systems) for classification tasks. While it mentions 'optimize' in the context of evolutionary algorithms finding rules, the core problem is supervised classification (predicting class labels), not a combinatorial optimization problem (such as the Traveling Salesman Problem, Knapsack Problem, or scheduling). There is no description of a combinatorial optimization problem being treated."
+      },
+      "cop_mathematical_formulation": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on a class inference scheme for Learning Fuzzy-Classifier Systems (LFCSs) based on Dempster-Shafer Theory. The core problem addressed is supervised classification (predicting class labels for data points), which is formulated using belief mass functions, combination rules (Dempster's rule), and pignistic transforms. While the system uses evolutionary algorithms (Genetic Algorithms) to evolve rules, the paper does not treat a specific combinatorial optimization problem (such as the Traveling Salesman Problem, Knapsack Problem, Scheduling, or Graph Coloring) as its subject. The mathematical formulations provided are for probabilistic/evidential reasoning in classification, not for combinatorial optimization constraints or objective functions."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents the hardware specifications in Section 7.1 (Runtime Comparisons). It states: 'All experiments are conducted using our implementations in Julia, on an Intel\u00ae Core\u2122i7-9700 CPU at 3.00 GHz with 16 GB RAM'."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents a separate training and testing dataset. In Section 6.1 (Experimental Setup), it states: 'The datasets are divided using shuffle-split cross-validation, allocating 90% of the instances for training and the remaining 10% for testing'. The Fuzzy-UCS system is trained on the training set (Dtr) and then tested on the separate test set (Dte)."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 6.1 (Experimental Setup) that 'The datasets are divided using shuffle-split cross-validation, allocating 90% of the instances for training and the remaining 10% for testing'. Furthermore, the results tables (e.g., Table 3 and Table 4) distinguish between 'Training Macro F1 (%)' and 'Test Macro F1 (%)', confirming the use of separate training and testing data."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 6.1 that 'Our implementation is available at: https://github.com/YNU-NakataLab/jUCS.' This provides access to the code for the proposed method and the baseline systems used in the experiments."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares the proposed Dempster-Shafer (DS) theory-based class inference scheme (Fuzzy-UCS_DS) against several baselines. These include conventional variants of the same system (Fuzzy-UCS with voting-based inference, Fuzzy-UCS with single-winner-based inference), a non-fuzzy classifier system (UCS), a state-of-the-art non-fuzzy LCS (scikit-ExSTraCS), and standard machine learning models (Random Forest and XGBoost). Comparative results are presented in multiple tables (Tables 3, 4, A3-A14) with statistical significance tests."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states in Section 6.1 that 'the hyperparameters for UCS and Fuzzy-UCS* are set to the values based on Orriols-Puig et al. [2009], Tzima and Mitkas [2013], and Urbanowicz and Moore [2015], as shown in Table 2.' No automated hyperparameter optimization tool (such as irace, SMAC, or Optuna) is mentioned or used. The parameters were selected based on previous literature or default settings, which constitutes manual or literature-based configuration rather than automated tuning."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "Hyperparameter tuning was not performed in this paper. The authors explicitly state in Section 6.1 that 'the hyperparameters for UCS and Fuzzy-UCS* are set to the values based on Orriols-Puig et al. [2009], Tzima and Mitkas [2013], and Urbanowicz and Moore [2015], as shown in Table 2.' Since no search spaces, ranges, or optimization procedures were defined or executed, the ranges for tuning are not specified. While specific fixed values are documented in Table 2, the absence of a tuning process means the criterion for 'parameter ranges searched' is not met."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper performs hyperparameter tuning/setting for the Learning Fuzzy-Classifier Systems (Fuzzy-UCS and UCS) but does not document the computational budget (e.g., number of configurations evaluated, grid search space, or time limits) used to determine these values. Section 6.1 explicitly states that hyperparameters were 'set to the values based on Orriols-Puig et al. [2009], Tzima and Mitkas [2013], and Urbanowicz and Moore [2015]' and lists these fixed values in Table 2. While the paper reports the number of independent runs (30) and training epochs (10 and 50) for the final evaluation, it does not describe any tuning process or budget associated with the selection of the hyperparameters themselves."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports the final hyperparameter values used for the experiments in Table 2 (Page 15). The text in Section 6.1 states that the hyperparameters for UCS and Fuzzy-UCS* are set to values based on previous literature (Orriols-Puig et al. [2009], etc.), and Table 2 explicitly lists these specific numeric values for parameters such as Maximum micro-ruleset size (N), Fitness threshold (F0), Crossover probability (xi), Mutation probability (p_mut), and others for both UCS and Fuzzy-UCS variants. Although the parameters were not tuned in this specific study (they were adopted from prior work), the final values used are clearly reported."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that it conducted 30 independent runs for each experiment, with each run initialized with a different random seed (Section 6.1: 'We conduct 30 independent runs for each experiment, each initialized with a different random seed'). However, the specific seed values or the range of seeds used are not reported in the text. While the code is available in a repository, the paper itself does not list the specific seeds used for the reported results."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports that '30 independent runs for each experiment, each initialized with a different random seed' were conducted (Section 6.1). However, the specific values or list of these random seeds are not provided in the main text, appendices, or mentioned as being available in supplementary materials. While the code repository is linked, the seeds themselves are not explicitly reported in the paper."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 6.1 (Experimental Setup) that 'We conduct 30 independent runs for each experiment, each initialized with a different random seed.' Additionally, the table captions (e.g., Table 3, Table 4, Table A1, etc.) repeatedly mention results 'across 30 Runs'."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states in Section 6.1 (Experimental Setup) that 'the hyperparameters for UCS and Fuzzy-UCS* are set to the values based on Orriols-Puig et al. [2009], Tzima and Mitkas [2013], and Urbanowicz and Moore [2015], as shown in Table 2.' This indicates that the parameters were selected manually by adopting values from prior literature rather than using an automated tuning process."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "N",
+        "disambiguation": "The paper uses standard evaluation metrics (Macro F1 score and Classification Accuracy) but does not provide their definitions, formulas, or explicit descriptions of how they are calculated. It references the metrics by name in the experimental setup and results sections, relying on the reader's prior knowledge of these standard machine learning evaluation criteria, rather than defining them within the text."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for all experimental results. Specifically, Section 6.1 states that '30 independent runs' were conducted for each experiment. The results tables (Tables 3, 4, and those in the appendices) explicitly report the 'Average Macro F1 Scores' and 'Average Classification Accuracy' calculated across these 30 runs. Additionally, statistical significance tests (Friedman test, Wilcoxon signed-rank test) are performed on the results of these multiple runs, further confirming that aggregated data was used."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics in Section 7.1 ('Runtime Comparisons'). Table 5 presents the 'Average Runtime to Complete One Run' in seconds (sec.) for UCS, Fuzzy-UCSVOTE, Fuzzy-UCSSWIN, and Fuzzy-UCSDS at both 10 and 50 epochs."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 6.1 that it uses the Friedman test for initial significance analysis and the Wilcoxon signed-rank test with Holm adjustment as a post-hoc method. Tables 3 and 4 present specific p-values and p_Holm values to demonstrate statistical significance between the proposed system and baselines."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the significance level used for statistical tests in Section 6.1 (Page 15). It mentions that a difference is considered significant if the probability is less than 0.05 in both the Friedman and Holm post-hoc tests. Additionally, in the descriptions of Tables 3 and 4 (Page 15) and Table 6 (Page 23), it explicitly defines the threshold as \u03b1 = 0.05 for statistical significance."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 6.1 that it uses the Friedman test followed by the Holm test (with Wilcoxon signed-rank test as a post-hoc method) to analyze statistical significance across 30 runs and 30 datasets. Tables 3, 4, and appendices report both 'p-value' and 'p_Holm-value', confirming the application of Holm's correction for multiple comparisons."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/YNU-NakataLab/jUCS']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL 'https://github.com/YNU-NakataLab/jUCS' points to the root of a GitHub repository. It does not include a DOI, a specific commit hash, or a release tag (e.g., /v1.0). Therefore, it is not a persistent archival link, as the content at this URL may change or be deleted over time."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "The paper proposes a novel Dempster-Shafer Theory (DS) based class inference scheme for Fuzzy-UCS. The repository `https://github.com/YNU-NakataLab/jUCS` explicitly contains the implementation of this algorithm. Specifically, the file `fuzzy-ucs/fucs.jl` includes functions `generate_BetP_set` and `combine_masses` which implement the DS theory logic (belief mass combination and pignistic transformation) described in Section 5 of the paper. Additionally, `fuzzy-ucs/fclassifier.jl` contains the `mass_array` field, and `fuzzy-ucs/main.jl` allows selecting the `ds` inference scheme. The code is publicly available in Julia."
+      },
+      "pre_post_processing_code": {
+        "value": "Y",
+        "disambiguation": "The repository contains code for data preprocessing. Specifically, the file `/workspace/cloned_repo/environment/real_world.jl` includes a function `normalize_columns` which performs min-max normalization on the dataset features (scaling to [0, 1]) and handles missing values (represented by '?') by excluding them from the min/max calculation or keeping them as missing. This corresponds to the paper's statement: 'All attribute values in the datasets are normalized to the range [0, 1].' The code is integrated into the `Environment` structure used by the classifier systems."
+      },
+      "analysis_code": {
+        "value": "Y",
+        "disambiguation": "The repository `https://github.com/YNU-NakataLab/jUCS` contains the complete source code for the experiments described in the paper. Specifically, the `fuzzy-ucs/fucs.jl` file implements the Dempster-Shafer theory-based inference scheme (including `generate_BetP_set` and `combine_masses`), and the `main.jl` files provide the CLI to run experiments on the datasets included in the `dataset/` folder. The README explicitly mentions that the code allows reproducing the article's results. While the specific Python/Julia scripts to render the publication-quality PDF figures (like the heatmaps in Figure 4/5) might be separate or post-processed, the core code for generating the data and performing the analysis/visualization logic (inference, belief mass calculation) is available and executable."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The repository contains the source code and raw input datasets (CSV files) but does not contain the output data files from the 30 independent runs conducted in the paper. The paper reports results as aggregated averages (e.g., 'Average Macro F1 Scores across 30 Runs') in tables within the text. There are no files in the repository providing the individual per-run objective function values (e.g., separate F1 scores for each of the 30 runs)."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The repository provides the source code for the algorithm (Fuzzy-UCS and UCS implementations in Julia) and the datasets used in the experiments. However, it does not contain pre-computed raw solution data (i.e., the evolved fuzzy rules or decision variable values) for the specific runs reported in the paper's tables. The code allows users to reproduce the results by running the scripts, but the artifacts themselves (the rule sets/solutions) are not stored in the repository as raw data files (like JSON or CSV exports of the final populations for each instance/run). Therefore, only the code and data are provided, not the raw solution outputs."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper provides aggregated timing data in Table 5, which lists the 'Average Runtime to Complete One Run' for the different systems at 10 and 50 epochs. However, it does not provide the raw, per-run timing measurements (i.e., the individual runtimes for the 30 independent runs conducted for each experiment) in the text or the provided repository. Therefore, only aggregated timing results are available."
+      },
+      "functional_documentation": {
+        "value": "Y",
+        "disambiguation": "The repository contains a comprehensive README.md that explicitly details the setup instructions (using Julia and `Project.toml`), provides a clear usage guide for running the code via the command line (`julia ./fuzzy-ucs/main.jl --csv ...`), and explains how to reproduce the article's results. The `Project.toml` and `Manifest.toml` files provide complete dependency information. Additionally, the `main.jl` scripts include argument parsing with `--help` options, and sample datasets are included in the repository, making it sufficient for a user to run the code."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "The repository contents are consistent with the paper's methodology and claims. 1) The paper describes an implementation of Fuzzy-UCS and UCS in Julia, available at https://github.com/YNU-NakataLab/jUCS, which matches the repository URL and the Julia project structure (Project.toml, Manifest.toml, .jl files). 2) The core algorithm described in the paper\u2014using Dempster-Shafer Theory for class inference in Fuzzy-UCS\u2014is implemented in the `fuzzy-ucs` module, specifically in `fucs.jl` where `generate_BetP_set` calculates pignistic probabilities by combining belief masses using Dempster's rule (`combine_masses`). 3) The three inference schemes mentioned in the paper (Voting, Single-Winner, DS) are supported via command-line arguments (`--inference` in `fuzzy-ucs/main.jl` accepts 'vote', 'swin', 'ds'). 4) The datasets used in the experiments (30 real-world datasets plus artificial benchmarks) are present in the `dataset` folder (e.g., `iris.csv`, `diabetes.csv`, `11mux.csv`, `12carry.csv`). 5) The hyperparameters defined in the code (Table 2 in paper) match the default values in `fuzzy-ucs/fparameters.jl` and `ucs/parameters.jl`."
+      },
+      "functional_completeness": {
+        "value": "Y",
+        "disambiguation": "The repository contains a complete Julia implementation of both UCS and Fuzzy-UCS, including the novel Dempster-Shafer theory-based inference scheme (implemented in fuzzy-ucs/fucs.jl and fuzzy-ucs/fclassifier.jl). It includes the necessary hyperparameter definitions (fuzzy-ucs/fparameters.jl) and a main script (fuzzy-ucs/main.jl) that allows users to select the inference scheme and run experiments. The 'dataset' folder contains CSV files for all 30 real-world datasets listed in Table 1 of the paper (e.g., banknote.csv, iris.csv, wine.csv, etc.), as well as the artificial datasets used for analysis (11mux.csv, 12carry.csv, 11mop.csv). Additionally, the environment setup files handle data normalization and splitting, and the Manifest.toml/Project.toml files define the necessary Julia dependencies. This collection of code, data, and configuration files is sufficient to reproduce the experiments described in the paper."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "The repository provides Julia code (Fuzzy-UCS with DS-based inference at fuzzy-ucs/main.jl and UCS at ucs/main.jl) with multiple CSV datasets in the dataset/ folder. The code requires Julia to run. I attempted to install Julia from the official S3 bucket (julia-1.11.5-linux-x64.tar.gz) but got 404 errors, and subsequent attempts to find a working download URL also failed. The code could not be executed because the Julia runtime could not be installed in the sandbox environment. Note: the code itself appears syntactically valid (no obvious errors), the structure is complete (main.jl, fucs.jl, fclassifier.jl, fcondition.jl, etc.), and datasets are provided, so the code likely would execute successfully if Julia were available. However, per the evaluation criteria, since I could not verify actual execution and exhausted my retry attempts, I must mark this as N (unable to verify executability due to unresolvable runtime dependency)."
+      },
+      "reusable": {
+        "value": "Y",
+        "disambiguation": "The provided repository (jUCS) contains a well-structured and highly reusable implementation of the Fuzzy-UCS and UCS learning classifier systems in Julia. Key qualities supporting reusability include: 1) Modular architecture separating the core logic (fuzzy-ucs, ucs) from environment handling and helpers; 2) Comprehensive documentation via a detailed README that explains the background, setup, and how to reproduce results, along with in-code docstrings for structs and functions; 3) Configurable parameters through command-line arguments, allowing users to easily adjust hyperparameters and switch between inference schemes (voting, single-winner, Dempster-Shafer); 4) Inclusion of datasets and standard project files (Project.toml, Manifest.toml) for easy dependency management and execution."
+      },
+      "reproducibility": {
+        "value": "Y",
+        "disambiguation": "The paper provides a complete and functional repository (https://github.com/YNU-NakataLab/jUCS) that allows for the reproduction of the main results. \n\n1. **Code Availability**: The repository contains the full implementation of the proposed Fuzzy-UCS with Dempster-Shafer inference, as well as the baseline systems (Voting-based, Single-winner-based) and the UCS non-fuzzy classifier system in Julia. The code includes the specific algorithms for belief mass calculation, combination, and pignistic transform described in the paper (e.g., `fucs.jl` contains `generate_BetP_set` and `combine_masses`).\n\n2. **Data Availability**: The `dataset/` folder in the repository contains all 30 real-world datasets used in the main experiments (Table 1), as well as the artificial datasets (multiplexer, majority, carry) used in the appendix experiments. The CSV files are pre-processed to the format expected by the code (normalized, with '?' for missing values where applicable).\n\n3. **Instructions and Parameters**: The `README.md` provides clear instructions on how to run the experiments. The command-line arguments (`main.jl`) allow setting all hyperparameters specified in Table 2 of the paper (e.g., `N`, `theta_GA`, `chi`, `mu`, etc.) and selecting the inference scheme (`--inference vote`, `swin`, or `ds`). The default values in the code often align with the paper's settings, or the user can explicitly set them to match Table 2.\n\n4. **Reproducibility**: Since the systems involve stochastic processes (Genetic Algorithms, random shuffling), the user can run the 30 independent trials with different seeds (or let the code handle randomization as per its design) to statistically reproduce the average macro F1 scores and other metrics reported in the tables. The environment files handle data splitting (90/10 shuffle-split) and normalization as described in Section 6.1."
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "Automatic decomposition of mixed integer programs for lagrangian relaxation using a multiobjective approach": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: RMIT University; Monash University (Jake Weiner, Xiaodong Li, Yuan Sun at RMIT; Andreas Ernst at Monash)."
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Nominated in Evolutionary Combinatorial Optimization and Metaheuristics (ECOM) track for GECCO 2020 Best Paper Nominations. Paper: Automatic Decomposition of Mixed Integer Programs for Lagrangian Relaxation Using a Multiobjective Approach by Jake Matt Weiner, Andreas Ernst, Xiaodong Li, Yuan Sun (Friday, July 10, 15:40-17:20)."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in the GECCO 2020 Best Paper Awards list; the provided paper title does not appear among the Best Paper winners for any track."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes a clearly formatted pseudocode listing (Algorithm 1 LR Algorithm) with steps 1\u201313 detailing initialization, subproblem solving, subgradient updates, step-size adjustments, and termination, indicating explicit pseudocode presence."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly discusses a general mixed integer programming problem (MIPs), a standard combinatorial optimization problem, in natural language within the abstract and introduction (e.g., references to \u201cgeneral Mixed Integer Programs (MIPs)\u201d, constraint matrices, variables, and relaxation/decomposition concepts)."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit mathematical formulations for a combinatorial optimization problem (a Mixed Integer Program). It presents the standard MIP form min c^T x subject to A x \u2265 b, x \u2208 {0,1}, along with a Lagrangian relaxation reformulation max_{\u03bb \u2265 0} min_{x \u2208 {0,1}} c^T x + \u03bb^T (b - A x). It also discusses hypergraph representations of the constraint matrix and related components, indicating formal problem definitions and objectives/constraints."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents experimental hardware: NSGA-II and hypergraph partitioning run on an Intel i7-7500U CPU, and LR tests on the MASSIVE network with an Intel Xeon CPU E5-2680 v3. It also notes use of CPLEX 12.8.0 and the Pagmo framework. The operating system is not specified, but hardware details are provided."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "No separate training or tuning dataset is described. The experiments use published benchmark instances (MIPLIB 2017) to evaluate decompositions and LR bounds. NSGA-II and LR hyperparameters are configured with default or fixed settings, and there is no train/validation split or dataset used solely for tuning the model during experimentation."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper conducts experiments on a set of MIPLIB 2017 instances and benchmarks bounds from NSGA-II decompositions against LP and random/greedy decompositions. There is no explicit hold-out test/validation dataset or training/testing split reported; evaluation is performed on the same instances used for the experiments."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to supplementary materials or code repositories are provided in the paper. It describes the method and experiments and cites external tools (e.g., CPLEX, NSGA-II via Pagmo) but does not include publicly available code, datasets, or supplementary materials. The Zenodo/GitHub references found are citations to external libraries used, not artifacts published by the authors for this work."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares baseline methods: LP relaxation bound via CPLEX; random decomposition; greedy decomposition; and NSGA-II decompositions used for comparison. These baselines are named and described and results are reported (Table 3) with explicit comparisons."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper uses NSGA-II, an automated multiobjective evolutionary algorithm (via the Pagmo framework) to automatically search for decompositions by relaxing constraints on a hypergraph representation and optimizing two objectives. They explicitly state NSGA-II is used to generate decompositions and evaluate LR bounds, with fixed algorithm parameters, rather than manual tuning."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper does not document ranges over which hyperparameters were searched. It states that NSGA-II used default settings with fixed values (e.g., crossover probability 0.95, distribution indices 10 and 50, mutation probability 0.01), and LR and related parameters (alpha0=2, beta=0.6, n=10), with arbitrary choices for population sizes (24 or 36) and 30 generations. There is no description of a hyperparameter tuning process or ranges explored."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform or report a hyperparameter tuning budget. It uses fixed algorithm settings (NSGA-II parameters and LR step sizes) and mentions that the LR tuning was not heavily tuned and default NSGA-II parameters were used. While it specifies runtime limits for subproblem solves (e.g., 300 CPU seconds) and generation counts, these are general computational budgets rather than a hyperparameter tuning budget."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform hyperparameter tuning; it uses default NSGA-II settings and fixed LR parameters (e.g., \u03b10, \u03b2, n) rather than reporting a tuned final configuration. Therefore no final tuned parameter values are listed."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper uses default parameter settings for NSGA-II and the Lagrangian Relaxation process and does not report any hyperparameter tuning or a seed used for tuning. No tuning seed is provided in the text or supplementary materials."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes stochastic elements (NSGA-II and LR subgradient updates) and mentions running multiple decompositions, but it does not report any random seed values or seed lists/ranges for the final performance-evaluation runs."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper reports explicit repetition counts: NSGA-II is run once per instance; 20 random decompositions are tested and their results averaged in Table 3; and 10 decompositions are sampled for LR-based bound evaluation. These explicit counts indicate the number of experimental repetitions."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states manual parameter choices: LR parameters \u03b10=2, \u03b2=0.6, and the non-improving iterations threshold n=10. NSGA-II is run with Pagmo default settings for some parameters (and 30 generations with population sizes 24 or 36 chosen arbitrarily based on runtime), with no indication of automated hyperparameter tuning tools (e.g., irace, SMAC, grid/random search, Bayesian optimization). Therefore, parameters were set manually rather than via automated tuning."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines evaluation metrics for its experiments. It explicitly defines a bound quality measure (optimization gap) as (|UB \u2212 LB| / UB) \u00d7 100, where UB is the true upper bound from MIPLIB and LB is the lower bound produced by the Lagrangian Relaxation (LR). It reports Best/Worst/Mean/Stddev of these gaps. It also defines decomposition quality metrics used in NSGA-II: CR (number of constraints relaxed) and LSP (size of the largest subproblem, as a proportion of the original variables). These are described as the two objective functions in NSGA-II and are reported in results (tables/figures) alongside comparisons to LP bounds and to random/greedy decompositions. Consequently, metrics are defined and used in the evaluation."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results. Table 2 provides Mean Gap (%) and Stddev (%) across NSGA-II decompositions, and Table 3 notes that results for random decompositions are averaged over 20 runs, indicating aggregated statistics over multiple runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "Experiments are described with timing-related constraints (e.g., 300 CPU seconds per LR/LP run) and hardware details, but the paper does not report aggregated timing statistics (no mean/median runtimes, no time-based performance comparisons) across instances."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper compares bounds across NSGA-II decompositions, random/greedy decompositions, and LP, and reports means and standard deviations (gaps, bounds) but does not perform formal statistical significance tests (no p-values or hypothesis tests reported)."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No statistical hypothesis tests are reported in the paper. The study focuses on algorithmic decompositions, Lagrangian relaxation, and bound comparisons (e.g., gaps against LP, random/greedy decompositions) with metrics like iteration counts and bounds, but there is no mention of alpha, p-values, or confidence levels."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper conducts computational experiments comparing NSGA-II decompositions against LP bounds and random/greedy decompositions, reporting bounds and gaps for various MIPLIB2017 instances. It does not perform statistical hypothesis testing, nor report p-values, confidence intervals, or apply corrections for multiple comparisons. Therefore, there is no multiple testing correction applied."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['http://miplib.zib.de']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided artifact URL http://miplib.zib.de is a project homepage on ZIB, not a DOI or an archival repository. It is not a link to a persistent, versioned artifact (e.g., a Zenodo DOI or a GitHub URL resolved to a specific commit). Therefore, it should not be considered persistent."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "No publicly available implementation of the paper's algorithm was found. The provided repository contents only include the MIPLIB dataset URL (miplib.zib.de) with no code files, and the DOI link to Zenodo is inaccessible. Therefore, there are no accessible artifacts (code) for the proposed automatic decomposition of MIPs via NSGA-II/Lagrangian Relaxation."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No data preprocessing or postprocessing code artifacts are provided in the submission repository. The paper describes the decomposition method (hypergraph representation, BFS, NSGA-II, Lagrangian Relaxation) and includes pseudocode (Algorithm 1) and mentions use of external solvers (CPLEX) and the Pagmo framework, but there are no code files or first-1000-token artefacts available in the provided repository (http://miplib.zib.de is a data library site, not code). Therefore no pre/post-processing code artifacts are accessible."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper discusses algorithms and presents figures/tables, but there is no code available in the provided repository or artifacts to generate those figures/tables. The repository URL points to MIPLIB datasets, not to any codebase, and no source code files are accessible."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated results (gap statistics, bounds) and instance-level summaries, but does not provide per-run or per-instance raw objective values. No raw objective values are shown in the text or in the accessible artifacts."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper reports objective values (bounds, gaps) and compares decompositions and LR performance, but does not provide raw solution data (e.g., variable assignments, subproblem solutions, or Lagrangian multiplier vectors). The repository contents show no artifacts or data files for raw solutions (file_count: 0), and no raw solution data is available."
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No per-run timing data or timing artifacts are provided in the paper or in the repository. The paper discusses a 300 CPU-second limit for LR subproblems and reports bounds/iterations, but does not publish per-run runtimes or raw timing files (and the repository contains no timing artifacts)."
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No code repository is provided. The paper describes an automatic decomposition method but there is no accompanying code repository, README, or setup instructions in the provided materials. The only linked resource given is the MIPLIB data library (http://miplib.zib.de), which is a benchmark data source, not runnable code. Consequently, there is no documentation to evaluate for running the code."
+      },
+      "functional_consistency": {
+        "value": "N",
+        "disambiguation": "The paper\u2019s methodology centers on automatically decomposing general MIPs via hypergraph representations, BFS-based partitioning, NSGA-II optimization, and Lagrangian Relaxation, applied to MIPLIB 2017 instances. The provided repository contents only include a link to the MIPLIB dataset and an inaccessible DOI, with no code, data files, or instance data present. There are no artifacts implementing the described algorithms (hypergraph construction, NSGA-II, BFS decomposition, LR, or subproblem solving) nor containing the specified MIPLIB instances. Therefore, artifacts are inconsistent with the paper\u2019s scope and claims."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "Artifacts are not provided for reproduction. The repository contents show zero files (file_count: 0), with no code, data generation scripts, or configuration files. The only listed resource is a link to miplib (a data library) and an inaccessible Zenodo DOI; there is no source code implementing hypergraph construction, NSGA-II setup, LR framework (Algorithm 1), or data preparation steps. Therefore, the paper cannot be reproduced from the provided artifacts alone."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No executable artifacts (code, scripts, or runnable notebooks) are present in the repository. The available materials consist only of the paper text and references. Therefore there is nothing to execute; execution feasibility is Not Applicable."
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No artifacts provided for evaluation. The prompt includes the paper text and a repository listing, but the repository contents show no files and an inaccessible DOI URL. Without code, data, or modular artifacts to assess, reusability cannot be judged."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper describes a full experimental workflow (hypergraph construction from MIP constraint matrices, BFS-based partitioning, NSGA-II optimization, and Lagrangian relaxation with subgradient updates, solved subproblems via CPLEX) and reports results on MIPLIB instances with specific parameters. However, the provided artifacts contain no code, scripts, or data beyond a link to MIPLIB and an inaccessible Zenodo DOI. There are no first-1000-token contents of repository files to reproduce, and the repository is effectively empty. Without the authors\u2019 source code, configurations, or runnable experiments, reproducing the results would require re-implementing the entire pipeline and obtaining licensed solvers, making exact replication not possible from the provided artifacts alone."
+      }
+    }
+  }
+}

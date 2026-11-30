@@ -1,0 +1,170 @@
+{
+  "Exploring the feature space of TSP instances using quality diversity": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations: University of M\u00fcnster, Germany; The University of Adelaide, Australia"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2022 Best Paper Nominations list. The nominations page lists several papers across tracks, including related work such as 'On the Use of Quality Diversity Algorithms for The Traveling Thief Problem', but the exact title 'Exploring the feature space of TSP instances using quality diversity' does not appear in the provided nominations list."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2022 Best Paper Awards list on the official site; the paper title 'Exploring the feature space of TSP instances using quality diversity' does not appear among the listed Best Paper Award winners."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit pseudocode blocks: Algorithm 1 (Classical (\u03bc+1) EA for instance generation), Algorithm 2 (QD approach for instance generation), and Algorithm 3 ((\u03bc+1) EA with archive). These blocks present step-by-step procedural descriptions of the evolutionary algorithms used, including initialization, mutation, selection, and replacement steps."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides a natural language description of the combinatorial optimization problem: it discusses the Traveling Salesman Problem (TSP) and defines it in words as finding a round-trip tour through n cities with coordinates in the plane that minimizes total distance. The Introduction/Problem Formulation sections explicitly describe the Euclidean TSP and its objective, demonstrating a natural language description of the COP."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides formal mathematical constructs for a combinatorial optimization setting: (i) A TSP instance generation problem is defined with a portfolio of algorithms A solving TSP instances I, (ii) a feature-mapping F: I -> F \u2286 R^p assigns each instance a p-dimensional feature vector, (iii) an algorithm selector S: F -> A is considered, (iv) objective functions are defined to compare solver performance, e.g., tour length ratios FI(I)/NI(I) (and its inverse) for two TSP heuristics FI and NI, and in Section 5 PAR10 scores for state-of-the-art solvers (EAX, LKH), (v) a quality-diversity (QD) framework with Map-Elites is formulated to cover the feature space and optimize within each feature box, including Algorithm 1\u20133 pseudocode and explicit mutation operations. These elements constitute a formal mathematical formulation of a combinatorial optimization problem (generation/selection of TSP instances to differentiate solver performance) with explicit variables, objective functions, and feature-based constraints."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper documents experimental setup and software used (R language, GitHub code) and budgeting details (e.g., 1,000,000 evaluations, 48h wall-time in some experiments). However, it does not specify any hardware or operating system details (CPU, RAM, OS, cluster, etc.)."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not use a separate training (or tuning) dataset. It generates TSP instances and evaluates solver performance on them, with experiments run across multiple seeds and budgets but no model training or dataset split into distinct training/testing sets."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper generates TSP instances and evaluates solver performance on those generated instances within the same experimental runs. There is no description of a separate held-out testing (or validation) dataset distinct from the training/generation data or external benchmarks."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper states that code and data will be publicly available on GitHub and provides the repository URL (https://github.com/jakobbossek/GECCO2022-QD-TSP), indicating artifacts (code/data) are shared."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares against multiple baselines. It includes classic evolutionary algorithms (e.g., (1+1) EA, (50+1) EA, with variants [all] and [simple], including EA-HV and EA-IGD variants), as well as quality-diversity baselines (QD [all], QD [simple]), and adaptations that store footprints in an archive (Algorithm 3). It also compares against state-of-the-art inexact TSP solvers EAX and LKH (PAR10 analysis in Section 5 and Table 2). The baselines are clearly named and described, with results tables/figures illustrating comparisons, and the paper even provides pseudo-code (Algorithms 1\u20133) and a public GitHub repository for implementation."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "No automated hyperparameter tuning tools (e.g., irace, SMAC, Optuna) are mentioned. The experiments use fixed, manually chosen configurations of evolutionary algorithms (\u03bc+1 EA, (50+1) EA, QD, etc.) with specified mutation operators, archive behavior, and budgets for function evaluations."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper does not document a hyperparameter tuning search over parameter ranges. It reports fixed experimental configurations (e.g., population sizes such as (1+1) EA, (50+1) EA; mutation variants 'simple' vs 'all'; budget of 1,000,000 function evaluations; n=100 for cheap experiments; FC1/FC2 feature setups) and compares methods rather than listing or varying hyperparameter ranges. No explicit min/max values or discrete option sets for tunable parameters are provided as search spaces."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper documents explicit tuning budgets: (i) in the cheap experiments, each run is conducted with a budget of 1,000,000 function evaluations and is repeated 30 times; (ii) in the experiments with state-of-the-art TSP solvers (EAX/LKH), each evolving run is allotted 48 hours of wall-clock time; (iii) for objective evaluations using Concorde, there are cutoff settings such as PAR10 with T = 180 seconds per run (and related 1800-second references in figures). These budgets indicate clearly defined tuning/compute budgets."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper evaluates multiple algorithm variants (e.g., (1+1)EA, (50+1)EA, QD) with different mutation operator sets and reporting experimental budgets, but it does not provide a single final tuned hyperparameter vector or a 'best configuration' section. No explicit final/or optimal hyperparameter values are listed; instead, the study uses several predefined configurations for comparison (e.g., population sizes, mutation choices, evaluation budgets) without reporting a final tuned set."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper does not report any hyperparameter tuning or a tuning seed. It uses fixed algorithm configurations and only states that experiments were repeated with multiple random seeds (30 runs), but it does not provide seed values or a tuning methodology seed. Therefore tuning_seed is not applicable."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper states that experiments were repeated 30 times with different random-number generator seeds, but it does not list the actual seed values. Therefore final run seeds are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper states that each experiment was repeated 30 times with different random seeds (Section 4.1), indicating the explicit number of repetitions across experimental runs."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper specifies fixed, manually chosen parameters for experiments (e.g., population sizes mu, (\u03bc+1) EA variants, (50+1) EA, mutation operators including Gaussian/implosion, initialization and archiving in Map-Elites, stopping budgets such as 1,000,000 function evaluations and 48h wall-time for expensive runs). There is no mention of using automated hyperparameter tuning tools (e.g., irace, SMAC, grid/random search, Bayesian optimization) or drawing parameters from defaults; choices appear based on prior work and experimental design."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the metrics it uses. Primary objective metrics include the tour length ratio FI(I)/NI(I) (or NI(I)/FI(I)); ratios < 1 indicate the preferred solver (e.g., FI vs NI). In the state-of-the-art experiments they use PAR10 (penalized average runtime) with the description that failures are penalized by 10\u00d7T and the mean is computed over R runs; a single Concorde run is used to compute optimal tours for the evaluation. Additionally, in the quality-diversity framework they report feature-space coverage metrics (number of boxes hit/covered, box updates, first hitting times, etc.), along with standard statistical summaries (mean, std, median) and significance testing (Kruskal-Wallis with Bonferroni correction). These descriptions provide explicit definitions or clear descriptions for each metric used."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results, including means and standard deviations across multiple runs. Examples: Table 1 presents mean and std (and other aggregated metrics) for box coverage and objective values; Table 2 reports mean and std for box statistics and objectives in the state-of-the-art experiments; Figure 2 (and related text) uses mean \u00b1 standard deviation for the number of boxes covered over time; experiments are repeated (30 runs) to account for randomness, indicating explicit aggregation of results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics using time-based performance measures. They employ PAR10 scores (in seconds) to compare solvers (e.g., EAX vs. LKH) in Section 5, with explicit time cutoffs (T = 180 seconds) and a maximum PAR10 of 10 \u00d7 180 seconds, shown in Figure 9. They also discuss wall-time budgets (e.g., 48 hours) for runs, indicating aggregated timing considerations beyond single-instance measurements. Hence timing statistics with units are reported."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper reports a Kruskal-Wallis test with Bonferroni correction to compare medians of performance across different evolvers. They state an alpha level of 0.0001 and that the null hypothesis (H0: median(X) > median(QD[all])) is rejected for all settings except FI vs. NI on FC2, indicating usage of statistical hypothesis testing to validate results."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports statistical testing and explicitly states a significance level \u03b1 = 0.0001 for a Kruskal-Wallis test with Bonferroni correction (except for FI vs NI on FC2)."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper reports using a Kruskal-Wallis test with Bonferroni-correction to adjust for multiple pairwise comparisons when comparing QD [all] against multiple competitor evolvers across settings (\u03b1 = 0.0001). This indicates a correction for multiple testing was applied."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/jakobbossek/GECCO2022-QD-TSP']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The artifact URL points to a GitHub repository (https://github.com/jakobbossek/GECCO2022-QD-TSP) on the main branch. It is not a DOI and not an archival snapshot; main-branch URLs are mutable and not guaranteed to be permanent. For persistence, the artifact should be hosted with a DOI or in an archival repository (e.g., Zenodo with a DOI, or a commit-specific snapshot)."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "Public repository available: https://github.com/jakobbossek/GECCO2022-QD-TSP. The repo contains the QD-based TSP instance generation code and experiments (e.g., ex00_evolve.R, ex01_analyse.R, design.csv, algorithms.R, utils.R, etc.), plus data files and study folders described in the paper. The manuscript itself notes that code and data would be publicly available upon acceptance, and the repository contents confirm accessible artifacts that implement the described algorithms and experiments."
+      },
+      "pre_post_processing_code": {
+        "value": "Y",
+        "disambiguation": "The repository contains explicit data preprocessing/postprocessing code. For example, study01_cheap/ex01_analyse.R reads results, joins with the job table, renames algorithms (farthest_insertion/nearest_insertion to FI/NI), constructs evolver labels, computes derived metrics (e.g., tour length ratios) and performs data analysis/visualization. There are precomputed data files in data/ (e.g., study01_cheap_data.rds) and supporting files (design.csv) plus plotting utilities (ploting.R). Thus, data cleaning, transformation, and postprocessing code artifacts are provided."
+      },
+      "analysis_code": {
+        "value": "Y",
+        "disambiguation": "Yes. The GitHub repo (https://github.com/jakobbossek/GECCO2022-QD-TSP) includes end-to-end code to reproduce figures and tables: study1_cheap and study2_expensive experiment scripts (e.g., ex00_evolve.R, ex01_analyse.R, ex01_analyse_backup.R), plotting utilities (src/ploting.R, experiments/study01_cheap/ex01_analyse.R, etc.), and TeX tables (experiments/study01_cheap/tables/cheap.tex). It also contains data files (e.g., data/study01_cheap_data.rds) and design/configuration files for generating figures and computing statistics. The paper itself notes that code and data will be publicly available, and the repository provides the scripts and artifacts needed to generate the figures and tables discussed in the work."
+      },
+      "raw_results_objective": {
+        "value": "Y",
+        "disambiguation": "Raw per-run objective values are provided in the repository artifacts (e.g., study01_cheap_data.rds and study01_expensive_data.rds, along with corresponding job-tables). These data files contain instance-level objective values (e.g., tour length ratios, PAR10 scores) across runs and configurations, enabling extraction of per-instance / per-run results. The paper itself reports aggregated statistics (means, medians, etc.) in tables and figures, but the artifacts include the raw objective values for each run/instance."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The repository contains processed results data (e.g., study01_cheap_data.rds, study01_expensive_data.rds) and job tables, but does not include raw TSP solutions (e.g., instance coordinates or tours). The raw instances would be stored in external storage (per the code's STORAGE.DIR) and are not part of the provided artifacts. Therefore, only objective values/metadata are available, not raw solution data."
+      },
+      "raw_results_time": {
+        "value": "Y",
+        "disambiguation": "Raw per-run timing data is provided in the repository artifacts (e.g., study01_cheap_data.rds, study01_expensive_data.rds) and the experimental setup code, which logs runtimes for individual solver runs. While the paper primarily reports aggregated timing metrics (means, standard deviations, and PAR10), the data files and code indicate that per-run runtimes are collected and available in the accompanying artifacts."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "Code exists in the GitHub repo, but there is no README or explicit setup/tutorial. Dependencies are addressed via an install.R script and the code includes several example scripts (e.g., ex00_evolve.R, ex01_analyse.R) with inline comments, but there is no consolidated, user-facing setup guide or usage tutorial. Hence, documentation to run the code is insufficient."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "The provided repository (https://github.com/jakobbossek/GECCO2022-QD-TSP) contains an implementation of the paper\u2019s Quality-Diversity (QD) approach for TSP instance generation, including:\n- Map-Elites style box-based feature space coverage using the paper\u2019s two 2D feature spaces FC1 and FC2, with feature mappings matching the paper (e.g., nng_3_strong_components_max, nng_3_n_weak, nng_5_n_strong, mst_depth_median).\n- Algorithms corresponding to the paper\u2019s scope: FI vs NI and NI vs FI experiments, as well as state-of-the-art inexact solvers (EAX vs LKH) in the expensive setting, plus QD versus classical (mu+1) EAs and EDO-based EAs.\n- Implementation of the QD controller (Algorithm 2) and footprint-preserving variants (Algorithm 3), including the empty map / per-box elitist updates and box-hit logic described in the paper.\n- Experimental setups for cheap (n=100) and expensive (n=500) TSP instances, with corresponding design.csv and the explicit feature pairs used for FC1 and FC2.\n- Datasets mentioned in the paper are present: study01_cheap_data.rds and study01_expensive_data.rds (and related JT files), which align with the paper\u2019s reported data outputs for cheap and expensive experiments.\n- Supporting scripts (ex00_evolve.R, ex01_analyse.R, design.csv, and related utilities) mirror the methodology described in the paper, including feature extraction, mutation operators, and result recording.\n\nIn sum, artifacts (code, design/config files, and data) are consistent with the paper\u2019s methodology and claims, including the scope, datasets, feature-space definitions, and the QD-based instance generation workflow."
+      },
+      "functional_completeness": {
+        "value": "Y",
+        "disambiguation": "The provided repository (https://github.com/jakobbossek/GECCO2022-QD-TSP) contains end-to-end reproduction artifacts for the paper: - Code for both the cheap and expensive study setups (e.g., ex00_evolve.R, ex01_analyse.R, ex02_ex.../ex01_analyse.R, study01_cheap/*, study02_expensive/*, and related src/ and experiment scripts). - Data files generated or used in the experiments (e.g., data/study01_cheap_data.rds, data/study01_expensive_data.rds, study01_cheap_jt.rds, study01_expensive_jt.rds, etc.). - Design/configuration files (design.csv, defs.R, install.R, and parameters in study01_cheap/defs.R and study02_expensive/defs.R) that specify experiment settings, mutation operators, feature mappings, and solver configurations. - Data generation scripts and pipeline to produce outputs, plus helper plotting/analysis scripts (src/algorithms.R, src/utils.R, ploting.R, ex01_analyse.R, etc.). - A clear GitHub link and an instruction file (install.R) to install dependencies (R packages and relevant external solvers via the salesperson/tspgen ecosystems). Note: Reproduction will require external TSP solvers (EAX/LKH/Concorde) and a suitable environment; the artifacts themselves document how to configure and run these, but installation of external solvers is a prerequisite for full reproducibility."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "Observed repository at /workspace/cloned_repo contains the GECCO 2022 QD-TSP artifacts, including R scripts (e.g., experiments/study01_cheap/ex00_evolve.R) and data. I attempted to execute the code, but the run failed due to missing R dependencies: the script errors with \"there is no package called batchtools\" when trying to run ex00_evolve.R. The environment does have R (4.5.0) installed, but batchtools (and other possible dependencies such as tspgen, salesperson, netgen, etc.) are not installed. Internet access is available, so dependencies could, in principle, be installed (via install.packages and install_github as the project\u2019s install.R suggests). However, I did not complete dependency installation within the given time/retry window, so I could not achieve a successful executable run. Therefore, artifacts are not currently executable in this sandbox as provided. Steps to fix: install batchtools (and other required packages) in R, possibly via the project's install.R, then run the experiments (ensuring any GitHub-based dependencies are accessible)."
+      },
+      "reusable": {
+        "value": "Y",
+        "disambiguation": "The repository accompanying the paper contains a modular, multi-file implementation of the quality-diversity (QD) approach for TSP instance generation, with clear separation between core QD logic (e.g., algorithms.R), utilities (utils.R), plotting (ploting.R), and study-specific configurations (study01_cheap/design.csv, study01_expensive/design.csv). It includes reproduceable experiment scripts (ex00_evolve.R, ex01_analyse.R, etc.), and an installation script to fetch dependencies (install.R). The design.csv files demonstrate parameterizable experiment designs, and the code is organized into distinct experiments (cheap vs. expensive) and components (objective, feature extraction, mutation operators, storage/archive). This structure supports reuse and extension to similar problems beyond the exact TSP setup, and the accompanying paper text indicates intent to release code and data publicly. Caveats include reliance on external R packages and bespoke infrastructure, absence of formal API or unit tests, and large binary data files, but these do not negate overall reusability for researchers seeking to build on or adapt the approach."
+      },
+      "reproducibility": {
+        "value": "Y",
+        "disambiguation": "The GECCO 2022 paper artifacts appear to include a complete, executable pipeline to reproduce results: (i) code for both cheap and expensive experiments (e.g., study01_cheap/ex00_evolve.R, ex01_analyse.R; study02_expensive/ex00_evolve.R, etc.), (ii) data artifacts such as study01_cheap_data.rds, study01_expensive_data.rds, study01_cheap_jt.rds, study01_expensive_jt.rds, and related design files (design.csv), (iii) supporting utilities and plotting code (src/algorithms.R, defs.R, utils.R, ploting.R, etc.), and (iv) explicit design specifications for experiments (design.csv) and a script install.R to fetch required R packages (tspgen, salesperson, re) and dependencies. The data and code are organised to allow rerunning the experiments and reproducing reported statistics. The main caveat is that reproducing the expensive experiments requires external TSP solvers (EAX/LKH/Concorde) and a correctly configured environment (solver binaries and paths); the repository provides installation and path guidance, but reproducing those results may demand substantial compute time and proper local solver setup. Overall, the artifacts are sufficient for reproducibility given the provided code, data, and instructions. "
+      }
+    }
+  }
+}

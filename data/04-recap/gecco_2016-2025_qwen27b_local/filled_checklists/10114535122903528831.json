@@ -1,0 +1,170 @@
+{
+  "On funnel depths and acceptance criteria in stochastic local search": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "University of Stirling"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'On funnel depths and acceptance criteria in stochastic local search' does not appear in the list of Best Paper Nominations for GECCO 2022 provided in the reference text."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'On funnel depths and acceptance criteria in stochastic local search' was not found in the list of GECCO 2022 Best Paper Awards. The list includes winners from the CS, ECOM, EML, EMO, ENUM + Theory, GA, GECH, GP, NE + SBSE, and RWA tracks, but does not contain this specific title."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper utilizes and analyzes specific algorithms (Iterated Local Search with different acceptance criteria, LON construction, Random Forest regression), but it does not provide any pseudocode blocks, algorithm environments, or step-by-step procedural code listings. The algorithms are described textually in the Experimental Setup section (e.g., describing the acceptance strategies and LON construction process) rather than through formal pseudocode."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the Quadratic Assignment Problem (QAP), a combinatorial optimization problem. In Section 3.1 ('The Quadratic Assignment Problem'), the authors provide a clear natural language description of the problem, defining the solution as a permutation of facilities/locations and explaining that the objective is to minimize a cost function based on the distances between locations and flows between facilities."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides a mathematical formulation for the Quadratic Assignment Problem (QAP), which is the combinatorial optimization problem being studied. In Section 3.1, the fitness function (objective function) is defined as f(s) = \\sum_{i=1}^{n} \\sum_{j=1}^{n} a_{ij} b_{s_i s_j}, along with definitions for the search space (permutations) and matrices A and B."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes the experimental setup, including the use of the R programming language and specific packages (igraph, randomForest, caret), as well as the algorithms (Iterated Local Search) and data sources (QAPLIB). However, it does not document the specific hardware (CPU, GPU, RAM) or operating system used to run the experiments."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents a separate training dataset for the predictive models (Random Forest regression). In Section 4.3.2, it states: 'A test set of 20% is kept aside during model training... The training set is selected randomly... Our training set is of size 36'. Furthermore, Section 5.5.2 confirms that 'Three predictive models are built using the training data, and then predictions are made on the set-aside test data.' This indicates a clear separation between the training instances (80% of the data) and the testing instances (20% of the data) for the machine learning experiments."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents a separate testing dataset for the predictive modeling experiments. In Section 4.3.2, it states: 'A test set of 20% is kept aside during model training and is then tested on to obtain quality measurements. The training set is selected randomly and without replacement; the test set is the remaining rows.' Furthermore, Section 5.5.2 confirms that models were trained on the training data and predictions were made on the 'set-aside test data', with results presented in Table 3."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in the 'Data Publishing' section at the end of the main text (Page 9) that 'The data from this work is publicly available' and provides a GitHub link: https://github.com/sarahlouisethomson/funnel-depths-acceptance-criteria."
+      },
+      "baselines_documented": {
+        "value": "N",
+        "disambiguation": "The paper performs extensive experiments comparing three different acceptance strategies (better-or-equal, annealing, restart) for Iterated Local Search (ILS) on QAP instances. It also builds regression models. However, it does not compare its ILS implementations or landscape analysis against other distinct baseline algorithms or metaheuristics (such as Tabu Search, Ant Colony Optimization, or other existing ILS variants from literature as separate competitors). The 'baselines' are internal variants of the same algorithm (ILS) with different parameters/settings, and the regression models are tested only against the ground truth, not against other modeling baselines. Thus, no external baseline methods are documented for comparison."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not employ automated hyperparameter tuning tools (such as irace, SMAC, or Optuna) for the metaheuristic (ILS) or the regression models. The ILS parameters (perturbation strength, annealing schedule) were set based on literature or manual configuration. For the Random Forest predictive models, the authors explicitly state that 'default hyperparameters for Random Forest in R are used,' indicating no tuning was performed."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper describes tuning the acceptance criteria (specifically the annealing-like cooling schedule) for the ILS algorithm. It explicitly states that the parameters (initial temperature 0.5, end temperature 0.001, number of iterations 25, alpha 0.8) were taken from existing code [21], implying a prior tuning or standard configuration was used. However, the paper does not document the search spaces or ranges explored to determine these specific values; it only reports the final fixed values used in the experiments."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "Hyperparameter tuning was performed for the Random Forest models, specifically using Recursive Feature Elimination (RFE). The paper documents the tuning process parameters (10 repeats, 10-fold cross-validation, subset sizes 1-3). However, it does not specify a computational budget (such as a total time limit, number of trees evaluated, or maximum number of iterations) for the tuning process itself, nor does it state the total number of configurations explicitly evaluated beyond the subset size constraints."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the final parameter values for the algorithm components. In Section 4.1, the perturbation strength is fixed at k = N/2. In Section 4.1.1, the parameters for the annealing-like acceptance strategy are listed: initial temperature 0.5, end temperature 0.001, number of iterations at a temperature 25, and alpha 0.8. Additionally, Section 4.3.2 details the Random Forest hyperparameters used (500 trees, minimum terminal node size 5, etc.). Although some parameters are fixed based on prior literature rather than tuned in this specific study, the final values used for the experiments are clearly provided."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper performs hyperparameter tuning, specifically mentioning the use of Recursive Feature Elimination (RFE) with 10-fold cross-validation and 10 repeats for the Random Forest models (Section 4.3.2). While the paper states that 'default hyperparameters' were used for the final models, the RFE process involves random sampling (implied by 'randomly' selecting training sets and standard RFE behavior) and stochastic nature of Random Forests. However, no specific random seed is reported in the text to ensure reproducibility of this tuning process or the random splits used in the experiments (e.g., the 80/20 split). Therefore, tuning was performed, but the seed is not specified."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results from running Iterated Local Search (ILS) multiple times (specifically 100 independent runs for performance metrics and LON construction). However, the text does not specify the random seeds used for these runs. It mentions that runs start from 'random solutions' and that the starting sets are not the same for each variant, but no specific seed values or ranges are provided in the methodology, results, or data availability sections."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper specifies the number of repetitions in the 'Experimental Setup' section (Section 4). Specifically, Section 4.1.2 states that performance metrics are 'the mean over 100 runs starting at random solutions'. Additionally, Section 4.2 states that Local Optima Networks (LONs) are constructed by aggregating results from '100 independent ILS runs'."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states that specific parameters were selected based on prior literature and domain knowledge rather than automated tuning. Specifically, the perturbation strength k was set to N/2 because 'large perturbation strengths of around 50% of N are generally advantageous in this problem domain' citing [17, 21]. The annealing cooling schedule parameters (initial temperature, end temperature, etc.) were taken from the ILS for QAP algorithm code in reference [21]. The Random Forest hyperparameters were explicitly set to the default values in R ('default hyperparameters for Random Forest in R are used'). The number of clusters K=4 was determined by visually inspecting the dendrogram. While Recursive Feature Elimination (RFE) was used for feature selection, this is a standard statistical procedure applied manually by the authors, and no automated black-box hyperparameter optimization tools (like irace or SMAC) were used to tune the metaheuristic or model hyperparameters."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the evaluation metrics used in Section 4.1.2 ('Algorithm Performance Metrics'). It provides clear descriptions for 'runtime' (number of iterations upon termination) and 'success rate' (proportion of successful runs). Additionally, Section 3.3 ('Funnel Depths and LON metrics') defines the specific LON metrics such as mean depth, maximum depth, incoming strength, and relative size. Section 4.3.2 also defines the model quality metrics RMSE and R-Squared."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics. Section 4.1.2 states that performance metrics (runtime and success rate) are 'the mean over 100 runs'. Table 1 presents mean values for these metrics across instance groups. Tables 2 and 3 report Root Mean Squared Error (RMSE) and R-squared values for regression models, with Table 2 specifically including standard deviations (sd) over 10 validation folds. Section 4.3.2 also mentions that quality metrics are 'the mean and standard deviation over 10 validation folds'."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results including 'runtime' metrics for Iterated Local Search (ILS). However, the runtime is measured and reported as the 'number of iterations upon termination' (e.g., Table 1 shows values like 10200, 11544), not in standard time units such as seconds, minutes, or hours. Additionally, the regression models predict the natural logarithm of these iteration counts. Since no wall-clock timing statistics in time units are reported, the value is N."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly uses statistical tests to validate its results. Specifically, in Section 4.3.1 ('Correlations'), the authors state they use the 'non-parametric Spearman's rank correlation coefficient' because the variables are not normally distributed. In Section 5.3 ('Correlation Study'), they report the correlation coefficients with associated p-values, using standard significance markers (*** for p < 0.001, ** for p < 0.01, * for p < 0.05) and explicitly discussing statistical significance."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports the significance level used for the correlation analysis. In Section 5.3, the authors state: \"Operating under the assumption that 0.05 is a reasonable maximum limit for statistical significance [5], we can posit that these correlations appear to be significant for this data sample.\" Additionally, the caption for Figure 4 defines significance thresholds as p < 0.001, p < 0.01, and p < 0.05."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple statistical analyses, specifically a correlation analysis involving numerous pairwise correlations between 8 variables (5 LON features and 3 ILS performance metrics), resulting in 28 unique correlations. The authors report p-values and significance levels (e.g., p < 0.001, p < 0.01) for these tests. However, there is no mention of applying any multiple testing corrections (such as Bonferroni, Holm, or Benjamini-Hochberg/FDR) to adjust the significance thresholds for the large number of comparisons performed. While the regression models use cross-validation which handles some aspects of model selection robustness, the correlation study presents multiple unadjusted p-values."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/sarahlouisethomson/funnel-depths-acceptance-criteria']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL is a link to the root directory of a GitHub repository ('https://github.com/sarahlouisethomson/funnel-depths-acceptance-criteria'). It does not specify a particular commit hash or version tag, nor is it a DOI. Without a fixed commit, the content can change (e.g., if the master branch is updated), making it non-persistent for archival purposes."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The repository contains only the data artifacts (Local Optima Network files in .RData format) used for the analysis, but does not contain the source code (scripts for the ILS algorithms, LON construction, or statistical analysis) required to run or reproduce the experiments."
+      },
+      "pre_post_processing_code": {
+        "value": "N",
+        "disambiguation": "The paper describes data preprocessing steps (e.g., removing instances esc32e and esc32f, removing zero-length funnel depths) and provides a repository URL for 'Data Publishing'. The repository contains the resulting data artifacts (RData files for LONs) but does not contain the code used to process the raw data or generate these artifacts. Therefore, the processing was done, but the code is not provided."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper contains several figures and tables (Figures 1-4, Tables 1-3). The provided repository link points to a data repository containing only RData files (specifically LON data files in the `lons` folder), with no scripts (e.g., .R, .py) provided to generate the visualizations or perform the statistical analyses described in the paper."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The repository contains Local Optima Network (LON) data files (`.RData`) for 46 QAP instances, which provide the landscape structure and local optima fitness values used for analysis. However, the raw objective function values (specifically the per-run ILS runtimes and success rates) required to reproduce the performance metrics, correlation analyses, and regression models presented in the paper (Tables 1, 2, 3 and Figures 2, 4) are not provided in the repository files listed. The paper presents only aggregated results (means, correlations, model metrics) in the text, and the available data artifacts are the intermediate LON structures, not the algorithmic execution logs."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The repository provided (https://github.com/sarahlouisethomson/funnel-depths-acceptance-criteria) contains only 46 RData files in a 'lons' directory. These files represent the Local Optima Networks (LONs) constructed for the analysis (graph structures of local optima and transitions), not the solutions to the optimization problem itself. The paper reports objective values (runtime, success rate) and analyzes landscape features (funnel depth) derived from these LONs, but does not provide the specific permutation vectors or decision variable values (solutions) for the QAP instances found by the search algorithms. Therefore, only intermediate analysis data/objects are provided, not the raw solutions."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The repository contains only the Local Optima Networks (LONs) as RData files (e.g., `tai25a-l0-p3_lon.RData`), which represent the structural analysis data (nodes/edges). The paper describes measuring ILS runtime (iterations) and success rates for 100 runs per instance and acceptance strategy, and presents aggregated statistics (means, correlations, regression models) in the text and tables. However, there are no files in the repository containing the raw per-run timing/iteration data for the ILS performance runs. Therefore, only aggregated timing results are effectively available/accessible, or rather, the raw timing data is missing from the artifacts while the LON structure data is present."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The repository contains code artifacts (specifically, a directory of `.RData` files representing Local Optima Networks) but lacks any README file, setup instructions, or documentation on how to use the data or the code associated with the paper's analysis. While the paper itself is detailed, the repository provides no guidance for reproduction or usage."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "The repository contains Local Optima Network (LON) data files for 46 Quadratic Assignment Problem (QAP) instances (e.g., tai25a, kra30b, bur26c, etc.). This matches the paper's methodology, which specifies using QAPLIB instances of size 25-50 and explicitly states that 46 instances remained after removing two anomalous cases (esc32e and esc32f). The file naming convention and count are consistent with the dataset described in the paper."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The repository contains the 46 Local Optima Network (LON) data files (`.RData`) required for the analysis, which is a significant portion of the artifacts. However, it is missing the source code (scripts) necessary to reproduce the results. Specifically, there are no scripts for: 1) Running the Iterated Local Search (ILS) experiments with the three different acceptance strategies to generate the performance metrics (runtime/success rate); 2) Computing the LON metrics (funnel depths, strength, size, etc.) from the stored networks; or 3) Performing the statistical analyses (clustering, correlations, and Random Forest regression models) described in the paper. Without these scripts, the data alone is insufficient to reproduce the figures and tables presented in the publication."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "The repository contains no executable code artifacts. It consists of: (1) a 'lons/' directory with 46 RData files (pre-computed Local Optima Networks), and (2) an 'ils-performance.zip' archive containing .out output files from ILS runs. There are no Python scripts, R scripts, Jupyter notebooks, shell scripts, or any other executable code files. No README.md, requirements.txt, setup.py, or documentation with execution instructions is provided either. The paper references using R packages (igraph, randomForest, caret) but does not include the actual R analysis code in the repository. Since there is no executable code to run, the value is NA."
+      },
+      "reusable": {
+        "value": "N",
+        "disambiguation": "The repository provides the data used in the analysis (Local Optima Networks as RData files) but lacks the accompanying source code (R scripts) required to reproduce the analysis or the algorithms described in the paper (ILS variants, LON construction, funnel depth calculation, and predictive modeling). While the data is a useful artifact for researchers interested in validating the findings or running alternative analyses, the absence of the code makes it difficult to reuse the specific methodology or replicate the exact results without reverse-engineering the process from the paper's description. Therefore, it is functional as a data source but not highly reusable as a complete, well-structured software artifact."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The repository provided contains only the pre-computed Local Optima Networks (LONs) as .RData files (46 instances). It is missing the source code required to perform the analyses described in the paper, such as calculating funnel depths, constructing the feature vectors, running the hierarchical clustering, performing the correlation analysis, and training the Random Forest regression models. Without the analysis scripts, the results (Figures 2, 4, 3, Tables 1-3) cannot be reproduced from the artifacts provided."
+      }
+    }
+  }
+}

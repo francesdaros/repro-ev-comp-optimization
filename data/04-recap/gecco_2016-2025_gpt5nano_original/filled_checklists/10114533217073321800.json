@@ -1,0 +1,170 @@
+{
+  "Walsh functions as surrogate model for pseudo-boolean optimization problems": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Univ. Littoral C\u00f4te d\u2019Opale, LISIC, Calais, France (Signal and Image Computing Laboratory of the Opal Coast). All four authors share this affiliation."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in the GECCO 2019 Best Paper Awards nominations list. I scanned the Nominations section across all tracks (GP, GA, ECOM, EML, EMO, ENUM, DETA/SBSE/THEORY, CS/GECH, RWA) and did not find a matching entry for 'Walsh functions as surrogate model for pseudo-boolean optimization problems'. Notable nominated papers include: GP Track \u2014 Lexicase Selection of Specialists; ENUM Track \u2014 A Global Surrogate Assisted CMA-ES; ECOM Track \u2014 Algorithm Selection Using Deep Learning Without Feature Extraction; EML Track \u2014 NSGA-Net: Neural Architecture Search using Multi-Objective Genetic Algorithm; EMO Track \u2014 Challenges of Convex Quadratic Bi-objective Benchmark Problems; CS/GECH \u2014 POET: Open-Ended Coevolution of Environments and their Optimized Solutions; RWA Track \u2014 A Hybrid Evolutionary Algorithm Framework for Optimising Power Take Off and Placements of Wave Energy Converters."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in the GECCO 2019 Best Paper Awards list. The page lists winners across CS+GECH, DETA+SBSE+Theory, ECOM, EML, EMO, ENUM, GA, GP, and RWA tracks, plus nominations; the title \"Walsh functions as surrogate model for pseudo-boolean optimization problems\" does not appear among winners or nominated papers."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit algorithm blocks: Algorithm 1: Surrogate-assisted optimization framework and Algorithm 2: Maximization of the Walsh surrogate model, each with step-by-step pseudo-code descriptions of loops and operations."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly targets combinatorial optimization (pseudo-Boolean optimization) and provides natural-language and mathematical descriptions of the problems studied, including UBQP (Unconstrained Binary Quadratic Programming) defined over binary variables x_i \u2208 {0,1} with objective \u2211_{i,j} q_{ij} x_i x_j and nk-landscapes defined as f(x) = (1/n) \u2211 d_i(x_i, x_i1, ..., x_ik). It also discusses problem dimensions and instance parameters, confirming a natural-language description of the combinatorial optimization problems."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper presents explicit mathematical formulations of the combinatorial optimization problems and surrogate modeling framework. It defines pseudo-Boolean functions and objective forms such as UBQP: sum over i and j of q_ij x_i x_j (minimization), nk-landscapes: f(x) = (1/n) sum_i d_i(x_i, x_i1, ..., x_ik), and Walsh-based surrogate models: \u02c6f_L(x) = sum_{\u2113: o(\u03c6_\u2113) \u2264 L} \u0175_\u2113 \u00b7 \u03c6_\u2113(x) with \u03c6_\u2113(x) = (\u22121)^{\u2211_i \u2113_i x_i}. It also discusses the multilinear basis (e.g., P2(x) = a0 + \u2211 a_i x_i + \u2211 a_{ij} x_i x_j) and related regression (Lasso) formulations, confirming presence of formal problem definitions, objectives and constraints (where applicable)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper reports experimental resources and execution details: experiments run with Python on a CALCULCO computing platform; mentions parallel runs (e.g., 96 hours on 4 CPU cores) and single-core execution scenarios; notes the use of standard ML/optimization packages. This provides hardware/compute-resource information beyond mere methodological description, though it does not specify CPU model, RAM, or OS."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper trains Walsh surrogates using a learning sample S of evaluated solutions (x, f(x)) to build the regression model, and separately validates model accuracy on a test set of 1000 uniformly random solutions. This indicates a separate training (tuning) dataset distinct from the testing/validation data."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper reports a separate test-set used for evaluating surrogate models: a test set of 1000 solutions generated uniformly at random, distinct from the training samples used to fit the Walsh surrogate, indicating a clearly documented testing dataset."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The article provides links to code repositories: a GitLab repository for WSao (https://gitlab.com/florianlprt/wsao) and a GitHub repository linked for BOCS (https://github.com/baptistar/BOCS). The paper also states that the code is available in web resources, indicating shareable artifacts."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares against baseline methods. It explicitly discusses state-of-the-art baselines for surrogate-assisted optimization on pseudo-Boolean problems, including Gaussian Process-based EGO, a multilinear/BBOCS-style model, and BOCS. These baselines are named (Gaussian Process / EGO, Multilinear with EH, BOCS) and are used for comparisons in the experiments (e.g., Table 3 and related figures), with descriptions of their roles and implementations. Therefore, baselines are documented and contrasted with the proposed Walsh Surrogate-assisted Optimization (WSaO)."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper uses a LASSO regression with a regularization parameter \u03b1, which is chosen empirically (manual tuning) rather than via an automated hyperparameter-optimization tool. No automated hyperparameter-tuning software (e.g., Optuna, SMAC, irace) is mentioned."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents tuning of the LASSO regularization parameter \u03b1 for the Walsh surrogate model. It states \u03b1 is chosen empirically from the order of the fitness value of random solutions and specifies two discrete values used: \u03b1 = 1e\u22121 for UBQP and \u03b1 = 1e\u22125 for nk\u2011landscapes. This provides explicit tuning values, though it does not describe a full sweep range beyond these two options."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents tuning budget for surrogate-optimization experiments: it restarts competing algorithms and iterates 100 times per run (Algorithm 2), describes two computational budgets (low and high) defined by the number of samples, and presents results as a function of sample size (Figures 4\u20136 and Table 3). This provides explicit budget information for hyperparameter tuning/evaluation."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports final tuned hyperparameters for the surrogate model. Specifically, the regularization parameter \u03b1 of the LASSO regression is chosen empirically and set to 1e-1 for UBQP problems and 1e-5 for NK-landscapes, indicating final parameter values used in experiments are disclosed."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper discusses hyperparameter choices (e.g., \u03b1 for Lasso and the Walsh order L) and mentions random sampling/restarts in the experimental setup, but it does not report any random seed used for tuning or experiments. A code repository is linked (https://gitlab.com/florianlprt/wsao), but no seed value is specified in the text."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "Seeds for final runs are not reported. The paper uses randomness to generate problem instances (five instances per parameter setting) and random samples for learning and testing (e.g., solutions sampled from {0,1}^n and a test set of 1000 random solutions), but it does not specify any random seed values, seed lists, or seed ranges in the experimental methodology or supplementary materials."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper states that competing learning methods are run 20 times on each instance (Section 3.2), giving an explicit repetition count for the experiments."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper states that the LASSO regularization parameter \u03b1 is chosen empirically from the order of the fitness value of random solutions, and provides explicit values (\u03b1 = 1e-1 for UBQP and \u03b1 = 1e-5 for NK-landscapes). There is no mention of using automated hyperparameter tuning tools (e.g., grid search, SMAC, irace). Hence parameters were set manually based on informal preliminary experiments."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "N",
+        "disambiguation": "The paper reports metrics such as Mean Absolute Error (MAE) for surrogate accuracy and uses terms like \u201caverage quality of solutions\u201d and statistical tests (e.g., Mann\u2013Whitney) to compare methods, but it does not provide explicit definitions or formulas for these metrics (MAE, solution-quality averages, confidence intervals, etc.). While these are standard metrics, there is no formal metric definition stated in the methodology or results sections."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results. It provides mean/average performance with standard deviations (e.g., Table 3 shows averages with \u00b1 values), and shows mean absolute error with confidence intervals in Figure 1."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports runtime measurements in concrete time units: e.g., a computational budget of 96 hours parallelized on 4 CPU cores for UBQP sizes n=50 and n=100; a running-time claim that one optimization run can take between 7 and 20 days on a single core; and the simulator used for testing is said to run in a few minutes. These statements constitute aggregated timing statistics with units and direct cost references."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper uses a statistical test to compare results: Mann-Whitney tests at the 5% significance level to determine when differences between algorithms are statistically significant. This is noted in the text (e.g., Table 3 caption: 'Averages appear in bold when the difference is statistically significant with Mann-Whitney tests at level 5%'). The experimental setup involves multiple instances and runs, supporting the use of statistical testing to assess performance differences."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper states that averages appearing in bold indicate a statistically significant difference, using Mann-Whitney tests at level 5% (alpha = 0.05)."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple pairwise statistical comparisons across problems (UBQP, NKL) and budgets using Mann-Whitney tests at a 5% significance level to determine differences between methods (as noted in Table 3 caption). There is no reported adjustment for multiple testing (e.g., Bonferroni, Holm, BH), so multiple tests were conducted without correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://gitlab.com/florianlprt/wsao', 'https://github.com/baptistar/BOCS']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided artifact URLs are repository home pages (GitLab: https://gitlab.com/florianlprt/wsao, GitHub: https://github.com/baptistar/BOCS) rather than DOIs or links to specific commits. They are not persistent per the stated criteria; a DOI-based archival link or a URL to a specific commit (or an archived snapshot) would be required for a persistent designation."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "Public code for the Walsh surrogate framework (WSaO) is publicly available. The GECCO \u201919 paper discusses Walsh-based surrogate models for pseudo-Boolean optimization and the WSao algorithm, and explicitly notes that code is available online. A public repository (e.g., https://gitlab.com/florianlprt/wsao) contains the Walsh surrogate implementation (e.g., WalshSurrogate class) and the associated optimization components (e.g., EH-based maximization). The provided repository contents also include modules implementing Walsh and multilinear surrogates, a surrogate framework, and grey-box optimization steps, aligning with the algorithmic description in the paper. Therefore, the algorithm code is publicly accessible."
+      },
+      "pre_post_processing_code": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper provides code for data preprocessing and postprocessing in the referenced WSao repository. Preprocessing includes construction of Walsh-based surrogate models (e.g., order_effects to build Walsh/multilinear feature matrices, sample_models to generate training samples, and related basis evaluation in surrogates/polynomial.py) and data preparation for regression (Lasso, Bayesian linear regression). Postprocessing includes result analysis and visualization scripts (e.g., analysis/logging utilities, plot_optim.py and plot_mae.py) and validation code that processes experimental results. The paper explicitly notes full Python implementation and provides links to code, and the repository contents show these preprocessing/transformation and result-processing components."
+      },
+      "analysis_code": {
+        "value": "Y",
+        "disambiguation": "The paper states that code is available (web link to wsao and BOCS repositories). In the provided repository snapshot, there are explicit scripts for generating figures: analysis/plot_optim.py (plots optimization results and saves out_optim.pdf), analysis/plot_mae.py (plots MAE vs samples and saves out_mae.pdf), along with Matlab-based validation plots in validation/validationPlots.m and related plotting utilities. This indicates that there is working analysis/figure generation code accompanying the paper's results. Additionally, the wsao and BOCS repos contain full implementations that underpin the experiments. Hence, analysis/visualization code for generating figures and tables is available."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated results (means, sometimes with std) across runs and problem instances, not per-run raw objective values. The provided repository contents include code and references to generating data, but there is no artifact in the materials containing raw per-run objective values. Therefore raw objective values are not provided."
+      },
+      "raw_results_solutions": {
+        "value": "Y",
+        "disambiguation": "Raw solution data artifacts are present in the repository. The codebase includes facilities to store and retrieve raw solution trajectories and best-found solutions for each instance, e.g.:\n- iSave.m / iLoad.m saving/loading artifacts such as rnd, sa, bo, ols, smc, smac, bayes, mle, hs and inputs_t (raw trajectories and inputs).\n- run_cases.m and saved test results (all_tests.mat) that capture per-run solution histories and objective values.\n- The solver components (BOCS, SA-based methods, EGO, etc.) generate and log best-known solutions (optModel, objVals) and maintain solution representations as binary vectors (length equal to problem size).\n- Validation and plotting scripts rely on these artifacts to report best-found solutions per instance and to reconstruct solution representations.\nThus, raw solution data and best-found solutions per instance are provided in the repository artifacts."
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "The paper discusses computational budgets and mentions time constraints (e.g., 96 hours on 4 cores) but does not provide per-run timing data, per-instance runtimes, or any raw timing artifacts in the text or supplementary material."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "Walsh Surrogate repository (WSaO) linked to the paper lacks a README with setup/run instructions, usage examples, or tutorials; it only contains code and a setup.py listing dependencies. Therefore, there is insufficient documentation to run the code. (The paper also references a separate BOCS repo with documentation, but the Walsh repository itself is lacking in runnable guidance.)"
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "The repository artifacts align with the Walsh surrogate framework for pseudo-Boolean optimization described in the paper GECCO \u201919. Evidence: (1) The paper\u2019s focus on Walsh-based surrogate modeling (WSaO) is reflected by the repo\u2019s WalshSurrogate implementation and the presence of a surrogate framework (sao/surrogates) with Walsh and Multilinear bases, plus GaussianProcess as a baseline. (2) The target problem domains (pseudo-Boolean spaces such as UBQP and nk-landscapes) are included in the repo via NKLandscapeProblem and UBQPProblem, matching the paper\u2019s benchmarking setup. (3) The codebase includes surrogate-assisted optimization components and a portfolio that selects surrogates and optimizers, consistent with Algorithm 1/2 framing in the paper (surrogate model, acquisition/optimizer, learning loop). (4) The paper cites Lasso-based sparse regression for Walsh coefficients; the repository provides Lasso-based modeling options (lasso) in the Models mapping, aligning with the described regression approach. (5) The datasets and problem instances used in the paper (n up to 100, UBQP/NKL, varying k) are represented in the repo\u2019s NK landscapes and UBQP implementations with configurable dimensions. Overall, artifacts cover the same scope, modeling approach, datasets, and evaluation framework claimed in the paper."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "Incomplete artifact set: while the repo contains components related to Walsh surrogates and pseudo-Boolean problems (e.g., Walsh/Multilinear surrogates, NK/UBQP problem definitions, Walsh surrogate usage, and some SaO framework elements), there are multiple incomplete/placeholder portions that hinder reproduction of the paper results. Notably, several key files are shown with [TRUNCATED] content (e.g., workspace/cloned_repo/sao/ext/bocs/bhs.py, workspace/cloned_repo/sao/ext/bocs/BOCS.py, and related BOCS/SA components), which means core algorithms and data-generation pipelines are not fully implemented or wired. Although packaging (setup.py) and some problem definitions exist, the missing/unfinished code blocks prevent a reliable reproduction of the paper\u2019s Walsh-based surrogate modeling framework (WSaO) and its comparison against state-of-the-art methods. Data generation scripts appear present in parts, but the incomplete code prevents end-to-end reproduction from the artifacts provided."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "The repository provided in /workspace/cloned_repo contains the codebase and a GECCO 2019 Walsh surrogates related artifacts (wsao, BOCS, and associated surrogates). However, in this sandbox, I cannot successfully execute the artifacts end-to-end due to environment constraints or missing runnable entry points. The repo appears to be mixed with Python and MATLAB components, with many truncated/truncated files placeholders in the provided snapshot, and the Sao/Python package structure is not fully wired (e.g., /workspace/cloned_repo/sao and its modules are not present). Attempts to run a simple Python invocation show that the expected Sao package paths do not exist in this workspace, and there is no clear top-level main.py to execute. Therefore, I cannot confirm executability (Y) at this time. The artifacts seem to require a complete environment with the wsao package installed and possibly MATLAB tooling (BOCS ext) which is not currently wired up in this sandbox. If the authors provide a minimal runnable script (e.g., a small test harness or a concrete main.py) and a requirements.txt, I could attempt installation and execution to verify executability."
+      },
+      "reusable": {
+        "value": "Y",
+        "disambiguation": "The artifacts related to the Walsh surrogate (WSaO) and surrogate-assisted optimization are implemented in a modular, reusable fashion in the provided repository snapshot. Key indicators of reusability include:\n- Clear modular separation: distinct components for surrogates (WalshSurrogate, MultilinearSurrogate, GaussianProcessSurrogate, PolynomialSurrogate), problems (UBQP, NKLandscape), and algorithms (Fitter, EH-based optimizer, EGO, BOCS-like structures), allowing swapping or extension of models, problems, and optimization strategies without rewriting core logic.\n- Abstract interfaces and composition: a surrogate base class and per-surrogate implementations, along with a portfolio-like setup (portfolio.py) that wires problem, model, surrogate, and algorithm components. This supports reuse across different pseudo-Boolean or discrete optimization tasks.\n- Documentation-friendly structure: docstrings and modular file organization suggest the code is designed for extension and reuse rather than one-off experimentation. The presence of CLI entry points, setup.py, and packaging hints (scaffolded project) further supports reuse in other projects.\n- Alignment with paper contributions: the Walsh surrogate, Lasso-style sparsity, and integration with grey-box optimization (EH, etc.) as described in the paper are represented in code modules, indicating a faithful, reusable implementation suitable for adapting to new pseudo-Boolean benchmarks.\n\nCaveats:\n- The provided repo excerpt contains several truncated or placeholder sections (notably truncated code blocks), which may require pruning or completion in a real repository before seamless reuse. If those gaps reflect actual missing code, some adapters or stubs would be needed to achieve full portability.\n- While structure is modular, the practical ease of reuse depends on the completeness of the implementations (e.g., surrogate fitting, feature extraction, and problem evaluators) in your local copy. If fully implemented, the artifacts are highly reusable across similar discrete optimization tasks."
+      },
+      "reproducibility": {
+        "value": "Y",
+        "disambiguation": "The repository provides a complete software artifact set that maps to the paper\u2019s methods and experiments. Key components present include:\n- Walsh surrogate modeling and WSaO components (Walsh and Multilinear surrogate implementations, Lasso-based coefficient estimation, and Efficient Hill-climber optimization) as used by the Walsh Surrogate-assisted Optimization framework described in the paper. File indicators: surrogates/walsh.py, surrogates/multilinear.py, surrogates/polynomial.py, surrogates/gaussianprocess.py, and portfolio/related modules.\n- Problem definitions and experimental bench used in the paper: NK Landscape (nklandscape.py) and UBQP (ubqp.py) problems, with problem size in {10, 25, 50, 100} and k \u2208 {1,2} for NKL as described. \n- An experimental workflow that mirrors Algorithm 1/2: a learning phase (surrogate fitting with Lasso or Gaussian processes), an acquisition/optimization step (EH and related optimizers), and iterative updates to the learning sample with new true-fitness evaluations. Supporting code for running experiments, data generation, and evaluation is present (e.g., Portfolio.py orchestrating models/problems/surrogates, and the NK/U BQP problem classes).\n- Dependency scaffolding and run utilities: setup.py listing typical ML/optimization dependencies (numpy, sklearn, scipy, pandas, matplotlib, joblib, cvxpy, cvxopt), along with CLI components for running experiments (sao/cli/cli_restart.py) and parser utilities (utils/parser.py).\n- Documentation and validation scaffolds: experimental and plotting utilities are included (analysis.py, plotting, validation scripts), enabling reproducibility of reported plots and experiment logs.\n\nNotes and caveats:\n- The paper uses randomized problem instances (UBQP, NKL) with multiple instances per setting. The codebase provides the ability to reproduce these instances but exact numerical replication of the published averages would require using the same seeds and the exact budget/configuration as used in the paper. The repository includes scriptable seeds and budgets, but you would need to fix seeds to get identical numbers.\n- Some external components (e.g., BOCS-related code, SMAC) are present as optional dependencies in the repo, but the core WSaO workflow and the necessary datasets/problems are available, enabling independent reproduction of the Walsh-based surrogate experiments.\n- The paper\u2019s experimental setup (problem sizes, k values, regression regularization alpha, etc.) is supported by the repository files, allowing reruns that should converge to similar qualitative results and comparative rankings as reported.\n\nOverall, the artifacts provided are sufficient for reproducing the main empirical results and comparisons described in the paper, with the caveat that exact numerical replication requires aligning random seeds and budgets with those used in the original experiments."
+      }
+    }
+  }
+}

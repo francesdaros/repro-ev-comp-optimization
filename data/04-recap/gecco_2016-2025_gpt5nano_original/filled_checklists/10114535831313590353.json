@@ -1,0 +1,170 @@
+{
+  "Finding Near-Optimal Weight Independent Sets at Scale": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Heidelberg University (Heidelberg, Germany); Karlsruhe Institute of Technology (Karlsruhe, Germany); Hamilton College (Clinton, NY, USA). Authors: Ernestine Gro\u00dfmann and Christian Schulz \u2014 Heidelberg University; Sebastian Lamm \u2014 Karlsruhe Institute of Technology; Darren Strash \u2014 Hamilton College."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Finding Near-Optimal Weight Independent Sets at Scale' (2023) does not appear in the GECCO 2023 Best Paper Nominations list. I reviewed the provided Best Paper Nominations page; no match for this title across tracks."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2023 Best Paper Awards listing. The page enumerates Best Paper winners across CS, ECOM, EML, EMO, GECH+Theory, ENUM, GA, GP, NE+SBSE, RWA, and ACO-SI tracks; 'Finding Near-Optimal Weight Independent Sets at Scale' is not among the listed titles."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit pseudocode blocks: Algorithm 1 High Level Structure of m2wis and Algorithm 2 High Level Structure of Evolve(G, P), which provide step-by-step procedural descriptions of the memetic algorithm's structure and evolution."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper includes a natural-language description of the combinatorial optimization problem: Maximum Weight Independent Set (MWIS) on graphs. It defines independent sets and the MWIS objective \u03c9(I) = sum \u03c9(v) for v in I, discusses NP-hardness, and briefly mentions applications. This description appears in the abstract and detailed in the preliminaries."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper includes formal MWIS/MIS definitions, vertex weights, the objective function \u03c9(I)=\u2211_{v\u2208I}\u03c9(v), \u03b1_\u03c9(G) for MWIS weight, and explicit reduction equations (e.g., Neighborhood Removal, Degree-One, Triangle) using standard graph notation (N(v), N[U], etc.), demonstrating a clear mathematical formulation of the combinatorial optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The Experimental Evaluation section documents the hardware and OS: an AMD EPYC 7702P (64 cores) with 1 TB RAM, running Ubuntu 20.04.1. It also mentions the compiler (g++ 12.2 -O3) and the KaHIP package used for graph partitioning, confirming explicit hardware/OS details."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "No explicit separate training (or tuning) dataset is used. The paper evaluates on a common set of MWIS instances from multiple sources and reports mean results over four seeds. Parameter configuration experiments tune hyperparameters on the same instance set rather than a separate hold-out dataset."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments on a fixed benchmark set of graph instances from multiple sources (snap, osm, ssmc, mesh, fe, etc.). There is no reported train/validation split or separate testing dataset; tuning is done via parameter configuration and seeds on the same dataset rather than a separate testing set."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper includes a link to a GitHub repository (https://github.com/KarlsruheMIS) and states that the code will be released there, indicating availability of artifacts (code). No explicit supplementary data or datasets are linked in the text; only the code repository is mentioned."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents baseline/reference methods and compares their approach against several established baselines: the struction algorithm by Gellner et al. (2021), HtWIS by Gu et al. (2021), the branch-and-reduce solver by Lamm et al. (2019 ALENEX), and HILS by Nogueira et al. (2018). It also includes a comparison with METAMIS (Dong et al. 2022). Results tables (e.g., Table 2) report these baselines and discuss how the proposed methods perform relative to them. Baselines are named and described in the Experimental Evaluation section."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "Manual parameter configuration is described in the paper. The authors perform experiments to determine optimal settings (e.g., population size, partition pool, mutation rate, iteration limits) but do not employ any automated hyperparameter tuning tool (such as irace, SMAC, Optuna, etc.)."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper states that parameter configuration was performed and reports final values (e.g., |P|=250, partition pool=10, mutation rate=10%, max 15,000 local search iterations, max 64 blocks, time limit of 10 hours), and notes that they tested different settings to identify optimal choices. However, it does not provide explicit hyperparameter search ranges, min/max values, or the discrete sets of values considered, nor a detailed search space or supplementary material listing the sweeps. Therefore, the exact tuning ranges are not documented."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents tuning budgets: experiments are run with four seeds and a time limit of ten hours per configuration, a memory limit of 100 GB, and additional per-component budgets (e.g., 60 seconds for CyclicFast and 15,000 local-search iterations). While it does not provide an explicit total count of configurations tested, it clearly specifies the budget/limits used for tuning/evaluation runs."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper provides a Parameter Configuration section detailing the final hyperparameter settings used in the experiments: population size |P| = 250; KaHIP partition size = 10 and partition pool = 10; mutation rate = 10%; local search iterations limited to 15,000; maximum number of blocks for multi-way combine = 64; heuristic reductions add one vertex per round (x = 1); and a ten-hour time limit (with 100 GB memory cap). These are reported as the final tuned values used to obtain the results, i.e., the final configuration is listed."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper states that each configuration is run with four different seeds, indicating seeds were used for evaluation, but it does not list the actual seed values or provide a seed table in the text or supplementary materials."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper states that each configuration is run with four seeds and reports mean results, but it does not list the actual seed values (seed list) anywhere in the main text or supplementary materials, so the final run seeds are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The Experimental Evaluation section states that each configuration is run with four different seeds and results are reported as means, indicating four repetitions per configuration."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper describes manual parameter configuration based on preliminary experiments and prior work. In Section 5 (Parameter Configuration) they report experiments to determine optimal values (e.g., adding one vertex per round in HeuristicReduce, population size |P| = 250, partition pool size = 10, mutation rate = 10%, 15,000 local-search iterations, and a cap of 64 blocks for multi-way combines) and state that these choices were selected after running tests with multiple seeds. There is no mention of automated tuning tools (e.g., grid/random search, irace, SMAC, Bayesian optimization)."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the MWIS objective via \u03c9(I) and \u03b1\u03c9(G) (MWIS weight) in the Preliminaries, and it uses standard evaluation metrics in the experiments: runtime t (seconds), solved weight \u03c9(I) as the solution quality, and the MWIS objective used to compare methods. It reports average solution weight and time, geometric mean time, the number of instances for which each algorithm achieves the best solution (# best), and experimental settings like time limit (10 hours) and memory cap (100 GB), along with seeds. Therefore, metrics are defined or clearly referenced and used for evaluation."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results. They run each configuration with four seeds and a time limit, and explicitly state they report mean results. Table 2 provides average (mean) solution weight and running time across a representative sample of instances, and the text discusses mean results across seeds and instances."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper provides aggregated timing statistics in a time unit (seconds). In Table 2 it lists average running times t (in seconds) and corresponding solution weights for a representative sample of 207 instances; the Experimental Evaluation section notes that experiments are run with four seeds and a 10-hour time limit and reports the mean results, including mean times and mentions of geometric mean running times in the text."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper presents experimental results with averages over multiple seeds and comparisons to baselines, but it does not report any statistical significance tests (no p-values, no confidence intervals, and no formal hypothesis testing reported)."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper reports experimental results (means and running times) over multiple seeds and time limits but does not mention any statistical significance testing, alpha levels, or confidence levels."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper reports empirical algorithmic results (weights, running times) across many instances and seeds but does not perform statistical hypothesis testing or report p-values; therefore no multiple testing corrections (e.g., Bonferroni, Holm, FDR) are described or applied."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/KarlsruheMIS']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided repository URL is a GitHub organization page (https://github.com/KarlsruheMIS), not a DOI and not a link to a specific commit or archived artifact. Therefore it is not a persistent artifact reference."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The paper states that the code will be released at https://github.com/KarlsruheMIS. However, the provided repository data shows no files (file_count: 0) and thus no publicly accessible implementation of the algorithm is available in the supplied resources."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No preprocessing/postprocessing code artifacts are provided in the submission. The paper mentions releasing code at https://github.com/KarlsruheMIS, but the given repository appears empty (file_count: 0) and no code files or 1000-token previews are available to verify availability."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "No visualization/plotting or statistical analysis code files are provided in the repository snapshot. The paper notes that code will be released at https://github.com/KarlsruheMIS, but the given repository contents show no files (file_count: 0, inaccessible: []), so cannot verify the availability of figure/table generation code from artifacts provided here."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "Raw per-run objective values are not included in the provided artifacts. The paper reports aggregated results (e.g., average solution weight and running times) and states that detailed per-instance results exist in a separate supplement [20], which is not part of the accessible repository here."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated objective values (solution weights and running times) and comparisons across methods, but does not provide raw MWIS solution data (e.g., vertex sets) or per-instance decision variable values in the text. There is no raw-solution artifact included in the provided repository URL (the GitHub link is mentioned but no files are present here). Supplementary data is referenced (e.g., detailed per-instance results in [20]), but it is not provided in the given materials."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated runtimes (e.g., mean times in tables and across seeds) and mentions detailed per-instance results in supplementary material [20], but there are no raw per-run timing files or per-instance runtime artifacts provided in the repository or accompanying data accessible here."
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "The paper provides a repository URL (https://github.com/KarlsruheMIS) but the submission includes no files or 1000-token contents from the repository, so we cannot assess whether README/setup instructions, usage examples, or dependency information are present. Therefore, documentation quality cannot be determined."
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No artifacts are provided to verify consistency. The repository section only lists a single URL (https://github.com/KarlsruheMIS) with no code, data, or documentation files (file_count = 0, files = {}). Without runnable code or datasets described in the paper, we cannot assess alignment with the paper's methodology (m2wis memetic algorithm, exact/data reductions, datasets, etc.)."
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No artifacts are provided in the submission. The paper references a GitHub repository for code (https://github.com/KarlsruheMIS) intended to release the artifacts, but the provided repository snapshot contains no files (file_count: 0) and no 1000-token previews of files. As a result, there is no usable code, data files, data generation scripts, or configuration files to reproduce the results. If the external repository is accessible, it might contain the needed artifacts; however, reproduction cannot be done from the provided materials alone."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No executable code artifacts were found in the sandbox. The repository path /workspace/cloned_repo does not exist (ls reported: ls: cannot access '/workspace/cloned_repo': No such file or directory). The workspace contains only generic directories (data and uploads) with no code, scripts, or requirements to run. Although the paper text is provided in the prompt, there is no runnable artifact present to execute. Therefore, executability cannot be assessed (NA)."
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No artifacts are provided in the prompt. The paper references releasing code at https://github.com/KarlsruheMIS, but the given repository data shows no files (file_count: 0; file listings inaccessible). Therefore we cannot assess reusability of artifacts. If artifacts (code, data, build scripts) were provided, we would evaluate modularity, documentation quality, and extensibility. "
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The provided repository content is empty (file_count: 0; inaccessible). No source code, data, or build/run instructions are present. Although the paper states code will be released at https://github.com/KarlsruheMIS, the supplied artifacts do not include any code, datasets, or dependencies needed to reproduce the results (pre-processing, MWIS implementation, KaHIP integration, experiments setup, etc.). Therefore reproduction cannot be done purely from the provided artifacts."
+      }
+    }
+  }
+}

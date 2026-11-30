@@ -1,0 +1,170 @@
+{
+  "Performance Comparison between Evolutionary Algorithms and Linear Programming-based Relaxation Methods for Multi-Objective Knapsack Problems": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: City University of Hong Kong (Hong Kong, China); Southern University of Science and Technology (Shenzhen, Guangdong, China); City University of Hong Kong Shenzhen Research Institute (Shenzhen, China). All authors are affiliated with academic institutions (universities/research institutes)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2025 Best Paper Nominations. I scanned the Best Paper Nominations list across all tracks (BBSR, CS, ECOM, EMLE, ENUM, GA, GECH, GP, THEORY, L4EC, NEE, etc.) and did not locate a paper with the exact title 'Performance Comparison between Evolutionary Algorithms and Linear Programming-based Relaxation Methods for Multi-Objective Knapsack Problems'."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2025 Best Paper Awards list. The official Best Paper Awards page lists papers across BBSR + ENUM Tracks, CS + NE Tracks, ECOM, EML, EMO, GA + SI Tracks, GECH + THEORY, GP, L4EC, and RWA tracks; the given title does not appear among the listed awardees."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper includes a clearly formatted algorithm block titled \u201cAlgorithm 1 Improved LP-based Relaxation for MOKP,\u201d with numbered steps (1\u201321) detailing the procedure (weight vector generation via Das and Dennis, scalarization, LP relaxation, greedy repair, and greedy inclusion) for solving multi-objective knapsack problems."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit natural language description of a combinatorial optimization problem: the multi-objective 0-1 knapsack problem (MOKP). Section 2.2 explains in words what the classic Knapsack Problem is (an NP-hard combinatorial problem), describes multi-objective and multi-dimensional variants, and then provides the mathematical formulation (variables x_j \u2208 {0,1}, objective functions f_i(x) = \u2211 p_ij(1\u2212x_j), and capacity constraints). This constitutes a clear natural language description of the problem studied in the paper."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides explicit mathematical formulations for the multi-objective combinatorial problem. It defines a multi-objective 0-1 knapsack problem with: (i) an objective vector F(x) = (f1(x), ..., fm(x)) to minimize, (ii) constraints sum_{j=1}^n w_{lj} x_j <= C_l for l = 1,...,k, (iii) binary decision variables x_j \u2208 {0,1} for j = 1,...,n, and (iv) objective components fi(x) = sum_{j=1}^n p_{ij} (1 - x_j) for i = 1,...,m. The paper also discusses scalarization (g(F(x)|w)) and a relaxed LP-based relaxation method (ILP-R), which confirms the presence of formal optimization formulations for the combinatorial problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The Experimental Settings section states the hardware and OS used: AMD Ryzen Threadripper 3990X 64-Core Processor 2.90 GHz and Windows 10 Pro, documenting both the CPU (and its cores/speed) and the operating system."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not use a separate training/tuning dataset. Experiments are conducted on randomly generated multi-objective knapsack problem instances with varying capacities and constraints. There is no training/validation split; results are reported over 21 independent runs per problem and for different methods. Hyperparameters are fixed or reported but not tuned on a held-out dataset."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper performs experiments by solving generated multi-objective knapsack problem (MOKP) instances and comparing methods (LP-R, ILP-R, NSGA-II, MOEA/D, NSGA-III, etc.). There is no mention of a separate testing/validation dataset or a held-out test set; data generation and evaluation occur within the same experimental framework, with multiple runs on generated instances rather than a train/test split."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to code repositories, supplementary materials, or datasets are provided in the paper text. The article describes the ILP-R and LP-R methods and includes Algorithm 1, but there are no GitHub/Zenodo or other artifact links. Reproducibility would rely on standard solvers (MOSEK, CVX, Gurobi) and the methodological descriptions, but there is no published artifact (code or data) accompanying the paper."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares multiple baselines: (i) LP-based relaxation baselines LP-R (basic) and ILP-R (improved) used for baseline comparison against EMO methods; (ii) several EMO baselines: NSGA-II, MOEA/D, NSGA-III, as well as large-scale variants PM-MOEA, SparseEA, MOEA/PSL. These baselines are specifically named, described (ILP-R with a greedy repair, Das\u2013Dennis weight generation, etc.), and evaluated in results tables (HV values and computation times) to compare against the proposed methods."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "No automated hyperparameter tuning tool is mentioned. The paper uses manually specified, fixed hyperparameters for the evolutionary algorithms (e.g., uniform crossover probability 1, bit-flip mutation probability 1/n, specific population sizes, 21 independent runs, and termination criteria) and does not report any tuning tool (e.g., SMAC, irace, Optuna) being used for hyperparameter optimization."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper uses fixed experimental settings for EMO algorithms (e.g., population size, crossover and mutation probabilities, termination generations) and LP-based relaxation methods, and does not report any hyperparameter tuning process or search ranges."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents experimental budgets used for the optimization runs: termination limits (up to 5,000 generations for standard EMO algorithms and up to 1,000 generations for large-scale MOPs), fixed population sizes (91 for 2-objective problems and 120 for 4-objective problems), and 21 independent runs. Computation times are also reported. These details constitute a documented computational budget for the tuning/running of the optimization procedures, even though the paper does not perform hyperparameter tuning of the algorithms themselves."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports explicit hyperparameter values used in the experiments, such as: MOEA/D penalty parameter = 5; uniform crossover probability = 1; bit-flip mutation probability = 1/n; population sizes = 91 for 2-objective problems and 120 for 4-objective problems; termination conditions (5,000 generations for standard EMOAs and 1,000 generations for large-scale EMOAs); number of independent runs = 21; and related experimental settings (e.g., initial population strategies and knowledge-based mutation variants). These constitute final tuned parameters used for replication, even though there is no dedicated \u201cbest configuration\u201d table."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper uses fixed algorithm parameters for EMO and LP-based methods and reports 21 independent runs, but there is no evidence of any hyperparameter tuning process or a reported tuning seed."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports 21 independent runs and describes random initialization details (uniform crossover, bit-flip mutation) but does not specify random seeds or a seed list/range for the final evaluation runs. No reproducibility section or supplementary material with seeds is provided."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The experimental section states: 'We conduct 21 independent runs for each algorithm on each test problem' and 'We report the average HV performance over 21 runs for each algorithm,' thus the exact number of repetitions (21) is specified."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper presents explicit experimental settings with fixed parameter values and does not report using automated hyperparameter tuning tools. Key choices include: population sizes (91 for 2-objective problems; 120 for 4-objective problems), termination/generation limits (5000 generations for standard EMO algorithms; 1000 generations for large-scale variants), crossover/mutation probabilities (uniform crossover with probability 1; bit-flip mutation with probability 1/n), and 21 independent runs. It also uses Das and Dennis to generate weight vectors and MOSEK (via YALMIP) as the solver. These are hand-picked or literature-based settings rather than obtained through automated tuning (e.g., irace, SMAC, grid/random/Bayesian optimization)."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "HV (hypervolume) is used as the primary performance metric and is explicitly described: solutions are normalized to the unit space using estimated ideal and nadir points, and hypervolume is computed with a reference point (1.1, ..., 1.1). The paper also defines a derived metric, relative HV, as (HV \u2212 HV_min)/(HV_max \u2212 HV_min). Time is reported as computation time but not a separate metric formalization. Therefore, metrics are defined (Y)."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics (means) over 21 independent runs. Specifically, it states that it reports the average hypervolume (HV) performance over 21 runs and the average computation time over 21 runs, and Tables 1 and 2 present these mean values."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics in seconds. Specifically, Table 2 provides the average computation time (in seconds) over 21 independent runs for LP-R, ILP-R, and several EMO algorithms, and the text discusses time comparisons and anytime performance plots using computation time as the axis."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper presents experimental comparisons using metrics like hypervolume and computation time averaged over 21 runs, but it does not report any statistical significance testing (e.g., p-values, t-tests, Wilcoxon) to compare results. No statistical tests are described in the methodology or results."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The study reports results using average hypervolume (HV) over 21 independent runs and computation times, but there is no mention of any statistical significance testing, p-values, or alpha levels."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper reports average HV over 21 runs and compares several algorithms across different problem settings, but there is no mention of any multiple-testing correction methods (e.g., Bonferroni, Holm, FDR) or statistical significance testing. No p-values or corrected tests are described."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

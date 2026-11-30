@@ -1,0 +1,170 @@
+{
+  "Superior Genetic Algorithms for the Target Set Selection Problem Based on Power-Law Parameter Choices and Simple Greedy Heuristics": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Laboratoire d\u2019Informatique (LIX), CNRS, \u00c9cole Polytechnique, Institut Polytechnique de Paris"
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Nominated in ECOM track. The paper 'Superior Genetic Algorithms for the Target Set Selection Problem Based on Power-Law Parameter Choices and Simple Greedy Heuristics' by Benjamin Doerr, Martin S. Krejca, and Nguyen Vu is explicitly listed in the Best Paper Nominations for the ECOM (Evolutionary Combinatorial Optimization and Metaheuristics) track."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Superior Genetic Algorithms for the Target Set Selection Problem Based on Power-Law Parameter Choices and Simple Greedy Heuristics' was not found in the GECCO 2024 Best Paper Awards list. The GA + THEORY Track award went to 'Evolutionary Computation Meets Graph Drawing: Runtime Analysis for Crossing Minimisation on Layered Graph Drawings'."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains three distinct pseudocode listings formatted as algorithm environments: Algorithm 1 (The maximum-degree heuristic), Algorithm 2 (The biased random-key genetic algorithm), and Algorithm 3 (The minimum-degree heuristic/reverseMDG). These are located on pages 4 and 5."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the Target Set Selection (TSS) problem, which is explicitly identified as a combinatorial optimization problem. Section 2, titled 'The Target Set Selection Problem,' provides a detailed natural language description of the problem, including the graph structure, the diffusion process rules, the threshold function, and the objective to find a minimum cardinality set of initially active vertices such that the diffusion process eventually activates all vertices."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides a mathematical formulation of the Target Set Selection Problem (TSS) in Section 2. It defines the graph G=(V,E), the threshold function \u03b8, and the diffusion process using formal equations for F0 and F_{t+1} (labeled as equations (1) and (2)). It also formally defines the objective function (minimizing the cardinality of the target set S such that the finally active set \u03c3_\u03b8(S) equals V)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents the hardware specifications in Section 5.1 (Experimental Setup), stating: 'Our experiments were run on a machine with 2 Intel\u00ae Xeon\u00ae Platinum 8362 CPUs @ 2.80 GHz (32 cores; 64 threads) with 2 TB of RAM.'"
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper focuses on combinatorial optimization (Target Set Selection) using metaheuristics (Genetic Algorithms, Ant Systems). The experiments are conducted on a set of 24 specific social network graphs (instances) from the Stanford Network Analysis Project. The algorithms are evaluated by running them on these instances to find optimal solutions; there is no machine learning model being trained on a labeled dataset. Consequently, there is no separate training set distinct from the testing/evaluation instances. The paper even explicitly contrasts its approach with previous work that used 'training instances' for a graph convolutional network, stating their method does not require such offline computations or training."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper evaluates heuristic algorithms for the Target Set Selection Problem (TSS). The experimental setup (Section 5.1) uses 24 social networks from the Stanford Network Analysis Project as benchmark instances. The authors run their proposed algorithms and compare them against state-of-the-art algorithms on these same instances. There is no distinction between a 'training' or 'tuning' dataset and a 'testing' dataset in the standard machine learning sense. While previous works mentioned used parameter tuning (irace) on some instances, this paper's contribution is to remove the need for offline tuning by using on-the-fly parameter choices, and they evaluate the performance on the benchmark instances directly. The instances serve as the test set for the heuristic evaluation, but there is no separate held-out test set distinct from the set used for any configuration (since no offline tuning is performed for the proposed 'fast' variants). Therefore, a separate testing dataset distinct from a training/tuning dataset is not documented."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5 (Empirical Evaluation) that 'Our code is available on GitHub [10]'. Reference [10] provides the specific link: 'https://github.com/nnguyenu/BRKGATSS'. Additionally, the paper uses public benchmark data from the Stanford Network Analysis Project (SNAP), referenced as [19] with a link to the dataset collection."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares against several state-of-the-art baseline methods for the Target Set Selection (TSS) problem. Specifically, Section 3 ('Existing Heuristics for the Target Set Selection Problem') details the baseline algorithms: the Biased Random-Key Genetic Algorithm (BRKGA) by L\u00f3pez Serrano and Blum, the Max-Min Ant System (MMAS), and the Q-learning enhanced MMAS (MMAS-Learn) by Ram\u00edrez S\u00e1nchez et al., as well as the Maximum-Degree Heuristic (MDG). Section 5 ('Empirical Evaluation') presents results in Tables 2 through 6, directly comparing the proposed algorithms (fastBRKGA, BRKGA+rev, etc.) against these documented baselines in terms of solution quality and runtime."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that the authors' proposed algorithm (fastBRKGA) uses 'on-the-fly parameter tuning via Power-Law Random Choices' to avoid costly offline tuning. While the paper references 'irace' as the tool used by previous works (L\u00f3pez Serrano and Blum [20]) for their parameter tuning, the current paper's methodology relies on automated randomized parameter selection (a stochastic process) rather than manual tuning. Since the paper implements an automated parameter selection mechanism but does not name a specific software package (like irace, SMAC, or Optuna) for their own implementation, the value is N."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the parameter ranges used for the power-law distribution in Section 4.1.1 and Table 1. It lists the support (e.g., [1..15]), the conversion maps, and the resulting ranges (e.g., {0.24, ..., 0.1} for p_e) for the parameters p_e, p_m, and probelite. It states that these ranges are chosen to match the values used for parameter tuning in the referenced work [20]."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that the proposed 'fastBRKGA' algorithm is parameterless and does not undergo hyperparameter tuning, instead using on-the-fly power-law random choices. Therefore, for the main contribution, no tuning budget is applicable. However, the paper also evaluates and compares the baseline 'BRKGA' (L\u00f3pez Serrano and Blum [20]) and 'MMAS' variants, which *were* tuned. The authors mention that previous works used irace with a budget of 2,000 runs, but they do not specify if they repeated this tuning process themselves or merely reused the pre-tuned parameter settings from the cited references. Since the paper involves algorithms that are subject to tuning (the baselines) but does not explicitly document a tuning budget performed by the current authors (only citing previous budgets), the budget for any tuning potentially performed or required for the comparative baselines is not clearly specified in the context of this paper's own experimental workflow."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the parameter settings for their proposed algorithms in Section 4.1.1 and Table 1. For the 'fastBRKGA' (which uses on-the-fly power-law sampling), the paper specifies the power-law exponent $\beta = 1.5$ and defines the exact support and conversion maps for the parameters $p_e$, $p_m$, and $prob_{elite}$ to generate values within specific ranges (e.g., $p_e \rightarrow \text{Support } [1..15] \rightarrow \text{Range } \text{\\{}0.24, 0.23, \\\\dots, 0.1\\}$). For the population size $n_{ind}$, the paper states it is set to 46, following the recommendation of L\u00f3pez Serrano and Blum [20]. Thus, the final configuration details for the algorithm are fully reported."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper's primary contribution is the proposal of a 'parameterless' BRKGA variant (fastBRKGA) that replaces offline hyperparameter tuning with on-the-fly random parameter choices from a power-law distribution. Consequently, the authors explicitly state that their proposed method 'removes the need for parameter tuning' and does not involve a tuning phase. While they compare their method against the original tuned BRKGA, the random seeds for the tuning process of that baseline algorithm are not reported in this paper (they would be in the referenced source [20]). As the current paper does not perform hyperparameter tuning as part of its methodology (it is parameterless by design), the condition for reporting a tuning seed is not applicable."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper conducts empirical experiments, specifically running 10 independent runs per algorithm for each of 24 instances (as stated in Section 5.1). However, the specific random seed values used for these final experimental runs are not reported in the text. The authors mention that their code is available on GitHub (Reference [10]), but the seeds themselves are not listed in the paper's experimental methodology, results, or supplementary sections provided."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5.1 (Experimental Setup) that 'We execute 10 independent runs per algorithm and TSS instance.' Additionally, the captions for Table 2, Table 3, and Table 4 confirm that results are based on '10 independent runs'."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states that the parameter choices for the proposed algorithm (fastBRKGA) are made randomly from a power-law distribution during the run, rather than through an automated tuning process like irace. The power-law exponent (beta=1.5) and the ranges for the parameters (p_e, p_m, probelite) were chosen manually by the authors to match the ranges used in prior literature (L\u00f3pez Serrano and Blum [20]) and based on theoretical recommendations. The paper highlights that this approach avoids the need for 'costly parameter tuning' or automated configuration tools."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the primary evaluation metric, the objective value (fitness) for the Target Set Selection problem, in Section 2.1. It explicitly states: 'The fitness of S is |S| if S is valid, and the fitness is |V| + 1 otherwise.' Additionally, the paper defines the power-law distribution used for parameter tuning in Section 4.1 with the formula Pr[X = k] = k^-\u03b2 / C_r(\u03b2). The statistical significance metric (Mann-Whitney U-test p-value) is also referenced and used in Tables 4 and 6."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in multiple tables. Table 2 presents the 'Best' and 'Avg.' (average) objective values for each algorithm across 10 independent runs. Table 3 provides similar best and average values for baseline algorithms. Table 5 reports the average run times. Additionally, Tables 4 and 6 report p-values from Mann\u2013Whitney U tests, which are statistical summaries derived from multiple runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics in Table 5, titled 'The average run time in seconds of all of the algorithms...'. This table lists the mean execution times for various algorithms (BRKGA, MMAS, MMAS-Learn, fastBRKGA) across different network instances, with values explicitly stated in seconds (e.g., '10.2', '162.2', '< 0.01')."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly uses statistical tests to compare the results of different algorithms. Specifically, Section 5.2.2 (Statistical Significance) states that p-values were obtained from a 'Mann\u2013Whitney U test' based on independent runs. Tables 4 and 6 present these p-values to highlight statistical significance (p <= 0.05) between the proposed algorithms and existing heuristics."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the significance level used for statistical tests in the captions of Table 4 and Table 6. Both captions specify that 'Values of statistical significance (that is, a p-value of at most 0.05) are highlighted in bold.' This clearly defines the alpha value as 0.05."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper conducts multiple statistical tests. Specifically, in Section 5.2.2 and Tables 4 and 6, the authors perform Mann-Whitney U tests to compare the performance of their proposed algorithms (fastBRKGA, fastBRKGA+rev) against various baselines (BRKGA, MMAS, MMAS-Learn, etc.) across 24 different network instances. This results in multiple pairwise comparisons (24 instances per comparison, and multiple algorithms compared). The paper reports p-values and highlights those below 0.05 as significant. However, there is no mention of any multiple testing correction (such as Bonferroni, Holm, or Benjamini-Hochberg/FDR) being applied to adjust the significance level for these multiple comparisons."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/nnguyenu/BRKGATSS']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided link is a standard GitHub repository URL (https://github.com/nnguyenu/BRKGATSS). It points to the repository's main page/branch rather than a specific commit hash or a persistent archival identifier like a DOI. Therefore, it is considered non-persistent."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "The paper proposes modifications to the BRKGA algorithm (power-law parameter tuning and reverseMDG heuristic). The repository `https://github.com/nnguyenu/BRKGATSS` contains the C++ implementation of these algorithms. Specifically, `implement/BRKGA.hpp` contains the main genetic algorithm class, `implement/EA.hpp` contains the `reverseMDG` heuristic and the diffusion process logic (`phiBig`), and `implement/utils.hpp` contains the utility functions. The `benchmark` folder contains the experimental results for the various algorithm variants described in the paper (BRKGA, fastBRKGA, BRKGAreverse, fastBRKGAreverse)."
+      },
+      "pre_post_processing_code": {
+        "value": "Y",
+        "disambiguation": "Preprocessing code is available. The repository includes the `implement/EA.hpp` and `implement/BRKGA.hpp` files, which contain the code for the `reverseMDG` algorithm (Algorithm 3 in the paper). This algorithm is described in Section 4.2 as a postprocessing heuristic that greedily discards small-degree vertices from a valid target set to reduce its size. The code for this transformation/postprocessing step is explicitly present in the provided source files."
+      },
+      "analysis_code": {
+        "value": "Y",
+        "disambiguation": "The repository contains a Jupyter notebook `implement/benchmark.ipynb` which includes Python code for loading the experimental data (from `results.csv` and raw benchmark logs), performing statistical analysis (Mann-Whitney U tests), and generating the figures and tables presented in the paper (using matplotlib, pandas, and seaborn). The raw data files (e.g., in `implement/benchmark/`) and the summary `results.csv` are also provided."
+      },
+      "raw_results_objective": {
+        "value": "Y",
+        "disambiguation": "The repository contains a 'benchmark' directory with raw objective function values for individual runs. Specifically, files like 'football/BRKGA.txt' and 'jazz/fastBRKGA.txt' list the sequence of best solutions found during each of the 10 independent runs (including per-generation objective values and final results). Additionally, 'results.csv' provides the aggregated best and average values per instance. The presence of per-run logs satisfies the requirement for raw objective values."
+      },
+      "raw_results_solutions": {
+        "value": "Y",
+        "disambiguation": "The repository provides raw solution data in the `implement/benchmark` folder. For each of the 24 graph instances, files such as `BRKGA.txt`, `fastBRKGA.txt`, etc., contain the specific list of vertex indices selected for the target set (the decision variable values) for each run and the final best solution. The `README.md` in the benchmark folder explicitly describes the format of these files, confirming they store the 'list_of_selected_nodes'."
+      },
+      "raw_results_time": {
+        "value": "Y",
+        "disambiguation": "Raw timing data is provided in the repository under `implement/benchmark/`. Each subfolder contains logs for individual runs of the BRKGA and fastBRKGA algorithms. For example, `implement/benchmark/football/BRKGA.txt` lists specific runtimes (e.g., `0.00181731` seconds) for each new best solution found and a `Finish` line with the total run time for each of the 10 independent runs. This allows for the reconstruction of per-run timing data, distinguishing it from just the aggregated averages shown in the paper's Table 5."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "While the repository includes a README.md with a file structure description and a detailed README.md for the benchmark data format, it lacks the essential documentation required to run the code. Specifically, there is no information on how to compile the C++ code (e.g., missing Makefile or CMakeLists.txt, no compiler flags), no instructions on how to obtain the graph datasets (which are referenced in the code but excluded via .gitignore), and no main execution script or usage examples demonstrating how to instantiate and run the provided header files (`BRKGA.hpp`, `EA.hpp`). Consequently, a user cannot reproduce the paper's results based solely on the provided documentation."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "The repository artifacts are consistent with the paper. The code implements the Biased Random-Key Genetic Algorithm (BRKGA) as described, including the specific modifications proposed: a 'fast' variant using power-law distributed parameters (evidenced by the `fastBRKGA` results and naming convention) and a 'reverse' variant applying the minimum-degree greedy heuristic (evidenced by `BRKGAreverse` and the `reverseMDG` function in `EA.hpp`). The experimental results in `results.csv` and the raw logs match the datasets (24 SNAP networks) and metrics (best/average objective values) reported in the paper's tables."
+      },
+      "functional_completeness": {
+        "value": "Y",
+        "disambiguation": "The repository contains sufficient artifacts for reproduction. It includes the core C++ implementation of the proposed algorithms (BRKGA.hpp for the standard BRKGA, and EA.hpp which appears to contain the 'fastBRKGA' logic with power-law mutations and the reverseMDG heuristic). It also provides the benchmark datasets (graph files and result logs in the 'benchmark' folder), a summary of the results in 'results.csv', and a Jupyter notebook ('benchmark.ipynb') used to process and visualize the data. While the specific main execution script (e.g., main.cpp) is not explicitly visible in the file list, the provided headers contain the necessary logic and the results/data allow for verification of the paper's claims. The code is complete enough to implement or verify the algorithms described."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "The repository at https://github.com/nnguyenu/BRKGATSS contains C++ header files (BRKGA.hpp, EA.hpp, utils.hpp, randchoice.hpp), a Jupyter notebook for analysis (benchmark.ipynb), results.csv, and precomputed benchmark output text files in implement/benchmark/<graph>/ subfolders. After exhaustively inspecting the repository (file listing, grep for 'int main' across .cpp/.hpp files, find for Makefile/CMakeLists/data/executables), I confirmed there is NO executable entry point (no main.cpp, no main() function, no Makefile, no CMakeLists.txt) in the repository. The provided .hpp files are libraries that define classes (BRKGA, fastBRKGA, EA, fastEA, balancedEA) but cannot be executed on their own because (1) they have no main() function, (2) they require a graph input (std::vector<std::vector<int>>) that the user must supply, and (3) the actual dataset folder is .gitignore'd (only 'image/' and 'dataset/' are ignored, and there are no dataset files in the repo). The only executable artifact is the benchmark.ipynb Jupyter notebook, which performs data analysis/visualization on the precomputed results in benchmark/ and results.csv \u2014 it does not run the genetic algorithms themselves, so it does not constitute a runnable reproduction of the paper's core contribution. I was unable to compile and run any code that would reproduce the algorithm because there is no compilation target and no main function. The precomputed benchmark output .txt files in the repository demonstrate the authors had a working local driver, but the source of that driver (main.cpp and graph data loading) was not committed to the repo. Therefore the artifacts cannot be successfully executed by a user who follows the repository alone."
+      },
+      "reusable": {
+        "value": "N",
+        "disambiguation": "The repository provides functional C++ implementations of the proposed algorithms (BRKGA with power-law parameters and reverseMDG heuristic) along with data to reproduce the paper's results. It includes a README, a Jupyter notebook for analysis, and benchmark data. However, the code exhibits poor structural design that hinders reusability: all core logic and helper functions are exposed in global namespaces without modularization (headers lack `namespace` or `#pragma once` for most files, relying on include order), classes contain excessive public mutable state rather than encapsulation, and there are no unit tests, build system (CMake/Makefile), or detailed code documentation beyond the high-level README. A user wishing to reuse the power-law parameter sampling or heuristics would have to extract code from tightly coupled classes or global functions without a clear API."
+      },
+      "reproducibility": {
+        "value": "Y",
+        "disambiguation": "The paper provides a GitHub repository containing the C++ implementation of the proposed algorithms (BRKGA, fastBRKGA, reverseMDG), the raw experimental logs from the 24 benchmark instances for all 10 runs per algorithm, and a Jupyter notebook/CSV file for analysis. Since the input graphs are public SNAP datasets and the code to run the algorithms is available, a researcher can reproduce the results by downloading the datasets, compiling the code, and running the experiments. The provided artifacts allow for a full rerun of the results."
+      }
+    }
+  }
+}

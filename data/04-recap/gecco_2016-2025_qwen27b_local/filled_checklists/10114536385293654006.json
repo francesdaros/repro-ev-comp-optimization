@@ -1,0 +1,170 @@
+{
+  "Heuristic Initialization and Knowledge-based Mutation for Large-Scale Multi-Objective 0-1 Knapsack Problems": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "City University of Hong Kong, Southern University of Science and Technology"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Heuristic Initialization and Knowledge-based Mutation for Large-Scale Multi-Objective 0-1 Knapsack Problems' was not found in the GECCO 2024 Best Paper Nominations list. I searched the titles of all nominated papers across all tracks (SI, ECOM, EML, EMO, ENUM, GA, GEC, GP, NE, RW, L4EC, THEORY, CS) and the specific title did not appear."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Heuristic Initialization and Knowledge-based Mutation for Large-Scale Multi-Objective 0-1 Knapsack Problems' was not found in the list of GECCO 2024 Best Paper Award recipients."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains two distinct pseudocode blocks labeled as 'Algorithm 1: Heuristic Initialization' and 'Algorithm 2: Knowledge-based Mutation' in Section 3. These algorithms are formatted with input/output specifications and step-by-step procedural logic, constituting pseudocode."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the Multi-Objective 0-1 Knapsack Problem, which is a combinatorial optimization problem. In Section 2.2 ('Formulation of Multi-objective 0-1 Knapsack problem'), the authors provide a clear natural language description of the problem. Specifically, the text states: 'An m-objective 0-1 knapsack problem with n items and L constraints is formulated as follows' and proceeds to explain the components: 'aij is the profit of item j according to knapsack i, blj is the l-th metric (e.g., weight and size) of item j for the l-th capacity constraint cl'. This natural language explanation accompanies the mathematical formulation, satisfying the criteria for 'Y'."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides a mathematical formulation for the large-scale multi-objective 0-1 knapsack problem in Section 2.2. It defines the objective functions (Eq. 2 and 5), the capacity constraints (Eq. 3), and the binary decision variable constraints (Eq. 4), including the specific definitions for variables $a_{ij}$, $b_{lj}$, and $c_l$."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.1 (Experimental Settings) that 'All experiments were conducted on a machine with AMD Ryzen Threadripper 3990X 64-Core Processor 2.90 GHz running Windows 10 Pro.' This documents both the CPU hardware and the operating system used."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper proposes an optimization algorithm for multi-objective 0-1 knapsack problems, not a machine learning model that requires a separate training dataset. The 'experiments' involve running the evolutionary algorithms on generated test instances to evaluate performance metrics like hypervolume. There is no process of training a model on one set of data and testing it on another; the algorithm's components (heuristic initialization and mutation) are applied directly to the test problems."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "This paper addresses a combinatorial optimization problem (Large-Scale Multi-Objective 0-1 Knapsack Problems) using evolutionary algorithms. It is a simulation-based study where test problems are randomly generated according to specific parameters (number of items, constraints, etc.) to evaluate algorithm performance. The experimental design involves running algorithms on these generated instances and comparing their statistical performance (Hypervolume indicator). There is no machine learning training phase, nor is there a separation of data into distinct 'training' and 'testing' sets in the supervised learning sense. The 'test problems' are the instances being solved, and the comparison is algorithmic rather than dataset-based."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly references supplementary material containing additional experimental results. Specifically, Section 4.2 mentions 'Table S1-S5 in the supplementary material' and 'Figure S1-S10 of the supplementary material'. Section 4.3 references 'Figure S11' and 'Figure S12', and Section 4.4 references 'Figure S13-S17', all located in the supplementary material. This indicates that artifacts (supplementary data/figures) are provided via links."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares against baseline methods. In Section 4.1 ('Experimental Settings'), the authors state that they incorporate their proposed method (HKM) into standard Evolutionary Multi-Objective Algorithms (EMOAs) such as NSGA-II, NSGA-III, and MOEA/D (with variants WS, PBI, Tch). These standard algorithms, using random initialization and standard bit-flip mutation, serve as the baselines. Tables 1 and Figures 3-6 present experimental results comparing the performance (Hypervolume, convergence speed) of these original EMOAs (baselines) against the variants enhanced with the proposed HKM method."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper describes the use of fixed, manually specified hyperparameters for the evolutionary algorithms and the proposed method. For instance, the population size is set to 91, the mutation percentage is fixed at 1%, and the penalty parameter for MOEA/D-PBI is set to 5. There is no mention of using automated hyperparameter tuning tools (such as irace, SMAC, or Optuna) or automated parameter search methods. The parameters are either standard defaults or fixed by the authors for the experiments."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper performs experiments using specific fixed values for hyperparameters (e.g., population size N=91, mutation percentage c=1%, penalty parameter for MOEA/D-PBI = 5, crossover probability = 1). However, the text does not document any search spaces, ranges, or discrete options from which these values were selected (e.g., it does not state that 'we tested c in {0.5%, 1%, 2%}' or 'we searched for the penalty parameter in the range [1, 20]'). The parameters are simply 'specified as' or 'set to' specific values without indicating a tuning process or the ranges considered during such a process."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform hyperparameter tuning or grid search. All algorithm parameters (population size, mutation percentage, crossover probability, penalty parameter) are specified with fixed values or standard conventions (e.g., population size 91, mutation percentage 1%, crossover probability 1, PBI penalty 5). There is no mention of evaluating multiple configurations to select the best parameters, nor any budget for such a search. The experiments compare different algorithm variants (e.g., different numbers of heuristic solutions) as part of the proposed method's evaluation, not as a tuning process."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the values for all user-defined and tuned hyperparameters in Section 4.1 (Experimental Settings). Specifically, it states: 'The penalty parameter value in MOEA/D-PBI is specified as 5,' 'The mutation probability in the original algorithms is specified as 1/n,' 'The mutated bit percentage c in the proposed HKM method is specified as 1%,' 'crossover probability of 1,' and 'The population size is set to 91'. Additionally, the number of heuristic solutions is defined as either m (number of objectives) or N (population size) for the two variants tested."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes a stochastic evolutionary optimization process (using NSGA-II, NSGA-III, MOEA/D) and reports results averaged over 21 independent runs, implying that tuning or execution of these algorithms was performed. However, the text does not specify the random seed used for generating the initial populations, test problem instances, or the stochastic operations within the algorithms. No reproducibility statement regarding random seeds is provided."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports that '21 independent runs of each algorithm on each test problem' were conducted to generate the final performance results (e.g., Table 1). However, the specific random seeds used for these final runs are not listed in the experimental setup, methodology, or supplementary material references. The problem parameters (profits and weights) were randomly specified, but no seed values are provided to reproduce these specific 21 runs."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.1 (Experimental Settings) that 'We conducted 21 independent runs of each algorithm on each test problem.' Additionally, Table 1 caption mentions 'average hypervolume value over 21 independent runs'."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states that specific parameters were set by hand or based on standard practices without mentioning any automated tuning tools. For example, it states: 'The penalty parameter value in MOEA/D-PBI is specified as 5,' 'The mutation probability in the original algorithms is specified as 1/n,' and 'The mutated bit percentage c in the proposed HKM method is specified as 1%.' Additionally, the population size was manually fixed at 91. There is no mention of grid search, random search, Bayesian optimization, or other automated hyperparameter tuning methods."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the metrics used in Section 4.1 (Experimental Settings). It states that the Hypervolume (HV) indicator is used and describes the calculation process: normalizing solutions into the unit space using the estimated ideal and nadir points, and calculating the HV with a reference point of (1.1, ..., 1.1). Additionally, it defines the 'relative HV' used in the anytime performance graphs as (HV - HV_min) / (HV_max - HV_min). While HV is a standard metric, the specific normalization procedure and the relative HV formula are clearly described in the text."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in Section 4.1 and Table 1. Specifically, it states that 'average HV performance over 21 runs' is reported. Table 1 explicitly lists 'The average hypervolume value over 21 independent runs'. Additionally, the paper mentions conducting a 'Wilcoxon rank-sum at the 5% significance level' to test statistical significance, which is a statistical summary across multiple runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper describes the experimental setup where computation time was used as a termination condition (recording time T for one variant to standardize runs for others) and presents 'anytime performance' graphs with computation time on the x-axis. However, the paper does not report aggregated timing statistics (such as mean, median, or total runtime in seconds/minutes) in any table or text. The quantitative results provided are solely based on the Hypervolume (HV) indicator."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.1 that it conducts a 'Wilcoxon rank-sum at the 5% significance level' to compare the performance of the proposed algorithm variants against the original EMOAs. Furthermore, Table 1 uses symbols (+/-/\u2248) to indicate statistically significant differences in hypervolume performance across multiple test problems."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports the significance level in Section 4.1 (Experimental Settings). It states: 'We report the average HV performance over 21 runs for each algorithm and conduct a Wilcoxon rank-sum at the 5% significance level.'"
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple statistical tests (Wilcoxon rank-sum tests) to compare the proposed variants against the original EMOAs across 18 different test problems for each algorithm (NSGA-II, NSGA-III, MOEA/D-WS, MOEA/D-PBI, MOEA/D-Tch). While the paper reports significance at the 5% level and provides counts of significant improvements (e.g., 18/0/0 in Table 1), it does not mention applying any multiple testing corrections (such as Bonferroni, Holm, or Benjamini-Hochberg) to account for the multiple comparisons performed across the different problem instances and algorithm pairs."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

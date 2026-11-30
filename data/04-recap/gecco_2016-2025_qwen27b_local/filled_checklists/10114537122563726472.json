@@ -1,0 +1,170 @@
+{
+  "Elitist Evolutionary Algorithm for Optimization on Sets of Points": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Yokohama National University"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Elitist Evolutionary Algorithm for Optimization on Sets of Points' was not found in the list of Best Paper Nominations for GECCO 2025 provided in the context."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Elitist Evolutionary Algorithm for Optimization on Sets of Points' was not found in the GECCO 2025 Best Paper Awards list provided on the official website. I checked all tracks (BBSR + ENUM, CS + NE, ECOM, EML, EMO, GA + SI, GECH + THEORY, GP, L4EC, RWA) and this specific title does not appear among the award recipients."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly presents two pseudocode blocks: 'Algorithm 1 (1+1)-EA-SoP' on page 3 and 'Algorithm 2 Generation of Midpoint-Proximity Graph' on page 4. These blocks use standard pseudocode syntax (Require, while, for, if, end if, etc.) to describe the proposed evolutionary algorithm and the graph generation method."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly deals with a combinatorial optimization problem defined as 'optimization problem on sets of points (SoP)'. In Section 1 (Introduction), there is a clear natural language description of this problem: 'In the optimization on SoP, the solutions in X can be evaluated on the objective function, and we cannot evaluate other points. In other words, acceptable solutions are constructed by selecting possible points in the subspaces, and an optimizer aims to find the optimal combination of points selected from each subspace.' This describes the combinatorial nature of selecting a combination of points from finite sets to optimize an objective function."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper treats a combinatorial optimization problem defined as 'optimization on sets of points' (SoP), where solutions are constructed by selecting points from discrete subspaces. The paper provides explicit mathematical formulations for this problem, including the definition of the search space as a Cartesian product of subspaces (Equation 1), the definition of the subspaces as finite sets in Euclidean space, and formal definitions for the objective function minimization (f(x)) and specific benchmark functions (Table 1). Additionally, it provides mathematical definitions for the proposed graph structure (midpoint-proximity graph) involving distance calculations and edge conditions (Equations 3 and 4)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes numerical experiments using benchmark functions and a real-world application (router location optimization), detailing parameters such as the number of trials, maximum evaluations, and problem dimensions. However, it does not specify the hardware (CPU, GPU, RAM) or operating system used to run these experiments."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper proposes an evolutionary algorithm ((1+1)-EA-SoP) for black-box optimization problems. The experiments are conducted on standard benchmark functions (Sphere, Rosenbrock, Rastrigin) and a synthetic real-world problem (router location). In these types of optimization experiments, there is no concept of a 'training' dataset separate from a 'testing' dataset because the algorithm optimizes the objective function directly on the given problem instance without a supervised learning phase involving labeled data splits. Therefore, no separate training dataset is used."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper applies evolutionary algorithms (optimization) to benchmark functions and a specific application problem. In this context, the 'dataset' consists of the search space (the set of points) and the objective function. There is no separation into 'training' and 'testing' datasets as seen in supervised learning. The performance is evaluated by running the optimization algorithm on the benchmark instances and measuring success rate and average evaluations (SP1). The same instances are used for both generating the graph structure and optimizing the objective function; there is no held-out test set distinct from the tuning/training data."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper presents a new evolutionary algorithm and a novel graph structure, which are reproducible via the provided pseudo-code (Algorithm 1 and 2). However, a scan of the entire document reveals no links to GitHub, Zenodo, or other repositories, nor any mentions of supplementary material files containing code or data."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares against two baseline methods: CMA-ES-SoP (a previous method for optimization on sets of points) and ccGA (categorical compact Genetic Algorithm). These methods are named in the introduction, their application to the problem is described in the experimental settings (Section 4.1), and their results are presented side-by-side with the proposed method in Table 3 (Section 4.3) and Table 4 (Section 5), along with statistical significance tests."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper proposes a new algorithm, (1+1)-EA-SoP, which features an internal adaptive mechanism for the parameter \u0001 (selection probability). The experimental section (Section 4.1) states that parameters like the number of subspaces, dimensions, and points were set based on the problem definitions, and the maximum evaluations were fixed. There is no mention of using external automated hyperparameter tuning tools (such as Optuna, SMAC, irace, etc.) to tune the algorithm's configuration before the experiments. The adaptation of \u0001 is part of the algorithm's design, not a separate hyperparameter tuning step. For comparative methods like CMA-ES-SoP, standard initialization parameters (mean vector range, step-size) are specified without any indication of a tuning process."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper performs hyperparameter tuning for the parameter $\u0001$ (selection probability), comparing a 'constant ($\u0001 = 0.9$)' setting against an 'adaptive' setting in the experiments (Table 2 and Section 4.2). However, the paper does not document the search space, range, or discrete options from which the value 0.9 was selected for the fixed setting; it simply states the value used. No other hyperparameters with tuned ranges are specified."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper does not describe any external hyperparameter tuning process (e.g., grid search, Bayesian optimization) for the proposed algorithm. The algorithm's parameters, such as the selection probability alpha, are defined as being self-adapted or set to specific fixed values (e.g., alpha=0.9) within the experimental setup. The variations tested (different graph structures, adaptive vs. fixed alpha) are part of the method's design comparison and sensitivity analysis, not a search for optimal hyperparameters with a specified budget."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper explicitly compares the performance of two settings for the hyperparameter 'selection probability \u03b1': a fixed value (\u03b1 = 0.9) and an adaptive strategy. The results in Table 2 and the discussion in Section 4.2 indicate that the adaptive strategy is superior and recommended. However, the adaptive mechanism is defined algorithmically (starting at \u03b1=1 and updating according to a specific rule), not as a single fixed 'final tuned value' that was selected from a grid search. Since the paper does not report a specific constant value resulting from a tuning process (other than the fixed comparison baseline of 0.9, which is presented as a control rather than an optimized outcome), and the main proposed method uses an adaptive rule rather than a static tuned parameter, the final tuned parameter values are not listed in the standard sense."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments involving random processes (e.g., generating random points for benchmark subspaces, random initial solutions, and using 'same random seeds' for the router location optimization problem on page 8). However, it does not report the specific values of the random seeds used. It mentions that seeds were used for fair comparison but does not list them, which prevents full reproducibility."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "Experiments were conducted, including 25 trials for benchmark functions and the router location optimization problem. The paper states in Section 5 that 'the same random seeds were used for each method' for the router location experiments to ensure fair comparison, but it does not report the specific seed values (e.g., a list of integers or a range). No seed information is provided in the experimental methodology (Section 4.1) or elsewhere in the paper."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the number of repetitions in the Experimental Settings section (Section 4.1): '25 trials were conducted for each setting.' Additionally, Section 5 mentions, 'We conducted 25 trials for each setting' for the router location optimization problem."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper does not employ any automated parameter tuning tools (e.g., grid search, Bayesian optimization) to determine the hyperparameters. The proposed algorithm, (1+1)-EA-SoP, features an internal adaptive mechanism for the selection probability $\u0001$ (switching between local and global mutations), which is part of the algorithm's design rather than a tuned hyperparameter. For the experimental setup, fixed values were manually selected: a constant $\u0001 = 0.9$ was used as a baseline for comparison, and for the comparative method CMA-ES-SoP, standard initial values (step-size = 1, covariance matrix = identity, initial mean sampled uniformly) were set based on prior literature/standard practices. No systematic search or tuning process was described for these settings."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "N",
+        "disambiguation": "The paper uses the metrics 'success rate' (SR) and 'SP1' in the experimental results (Tables 2, 3, and Figure 2) but does not provide explicit definitions or formulas for these metrics within the text. Additionally, the 'coverage ratio' is described procedurally (counting evaluation points within coverage ranges) but lacks a formal mathematical definition in the methodology."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for its experimental results. Specifically, in Section 4.3 (Comparison with Existing Methods), Table 3 presents the Success Rate (SR) and the median number of function evaluations for successful trials (SP1) based on 25 trials for each setting. Additionally, in Section 5 (Application to Router Location Optimization), Table 4 explicitly reports medians and inter-quartile ranges (IQR) for the coverage ratios across five patterns, and includes the results of Mann-Whitney U tests, which are statistical tests applied to the aggregated data from multiple runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper presents extensive experimental results including benchmark function evaluations (Sphere, Rosenbrock, Rastrigin) and a real-world application (router location optimization). However, the performance metrics reported are 'Success Rate' (SR) and 'SP1' (which typically refers to Success Percentile or a similar quality measure based on function values or number of evaluations, not time). There are no tables or text sections reporting execution time, runtime in seconds/minutes/hours, or computational cost comparisons in time units."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly uses the Mann-Whitney U test to compare the results of the proposed method ((1+1)-EA-SoP) with the baseline (CMA-ES-SoP) in the router location optimization experiment (Section 5, Table 4). The table caption mentions 'Mann-Whitney U test with 5% significance level' and notes that p-values were modified according to Bonferroni correction. Symbols (+, =, -) indicate statistical significance."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the significance level used for statistical testing in the caption of Table 4 (Page 8). It states: 'Symbol shows the results of Mann-Whitney U test with 5% significance level.' Additionally, the caption notes that p-values were modified according to Bonferroni correction."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper applies a Bonferroni correction for multiple comparisons. This is explicitly stated in the caption of Table 4 (Page 8): 'We note that the p-values were modified according to Bonferroni correction for two comparisons.' The paper uses Mann-Whitney U tests to compare the proposed method against a baseline across different settings, and the correction is applied to adjust for this multiple testing scenario."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

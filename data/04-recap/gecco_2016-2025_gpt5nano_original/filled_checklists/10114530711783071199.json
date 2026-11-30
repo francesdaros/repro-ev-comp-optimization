@@ -1,0 +1,170 @@
+{
+  "Fragment-based genetic programming for fully automated multi-objective web service composition": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations: Alexandre Sawczuk da Silva (Victoria University of Wellington, Wellington, New Zealand); Yi Mei (Victoria University of Wellington, Wellington, New Zealand); Hui Ma (Victoria University of Wellington, Wellington, New Zealand); Mengjie Zhang (Victoria University of Wellington, Wellington, New Zealand). All authors share the same academic affiliation."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2017 Best Paper Nominations. I checked the Best Paper Award Nominations page; in the GP (Genetic Programming) track, the listed nominations include papers such as \"How Noisy Data Affects Geometric Semantic Genetic Programming\" and \"Improving Generalization of Evolved Programs through Automatic Simplification\". The target title \"Fragment-based genetic programming for fully automated multi-objective web service composition\" does not appear in the nominations list."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2017 Best Paper Award Winners or Nominations lists provided. The GP track nominations include papers such as 'How Noisy Data Affects Geometric Semantic Genetic Programming', 'Improving Generalization of Evolved Programs through Automatic Simplification', and 'Counterexample-Driven Genetic Programming', but the given paper title 'Fragment-based genetic programming for fully automated multi-objective web service composition' is not listed."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit pseudocode blocks labeled as Algorithm 1, Algorithm 2, and Algorithm 3 (e.g., 'Algorithm 1: Steps of the layer identification process', 'Algorithm 2: Initialisation of a service composition', 'Algorithm 3: Steps of the Fragment-based MO method'), each with Input/Output and step-by-step procedures. This constitutes pseudocode for the algorithms described."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides a clear natural-language description of the combinatorial optimization problem: automated multi-objective Web service composition. It defines the composition task in terms of inputs R and desired outputs, a repository of atomic services each with inputs/outputs and QoS attributes, and functional-correctness constraints. It formalizes the MO objective with two functions (e.g., f1 = \u00afT + \u00afC and f2 = \u00afA + \u00afR) and discusses problem constructs (sequence and parallel) and a fragmented tree representation, illustrating the combinatorial search over possible workflow structures and service selections. Hence, a natural language description of the optimization problem is present."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal combinatorial-optimization formulation: a Web service composition is modeled with inputs/outputs R = (input(R), output(R)) and a service S = (input(S), output(S), {q1,...,qn}) with QoS attributes. It defines a repository SR of services and requires a functionally correct composition satisfying four constraints (1)-(4). It introduces objective functions f1 and f2 for multi-objective optimization (f1 = T\u0304 + C\u0304, f2 = A\u0304 + R\u0304) with normalization. It also provides explicit QoS aggregation equations for two workflow constructs: sequence (A = \u220f a_n, R = \u220f r_n, T = \u2211 t_n, C = \u2211 c_n) and parallel (A = \u220f a_n, R = \u220f r_n, T = max t_n, C = \u220f c_n). These elements constitute a formal mathematical formulation of the combinatorial optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "Hardware is documented: experiments ran on a personal computer with an Intel Core i7-4770 CPU @ 3.4 GHz and 8 GB RAM. Operating system details are not specified in the paper."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments using WSC-2008/2009 datasets with fixed parameter settings; there is no explicit train/validation/test split or a separate training (tuning) dataset described. Evaluation is performed on the given composition tasks across multiple runs, with parameters taken from literature rather than tuned on a separate training set."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "No separate testing/validation dataset is documented. The experiments use fixed benchmark datasets (WSC-2008 and WSC-2009) as evaluation tasks, with no explicit train/test split or held-out test set."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to supplementary materials, code repositories (e.g., GitHub/GitLab), or other artifacts are provided in the paper. The manuscript describes the fragmented-tree GP approach and NSGA-II-based MO optimization and includes algorithmic details and experimental settings, which could in principle be reproduced from the text, but there are no shared artifacts or supplementary files."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly compares the Fragmented method to two baseline/competing methods: GraphEvol and Encoded. It describes these baselines (GraphEvol uses a graph evolution representation and Encoded uses service-sequence representations), and reports results in tables (IGD, hypervolume, execution time) across multiple WSC datasets with statistical comparisons. This shows documented baseline methods and direct comparative evaluation."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper reports using fixed, manually chosen hyperparameters (e.g., population size, number of generations, crossover/mutation rates) for the genetic programming and NSGA-II MOEA. There is no mention of an automated hyperparameter tuning tool (e.g., irace, SMAC, Optuna) being used for tuning."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper reports fixed hyperparameter values used in experiments (e.g., population size 500, 51 generations, crossover 0.8, mutation 0.1, reproduction 0.1, tournament size 2, etc.) and states these are based on commonly used settings. There is no description of hyperparameter tuning or ranges searched, only the chosen values, so tuning parameter ranges are not documented."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the experimental budget for the evolutionary hyperparameters: 500 candidates evolved for 51 generations, crossover probability 0.8, mutation probability 0.1, reproduction probability 0.1, tournament size 2, and 30 independent runs per composition task, run on a specified hardware. This provides a clear tuning budget for the optimization runs."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports explicit hyperparameter settings used for the evolutionary runs: for Fragmented and GraphEvol, population size = 500, generations = 51, crossover = 0.8, mutation = 0.1, reproduction = 0.1, and tournament size = 2; the Encoded method uses crossover = 0.95 and local search = 0.05. They also state 30 independent runs per task. While they discuss these parameters as experimental settings rather than a post-hoc optimal configuration, the paper does provide the final parameter values used in their experiments."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning seed is reported. The paper notes that parameters (population size, generations, crossover/mutation rates) were set based on commonly used settings and does 30 independent runs, but there is no mention of any random seed or tuning process that would require a seed."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "Experiments were conducted with 30 independent runs per task, but the paper does not specify the random seeds (no seed values or ranges are provided in the methodology or supplementary material)."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper reports the number of repetitions: 30 independent runs per composition task, as stated in the Experiment Design section ('For each method, 30 independent runs were carried out per composition request')."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper reports fixed parameter settings for the evolutionary runs (e.g., Fragmented/GraphEvol: 500 candidates, 51 generations, crossover 0.8, mutation 0.1, reproduction 0.1, tournament size 2; Encoded: similar parameters with crossover 0.95 and local search 0.05). It also states these parameters were based on commonly used settings in the literature and does not mention any automated hyperparameter tuning tools (e.g., grid search, random search, SMAC, irace, Bayesian optimization)."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the optimization metrics and evaluation measures used. It specifies two objective functions for the MO setting: f1 = T\u0304 + C\u0304 and f2 = A\u0304 + R\u0304, with explicit normalisation and bounds (Amin, Rmin, Tmin, Cmin, Amax, Rmax, Tmax, Cmax) and notes that A and R are offset so smaller scores are better. It provides detailed QoS aggregation formulas for A, R, T, and C over both sequence and parallel workflow constructs and explains how the overall QoS attributes are computed and normalised. It then uses these objectives within NSGA-II to obtain solution fronts. For evaluation, it reports on IGD and hypervolume, describing the use of a reference Pareto front (aggregate front for IGD) and, for hypervolume, a reference point of (2, 2); while IGD formula is not explicitly given (it is a standard metric), its usage is clearly defined. Thus metrics are defined or clearly referenced."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics (mean and standard deviation) for results: Tables 1\u20133 present mean \u00b1 SD for IGD scores, hypervolume, and execution time across 30 independent runs per task; statistical tests (Wilcoxon rank-sum) are used to assess significance, indicating aggregation of results across runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper provides aggregated timing statistics (mean and standard deviation) in seconds for execution time across multiple runs: Table 3 reports mean \u00b1 std of execution time (s) for each task/method with 30 independent runs, thus timing statistics with units are reported."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports performing Wilcoxon rank-sum tests (0.05 significance level) to compare the three MO web service composition methods, with 30 independent runs per dataset and pairwise comparisons (no Bonferroni correction) to determine statistical significance of results."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports using Wilcoxon rank-sum tests with a 0.05 significance level (alpha = 0.05) for statistical comparisons, thus the significance level is reported."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper reports using Wilcoxon rank-sum tests to compare three methods, performing pairwise comparisons for each dataset, and states that these were done 'without a Bonferroni correction' (i.e., no correction for multiple testing was applied)."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

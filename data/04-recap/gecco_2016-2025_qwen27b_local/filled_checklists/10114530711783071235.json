@@ -1,0 +1,122 @@
+{
+  "HSEDA: a heuristic selection approach based on estimation of distribution algorithm for the travelling thief problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Federal Technological University of Paran\u00e1, Mohammed V University in Rabat, The University of Adelaide"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'HSEDA: a heuristic selection approach based on estimation of distribution algorithm for the travelling thief problem' was not found in the list of Best Paper Award Winners or Best Paper Award Nominations for GECCO 2017."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'HSEDA: a heuristic selection approach based on estimation of distribution algorithm for the travelling thief problem' was not found in the list of GECCO 2017 Best Paper Award Winners or Best Paper Award Nominations."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains a block titled 'Algorithm 1 A simpli\ufb01ed pseudo-code presenting the main components of HSEDA' on page 5 (labeled as page 364 in the journal pagination). This block provides a step-by-step procedural description of the proposed HSEDA framework, including input/output definitions, initialization, main loop logic, and specific function calls like 'ProbabilisticModelEstimation' and 'Sampling'. This constitutes pseudocode."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the Travelling Thief Problem (TTP), which is explicitly identified as a combinatorial optimization problem in Section 2.3 ('The Travelling Thief Problem'). The section provides a detailed natural language description of the problem, explaining that it combines the Travelling Salesman Problem and the Knapsack Problem, defining the components (cities, items, weights, profits, knapsack capacity, velocity dependencies), and describing the objective function (maximizing total travel gain)."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper contains a formal mathematical formulation of the Travelling Thief Problem (TTP) in Section 2.3. It defines the decision variables (tour $c$ and picking plan $z$), the objective function to maximize total travel gain $G(c,z)$ (Equation 6), and specific constraints and intermediate calculations such as the knapsack capacity constraint (Equation 4), the velocity calculation (Equation 3), and the total travel time (Equation 5)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper mentions the use of 'supercomputing resources provided by the Phoenix HPC service at the University of Adelaide' in the Acknowledgements section. However, it does not specify the detailed hardware configurations (such as CPU model, GPU type, or RAM size) or the operating system used for the experiments. The Experiments section only mentions the use of Matlab and the irace package, without detailing the underlying hardware or OS."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents a separate training (tuning) dataset used for algorithm configuration. In Section 4 (Experiments), the authors state that the HSEDA parameters were 'off-line tuned using the automated algorithm configuration package irace'. They specify: 'In the irace training phase, we use the following groups of small TTP instances: eil51, berlin52, eil76, and kroA100.' They further clarify that these groups are 'different from the instances considered for our experiments' (the test set), although they acknowledge some overlap ('also includes eil51 and kroA100'). The paper distinguishes between the 'training set' used for tuning and the 'test set' used for the final experimental results."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents a separation between the tuning (training) set and the test set. In Section 4 (Experiments), it states that the algorithm parameters were tuned offline using the `irace` package on a specific group of small TTP instances (eil51, berlin52, eil76, and kroA100). The authors note that these tuning groups are 'different from the instances considered for our experiments' (the test set), although there is some overlap mentioned ('also includes eil51 and kroA100'). Crucially, they state: 'This way we can test both HSEDA 's ability to create high-quality TTP solutions on the training set, and its ability to generalize to the test set.' The main experimental results presented in Section 5 are evaluated on a larger set of medium-sized instances (including a280, pcb439, rat783) which were not used for the parameter tuning process, serving as the separate testing dataset."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides a link to the source code and raw result files in footnote 3 on page 6 (Section 4, Experiments): 'The HSEDA source code and raw result files are publicly available at https://bitbucket.org/marcella_engcomp/hseda-ttp'."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares the proposed HSEDA approach against three state-of-the-art baseline algorithms: MMAS (Max-Min Ant System, cited as [30]), MA2B (a memetic algorithm using 2-opt and bit-flip, cited as [8]), and S5 (a simple heuristic from Faulkner et al., cited as [9]). These baselines are described in Section 2.3 and Section 5, and their performance is statistically compared using Friedman tests, Dunn-Sidak's post-hoc tests, and A-test measures in Tables 2 through 7 and Figure 2."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4 (Experiments) that the parameters of the HSEDA algorithm were 'offline tuned using the automated algorithm configuration package irace proposed by L\u00f3pez-Ib\u00e1\u00f1ez et al. [14].' It further details that irace is implemented in R and used with a budget of 1000 experiments on specific training instances."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that the parameters of the HSEDA algorithm were tuned using the 'irace' package (an automated algorithm configuration tool). Table 1 lists the specific values chosen for parameters such as Population size (N), Maximum runtime, Solution size (M), etc. However, the paper does not document the search spaces or ranges (e.g., min/max values or discrete sets) from which these specific values were selected during the tuning process. It only reports the final tuned values, not the ranges searched by irace."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the tuning budget in Section 4 (Experiments). It states that the parameters were offline tuned using the `irace` package and specifies: 'Additionally, we consider a budget for irace of 1000 experiments.' This clearly defines the computational budget (number of evaluations/configurations) used for the hyperparameter tuning."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the final tuned hyperparameter values in Table 1 (Page 6). The text states that the parameters were 'offline tuned using the automated algorithm configuration package irace'. Table 1 lists the specific values used for the final experiments: Population size N=10, Maximum runtime=600s, Maximum number of generations=1000, Solution size M=6, Number of solutions selected from surrogate model Nsur=7*N, Survival Rate sr=0.75, Number of solutions to the PGM NPGM=N, and Number of solutions sampled Nsmp=1000."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that hyperparameter tuning was performed offline using the 'irace' algorithm configuration package (Section 4). However, the paper does not report the random seed used for the irace tuning process or for the 30 independent runs of the algorithm itself. While it mentions that code is available, no specific seed value is listed in the text to ensure reproducibility of the tuning or experimental results."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes experimental runs (30 independent runs per instance/algorithm) but does not report the specific random seeds used for these runs in the text or supplementary information provided."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5 (Results and Discussion) that the statistical analysis (Friedman test) was executed 'considering the 30 independent runs of each algorithm.' Additionally, Equation 7 in the same section defines R as the total number of runs and specifies 'R = 30'."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper explicitly states in Section 4 (Experiments) that the parameters for the HSEDA algorithm (listed in Table 1) were 'offline tuned using the automated algorithm configuration package irace proposed by L\u00f3pez-Ib\u00e1\u00f1ez et al.' The authors also specify a budget of 1000 experiments for this tuning process on a subset of training instances."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the specific evaluation metrics used to analyze the results. In the 'Results and Discussion' section, it explicitly defines the Vargha-Delaney A measure (referred to as the A-test) by explaining that it returns a value between 0 and 1 representing the probability that a randomly selected observation from one sample is better than another. Additionally, it provides Equation 7 for the 'approximation ratio', defining the formula as the average fitness divided by the best fitness found."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics derived from 30 independent runs per algorithm. Specifically, Section 5 states that the Friedman test was applied considering the '30 independent runs' and a confidence level of 95%. Additionally, Equation 7 defines the 'approximation ratio of the average performance', which is calculated using the average of the 30 runs. Figure 2 presents 'average approximation ratios' as trend lines, further confirming the use of mean values as aggregated statistics."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "Experiments were run (comparing HSEDA with MMAS, MA2B, and S5 on 135 TTP instances), but the paper does not report aggregated timing/runtime statistics (e.g., mean or median execution times). A fixed time budget of 10 minutes (600s) is mentioned as a constraint for the experiments, and runtime is discussed qualitatively in the context of performance degradation for certain algorithms, but no statistical data on actual computation times is presented in tables or text."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5 (Results and Discussion) that the Friedman test was applied to the obtained objective values, followed by Dunn-Sidak's post-hoc test for pairwise comparisons with a significance level of \u03b1 = 0.05. Additionally, the Vargha-Delaney A-measure (A-test) was used to evaluate stochastic superiority."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the significance level in Section 5 (Results and Discussion). It mentions that the Friedman test and Dunn-Sidak's post-hoc test were executed with a confidence level of 95% (\u03b1 = 0.05)."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper performs multiple statistical tests, including the Friedman test for overall comparison and Dunn-Sidak's post-hoc test for pairwise comparisons. The Dunn-Sidak method is a specific correction for multiple comparisons (a variant of the Bonferroni correction) applied to control the family-wise error rate across the multiple pairwise tests conducted."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/bayesnet/bnt', 'https://bitbucket.org/marcella_engcomp/hseda-ttp']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The paper provides a Bitbucket repository link (https://bitbucket.org/marcella_engcomp/hseda-ttp) without a specific commit hash or DOI. Additionally, it references a third-party library (https://github.com/bayesnet/bnt) on its default branch. Neither URL constitutes a persistent archival identifier (such as a DOI) or a pinned commit, making them non-persistent."
+      }
+    }
+  }
+}

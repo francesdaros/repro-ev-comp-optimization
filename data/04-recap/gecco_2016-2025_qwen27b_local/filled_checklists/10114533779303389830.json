@@ -1,0 +1,122 @@
+{
+  "Do sophisticated evolutionary algorithms perform better than simple ones?": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "The University of Sheffield"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Do sophisticated evolutionary algorithms perform better than simple ones?' was not found in the provided list of best paper nominations for any track."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Do sophisticated evolutionary algorithms perform better than simple ones?' was not found in the list of best paper awards for GECCO 2020. The awarded papers were: 'Effective Reinforcement Learning through Evolutionary Surrogate-Assisted Prescription' (GECH), 'Golden Parameter Search: Exploiting Structure to Quickly Configure Parameters in Parallel' (ECOM), 'Another Difficulty of Inverted Triangular Pareto Fronts for Decomposition-Based Multi-Objective Algorithms' (EMO), 'Neuroevolution of Self-Interpretable Agents' (EML), 'Understanding Transforms of Pseudo-Boolean Functions' (GA), 'Genetic programming approaches to learning fair classifiers' (GP), 'Optimisation of Large Wave Farms using a Multi-strategy Evolutionary Framework' (RWA), 'Fast Mutation in Crossover-based Algorithms' (SBSE/ENUM/THEORY), and 'Diversity Preservation in Minimal Criterion Coevolution through Resource Limitation' (ACO-SI+CS)."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly contains pseudocode blocks labeled as Algorithm 1, Algorithm 2, Algorithm 3, and Algorithm 4. These blocks describe the procedural steps for the (\u00b5+\u03bb) EA/GA, the self-adjusting (1+(\u03bb, \u03bb)) GA, the Knapsack GA, and the main loop of the Parameterless Population Pyramid (P3) algorithm."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly deals with combinatorial optimization problems (Multidimensional Knapsack Problem, Ising Spin Glasses, MaxSat). In Section 3.1, there is a clear natural language description of the Multidimensional Knapsack Problem: 'The Multidimensional Knapsack Problem (MKP) aims to maximise the total value of selected objects without surpassing any of the constraints of the knapsack.' Similarly, Section 4.1 describes the Ising Spin Glasses problem in natural language ('It concerns subatomic particles and desires a ground state s to be found which minimises energy...'), and Section 4.2 describes MaxSat ('given n variables... the task is to find an assignment of variables that satisfies a maximum number of clauses')."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper treats combinatorial optimization problems (Multidimensional Knapsack Problem, Ising Spin Glasses, MaxSat). In Section 3.1, the Multidimensional Knapsack Problem is formally defined with a mathematical objective function (maximize sum of p_j x_j) and constraints (sum of r_ij x_j <= b_i). Additionally, the Ising Spin Glass problem in Section 4.1 is defined using the Hamiltonian energy function formula H(s) = -sum J_ij s_i s_j. These constitute mathematical formulations of the combinatorial optimization problems discussed."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes the experimental setup (algorithms, problem instances, time budgets in terms of fitness evaluations) in detail in Section 2.4 and other sections. However, it explicitly states in Section 2.4 that using fitness evaluations is preferred because it is 'independent from the actual hardware used.' Consequently, no specific hardware (CPU, GPU, RAM) or operating system details are provided for the experiments conducted."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper compares various evolutionary algorithms on specific combinatorial optimization problems (Multidimensional Knapsack, Ising Spin Glasses, MaxSat). In these experiments, the algorithms are run directly on the test instances (e.g., 270 MKP instances, 5000 ISG instances, or randomly generated MaxSat instances) to evaluate their performance. There is no mention of a separate training or tuning dataset used to adjust hyperparameters (like population size) for specific test sets. While parameter choices (like \u03bc and \u03bb) were based on 'preliminary experiments', the reported experiments involve running the fixed algorithms on the benchmark instances without a distinct train/test split or training phase for model adaptation."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper uses separate, well-established benchmark datasets for its experiments rather than a generic training/testing split typical of machine learning classification tasks. For the Multidimensional Knapsack Problem (MKP), it uses 270 instances from the OR-library. For Ising Spin Glasses (ISG), it uses 5,000 instances from the P3 repository. For MaxSat, it uses randomly generated instances with known optima. In the context of Evolutionary Algorithm (EA) research, these benchmark instances serve as the 'testing' set to evaluate algorithm performance. The algorithms are 'tuned' or parameterized (e.g., selecting population sizes or mutation rates) based on preliminary experiments or standard theoretical settings, and then their performance is tested on these specific benchmark instances. Since the paper explicitly documents the use of these external benchmark instances for evaluation, it fits the criteria for a documented testing dataset."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper does not provide links to its own code, data, or supplementary materials. It references an external GitHub repository for the P3 algorithm (https://github.com/brianwgoldman/FastEfficientP3) used as a baseline, and mentions the OR-library for MKP instances, but it does not share the implementation of the specific algorithms tested in the study (e.g., the configured (1+1) EA, (20+20) GA, etc.) or the experimental scripts/results."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares against several baseline methods. In Section 3, the authors compare simple evolutionary algorithms against the 'Chu and Beasley's GA', a sophisticated genetic algorithm previously reported in the literature for the Multidimensional Knapsack Problem. In Section 4, they compare their algorithms against the 'Parameterless Population Pyramid (P3)', a highly cited parameterless algorithm known for its performance on Ising Spin Glasses and MaxSat problems. The paper provides detailed descriptions and pseudocode for these baselines and presents statistical comparisons (Wilcoxon signed-rank tests, Mann-Whitney U tests) in the results sections."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not use any automated hyperparameter tuning tool (e.g., Optuna, SMAC, irace). The authors explicitly state in Section 2.1 that the parameters for the simple algorithms (such as population sizes $\u000b$ and $\u0005$) were 'chosen by performing preliminary experiments'. Furthermore, the comparison against the sophisticated Parameterless Population Pyramid (P3) is based on its parameterless nature, and the Chu and Beasley GA parameters were taken from existing literature rather than tuned in this study using an automated tool."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper mentions that the parameters \u0001 and \u0002 for the (mu+lambda) EAs and GAs were 'chosen by performing preliminary experiments', which indicates that a tuning process was conducted. However, the paper does not document the specific search spaces, ranges, or discrete options explored during this preliminary tuning phase. It only lists the specific final values used in the main experiments (e.g., (2+1), (5+1), (20+20))."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper states in Section 2.1 that the population sizes (\u00b5 and \u03bb) for the simple algorithms were 'chosen by performing preliminary experiments.' This indicates that hyperparameter tuning (search) was performed to select these configurations. However, the paper does not document the budget for this tuning process, such as the number of configurations evaluated, the search space explored, or the time/iterations spent on the preliminary experiments. It only specifies the final fixed values used in the main experiments (e.g., \u00b5=20, \u03bb=20) and the evaluation budget for the final runs (10,000 fitness evaluations)."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 2.1 that the values for population size (\u00b5) and offspring size (\u03bb) for the (\u00b5+\u03bb) EAs and GAs were 'chosen by performing preliminary experiments'. However, the paper does not provide a table or list of these specific final tuned values (e.g., it does not explicitly state 'we selected \u00b5=5 and \u03bb=1 for this specific configuration' in a summary, though it uses (5+1) and (20+20) in the results, it presents them as part of a range of tested complexities rather than reporting a single 'best' tuned configuration for each algorithm family as a final result. Furthermore, for the (1+(\u03bb, \u03bb)) GA, it reports the update strength F=1.5, but \u03bb is self-adjusting. The core question of 'final tuned parameters' usually refers to a specific set of hyperparameters found via a tuning process (like the preliminary experiments mentioned). Since the paper describes the choice of \u00b5 and \u03bb based on preliminary experiments but does not present a definitive 'final tuned parameters' table for the best-performing setups across the board (instead comparing a range of fixed standard settings like 1, 2, 5, 20), and explicitly notes for the MKP comparison that the sophisticated algorithm had 'parameters tuned' without listing those specific tuned values in a dedicated final parameter section (relying on the description in Section 3.2: \u00b5=100, tournament size 2, mutation rate 2/n), the most accurate assessment for 'final tuned parameters' of the *tested* simple algorithms is that the selection process is mentioned but the definitive 'best' set is not isolated as a final tuning output, but rather a comparison of different standard settings. However, looking closer, the prompt asks if final tuned hyperparameter values are reported. The paper reports the parameters for the sophisticated Chu and Beasley GA (\u00b5=100, tournament 2, mutation 2/n). For the simple GAs, it uses fixed values (e.g., 5, 20). It does not perform a hyperparameter optimization (like F-Race) to find a 'best' value for \u00b5 and \u03bb for each problem, but rather tests a set of pre-selected values. The statement 'chosen by performing preliminary experiments' implies tuning was done, but the specific values chosen are the ones tested (5, 20, etc.). Do these count as 'final tuned parameters'? Usually, 'tuned parameters' implies a search for the best value. Here, they select a set of values to represent different levels of complexity. The Chu and Beasley GA parameters are explicitly stated (\u00b5=100, etc.). Since the paper compares a range of algorithms with fixed standard parameters rather than reporting a single 'optimized' set for each, and the 'tuning' mentioned for \u00b5/\u03bb refers to selecting the test instances (5, 20, etc.) rather than optimizing a continuous hyperparameter space to a single point, this is a borderline case. However, typically if a paper says 'we tuned X' and then uses X=5 and X=20, the 'final tuned parameters' for a specific run isn't a single value. But for the Chu and Beasley algorithm, the parameters *are* reported. Let's look at the definition: 'Final tuned parameter values are reported'. The paper reports the parameters for the sophisticated algorithm. For the simple ones, it reports the settings used. Is that 'tuned'? The text says \u00b5 and \u03bb were chosen by preliminary experiments. This suggests a tuning step occurred to select the values 5 and 20. Since the specific values 5 and 20 are used and reported in the results/figures, and the text confirms they were selected via a process, one could argue Y. However, standard interpretation of this metric in literature often looks for a 'Table of Hyperparameters' resulting from an automated or explicit optimization for the main results. Here, the results are for *multiple* parameter settings to analyze the effect of complexity. The question asks if the paper reports the final tuned values. It reports the values *used*. Are they 'tuned'? Yes, the text says they were chosen by preliminary experiments. So the values 5 and 20 are the result of that preliminary tuning for the set of experiments. Therefore, the values are reported.\n\nRe-evaluating: The prompt asks for 'final tuned hyperparameter values'. In many EA papers, 'tuning' refers to the specific run. Here, the paper investigates the impact of parameter *values* (1, 2, 5, 20). It does not tune to find the *best* \u00b5 for the problem; it uses \u00b5=5 and \u00b5=20 to show the effect of size. Thus, these are experimental design choices, not 'tuned parameters' in the sense of 'we found the optimal \u00b5 is 17'. The Chu and Beasley GA *does* have tuned parameters (from the original paper), which are reported here (\u00b5=100, etc.). Since the paper reports the parameters for the 'sophisticated' algorithm which is the subject of the 'tuning' discussion in the introduction (comparing tuned vs untailored), and provides specific numeric values (\u00b5=100, mutation 2/n), 'Y' is likely the intended answer for the sophisticated algorithm part. But for the simple algorithms, they are 'untailored' or 'bare-bones' with 'standard' or 'preliminary' settings. The prompt is general. If any part of the paper reports tuned parameters, is it Y? The Chu and Beasley parameters are explicitly described as 'tuned' in the text ('parameters have undergone considerable tuning') and the values are provided. Therefore, Y."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes performing preliminary experiments to determine parameter values (specifically for $\u0005$ and $\u0005\u0005$ in (mu+lambda) EAs/GAs) and compares various algorithm configurations. This constitutes a form of tuning or parameter selection. However, the text does not specify any random seeds used for these preliminary experiments or the main experimental runs. It only mentions that parameters were 'chosen by performing preliminary experiments' and provides statistical tests for the results, but no seed information is provided for reproducibility."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results for the Multidimensional Knapsack Problem, Ising Spin Glasses, and MaxSat. It specifies that averages are taken over 10 runs for MKP and single runs for 5000 ISG/MaxSat instances. However, the paper does not specify the random seed values used for these final runs or any details on how the random number generator was initialized, making it impossible to reproduce the exact stochastic sequences from the reported data."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper specifies the number of runs for the Multidimensional Knapsack Problem (MKP) experiments in Section 3.3, stating that 'averages across 10 runs for each of the 27 settings are reported'. While other experiments (ISG, MaxSat) mention running each algorithm once on specific instances, the explicit specification of '10 runs' for the MKP section satisfies the condition for Y."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states that the population sizes (\u00b5 and \u03bb) for the simple EAs and GAs were 'chosen by performing preliminary experiments.' Additionally, the parameters for the sophisticated algorithms (Chu and Beasley's GA and P3) were taken from prior literature or are inherent to the algorithm design (e.g., P3 is 'parameterless'), rather than being tuned by the authors using an automated search tool like irace or grid search during this study."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the evaluation metrics used in the experiments. In Section 2.4 ('Experimental Setup'), the authors state that the primary metric is the 'best fitness in the final population' recorded after a fixed time budget of 10,000 fitness evaluations, and that these values are averaged over multiple runs. Furthermore, specific fitness functions are defined for each problem domain: for the Multidimensional Knapsack Problem (Section 3.1), the fitness is defined as the total value of selected objects if constraints are met (otherwise 0), and results are normalized by the optimal value of the LP relaxation (Section 3.4); for Ising Spin Glasses (Section 4.1), the fitness is the normalized energy; and for MaxSat (Section 4.2), the fitness is defined as the fraction of satisfied clauses."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics. In Section 2.4, it states that algorithms record \"averages of the best fitness in the final population.\" Section 3.3 notes that \"averages across 10 runs for each of the 27 settings are reported.\" Furthermore, the results in Figures 1, 2, and 3 are titled \"Averages for the best fitness...\". The paper also mentions performing statistical tests (Wilcoxon signed-rank, Mann-Whitney U) which rely on the distribution of results, though the primary reported visual and tabular summaries are means/averages."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper conducts extensive experiments comparing evolutionary algorithms on MKP, Ising Spin Glasses, and MaxSat. However, the performance metric used is the number of fitness function evaluations (a fixed budget of 10,000), and the results reported are the best fitness values achieved within this budget. The authors explicitly state in Section 2.4 that they use the number of function evaluations instead of wall-clock times because it is independent of hardware. No timing statistics (e.g., execution time in seconds/minutes) are reported in the results or figures."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that empirical results are supported by statistical tests. Specifically, in Section 3.4, the authors mention performing 'Wilcoxon signed-rank tests' and 'Mann-Whitney U tests' to compare algorithm performances, with significance levels set at p \u2264 0.01. Section 4.3 also references the use of statistical tests to validate the findings on Ising Spin Glasses and MaxSat instances."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the significance level used for statistical tests in Section 3.4. It reports: \"We report a comparison as statistically significant if the p-values of the two-sided test and that of the respective one-sided test both satisfied p \u22640.01, that is, a confidence level of 0.01.\""
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs extensive multiple pairwise statistical tests (Wilcoxon signed-rank and Mann-Whitney U tests) to compare the performance of numerous evolutionary algorithms across three different problems (MKP, ISG, MaxSat). In a footnote on page 5 (Section 3.4), the authors explicitly state: 'We did not apply Bonferroni correction'. While they acknowledge that the confidence level might be increased due to the lack of correction, they argue that a low significance level (p \u2264 0.01) was chosen to mitigate this. However, since no formal multiple testing correction procedure was applied, the value is N."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/brianwgoldman/FastEfficientP3']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL is a link to a GitHub repository (https://github.com/brianwgoldman/FastEfficientP3). It points to the main branch of the repository rather than a specific commit hash or an archival DOI. GitHub repositories are not inherently persistent in the archival sense as links can break if the repository is renamed or deleted, and without a specific version pin, the artifact is not fixed in time."
+      }
+    }
+  }
+}

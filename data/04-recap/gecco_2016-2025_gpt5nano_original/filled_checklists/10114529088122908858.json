@@ -1,0 +1,170 @@
+{
+  "A Simulated Annealing Algorithm for Maximum Common Edge Subgraph Detection in Biological Networks": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: University of Southern Denmark; Odense University Hospital; Princess Margaret Cancer Centre. Authors: Simon J Larsen (University of Southern Denmark); Frederik G Alk\u00e6rsig (University of Southern Denmark); Henrik J Ditzel (University of Southern Denmark; Odense University Hospital); Igor Jurisica (Princess Margaret Cancer Centre, Toronto); Nicolas Alcaraz (University of Southern Denmark); Jan Baumbach (University of Southern Denmark)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in the GECCO 2016 Best Paper Nominations list; scanned the official nominations page and did not find a paper with the title 'A Simulated Annealing Algorithm for Maximum Common Edge Subgraph Detection in Biological Networks' in any track."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "GECCO 2016 Best Paper Awards page did not list this paper among winners. The page shows winners for tracks ACO-SI + CO + THEORY; DETA + PES + SBSE; EMO; GP; ECOM; RWA; CS; GA; EML, and no entry matches 'A Simulated Annealing Algorithm for Maximum Common Edge Subgraph Detection in Biological Networks'."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains an explicit pseudocode listing: Algorithm 1 (Algorithm overview) shows the iterative procedure with A* \u2190 RandomAlignment(), A \u2190 A*, a Time() < MaxTime loop performing Perturbate(A), A' \u2190 LocalSearch(A'), acceptance P(A,A',T), and updating A*, thus a pseudocode block is present."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper includes a natural language description of the combinatorial optimization problem in Section 2.1 (Multiple maximum common edge subgraph). It states that given a set of graphs X, the multi-MCES consists of finding a graph H that is isomorphic to a subgraph (not necessarily induced) of each graph in X with the maximum number of edges. This clearly describes the combinatorial optimization problem (and notes its NP-hardness) and forms the basis for the algorithm design (alignment, C(u,v), etc.)."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal multi-MCES (maximum common edge subgraph) problem definition. It defines a set of graphs X = {G1,...,Gn}, an alignment A via injective mappings fi: V1 -> Vi with f1(x)=x, and a C(u,v) = number of graphs in X for which (fi(u), fi(v)) is an edge. It constructs a solution graph H with |V1| vertices and edges (u,v) for which C(u,v) = n, hence H is isomorphic to a subgraph of every Gi and has the maximum number of shared edges. The objective is to maximize |E(H)|. The paper also provides a fitness function f(A) = sum_{u,v in V(A)} C(u,v)^2, a delta function \u2206f for local search, and a simulated annealing acceptance criterion P(A,A',T), plus NP-hardness and APX-hardness statements. Together these constitute a formal mathematical formulation of the combinatorial optimization problem under study."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "Hardware is documented: a server with 500 GB RAM, two Intel Xeon E5-2680 CPUs at 2.5 GHz with 12 cores each (two logical cores per physical core) and 8 threads used. No operating system is specified in the provided text, and no cloud/cluster platform is described; however, the hardware setup is clearly reported."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "No separate training (or tuning) dataset is documented. The experiments use the described synthetic graphs and BioGRID protein-protein interaction networks as test data, and hyperparameters (e.g., annealing schedules, pheromone updates) were selected experimentally on a per-instance basis, not via a distinct training/validation split."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "No explicit separate testing/validation dataset is documented. The experiments use synthetic scale-free graphs and four BioGRID protein-protein interaction networks as evaluation data, with no reported train/validation/test split or held-out test set."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides access to artifacts: in the Supplementary Materials section it states, 'Source code and test data is available at: http://sailmcs.compbio.sdu.dk.'"
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents internal baseline comparisons and variants used for evaluation: comparisons across six algorithm configurations (combining three local search strategies with two annealing schedules), a comparison between pheromone-based perturbation and naive perturbation, and a no-annealing baseline. They also note that external baselines are lacking due to scalability, but the paper still reports baseline-style comparisons within their framework."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper evaluates multiple configurations (local search strategies and simulated annealing schedules) and states that temperature values were selected experimentally per instance. There is no mention of any automated hyperparameter tuning tool (e.g., irace, SMAC, Optuna), so tuning appears to be manual."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper reports comparing multiple hyperparameter choices (three local search strategies and two annealing schedules) and specifies some fixed parameter values (e.g., tau_min = 1.0, rho = 0.3). It also states that annealing temperature values were selected experimentally on a per-instance basis and are omitted from the text. However, it does not document explicit tuning ranges or the full set of values explored for these hyperparameters."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly uses and reports time budgets for experiments. It defines a MaxTime variable in Algorithm 1 (while Time() < MaxTime) and presents results under fixed total run times (e.g., 10m, 30m, 2h), indicating a documented tuning budget for hyperparameter tuning."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "Hyperparameter tuning is described but the paper does not provide a full list of final parameter values. It specifies tau_min = 1.0 and rho = 0.3, and notes that annealing temperatures were selected experimentally per instance and are omitted from the text. There is no table or explicit listing of the final configuration for all hyperparameters (e.g., T0, Tmin, \u03bb, rmax, etc.), so the final tuned parameter values are not fully reported."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "Tuning seed is not reported. The paper describes random components (e.g., initial alignment chosen uniformly at random and stochastic perturbations/annealing), but it does not provide a specific random seed or seed used for hyperparameter tuning. Supplementary materials indicate source code is available, but the provided text does not include any seed value."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "Final run seeds are not reported. The paper uses randomness (random initial alignment and random vertex processing order) but does not provide specific random seed values, seed lists, or ranges for the final evaluation runs in the main text or supplementary material."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "Figure 3 caption notes 'three runs' for comparing pheromone-based perturbation versus naive perturbation, providing an explicit repetition count. Other experiments mention results but do not consistently specify repetition numbers, so the paper does include a specified number of repetitions (3) but not uniformly across all experiments."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "Parameters were chosen by manual experimentation rather than automated tuning. The paper discusses several hyperparameters (annealing schedules, starting temperature T0, Tmin, lambda, ri, rmax, tau_min, rho, etc.) and explicitly states that \u201cTemperature values for the annealing schedules were selected experimentally on a per-instance basis and are omitted here,\u201d indicating per-instance manual tuning. There is no mention of automated hyperparameter optimization tools (e.g., irace, SMAC, grid search, random search, Bayesian optimization)."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines and uses explicit metrics. It formalizes MCES via C(u,v) counts and a fitness function f(A) = sum_{u,v in V(A)} C(u,v)^2, with the MCES edge count (|E(H)|) as the objective to maximize. It also defines edge correctness EC(H,X) = |E(H)| / min_{G in X} |E(G)| for self- vs cross-alignment comparisons. Additionally, results are reported as the percentage of aligned edges of the smallest graph (or Edge Correctness for self-alignment). These definitions cover both the optimization objective and evaluation metrics used in experiments."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper provides aggregated statistics: it reports average time spent on a full iteration (Table 3) and summarizes result quality as edge correctness percentages (Table 2). There are references to multiple runs (e.g., \"three runs\" in Figure 3) indicating repeated experiments, though the manuscript does not report standard deviations or confidence intervals."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports timing statistics with units. It includes Table 3 showing average time per full iteration (in seconds) for different local search strategies, and textual notes describing total run times (e.g., under 5 minutes for some instances and over 5 hours for the largest ones), indicating aggregated timing measurements across experiments."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental comparisons across different algorithm configurations (local search strategies and annealing schedules) and provides results as edge correctness percentages and runtimes, but there is no reporting of statistical hypothesis testing, p-values, confidence intervals, or any formal statistical significance tests. Conclusions are drawn qualitatively rather than statistically tested."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No statistical hypothesis tests are reported in the paper. Results are presented as edge correctness (percentage), comparison of algorithms, and running times; there is no alpha (significance level) or p-values mentioned."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "No statistical hypothesis tests with p-values are reported in the paper. Results are presented descriptively (edge correctness percentages, runtimes) across different algorithm configurations, but there is no evidence of statistical tests that would require a multiple testing correction (e.g., Bonferroni, Holm, FDR)."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['http://snap.stanford.edu/data']"
+      },
+      "availability_persistent": {
+        "value": "Y",
+        "disambiguation": "The URL points to an institutional data repository (Stanford SNAP data portal). It is hosted on a stable university domain and is intended for long-term data access, functioning as an archival/data repository. While the portal itself may not have a DOI, institutional data repositories are considered persistent for providing durable access to datasets."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The paper states that source code and test data are available at http://sailmcs.compbio.sdu.dk. However, the repository information shows this URL is inaccessible (Not accessible), indicating that the algorithm code is not publicly available in the provided artifacts."
+      },
+      "pre_post_processing_code": {
+        "value": "Y",
+        "disambiguation": "The paper provides access to source code and test data for the MCES algorithm (supplementary materials) at http://sailmcs.compbio.sdu.dk, enabling data preprocessing/postprocessing steps."
+      },
+      "analysis_code": {
+        "value": "Y",
+        "disambiguation": "The paper (GECCO '16) states in Supplementary Materials that 'Source code and test data is available at: http://sailmcs.compbio.sdu.dk.' This indicates that code to reproduce the experiments and generate results (including figures and tables) exists. The provided repository listing only shows unrelated data sources and does not host the code, but the paper itself claims availability."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated metrics (edge correctness EC(H,X) percentages) and runtimes for various algorithm configurations, but it does not present per-run or per-instance raw objective function values f(A) or the underlying C(u,v) counts. There is no accessible repository artifact containing raw objective data; only aggregated results are shown (e.g., EC values and timing) in the manuscript."
+      },
+      "raw_results_solutions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly mentions in the Supplementary Materials that source code and test data are available, indicating the presence of raw solution data artifacts. The main repository snapshot here does not include the artifacts itself, but raw data are provided via supplementary materials referenced by the paper."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated timings (e.g., total time per instance and average time per full-iteration) in tables, but it does not publish raw per-run timing logs or per-instance runtimes across seeds. No artifact with raw timing measurements is provided."
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No code repository is provided in the given data. The paper references source code at http://sailmcs.compbio.sdu.dk, but this repository is not accessible (listed as Not accessible) and the provided repository snapshot contains no files. Therefore, documentation sufficiency cannot be evaluated."
+      },
+      "functional_consistency": {
+        "value": "N",
+        "disambiguation": "The paper relies on multiple datasets (synthetic scale-free graphs generated via NetworkX and BioGRID protein\u2013protein interaction networks for RN/MM/SC/HS) and source code/test data at sailmcs.compbio.sdu.dk. The provided repository contents only include the SNAP data URL and an inaccessible sailmcs URL; no actual data files or code are present, and BioGRID data is not provided. Therefore the artifacts do not substantiate the paper's methodology claims."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "No reproduction artifacts are present in the provided repository snapshot. There are no source code files, data files, or configuration/parameter files available (file_count = 0). The paper claims that source code and test data are available online at sailmcs.compbio.sdu.dk, but that URL is inaccessible in the given artifacts, and the repository only lists an unrelated data source (snap.stanford.edu) with no accompanying code or data. Without the MCES implementation, synthetic data generators (scale-free graph generation), BioGRID data, or config/parameter files, reproduction is not possible from the supplied artifacts."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No executable code or artifacts were found in the repository. The sandbox reports that /workspace/cloned_repo does not exist, and the provided repository contents indicate only external URLs with no local files. Without runnable code or setup scripts, execution cannot be verified. If code/artifacts become available at /workspace/cloned_repo, I can attempt to run them and reassess."
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No artifacts (code, data, or libraries) were provided in the submission repository: file_count is 0 and there are no first-1000-token files available. The paper references external source code/test data at a URL, but this repository only lists external data sources (e.g., SNAP) and an inaccessible link to sailmcs.compbio.sdu.dk. Therefore, artifact reuse cannot be assessed from the provided materials."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The submission provides no runnable artifacts (no source code, data, or configuration) to reproduce the results. The paper claims that source code and test data are available at an external site (http://sailmcs.compbio.sdu.dk), but that site is inaccessible from the provided materials, and the repository contains 0 files. While the paper mentions data sources (synthetic graphs from NetworkX and BioGRID PPIs), recreating results would require the authors\u2019 exact implementation, data pre-processing steps, and experiment setup, which are not available here. Consequently, full reproducibility cannot be achieved from the provided artifacts alone."
+      }
+    }
+  }
+}

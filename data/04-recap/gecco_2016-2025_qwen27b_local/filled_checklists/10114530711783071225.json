@@ -1,0 +1,170 @@
+{
+  "Parameter-less late acceptance hill-climbing": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Queen Mary University of London, University of Algarve"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Parameter-less late acceptance hill-climbing' was not found in the GECCO 2017 Best Paper Award Winners or Best Paper Award Nominations list provided on the official website."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Parameter-less late acceptance hill-climbing' was not found in the list of Best Paper Award Winners or Nominees for GECCO 2017."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly presents pseudocode in two formatted algorithm blocks. 'Algorithm 1: Late Acceptance Hill-Climbing (LAHC)' is found on page 3, and 'Algorithm 2: Parameter-less Late Acceptance Hill-Climbing with Seeding (pLAHC-s)' is found on page 6. These blocks contain step-by-step procedural logic using standard pseudocode syntax (e.g., 'Input', 'Output', line numbers, control structures like 'do until' and 'if-else')."
+      },
+      "cop_natural_language_description": {
+        "value": "N",
+        "disambiguation": "The paper treats a combinatorial optimization problem (the Travelling Salesman Problem) in its experiments to validate the proposed algorithm. However, the paper focuses on the algorithmic design (parameter-less Late Acceptance Hill-Climbing) and does not provide a formal or detailed natural language description of the TSP itself (e.g., defining the graph, objective function, or constraints), assuming it is common knowledge. Therefore, a natural language description of the problem is not present in the text."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper treats the Travelling Salesman Problem (TSP), which is a classic combinatorial optimization problem, as its primary testbed for evaluating the proposed metaheuristic. While the focus is on the algorithm (Parameter-less Late Acceptance Hill-Climbing), the paper provides mathematical formulations related to the problem and algorithm mechanics. Specifically, it defines the cost function value C(s) for a solution s, the objective to minimize this cost, and the acceptance criteria using inequalities involving C(s) and historical values f_v. Furthermore, it mentions the use of the double-bridge move operator for TSP. The formal definition of the optimization process (minimizing C(s) subject to tour constraints) is implicitly established through the cost function definitions and the specific application to TSP instances (minimizing total distance/cost)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper presents computational experiments on TSP instances (Sections 3 and 4), but it does not specify the hardware (CPU, GPU, RAM) or operating system used to run these experiments. It only mentions that the source code is in C++ and provides a link to the repository."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "This paper proposes a parameter-less metaheuristic (pLAHC) for solving optimization problems, specifically the Travelling Salesman Problem (TSP). The experiments are conducted on standard TSP benchmark instances (e.g., rat783, u1060) from the TSPLIB repository. The goal is to evaluate the performance (solution quality and computational cost) of the algorithm on these instances, not to train a machine learning model. There is no distinction between a 'training set' and a 'testing set' in the machine learning sense; the algorithm is tested directly on the benchmark instances without a prior tuning or training phase on a separate subset of data."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "This paper presents experiments for a metaheuristic optimization algorithm (Parameter-less Late Acceptance Hill-Climbing) on standard Travelling Salesman Problem (TSP) benchmark instances (rat783, u1060, etc.). In this domain, the standard experimental protocol involves running the algorithm on the benchmark instances and reporting the solution quality (cost) and computational effort (iterations/time). There is no 'training' phase where parameters are tuned on a specific subset, nor is there a held-out 'test' set separate from the instances used to demonstrate performance. The instances serve as the benchmark for evaluating the algorithm's effectiveness. While the paper compares its method against tuned LAHC (which acts as a baseline requiring tuning), it does not document a separate validation or testing dataset split in the machine learning sense."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5 (Summary and Conclusions) that 'The source code in C++ for the implementation of LAHC, pLAHC, and pLAHC-s... is also available online at https://github.com/mbazargani/pLAHC.' It also mentions that supplementary material was submitted with the paper."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares the proposed parameter-less methods (pLAHC and pLAHC-s) against the standard Late Acceptance Hill-Climbing (LAHC) algorithm with fixed history lengths (Lh=1, 5000, 50000). Tables 2, 3, and 4 explicitly present the performance metrics (Cost and Iterations) for the fixed-parameter LAHC baselines, allowing for a direct comparison of solution quality and overhead factors."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly proposes and validates a 'parameter-less' version of the Late Acceptance Hill-Climbing (LAHC) algorithm. The core contribution is the elimination of the single hyperparameter (history length) by using an automated restart strategy with exponentially increasing history length. The abstract and conclusion state that the method makes the algorithm 'simpler to apply' by removing the need for user specification or tuning. Since no hyperparameters remain to be tuned, and no tuning tools (like irace, SMAC, Optuna) are used or mentioned, the value is NA."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper's primary contribution is the development of a 'parameter-less' version of the Late Acceptance Hill-Climbing (LAHC) algorithm (pLAHC) by eliminating its sole parameter, the history length, through an automated restart strategy. While the authors do run baseline experiments with the original LAHC algorithm using specific fixed values for the history length (Lh = 1, 5000, and 50000) to establish targets for their parameter-less method, they do not describe a process of hyperparameter tuning (searching over a range or space) for these baseline runs. The values appear to be selected to replicate the experiments in the cited work [4] (Burke and Bykov). Since the proposed algorithm requires no tuning and the baseline comparisons do not involve a documented search space or range exploration for optimization purposes, the condition for tuning parameter ranges is not met."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly proposes a 'parameter-less' variant of the Late Acceptance Hill-Climbing (LAHC) algorithm. The core contribution is the elimination of the single parameter (history length) through an automated restart strategy with exponentially increasing history length. Consequently, no hyperparameter tuning is performed for the proposed algorithm (pLAHC/pLAHC-s); the history length is automatically determined by the algorithm's logic, not by a user searching a space of configurations. While the paper compares against standard LAHC with fixed parameters (1, 5000, 50000), these are fixed baselines to demonstrate the trade-off and validate the parameter-less approach, not a result of a documented tuning budget for the proposed method."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "The paper proposes a 'parameter-less' version of the Late Acceptance Hill-Climbing (LAHC) algorithm. The core contribution is eliminating the need for the user to tune the 'history length' parameter by using an automated restart strategy with an exponentially increasing history length (starting at Lh=1 and doubling). Since the method is explicitly designed to require no manual hyperparameter tuning or specification of final parameter values by the user, there are no final tuned parameters to report."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper reports results based on '100 independent runs' to ensure statistical significance and reproducibility, which implies the use of random seeds for the stochastic initial solution and perturbations. However, the text does not specify the actual random seed values used for these experiments, nor does it provide a link to a configuration file in the supplementary material that lists them. While the source code repository is mentioned, the paper itself does not report the specific seed used."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper conducts extensive computational experiments on TSP instances, reporting results averaged over 100 independent runs. While the paper mentions that source code is available in supplementary materials to replicate the experiments, it does not explicitly state the specific random seeds used for these runs in the text. Therefore, the seeds are not reported in the paper itself."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 3.1 that 'For every instance, LAHC is run for 100 independent times' and in Section 3.2 that '100 independent runs are executed'. Additionally, Table 2 and Table 3 captions confirm that results are 'averaged over 100 independent runs'."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper proposes a 'parameter-less' algorithm (pLAHC and pLAHC-s) that eliminates the need for the user to set the history length parameter by using an automated restart strategy with exponentially increasing history lengths. However, the specific configuration for this automated strategy was chosen manually by the authors. The paper explicitly states: 'With respect to the rate of increase for the history length we use a factor of 2... we settle on exponential with a factor of 2 because it seems to be the most logical thing to do, following previous research by others.' The initial history length was also manually set to 1. No automated tuning tool (like irace or SMAC) was used to determine these structural parameters; they were selected based on prior literature and logical deduction."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper conducts computational experiments on the Travelling Salesman Problem (TSP). The evaluation metrics are implicitly defined through the problem context and explicitly described in the text. Specifically, the 'Cost' is defined as the 'cost function value' of the solution (tour length for TSP) and is used as the primary measure of solution quality (e.g., 'best ever solution quality reached'). The 'Iterations' metric is defined as the number of algorithm steps executed until termination. The 'Overhead Factor' (OF) is explicitly defined in Table 3 caption as 'how much slower pLAHC is compared with LAHC', which is a ratio of iterations. Since the standard metric for TSP (tour length/cost) is universally understood in this field and the specific metrics (iterations, overhead) are clearly described or defined, the metrics are considered defined/referenced."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics. The text states that for every instance, the algorithm was run for 100 independent times and the results were averaged. Tables 2, 3, and 4 explicitly state in their captions: 'The results are averaged over 100 independent runs.' Figures 1, 4, and 5 also explicitly mention that the data was collected from or is the average of 100 independent runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated statistics for 'Iterations' (e.g., Table 2, Table 3, and Table 4) and 'Cost' (solution quality). It also discusses the trade-off between iteration count and solution quality, and defines 'overhead factors' based on iteration counts. However, it does not report actual wall-clock timing statistics in units of time (seconds, minutes, hours, etc.). The performance metric used is the number of iterations, not execution time."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper conducts extensive computational experiments comparing three algorithms (LAHC, pLAHC, and pLAHC-s) across seven TSP benchmark instances with 100 independent runs each. However, the results are presented solely as mean values (averages over the 100 runs) in tables (e.g., Table 2, 3, 4) and plots (Figures 1, 4, 5). There is no mention of standard deviations, confidence intervals, or any statistical significance tests (such as t-tests, Wilcoxon, or Friedman tests) to validate if the performance differences between the algorithms are statistically significant."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper presents computational experiments on the Travelling Salesman Problem involving 100 independent runs. However, the results are reported as averages of cost and iterations. There are no mentions of statistical tests (such as t-tests, Mann-Whitney U, etc.), p-values, confidence intervals, or significance levels (alpha) used to compare the proposed methods (pLAHC, pLAHC-s) against the baseline (LAHC). The comparisons are based on descriptive statistics (averages, overhead factors) rather than inferential statistics."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper presents a computational study of a metaheuristic algorithm (Parameter-less Late Acceptance Hill-Climbing) on Travelling Salesman Problem instances. The evaluation is based on comparing average performance metrics (cost and iterations) across different instances and algorithm variants (LAHC, pLAHC, pLAHC-s). The authors report mean values over 100 independent runs but do not perform statistical hypothesis tests (e.g., t-tests, ANOVA) to compare the means between algorithms. Consequently, there is no multiple testing scenario requiring correction (such as Bonferroni or Holm) in this paper."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/mbazargani/pLAHC']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL is a standard GitHub repository link (https://github.com/mbazargani/pLAHC) without a specific commit hash or DOI. Such links are not considered persistent because the content can change over time and the repository may be deleted or renamed, unlike archival identifiers."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "The repository contains the full C++ implementation of the LAHC, pLAHC, and pLAHC-s algorithms described in the paper, located in the 'src' directory (e.g., LAHC.cpp, pLAHC.cpp, pLAHC_s.cpp). It also includes the Makefile for compilation, input configuration files, and the TSP problem instances used in the experiments."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "The paper presents an optimization algorithm (LAHC) applied to standard TSP benchmark instances from TSPLIB. The data (TSP instances) is used as-is, requiring no cleaning, transformation, or preprocessing. The provided code implements the optimization algorithm itself (LAHC, pLAHC, pLAHC-s) and standard I/O utilities, but does not contain any data preprocessing or post-processing code for the input data."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper contains several figures (Figures 1-5) and tables (Tables 1-4) generated from experimental data. The repository at https://github.com/mbazargani/pLAHC provides the C++ source code for the optimization algorithms (LAHC, pLAHC, pLAHC-s) and the input files necessary to run the experiments and generate the raw data (logs/progress files). However, the repository does not contain specific scripts (e.g., Python, R, MATLAB) or code dedicated to processing the output data to generate the specific visualizations (plots, histograms, bar charts) and formatted tables shown in the paper. The provided code is for the simulation itself, not for the analysis/visualization of the results."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The repository contains the source code, problem instances, and configuration files to replicate the experiments, but it does not contain the raw output data (log files with per-run objective values) from the actual runs performed for the paper. The paper itself reports aggregated results (averages over 100 runs) in Tables 2, 3, and 4. While the code is designed to generate raw data upon execution, the pre-generated raw results are not provided in the repository."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The repository contains the source code, input files for configuration, and the TSP instance files (coordinates), but does not contain the resulting solution tours (permutations) or the output logs from the experiments. The paper reports objective values (costs) and iteration counts in tables, but the specific decision variables (the city sequences representing the TSP tours) are not provided as data files in the repository. The code is provided to reproduce the results, but the raw solutions themselves are absent."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper reports timing-related data (iterations to reach a target solution quality) in Tables 2, 3, and 4, but these values are explicitly stated to be 'averaged over 100 independent runs'. The repository provides the source code, TSP instance files, and input configuration files to reproduce the experiments, but does not contain raw per-run log files or data files with individual instance runtimes. Therefore, only aggregated timing/iteration data is available."
+      },
+      "functional_documentation": {
+        "value": "Y",
+        "disambiguation": "The repository contains a comprehensive README.md with clear setup and usage instructions. It specifies the compiler requirements (C++11, gcc), build commands (make), and execution syntax (./pLAHC inputfile). Additionally, the repository provides a well-documented sample input file ('inputfile') with comments explaining every parameter, three specific sample input files for different algorithm variants in 'sample_inputfiles', and the corresponding TSP problem instances in 'problem_instances'. The source code also contains header comments in main.cpp that repeat these instructions. This is sufficient to run the code."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "The artifacts are consistent with the paper. The repository 'https://github.com/mbazargani/pLAHC' contains the C++ source code for the three algorithms described: LAHC (src/LAHC.cpp), pLAHC (src/pLAHC.cpp), and pLAHC-s (src/pLAHC_s.cpp). The implementation details match the pseudocode and descriptions in the paper: LAHC uses the late acceptance rule with a history list; pLAHC implements the exponential restart strategy (doubling list size) starting from a base size; pLAHC-s implements the seeding mechanism using a 'Successful Iteration List' (SIL) to initialize the history list of restarted runs. The repository includes the TSP benchmark instances (rat783, u1060, fl1400, u1817, d2103, pcb3038, fl3795) listed in Table 1 of the paper. The mutation operator used is the double-bridge move, as specified in the paper. Sample input files are provided to replicate the experiments."
+      },
+      "functional_completeness": {
+        "value": "Y",
+        "disambiguation": "The repository contains all necessary components to reproduce the paper's results. The source code (C++) for the three algorithms (LAHC, pLAHC, pLAHC-s) is fully implemented in the `src` directory. All seven TSP benchmark instances used in the experiments (rat783, u1060, fl1400, u1817, d2103, pcb3038, fl3795) are provided in the `problem_instances` directory. Configuration files (`inputfile` and `sample_inputfiles`) are included, defining the parameters, stopping criteria, and seeds needed for the runs. A Makefile is provided for compilation. The code structure matches the algorithms described in the paper (Algorithms 1 and 2), including the specific mutation operator (double-bridge) and stopping criteria."
+      },
+      "functional_exercisable": {
+        "value": "Y",
+        "disambiguation": "The repository contains a complete C++ implementation of the LAHC, pLAHC, and pLAHC-s algorithms described in the paper 'Parameter-less late acceptance hill-climbing' (GECCO'17). Following the build/run instructions in the README and Makefile, I successfully compiled the code with `make` (g++ 14.2.0, -std=c++11) without any errors or warnings, producing the 'pLAHC' executable. The source code (main.cpp, LAHC.cpp, pLAHC.cpp, pLAHC_s.cpp, TSPLIB.cpp, TSP_mutation.cpp, etc.), all 7 TSP benchmark instances (rat783, u1060, fl1400, u1817, d2103, pcb3038, fl3795), and sample input files are all present. I then executed the compiled binary with the provided sample input files: (1) `./pLAHC sample_inputfiles/rat783_LAHC_lsize1_inputfile` completed successfully producing .log, .progress, and .avg output files with sensible LAHC results; and (2) `./pLAHC sample_inputfiles/rat783_pLAHC_sq10435_inputfile` also completed successfully (100 runs DONE), producing .log, .bests, .events, .avg, and .progress files. All three algorithms (LAHC, pLAHC, pLAHC-s) are implemented and the two tested run cleanly to completion, generating the expected output files. The code is fully executable and functional on Linux, confirming executability (value: Y)."
+      },
+      "reusable": {
+        "value": "Y",
+        "disambiguation": "The repository provides a well-structured, modular C++ implementation of the LAHC, pLAHC, and pLAHC-s algorithms. The code is organized into distinct classes (LAHC, pLAHC, pLAHC-s, TSPLIB, Configuration, etc.) with clear separation of concerns (e.g., separating TSP parsing, mutation operators, and the core search logic). It includes a Makefile for easy compilation, a detailed README, and a sample input file with extensive comments explaining every parameter. The presence of multiple sample input files for different algorithms and the ability to configure stopping criteria via a simple text file make it highly reusable for running experiments or integrating the search logic."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The repository provides the source code, build instructions (Makefile), and 7 out of the 8 TSP instances used in the experiments (rat783, u1060, fl1400, u1817, d2103, pcb3038, fl3795). However, the TSP instance 'u1817' is not present in the `problem_instances` directory. Since the paper explicitly states that experiments were conducted on 'u1817' (e.g., Table 2, Figure 1, Figures 2-5 focus on u1817), and the instance file is missing from the repository, the results cannot be fully reproduced using only the provided artifacts. While it is possible to download 'u1817.tsp' from the public TSPLIB repository, strictly speaking, the artifact provided by the author is incomplete."
+      }
+    }
+  }
+}

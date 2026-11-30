@@ -1,0 +1,170 @@
+{
+  "Combining Multi-Objective Bayesian Optimization with Reinforcement Learning for TinyML": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Mixed",
+        "notes": "Friedrich-Alexander-Universit\u00e4t Erlangen-N\u00fcrnberg, Fraunhofer IIS"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Combining Multi-Objective Bayesian Optimization with Reinforcement Learning for TinyML' was not found in the list of Best Paper Nominations for GECCO 2025. I reviewed all nominated papers across all tracks (BBSR, CS, ECOM, EML, EMO, ENUM, GA, GECH, GP, L4EC, NE, RWA, SI, THEORY) and the title does not appear."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Combining Multi-Objective Bayesian Optimization with Reinforcement Learning for TinyML' was not found in the list of GECCO 2025 Best Paper Awards. The awards listed cover tracks such as BBSR + ENUM, CS + NE, ECOM, EML, EMO, GA + SI, GECH + THEORY, GP, L4EC, and RWA, but the specific title and authors are not present."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly contains a formatted algorithm block labeled 'Algorithm 1: Multi-Objective Bayesian Optimization with Augmented Random Search' on Page 6. This block lists the parameters and step-by-step procedural logic (including loops and equations) for the proposed method."
+      },
+      "cop_natural_language_description": {
+        "value": "NA",
+        "disambiguation": "The paper deals with Neural Architecture Search (NAS) and Hyperparameter Optimization (HPO) for deep neural networks, formulated as a multi-objective continuous optimization problem. The search space consists of continuous hyperparameters (e.g., learning rate, batch size, sparsity ratios) and is optimized using Bayesian Optimization and Reinforcement Learning. This is not a combinatorial optimization problem, which typically involves discrete decision variables and a finite set of feasible solutions (e.g., TSP, Knapsack, Job Scheduling)."
+      },
+      "cop_mathematical_formulation": {
+        "value": "NA",
+        "disambiguation": "The paper addresses a multi-objective hyperparameter optimization (HPO) problem for Neural Architecture Search (NAS) in the context of TinyML. The search space consists of continuous parameters (e.g., learning rate, batch size, pruning rates) and categorical choices, optimized using Bayesian Optimization and Reinforcement Learning. While the problem involves optimization with constraints, it is a continuous/mixed-variable optimization problem (specifically black-box optimization), not a combinatorial optimization problem (such as the Traveling Salesman Problem, knapsack, or graph partitioning) which typically involves discrete, combinatorial structures. Therefore, no mathematical formulation of a combinatorial optimization problem is present."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments involving the training and optimization of DNNs (ResNet-18, MobileNetv3) on specific datasets (CIFAR10, DaLiAc, UEA/UCR benchmarks) and mentions the use of GPUs for accelerated execution in the Method section (Page 7). However, it does not specify the exact hardware used (e.g., specific GPU model, CPU, RAM amount) or the operating system on which these experiments were conducted."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the use of separate training and testing datasets. In Section 5 (Evaluation), it states that the DNNs are trained using specific datasets (CIFAR10 and DaLiAc) and then evaluated for accuracy on those datasets (e.g., 'top-1 accuracy'). In Section 5.4.2, when comparing to ProxylessNAS, the text explicitly mentions: 'We optimized for 300 steps using CIFAR10 as the dataset for both training and validation.' This confirms that the training process involved distinct data splits (training and validation/testing) inherent to the standard deep learning workflow used in the experiments, rather than training and testing on the same set of instances without separation or using a zero-shot evaluation without training data."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper focuses on Neural Architecture Search (NAS) and hyperparameter optimization (HPO) for deploying models on TinyML devices. The 'experiments' consist of an optimization process where the algorithm (ARS-MOBOpt) searches for optimal hyperparameters (pruning, quantization, training settings) to maximize a multi-objective function (accuracy, memory, FLOPs). In this context, the datasets (CIFAR10, DaLiAc, UEA/UCR benchmark) provide the data for training the resulting DNN candidates and evaluating their performance metrics (accuracy, memory footprint) on the target hardware. The paper does not describe a machine learning experiment where the authors' *methodology* is trained on one dataset and tested on a separate, distinct testing dataset to measure the generalization of the *solver itself* (i.e., there is no 'training set' vs 'test set' split for the optimization algorithm's evaluation; rather, the optimization budget is the constraint, and performance is measured by the quality of the Pareto front found within that budget on specific benchmark datasets)."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides a link to the open-source implementation of the method. In footnote 1 on page 2, the authors state: 'A Python implementation of the Bayesian optimization-based solver discussed in this work... is available at https://doi.org/10.5281/zenodo.13918411.'"
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares its proposed method (ARS-MOBOpt) against several established baselines. Section 5.1 compares the approach against ParEGO, TurBO, MorBO, NSGA-II, and Random Sampling. Section 5.4 further compares it against PPO, MCUNet, ProxylessNAS (Zero-Shot NAS), and AMC (Automated Pruning). These baselines are named, described in the text, and their results are presented in Figures 2, 5, 6 and Tables 2, 3."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that they used 'Optuna' as a metaheuristic optimization framework for the Bayesian optimization strategies and for tuning the hyperparameters of the PPO agent (Section 5.1: 'implemented with BoTorch ... in conjunction with Optuna'; Section 5.4.1: 'we performed a PPO HPO using Optuna')."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the parameter search ranges in Table 1 (Page 8) for the main hyperparameter optimization (HPO) of the DNNs (training and pruning parameters). Additionally, Table C1 in Appendix C (Page 21) provides the specific search spaces and intervals used for tuning the PPO reinforcement learning agent's hyperparameters."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the computational budget for the hyperparameter optimization (HPO) experiments. In Section 5.1, the authors state, 'We gave each optimization strategy a search budget of 150 samples to evaluate the objective functions.' Additionally, for the specific hyperparameter tuning of the PPO algorithm described in Section 5.4.1, they mention running MOBOpt on '20 samples' for each configuration tested during the pre-optimization phase. The number of iterations/samples is the primary metric for budget in this context."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports final tuned hyperparameter values in Appendix C, specifically in Table C1. This table lists the 'Optimized' values for PPO hyperparameters (such as batch_size, clip_range, ent_coef, etc.) that were found to maximize HV improvement for the ResNet/CIFAR10 problem. Additionally, Section 5.2 explicitly states the optimal settings for the ARS agents used in the main experiments: 'sampling directions around 3, 000', 'top-k selection percentage of 1%', and 'rollout horizon of 4'."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper reports that hyperparameter optimization (HPO) was performed (specifically for PPO in Section 5.4.1 using Optuna) and mentions that experiments were run with 'five independent seeds' (Section 5.1). However, the specific values of these random seeds are not listed in the text or appendices. While a code repository is provided, the prompt requires the seed to be reported in the paper documentation provided, which it is not."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper states in Section 5.1 that 'We performed five independent seeds for each strategy and provide the observed variance.' Additionally, Section 5.2 mentions results for '5 seeds each' in Figure 3. However, the specific numerical values of these random seeds are not listed in the methodology, results, or appendices."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly specifies the number of repetitions in Section 5.1, stating: 'We performed five independent seeds for each strategy and provide the observed variance.' This indicates that the experiments were run 5 times."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The hyperparameters for the proposed ARS-based MOBOpt method (specifically the number of sampling directions N=3000, top-k selection rate=1%, and rollout horizon H=4) were determined through manual analysis of preliminary experiments on the MobileNetv3/DaLiAc task (Section 5.2), rather than by an automated tuning tool. The authors explicitly state that 'In general... yielded the best results' based on their observation, and they emphasize in Section 5.4.1 that this manual selection makes ARS robust across tasks, contrasting it with PPO which required automated tuning (Optuna) for specific problems. The search space boundaries in Table 1 were also derived from expert knowledge."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the metrics used in its evaluation. In Section 3 (Background), it provides formal definitions for Pareto dominance (Definition 3.1), the Pareto Front (Definition 3.2), and the Hypervolume (HV) indicator (Definition 3.3), which is the primary metric used to compare optimization algorithms in Section 5. Additionally, the paper provides formulas for the scalarization of objectives (Equation 7) and the reward function (Equation 8) used by the RL agents. While standard metrics like accuracy and memory (ROM/RAM) are used without formal mathematical definition, they are standard in the field, and the primary evaluation metric (Hypervolume) is clearly defined."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics across multiple runs. In Section 5.1, the authors state, 'We performed five independent seeds for each strategy and provide the observed variance.' Additionally, in Section 5.4.1, regarding the comparison with PPO, they state they 'repeated each 5 times, recording means and standard deviations'. Figure 3 also mentions '5 seeds each' and discusses variance. Therefore, aggregated statistics (mean, variance/std) are provided."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper conducts extensive experiments involving the training of DNNs, pruning, and quantization, as well as the execution of Bayesian optimization loops (150 samples). While the authors discuss computational efficiency and mention that their approach has 'negligible additional overhead' compared to baselines, they do not report specific aggregated timing statistics (e.g., mean execution time in seconds, minutes, or hours) for the optimization process or the individual evaluations. The results are reported in terms of accuracy, memory usage (ROM/RAM), FLOPs, and Hypervolume (HV), but not wall-clock time."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper conducts multiple experiments comparing the proposed method (ARS-MOBOpt) against several baselines (ParEGO, TurBO, MorBO, NSGA-II, Random, PPO, MCUNet, etc.) on various datasets and architectures. The results are presented using Hypervolume (HV) metrics, accuracy, memory, and FLOPs, often with multiple seeds to show variance (error bars or standard deviations mentioned in text/captions, e.g., 'provides the observed variance' in Section 5.1 and 'recording means and standard deviations' in Section 5.4.1). However, there are no mentions of statistical significance tests (such as t-tests, Wilcoxon signed-rank tests, or ANOVA) to validate if the observed differences in performance between the proposed method and the baselines are statistically significant. The comparisons rely on visual inspection of plots and numerical values in tables without formal statistical testing."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper does not report any significance level (alpha) for statistical tests. The evaluation section (Section 5) compares optimization algorithms based on the Hypervolume (HV) metric and visualizes results using line plots with variance (standard deviation) bars over multiple seeds. While the paper mentions 'significant improvement' in a qualitative sense (e.g., Page 9, Section 5.1), it does not perform or report results from formal statistical hypothesis tests (such as t-tests or Wilcoxon rank-sum tests) that would require specifying a p-value threshold or significance level."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper describes an algorithmic performance evaluation using deterministic metrics (hypervolume, accuracy, memory) rather than hypothesis testing. While multiple datasets and baselines are compared, the authors report mean and variance (or standard deviation) of the optimization runs (e.g., 'five independent seeds... provide the observed variance') without performing statistical significance tests (such as t-tests or ANOVA) that would necessitate multiple testing corrections (like Bonferroni or FDR). Therefore, there is no multiple testing scenario involving statistical hypothesis tests to correct."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://doi.org/10.5281/zenodo.13918411']"
+      },
+      "availability_persistent": {
+        "value": "Y",
+        "disambiguation": "The provided URL is a DOI (Digital Object Identifier) linking to a Zenodo record (10.5281/zenodo.13918411). DOIs are persistent identifiers, and Zenodo is a trusted, archival repository for research data and software, making this link persistent."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "The paper proposes a novel NAS strategy combining Multi-Objective Bayesian Optimization (MOBOpt) with Augmented Random Search (ARS) reinforcement learning. The provided repository link (https://doi.org/10.5281/zenodo.13918411) is accessible and contains the implementation. Specifically, the file `deepcompression/rl/ars/sampler.py` contains the `ARSSampler` class which implements the ARS logic described in the paper (Algorithm 1), including the use of MLP policies (`MLPPolicy` in `deepcompression/rl/policy.py`), the environment interaction with Gaussian Process surrogates (`deepcompression/rl/ars/environment.py`), and the optimization loop. The `deepcompression/rl/ppo/sampler.py` also provides the PPO implementation for comparison. Therefore, the algorithm code is publicly available."
+      },
+      "pre_post_processing_code": {
+        "value": "Y",
+        "disambiguation": "The repository provides code for data preprocessing. Specifically, the `training/dataloaders` folder contains several Python files (e.g., `cifar.py`, `daliac.py`, `animals.py`) that define PyTorch `Dataset` classes. These classes include explicit data transformation and cleaning logic, such as resizing, random cropping, flipping, normalization (e.g., `DaliacNormalize` in `daliac.py`), and label adjustment (e.g., `DaliacFixLabel`), which constitute standard data preprocessing steps for training the DNNs."
+      },
+      "analysis_code": {
+        "value": "Y",
+        "disambiguation": "The repository contains explicit code for generating the visualizations presented in the paper. Specifically, the folder `deepcompression/visualize/` includes `pareto_front.py` with functions `plot_pareto_front` and `plot_2d_pareto_fronts` (which generate the Pareto front scatter plots seen in Figure 2 and Figure 6), and `contour.py` with `plot_contour` (which generates the contour plots of the surrogate model and acquisition function seen in Figure 4). Additionally, `optimizer.py` uses `optuna.visualization.plot_optimization_history` to generate the hypervolume improvement curves shown in Figures 2, 3, and 5."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The repository contains the source code for the optimization framework (scripts to run experiments, model definitions, and configuration files) but does not contain the raw experimental results (i.e., the data files from the runs conducted in the paper). The paper presents aggregated results in the form of Hypervolume (HV) curves and Pareto fronts in figures, and summary statistics (max accuracy, min memory) in tables. While the code is available to reproduce the experiments, the actual raw objective function values from the specific runs cited in the paper are not provided in the repository or the text."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The repository provides the source code for the optimization framework (including the ARS and PPO RL agents, Bayesian optimization samplers, and DNN training/compression pipelines) along with configuration files for the search spaces and problem definitions. However, it does not contain the raw solution artifacts (such as the specific hyperparameter vectors, the resulting trained model weight files, or the Pareto front data files) obtained from the experiments presented in the paper. The paper reports objective values (HV, accuracy, memory, FLOPs) in tables and plots, but the corresponding decision variable values (the 'solutions') are not stored as data files in the repository; users would need to re-run the optimization to generate them."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper reports optimization performance metrics (Hypervolume, Accuracy, Memory, FLOPs) as aggregated averages and variances over multiple runs (seeds). It does not provide raw per-run timing data (wall-clock execution times) for the optimization process or the DNN training/inference. The repository contains the code to perform the optimization but no output logs or datasets containing timing measurements."
+      },
+      "functional_documentation": {
+        "value": "Y",
+        "disambiguation": "The repository contains a comprehensive README.md and a detailed 'Getting Started' guide (`doc/getting_started.md`) that provide clear instructions for setting up the conda environment using the provided `environment.yml`. It includes specific command-line examples for running the optimization with different strategies (e.g., ARS, BoTorch) and explains how to configure training, compression, and search space parameters via YAML files. Additionally, shell scripts in the `scripts/` folder provide ready-to-use examples for the specific experiments described in the paper (ResNet, MobileNet, DaLiAc), ensuring the code is reproducible."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "The repository contents are consistent with the paper's methodology. The paper describes a system combining Multi-Objective Bayesian Optimization (MOBOpt) with Augmented Random Search (ARS) for DNN hyperparameter and compression optimization. The repository provides the corresponding implementation: \n1. **Architecture**: It includes PyTorch implementations of the models mentioned (ResNet, MobileNet variants, MBedNet which is based on MobileNetv3). \n2. **Datasets**: It includes data loaders for CIFAR10 and DaLiAc, which are the primary datasets used in the experiments.\n3. **Optimization**: It contains the `deepcompression` package with `ARSSampler` and `PPOSampler` implementing the RL agents described in the paper (Section 4 and 5.4.1). It uses `BoTorch` for GP surrogates and `Optuna` as the HPO framework, matching the paper's description.\n4. **Compression Pipeline**: It includes the pruning and quantization configuration files (using `distiller`) and the pipeline code (`distiller_dnnrt_pipeline.py`) to evaluate the objectives (accuracy, ROM, RAM, FLOPs) via training, pruning, quantizing, and code conversion, which aligns with the objective function evaluator described in Section 4.\n5. **Scripts**: Shell scripts and a main entry point `run_optimization.py` allow running the optimization with the specified strategies (ARS, PPO, etc.) as discussed in the evaluation section.\n\nWhile some minor details like specific default hyperparameters might vary slightly or be configurable, the core components, algorithms, and workflow described in the paper are present and correctly implemented in the artifacts."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The repository contains the core optimization algorithms (ARS, PPO, MOBOpt samplers), configuration files for the specific experiments (ResNet/CIFAR10, MobileNet/DaLiAc), and data loaders. However, it is missing critical dependencies required for full reproduction: (1) The `environment.yml` relies on private Fraunhofer channels (`http://ux1702:8083/fraunhofer`) for the `fhg_distiller` and `dnnrt_convert` libraries, which are not available to the general public; (2) The `Pipeline` base class in `deepcompression/pipeline.py` is an abstract class with an unimplemented `execute` method in the main entry point `problem.py` (the concrete `DistillerAndDnnRTPipeline` is defined but the connection in `DNNProblem` uses the abstract `Pipeline`), and the actual implementation of the compression/deployment pipeline depends on the missing proprietary libraries; (3) The DaLiAc dataset is not included and requires manual acquisition and preprocessing into specific .npy formats not provided."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "The repository contains executable code (run_optimization.py as the main entry point), but it cannot be successfully executed. Key issues: (1) The code depends on proprietary/internal packages that are not available on PyPI: 'distiller' (commented as 'fhg_distiller' in environment.yml, a Fraunhofer internal package), 'dnnrt_convert' (also a Fraunhofer package), which are critical imports in problem.py, distiller_dnnrt_pipeline.py, analyze.py, config.py, optimizer.py, and all training config files. (2) The environment.yml references conda channels (nvidia, pytorch, defaults, conda-forge) but the critical packages (fhg_distiller, dnnrt_convert) are commented out, indicating they require access to a private Fraunhofer channel. (3) The code requires datasets that are not provided (CIFAR10, Daliac, etc.) at specific paths. (4) The main optimization loop requires the full DNN training+pruning+quantization+conversion pipeline which depends on the unavailable proprietary packages. (5) Even the 'example' problem mode (SPSAExampleProblem) cannot be reached because importing deepcompression triggers imports of distiller and dnnrt_convert at the module level in problem.py and distiller_dnnrt_pipeline.py. Attempted to analyze import chain: deepcompression/__init__.py imports from .problem which imports from .distiller_dnnrt_pipeline which imports 'distiller' and 'dnnrt_convert'. These are not installable via pip. The code is not executable in a standard environment without access to Fraunhofer's internal packages."
+      },
+      "reusable": {
+        "value": "Y",
+        "disambiguation": "The repository provides a comprehensive, open-source implementation of the paper's method (MOBOpt with ARS/PPO for TinyML). It is highly reusable due to: 1) Clear structure separating core optimization logic (deepcompression/mobopt, deepcompression/rl) from specific DNN training/compression pipelines; 2) Good documentation via README and a Getting Started guide; 3) Modular design allowing users to plug in different architectures, datasets, and optimization strategies (ARS, PPO, BO baselines) via YAML configurations and Python classes; 4) Inclusion of both the RL agents and the Bayesian optimization solvers, facilitating research extension."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper claims reproducibility via an open-source repository (Zenodo link provided). However, the provided repository artifacts are incomplete for full reproduction. Specifically, the core optimization pipeline relies on a `Pipeline` base class which is an abstract class in the provided code. The concrete implementation `DistillerAndDnnRTPipeline` is included, but it depends on two critical libraries listed in the `environment.yml` as commented out: `fhg_distiller` and `dnnrt_convert`. These are Fraunhofer-specific tools (likely proprietary or not publicly available on standard package indices like PyPI/Conda-forge without specific access). Without these specific binaries/tools to perform the DNN conversion to microcontroller code and calculate accurate memory usage (ROM/RAM), the objective function cannot be evaluated correctly as described in the paper (which states memory is assessed via an automatic code generator). Additionally, while CIFAR10 is standard, the DaLiAc dataset requires specific pre-processed numpy files (`daliac_train_data.npy`, etc.) which are not included in the repo, and the exact preprocessing steps to generate them from the raw DaLiAc dataset are not fully documented in the provided scripts (only a dataloader for the pre-processed format is shown). Therefore, the missing dependencies (`dnnrt_convert`, `fhg_distiller`) and potential data preprocessing gaps prevent pure reproduction from the provided artifacts."
+      }
+    }
+  }
+}

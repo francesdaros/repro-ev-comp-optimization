@@ -1,0 +1,170 @@
+{
+  "A robust experimental evaluation of automated multi-label classification methods": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Federal University of Minas Gerais (Universidade Federal de Minas Gerais), Belo Horizonte, Brazil; University of Kent (School of Computing), Canterbury, United Kingdom."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in the Best Paper Nominations list on the GECCO 2020 pages. The provided nominations cover tracks such as ACO-SI, CS, ECOM, EML, EMO, ENUM, GA, GECH, GP, RWA, SBSE, THEORY, etc., but the title \"A robust experimental evaluation of automated multi-label classification methods\" does not appear among them."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in the GECCO 2020 Best Paper Awards list. The page lists Best Paper Award recipients across tracks (e.g., GP, GA, EMO, EML, GP, RWA, SBSE-ENUM-THEORY, ACO-SI+CS) and the target title 'A robust experimental evaluation of automated multi-label classification methods' does not appear among them."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper discusses and compares various AutoMLC algorithms (Auto-MEKA_GG P, Auto-MEKAspGGP, Auto-MEKA_BO, Auto-MEKA_RS, Auto-MEKA_GS) and describes them in text, with equations and figures, but does not include any explicit pseudocode blocks, algorithm listings, or code-formatted procedures."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper treats AutoML for multi-label classification as a combinatorial optimization problem: it discusses a search space of algorithm configurations (MLC and SLC components, meta-algorithms, and hyper-parameters) across Small, Medium, and Large spaces, uses various search methods (grammar-based GP, speciation, Bayesian optimization, random search, greedy search), and defines a fitness objective (a combination of exact match, Hamming loss, F1, and ranking loss) to be optimized within given time budgets. This constitutes a natural language description of the combinatorial optimization problem being studied."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides formal mathematical definitions for the multi-label classification problem and the AutoMLC optimization task. It defines the MLC model h: X \u2192 2^L with Y \u2286 L and aims to maximize a quality criterion \u03bb; it defines evaluation metrics (Exact Match EM, Hamming Loss HL, F1 Macro FM, Ranking Loss RL) and a composite fitness function (Fitness = EM + (1 \u2212 HL) + FM + (1 \u2212 RL)) in Equation 1, and discusses grammar-based rules and constraints ensuring valid MLC configurations. Thus, there is a concrete mathematical formulation of the combinatorial optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper does not list specific hardware or operating system details for running the experiments. It mentions high-level experimental constraints (e.g., five hours runtime, per-run memory budgets of 2 GB RAM) and the MEKA/WEKA framework, but does not specify CPU/GPU models, OS, or machine configurations."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper uses stratified five-fold cross-validation over 14 datasets, with a separate test fold used for final evaluation. Additionally, during the AutoML searches, training and validation splits are resampled from the training portion every five generations, indicating a separate tuning/validation dataset within the training data."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper uses a separate test set for final evaluation. They report results on the test set (Table 2) after running the search methods, and although evaluation is conducted via stratified five-fold cross-validation, a distinct test set is explicitly used to assess the best configurations. They also describe training/validation data being resampled from the training set during optimization, with the final assessment performed on a held-out test set."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper mentions supplementary material (see sections describing the AutoMLC methods and reference to supplementary material) and provides a dataset resource link (http://www.uco.es/kdis/mllresources/). This indicates artifacts (supplementary files and datasets) are available via external links. The provided excerpt does not show an explicit code repository link."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares established baseline methods: Auto-MEKA_GGP (the grammar-based GP AutoMLC method from prior work [4]), Auto-MEKA_RS (random search), and Auto-MEKA_GS (greedy search). It also includes two additional comparison methods Auto-MEKA_spGGP and Auto-MEKA_BO as part of the experimental set. Section 4 describes these methods and Table 2 reports their HL, RL, and fitness results across three search spaces on 14 datasets, showing that baselines are named, described, and used for comparison."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper uses automated hyperparameter optimization tools/methods for AutoMLC. It explicitly employs SMAC (Sequential Model-based Algorithm Configuration) as Auto-MEKA_BO and also uses grammar-based genetic programming variants (Auto-MEKA_GG P, Auto-MEKA_spGGP) along with other automated search methods, with no manual hyperparameter tuning reported."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper describes the AutoMLC search spaces (Small, Medium, Large) and the search methods used, including budgets and the handling of hyper-parameters. However, it does not list explicit min/max values or enumerated discrete options for the hyperparameters themselves. It only mentions that real-valued hyper-parameters are discretized into 100 values and provides a few example parameter settings in an illustrative figure, but does not provide a full, explicit parameter range documentation. Therefore, tuning parameter ranges are not documented. "
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents explicit tuning budgets: (i) a five-hour time budget for the evolutionary search methods Auto-MEKA GG-P and Auto-MEKA spGGP; (ii) per-MLC configuration budgets of three minutes runtime and 2 GB RAM; (iii) population settings used during tuning (80 individuals for the evolutionary methods; eight species with 10 individuals per species for Auto-MEKA spGGP); (iv) for Auto-MEKA BO, a five-hour run budget and per-configuration budgets similar to others; (v) for Auto-MEKA RS and Auto-MEKA GS, p values of 80 and a five-hour run; and (vi) convergence/restart criteria (best solution stagnation for >5 generations and total iterations), plus resampling every five generations. These details confirm a documented tuning budget."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "Hyperparameter tuning is discussed in the context of AutoMLC search methods and their evaluation, but the paper does not present a table or list of final, dataset-specific hyperparameter values or a clearly labeled 'best configuration'. The text includes an illustrative example (e.g., a BR with Logistic Regression ridge=0.019 and threshold=0.3) and details of global experimental settings (population size, time budgets, etc.), but no final tuned parameter values per dataset are reported."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes stochastic AutoML search methods and mentions restarting with another pseudo-random seed, but it does not report any specific seed value or reproducibility statements about seeds. There is no explicit seed disclosure in the main text (and no seed information in the provided supplementary material/code excerpt). Therefore, the tuning seed is not reported."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes using randomization (e.g., restarts with pseudo-random seeds) and reports multiple runs (e.g., five independent runs per dataset, 70 total runs across datasets) but does not provide the actual random seed values, seed lists, or seed ranges used for the final evaluation runs. No seeds are reported in the provided text."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the number of experimental repetitions. It uses stratified five-fold cross-validation across 14 datasets and reports 70 runs in total (14 datasets \u00d7 5 independent runs per dataset, i.e., five folds \u00d7 one run per fold)."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The study evaluates AutoMLC methods that automatically search and configure multi-label classifiers and their hyper-parameters (e.g., Auto-MEKA_GGP, Auto-MEKA_spGGP, Auto-MEKA_BO, Auto-MEKA_RS, Auto-MEKA_GS using grammar-based GP, SMAC, random/greedy search). While some experimental setup parameters (budgets, population sizes, etc.) are manually specified, the core parameterization is determined through automated tuning/search procedures."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the evaluation metrics used: Exact Match (EM), Hamming Loss (HL), F1 Macro averaged by label (FM), Ranking Loss (RL), and a composite fitness measure defined as Fitness = EM + (1 - HL) + FM + (1 - RL). It provides explicit descriptions of EM (exact label-set match), HL (misclassified example-label pairs), FM (macro-averaged F1 across labels), and RL (penalizes irrelevant labels ranked above relevant ones). It also explains how these metrics are combined in the fitness function and notes that EM/FM should be maximized while HL/RL should be minimized, with all measures in [0,1]."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics (means and average ranks) across 14 datasets and across multiple runs; Table 2 presents average HL, RL and fitness values with average ranks, and the experimental setup uses stratified five-fold CV and 70 runs. Statistical comparisons (Friedman/Nemenyi) are also reported."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper uses fixed time budgets (five hours total for evolutionary methods; three minutes per produced MLC configuration; 2 GB RAM per run) and mentions budget-driven stopping criteria, but does not report aggregated timing statistics (no mean/median runtimes or runtime comparisons across datasets/methods). Therefore, timing statistics are not reported."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper uses non-parametric statistical tests to compare classifiers across multiple datasets: an adapted Friedman test followed by a Nemenyi post-hoc test at a 0.05 significance level. Results in Table 2 include 'Stat. Comparison' entries (e.g., 'no differences among all methods', '\u227b' indicating significant differences), indicating formal statistical testing of results."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports a significance level for statistical tests: it states that Friedman test results were followed by a Nemenyi post-hoc test with the usual significance level of 0.05, indicating alpha is specified."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper performs statistical comparisons across multiple methods using a Friedman test across 14 datasets, followed by a Nemenyi post-hoc test for pairwise method comparisons with a 0.05 significance level. The Nemenyi test is a standard multiple-comparison correction that controls the family-wise error rate when comparing several classifiers, indicating that the study accounts for multiple testing in its analysis."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['http://www.uco.es/kdis/mllresources/']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The URL http://www.uco.es/kdis/mllresources/ is a university-hosted resource page. It is not a DOI, nor a GitHub commit URL, nor an clearly archived/archival repository. Therefore, it does not satisfy persistence criteria and is considered non-persistent. If an archival version (e.g., DOI, Zenodo, or a specific commit DOI) exists, it would be marked as Y."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "No publicly available algorithm code found in the provided repository reference. The paper proposes Auto-MEKA-GGPP, Auto-MEKAspGGP, Auto-MEKA_BO, etc., but the given repository (http://www.uco.es/kdis/mllresources/) contains datasets only and no code artifacts or links to a public code repository were provided in the provided materials."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No data preprocessing or postprocessing artifacts were provided in the repository. The paper discusses experimental setup using existing MEKA/WEKA frameworks and KDIS datasets, but does not supply code for data cleaning, transformation, or preparation."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper includes figures and tables, but there is no provided code artifacts in the given repository link or in the provided content to generate these figures/tables. The repository listed (http://www.uco.es/kdis/mllresources/) hosts datasets, not analysis/plotting code, and no supplementary code is visible in the supplied materials."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated results (averages/ranks) for HL, RL, and fitness across datasets and runs, but does not provide per-run or per-dataset raw objective values in the text. The repository contents shown contain no artifacts with raw results."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "No raw solution artifacts are provided. The paper reports aggregated metrics (HL, RL, fitness) and discusses selected configurations, but there are no published raw solutions or per-instance decision-variable values. The repository contents show 0 files (no artifacts) and only the dataset source URL (kdis/mllresources), indicating no raw solution data accompanying the paper."
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "The paper reports results using aggregated metrics (HL, RL, fitness) over 14 datasets and five-hour budgets per run. It does not publish per-run timing data, per-instance runtimes, or any artifacts containing raw timing measurements."
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "The repository URL listed in the paper (http://www.uco.es/kdis/mllresources/) points to a dataset/resource portal for multi-label learning, not a code repository. The provided repository contents show no files and no code to document or run, so there is no code repository to assess for setup instructions, usage examples, or dependency information. Consequently, documentation sufficiency cannot be evaluated from this source."
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository artefacts (files) were provided to compare against the paper's methodology. The repository listing shows file_count: 0 and inaccessible: [], meaning there are no first-1000-token files available to verify the implementation of the AutoMLC methods, datasets presence, or alignment with the described search spaces and evaluation setup. Therefore, cannot confirm consistency between artifacts and the paper (datasets referenced are 14 KDIS datasets, but their presence in the repo cannot be verified)."
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No reproduction artifacts are provided. The submission only lists a repository URL (http://www.uco.es/kdis/mllresources/) and contains zero files or 1000-token previews from repository contents. The paper describes AutoMLC methods built on the MEKA framework and datasets from KDIS, but there are no code, data, or configuration files included to enable reproduction. Therefore, artifacts are insufficient for reproduction."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No executable code artifacts are available to run. The repository contents indicate only a URL reference and no actual files, and the sandbox path /workspace/cloned_repo does not exist, so there is nothing to execute or install. Consequently, executability cannot be assessed. If artifacts were provided (code, requirements, and data) we would attempt to install dependencies and run a simple entry script to verify execution."
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No artifacts (code, data, or reusable components) were provided. The paper references a repository (http://www.uco.es/kdis/mllresources/) but the supplied artifact data shows no files (file_count: 0), so there is nothing to assess for reusability beyond the paper itself."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper reports an empirical AutoMLC study with multiple new methods (Auto-MEKA_GGP, Auto-MEKA_spGGP, Auto-MEKA_BO, Auto-MEKA_RS, Auto-MEKA_GS) built on the MEKA framework and grammar-based genetic programming. The repository provided contains only a URL to the dataset resource (http://www.uco.es/kdis/mllresources/) and includes no code, configuration, scripts, or first-1000-token samples of repository files. There is no runnable code for the Auto-MEKA methods, no supplementary material attached, and no environment/script specifications to reproduce the experimental setup (grammar definitions, hyper-parameter defaults, cross-validation procedures, time/memory budgets, seed handling, or data processing steps). Although the datasets may be obtainable from the link, the core artifacts required to reproduce the results (source code, exact configurations, and experiment pipelines) are missing. Therefore, the results cannot be independently reproduced purely from the artifacts provided by the authors."
+      }
+    }
+  }
+}

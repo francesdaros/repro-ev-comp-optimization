@@ -1,0 +1,170 @@
+{
+  "On the Impact of the Renting Rate for the Unconstrained Nonlinear Knapsack Problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "The University of Adelaide (Junhua Wu, Sergey Polyakovskiy, Frank Neumann)"
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Nominated in ECOM track"
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'On the Impact of the Renting Rate for the Unconstrained Nonlinear Knapsack Problem' was not found in the GECCO 2016 Best Paper Awards list. The listed winners include papers from tracks such as ACO-SI/CO/THEORY, DETA/PES/SBSE, EMO, GP, ECOM, RWA, CS, GA, and EML, but none match the specified title or authors."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains three distinct pseudocode blocks listed as Algorithm 1, Algorithm 2, and Algorithm 3. Algorithm 1 describes the '\u03bbEA' evolutionary algorithm, Algorithm 2 describes the '(1+1) EA' solver, and Algorithm 3 describes the fitness function for calculating the failure rate."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the Nonlinear Knapsack Problem (NKP), which is a combinatorial optimization problem. Section 2, titled 'Problem Statement', provides a detailed natural language description of the problem context (a thief collecting items along a fixed route), the variables involved (profits, weights, distance, velocity), and the objective function (maximizing the total benefit which is the profit minus transportation costs). This clearly describes the combinatorial optimization problem in natural language."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly formulates the Unconstrained Nonlinear Knapsack Problem (NKP) in Section 2. It defines binary decision variables $x_{ik}$, the objective function to maximize benefit $B_S = P_S - R \\times T_S$ (Equation 2), and provides detailed mathematical formulas for the total profit $P_S$ (Equation 3) and total traveling time $T_S$ (Equation 4), including the dependency of velocity on weight (Equation 1). Section 3 further presents mathematical constraints and bounds for the renting rate $R$ (Equations 5, 6, 7, 8, 9, 10, 11, 12)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper presents computational experiments, including running an evolutionary algorithm (lambdaEA) for 100,000 iterations and a (1+1) EA for 20,000 iterations, as well as using a MIP approach. However, the paper does not specify the hardware (CPU, GPU, RAM) or the operating system used to perform these experiments. There is no 'Experimental Setup' or 'Implementation Details' section describing the computational resources."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "The paper addresses a combinatorial optimization problem (Non-linear Knapsack Problem) and does not involve machine learning training. The experiments focus on analyzing the difficulty of specific problem instances and evaluating the performance of evolutionary algorithms (1+1 EA, \u03bbEA, \u03b4EA) on them. There is no training dataset, validation set, or model tuning process involved; instead, the authors construct instances and evaluate solver performance on those specific instances."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "This paper is a theoretical and computational study of a combinatorial optimization problem (Nonlinear Knapsack Problem) using evolutionary algorithms. It does not involve machine learning models with training and testing datasets. Instead, the authors use a single TSP instance (Eil51) to generate NKP instances and evaluate the performance of solvers (EA and MIP) on those instances. There is no separation into training and testing data; the 'experiments' are runtime and quality evaluations of algorithms on specific problem instances."
+      },
+      "artifacts_provided": {
+        "value": "NA",
+        "disambiguation": "The paper presents theoretical analysis and experimental results regarding the Non-Linear Knapsack Problem (NKP). While it describes algorithms (\u03bbEA, \u03b4EA, (1+1) EA), it does not provide any links to code repositories (GitHub, Zenodo, etc.) or supplementary data files. The 'artifacts' in this context are the theoretical proofs and the specific parameter settings for the experiments (which are fully described in the text/tables), rather than software or data sets that are shared as external files. Therefore, no shareable artifacts are provided."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares against specific baseline methods. In Section 4, the proposed algorithm (\u03bbEA) is explicitly compared against a 'random generator' (random generation of items) to evaluate the non-trivial items rate, as shown in Figure 2. In Section 5.2, the paper uses a 'mixed-integer programming (MIP) approach' (cited from Polyakovskiy and Neumann [15]) as a baseline to determine the objective value (ground truth) against which the (1+1) EA's failure rate is measured. Additionally, the (1+1) EA is treated as a simple baseline algorithm whose performance is analyzed on hard instances."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform hyperparameter tuning for the algorithms used (\u03bbEA, \u03b4EA, and the baseline (1+1) EA). The parameters for the evolutionary algorithms, such as mutation probabilities (set to 1/m) and maximum iteration counts (e.g., 100,000 or 10,000), are fixed by the authors based on standard practices or problem size, without any description of an automated or manual search process to optimize these settings. The 'renting rate' R is a problem instance parameter being studied for its impact on difficulty, not a hyperparameter of the solver itself. No automated tuning tools (like irace, SMAC, Optuna) are mentioned."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper does not describe tuning the hyperparameters (such as mutation rate, population size, or number of generations) of the proposed algorithms (\u03bbEA or \u03b4EA). The parameters used (e.g., mutation probability 1/m, max iterations) are fixed by the problem structure or standard definitions (e.g., for the 1+1 EA) or simply stated as fixed values in the experimental setup (e.g., 100,000 iterations) without mentioning a search process or range exploration for these algorithmic settings. The ranges discussed in the paper (for the Renting Rate R) are input parameters of the optimization problem being studied, not hyperparameters of the algorithm being tuned."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the computational budget for the evolutionary algorithms used to generate hard instances. For the \u000bEA algorithm (Section 4), it states: \"We rerun the algorithm 5 times for each specific value of R setting the maximal number of iterations to 100,000.\" For the \u0004EA algorithm (Section 5.2), it states: \"We run \u0004EA 5 times for each given value of R setting the maximal number of iterations to be 10,000.\" Additionally, for the failure rate evaluation, it specifies: \"the fitness function restarts (1+1) EA 20 times setting the maximum number of iterations to be 20,000.\""
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "The paper does not report final tuned hyperparameter values for a solver algorithm being evaluated on a benchmark, because the paper's primary contribution is theoretical analysis and the *creation* of hard instances, not the tuning of a solver to solve a fixed problem. While the paper uses Evolutionary Algorithms (\u03bbEA, \u03b4EA, (1+1) EA), these are used as tools to generate problem instances or to test hardness. The parameters for these algorithms (e.g., mutation probability 1/m, iteration limits like 10,000 or 100,000) are set fixed for the experiments to demonstrate the generation process or to analyze failure rates, rather than being tuned to find a 'best' configuration for a specific application objective. The focus is on the 'Renting Rate' R as a problem parameter, not a hyperparameter of the algorithm being tuned."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes the use of stochastic evolutionary algorithms, specifically lambdaEA, (1+1) EA, and deltaEA, to generate instances and solve the problem. The experimental section mentions running these algorithms multiple times (e.g., 'rerun the algorithm 5 times') to obtain statistical measures like standard deviation, which implies the use of random seeds. However, the specific random seed values used for these runs are not reported in the text, methodology, or supplementary information."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes experimental runs using evolutionary algorithms (\u03bbEA and \u03b4EA) and reports results (means and standard deviations) for multiple runs (e.g., 'rerun the algorithm 5 times' and 'restarts (1+1) EA 20 times'). However, the text does not specify the random seeds used to initialize these stochastic processes or generate the random instances."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly specifies the number of repetitions for its experiments. In Section 4, it states: 'We rerun the algorithm 5 times for each specific value of R'. In Section 5.2, regarding the failure rate calculation, it states: 'We run \u03b4EA 5 times for each given value of R' and the fitness function (Algorithm 3) internally runs the (1+1) EA '20 times'."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The parameters for the evolutionary algorithms (\u03bbEA and \u03b4EA) and the (1+1) EA solver were set manually based on standard configurations or specific experimental choices rather than automated tuning. Specifically, the mutation probability was set to 1/m (standard for these problems), the maximum number of iterations was fixed at 100,000 for \u03bbEA and \u03b4EA and 20,000 for the solver, and the renting rate R was tested over a manually defined set of values (powers of 10 from 10^-3 to 10^8). No parameter tuning tools (like irace or SMAC) were used to optimize the hyperparameters of the algorithms themselves."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the metrics used to evaluate instance hardness and algorithm performance. Specifically, it provides a formal definition for the 'non-trivial items rate' (\u03bb) in Section 3.2 ('Definition Non-trivial items rate \u03bb is a fraction of the number of non-trivial items in the total number of items m in an instance') and describes how to calculate it using item-specific bounds. In Section 5.2, it defines the 'failure rate' (\u03b4) as the number of times the (1+1) EA fails to obtain a result better than the MIP approach, detailed in Algorithm 3. Additionally, it reports standard runtime metrics (average runtime in ms) for the MIP approach and (1+1) EA, which are standard measures clearly identified in the figures."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in the experimental sections. Specifically, Section 4 states that 'each point is provided with a bar depicting the standard deviation of the non-trivial items rate' for the results shown in Figure 2. Additionally, Section 5.2 mentions that Figures 5 and 6 show 'average runtimes' and have 'bars to illustrate the average values and standard deviations'. The algorithms were run multiple times (5 times for specific experiments, 20 times for fitness evaluation), and the means and standard deviations of these runs are reported in the figures."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics in milliseconds (ms). Specifically, Figure 5 displays the 'Runtime (ms) of the MIP approach' and Figure 6 displays the 'Runtime (ms) of the (1 + 1) EA'. The text accompanying these figures (Section 5.2) explicitly mentions 'average runtimes' and notes that the figures include bars illustrating 'average values and standard deviations', confirming the reporting of aggregated timing statistics with units."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper presents experimental results comparing the performance of different methods (e.g., \u03bbEA vs. random generation, MIP approach vs. (1+1) EA) across various values of the renting rate R. It reports standard deviations in its figures (e.g., Figure 2) and compares means/averages. However, there are no mentions of specific statistical hypothesis tests (such as t-tests, Wilcoxon, Mann-Whitney, ANOVA) or p-values to validate the significance of these differences. The conclusions are drawn based on the observed trends and standard deviations without formal statistical testing."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on combinatorial optimization (specifically the Nonlinear Knapsack Problem) and utilizes algorithmic analysis, theoretical runtime arguments, and descriptive experimental results (averages, standard deviations) rather than inferential statistical tests. No hypothesis tests (e.g., t-tests, ANOVA) are conducted, and consequently, no significance level (alpha) or confidence level is reported."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on combinatorial optimization, specifically the Nonlinear Knapsack Problem, and analyzes algorithm performance (evolutionary algorithms and mixed-integer programming) using deterministic metrics like optimization time, success/failure rates, and item-specific bounds. While statistical measures such as standard deviations are reported for experimental results to show variability, the study does not perform statistical hypothesis testing (e.g., t-tests, ANOVA) or pairwise significance tests between groups that would require multiple testing corrections (like Bonferroni or Holm). The analysis is descriptive and theoretical rather than inferential statistical testing."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

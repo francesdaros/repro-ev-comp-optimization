@@ -1,0 +1,170 @@
+{
+  "A heuristic algorithm based on tabu search for the solution of flexible job shop scheduling problems with lot streaming": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Universidad Aut\u00f3noma Metropolitana \u2013 Azcapotzalco (Metropolitan Autonomous University \u2013 Azcapotzalco), Mexico City, Mexico. All authors share this affiliation."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2018 Best Paper Nominations. I scanned the Best Paper Nominations page (tracks include RW, EMO, ENUM, CSS, ECOM, CSE, GA, GP, EML, etc.) and could not find a paper with the title 'A heuristic algorithm based on tabu search for the solution of flexible job shop scheduling problems with lot streaming' in the nominations list."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2018 Best Paper Awards winners list on the official site. The winners listed are: CS, DETA+THEORY+GECH, ECOM, EML, EMO, ENUM, GA, GP, and RWA. The target paper does not appear among these winners (it may appear among Best Paper Nominees, but not as a winner)."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit pseudocode blocks, notably Algorithm 1 Tabu Search algorithm, with steps for initialization, iteration, neighborhood generation, tabu lists, aspiration criteria, and stopping conditions, describing the TS procedure and its neighborhoods."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly describes the combinatorial optimization problem in natural language, introducing the Flexible Job Shop Scheduling Problem with Lot Streaming (FJSSP-LS), its features (operation-machine flexibility, lot streaming, sublot sizes), objective (minimize makespan), and key constraints; sections 2\u20133 provide problem statements and assumptions, confirming a natural-language description exists."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper presents a mathematical programming model for the Flexible Job Shop Scheduling Problem with Lot Streaming (FJSSP-LS). It defines sets (J, Ij, Sj, K, Kij), data (ptijk, dj, |Sj|), and decision variables (wsijk, usij, Cj, ssijk, csijk, zsijs'i'k, Cmax). It then provides a MILP with objective min Cmax and constraints (equations 1-14) that govern makespan, start/completion times, sublot sizes, machine assignments, and sequencing, i.e., a formal mathematical formulation of the combinatorial optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results and CPU times (e.g., 1 hour time limit, times in seconds, iterations) for comparing GUROBI and a Tabu Search heuristic, but it does not specify hardware/operating system details (CPU model, RAM, OS, or compute platform) used to run the experiments."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "No separate training (or tuning) dataset is documented. The authors evaluate on a fixed set of 48 instances (16 per data type, for a total of 48 TS/GUROBI runs) with a 1-hour time limit and perform parameter tuning (sensitivity analysis) of hyperparameters like nit and tabu list sizes, but there is no explicit train/validation/test split or a distinct tuning dataset separate from the evaluation data."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments on a fixed set of 48 instances (three data sets: edata, rdata, vdata) created for the FJSSP-LS and compares TS and GUROBI under a 1-hour time limit. There is no explicit mention of a separate testing/validation dataset distinct from the training/tuning data; experiments are performed on the same benchmark instances with multiple runs for robustness."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No artifacts (code repositories, supplementary materials, Zenodo links, etc.) are linked in the paper. It provides the TS algorithm description and experimental results within the article, but does not supply downloadable artifacts."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and uses explicit baselines for comparison: (i) a GUROBI-based mathematical programming solver as an upper-bound baseline, with results reported (Best UB) and times; (ii) a Best-Reported-Solution (BRS) baseline from the literature for the standard FJSSP (without Lot Streaming), used to assess the quality of the TS results relative to known best solutions. These baselines are named (GUROBI, BRS) and discussed in the results tables (Table 2 and Table 3) and accompanying text."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper presents a Tabu Search (TS) heuristic and reports manually tuned hyperparameters (e.g., nit, tabu list sizes) and sensitivity analysis. There is no mention of automated hyperparameter tuning tools (e.g., SMAC, IRACE, Optuna) being used. Therefore, hyperparameters were tuned manually rather than by an automated tool."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper reports specific parameter settings used in experiments (time limit, nit, tabu list sizes, neighborhood selection probability, and the sublot size random fraction \u03b1 in [1%,20%]), and notes that these values were tuned. However, it does not provide a documented search space or ranges tested (no grid/grid-search or full tuning protocol is disclosed)."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents tuning budgets: TS runs are performed with a 1 hour time limit per run; the TS iterations budget (nit) is set to 10,000 for instances LA04\u2013LA20 and 40,000 for LA24\u2013LA38, with 10 runs per instance due to stochasticity. The authors note these values were tuned to avoid useless evaluations, and they report tabu list sizes used. This constitutes a documented tuning budget."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports the final tuned TS hyperparameters used in experiments: nit (10,000 for LA04\u2013LA20 and 40,000 for LA24\u2013LA38), tabu list sizes (17 for the operation-sequence neighborhood, 13 for the operation-machine assignment neighborhood, and 17 for the sublot-size neighborhood), equal probability 1/3 to choose among three neighborhoods, and the sublot-size transfer fraction \u03b1 drawn from [1%, 20%]. These values were explicitly tuned and stated as the final settings used in the experiments."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "Tuning was performed (the paper reports stochastic runs, different nit values, and tabu list sizes), but there is no mention of any random seed value used for the tuning runs or for reproducibility. No seed is reported in the tuning methodology or elsewhere in the provided text."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports stochastic experiments (TS runs 10 times per instance and random decisions during neighborhood moves, e.g., sublot size transfers with \u03b1 \u2208 [1%, 20%]), but it does not provide the actual random seeds used for the final runs. Seeds or a seed list are not specified in the experimental methodology or supplementary materials."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in section 5.2 that, due to the stochastic nature of the TS algorithm, it was run 10 times to study robustness."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper reports fixed, manually chosen hyperparameters for the Tabu Search (TS) algorithm. They specify a 1-hour time limit for both GUROBI and TS, nit values (10,000 for LA04\u2013LA20 and 40,000 for LA24\u2013LA38), tabu list sizes (17, 13, and 17 for the three neighborhoods), and a 1/3 probability for selecting which neighborhood to modify. They explicitly state these values were tuned to avoid useless evaluations and reference a sensitivity analysis; there is no mention of automated tuning tools (e.g., grid search, random search, Bayesian optimization, irace, SMAC). Therefore, parameters were determined manually."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the evaluation metrics used. The objective is minimizing makespan (Cmax) with Cj, ss, cs, and related scheduling times defined in the mathematical model (section 3). It also reports idle time ratio Id/TPT (ratio of idle times to total processing times) as discussed in the results, and Improv (%) defined as 100 \u00d7 (Cmean(FJSSP-LS) \u2212 Cbest(FJSSP-LS)) / Cbest(FJSSP-LS). It uses Best Upper Bound (Best UB) from GUROBI and Best Reported Solution (BRS) for comparisons, with times in seconds for CPU times. These metrics and definitions are described in the methodology and computational results sections and table captions (e.g., section 5 and tables 2\u20134)."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics (mean and standard deviation) for results. Table 2 lists Avg and SD across 10 TS runs (and average CPU time), indicating that results are summarized with aggregated statistics rather than only raw per-run values."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports timing statistics with units in seconds. Table 2 presents average runtimes (At (s.)) and associated statistics (mean/SD) for the TS runs, and the text discusses CPU times, noting they are below the one-hour limit and closer to it for larger instances."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper reports comparative results between the TS heuristic and GUROBI using descriptive statistics (best, mean, SD, and relative improvements) and robustness through multiple runs, but it does not perform statistical hypothesis testing (no p-values, t-tests, Wilcoxon, ANOVA, etc.)."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper reports comparative results (means, std dev, timings) and uses terms like 'significant improvement' qualitatively, but it does not perform statistical hypothesis testing or report a significance level (alpha)."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper conducts experiments comparing TS vs GUROBI across multiple instances (48 total) and multiple runs (10 TS runs per instance) and reports descriptive statistics (Best, Avg, SD, times). However, it does not report p-values or perform statistical significance tests, nor does it apply any multiple testing corrections (e.g., Bonferroni, Holm, BH) for multiple comparisons. Therefore, no multiple testing correction is applied."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

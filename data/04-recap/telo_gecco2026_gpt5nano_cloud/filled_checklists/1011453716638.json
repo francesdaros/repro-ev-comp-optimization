@@ -1,0 +1,122 @@
+{
+  "Explainable Benchmarking for Iterative Optimization Heuristics": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Leiden Institute of Advanced Computer Science, Leiden University, Leiden, Netherlands (for all authors: Niki van Stein, Diederick Vermetten, Anna V. Kononova, and Thomas B\u00e4ck)"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Explainable Benchmarking for Iterative Optimization Heuristics' did not appear in the GECCO 2025 Best Paper Nominations list. I scanned the List of Best Paper Nominations across all tracks (BBSR, CS, ECOM, EMLE, ENUM, GA, GECH, GP, THEORY) and did not find this title."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The GECCO 2025 Best Paper Awards page does not list a paper titled 'Explainable Benchmarking for Iterative Optimization Heuristics'. The page enumerates Best Paper winners across BBSR + ENUM Tracks, CS + NE Tracks, ECOM Track, EML Track, EMO Track, GA + SI Tracks, GECH + THEORY Tracks, GP Track, L4EC Track, and RWA Track, none matching that title."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper describes and analyzes modular optimization frameworks (modCMA-ES and modDE) and the IOHxplainer tool, including their components and experimental setup, but it does not include explicit pseudocode blocks or formal algorithm listings. It provides high-level descriptions, tables of module options, and methodological steps rather than step-by-step pseudocode."
+      },
+      "cop_natural_language_description": {
+        "value": "NA",
+        "disambiguation": "NA because the work focuses on continuous, not combinatorial optimization. The paper discusses modular CMA-ES and modular Differential Evolution evaluated on continuous benchmark functions (BBOB), and there is no natural language description of a combinatorial optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on an explainable benchmarking framework for iterative optimization heuristics and modular algorithm configurations. It provides a formal definition of the benchmarking setup (A*, B, E, P, X) and a mapping that relates configurations and problem instances to performance/explainability metrics, but it does not present a formal mathematical formulation of a specific combinatorial optimization problem (i.e., discrete objective with constraints). The benchmark problems discussed (BBOB functions) are continuous optimization problems, further indicating that the work targets continuous rather than combinatorial optimization. Hence, no combinatorial optimization problem is formally defined in terms of an objective and constraints."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents hardware used for experiments: a computing cluster with 64 AMD CPU cores (128 threads) used for data collection. It does not specify the operating system, but hardware details (CPU cores and cluster usage) are clearly stated, fulfilling the criterion for documented hardware while OS remains unspecified."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not document a separate training (or tuning) dataset distinct from the testing/benchmarking data. The large experiments enumerate configurations and benchmark them, and the ML component (XGBoost/SHAP) used to explain results is trained on the collected experiment data without a reported holdout or separate test set. The authors even note that the models are intentionally overfit (high R^2) for explanation purposes. A leave-one-function-out evaluation is used for a specific explainability task (AAC analysis), not as a separate training/testing split for the main experiments."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper includes a predictive modeling step where per-function AOCC data are used to train ML models (e.g., XGBoost) to explain contributions of modules. They evaluate these models using held-out data: a leave-one-function-out and a leave-one-instance-out approach, i.e., testing on unseen functions or instances separate from the training data. The main benchmarking results (AOCC) use all configurations, but the explainability/algorithm-configuration modeling explicitly employs separate test splits."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper provides access to artifacts via multiple links: (1) a Zenodo deposit for IOHxplainer including code, experiments and results (https://doi.org/10.5281/zenodo.13341950); (2) references to a public GitHub repository containing the IOHxplainer code, notebooks and sensitivity analysis reports (cited as van Stein et al., 2024); (3) a Reproducibility Statement explicitly stating an open-source documented implementation with install/use instructions and data (AOCC data, notebooks) to repeat experiments. These indicate that code, data, and supplementary materials are available."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and uses explicit baselines for comparison: (i) default configuration baseline (the baseline CMA-ES and DE setups), (ii) single-best configurations (best per function), and (iii) average-best configurations (average across configurations). It reports results against these baselines in tables and text, and additionally compares two modular frameworks (modCMA vs modDE) as baseline-style comparisons. Baselines are clearly named and described and used to quantify gains and improvements."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper automates exploration of hyperparameters using grid search and random designs within the IOHxplainer framework (exhaustive enumeration of configurations for modCMA and modDE). It does not employ a named automated hyperparameter tuning tool (e.g., SMAC, irace, Optuna) in its experiments, though it references SMAC-like configuration spaces."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents the hyperparameter search spaces for the two modular optimization frameworks (modCMA and modDE). It lists discrete options for each module (e.g., covariance {false,true}, active {false,true}, base_sampler {Gaussian, Halton, Sobol}, elitist {false,true}, mirrored {off, mirrored, mirrored pairwise}, weights_option {default, equal, lambda-decay}, step_size_adaptation {CSA, PSR}, local_restart {none, IPOP, BIPOP}, etc.; and discretized values for continuous parameters (e.g., \u03bb in {5, 8, 10, 14, 20, 200}; \u03bc in {2, 4, 5, 7, 10, 20, 100}; F in {0.25, 0.5, 0.75, 1.25, 1.75}; CR in {0.05, 0.25, 0.5, 0.75, 1.0}; etc.). The paper also states it performs an exhaustive grid search over these configurations (full enumeration for modCMA with 17,496 configurations and modDE with 43,200 configurations) and discusses grid/random designs and budgets, providing explicit ranges and options in Tables 1\u20132 and accompanying text (Section 4.2, 3.2)."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents a defined tuning budget. Key evidence includes: (i) a fixed evaluation budget of 2,000 fitness evaluations per dimension (10,000 for 5D and 60,000 for 30D), used to evaluate each configuration; (ii) enumeration of a large configuration space (17,496 configurations for modCMA and 43,200 for modDE) across 24 BBOB functions, 5 instances per function, and 3 independent runs per instance; (iii) explicit mention of grid/random designs and the upper limit of the budget (2,000*d) in Section 4 and in the conclusion; (iv) reporting of wall-clock time for data collection (about 3 days for modCMA and 30 days for modDE). These details collectively confirm that a tuning budget was defined and reported."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports final tuned hyperparameter values. It explicitly presents the final configurations for the two modular frameworks (modCMA and modDE), including the exact parameter choices for single-best and avg-best settings, in Tables 6 and 10 (e.g., active, base_sampler, covariance, elitist, lambda, local_restart, mirrored, weights for modCMA; CR, F, adaptation_method, lpsr, lambda, etc. for modDE)."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper treats hyperparameter tuning by exhaustively enumerating configurations (grid search) and using random designs for the configuration space (Section 3.2). However, it does not report the specific random seed(s) used to drive the tuning process. Seeds are discussed later as part of assessing run variance (random variance) across multiple runs per instance, not as seeds used for sampling configurations in the tuner. Therefore, tuning seeds are not reported."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports using multiple runs and discusses random seed variance conceptually (Section 3.3) and mentions three independent runs per instance (Section 4.2), but does not provide the explicit seed values or a seed list/range in the main text or supplementary materials. The reproducibility statement points to a code repository, but explicit seeds for final evaluation runs are not listed."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The Data Collection Setup states that for each configuration they collect performance data on 24 BBOB functions in both 5D and 30D, using the first five instances of each function and performing three independent runs per instance. Therefore, the paper specifies the number of repetitions (3 runs per instance, across 5 instances per function)."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper automates parameter/hyperparameter selection through IOHxplainer using grid search and random designs over a large configuration space. It explicitly states support for exhaustive grid searches and random designs (Section 3.2.1) and performs full enumeration of configurations (e.g., 17,496 modCMA configurations and 43,200 modDE configurations) across multiple functions and dimensionalities, with no manual per-configuration tuning described."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the main performance metric AOCC (Area Over the Convergence Curve) with an explicit mathematical formula, describes its normalization (normalized AOCC) and the use of log-scaled function values, bounds lb and ub, and the budget B = 2000\u00b7d. It also explains that AOCC is used as the any-time performance measure and the basis for reported results (e.g., single-best, avg-best, default) across the BBOB functions and dimensions. Thus, metric definitions are provided for the evaluation metrics used."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper provides aggregated statistics (mean and standard deviation) for results. Examples include AOCC performance reported as values with SD in parentheses (e.g., Table 3 shows Single-Best, Avg-Best, Default, and All with figures like 0.98 (0.00)); Tables 4\u201312 similarly present mean and SD across functions, configurations, and dimensionalities (5D and 30D), often alongside p-values for significance. The experiments also involve multiple runs per instance (e.g., 3 independent runs per instance) and report aggregated summaries across functions and configurations, indicating explicit use of aggregated statistics."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated experiment runtime: the data collection took approximately 3 days of wall-clock time for modCMA and 30 days for modDE on a 64-core CPU cluster. This provides timing in concrete units (days) and reflects aggregated runtime across experiments."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper reports and discusses statistical testing for comparisons of algorithm configurations. It provides p-values for comparisons (e.g., p-values behind standard deviations in tables, indicating independent t-tests) and explicitly mentions using tests such as Friedman and Nemenyi for ranking comparisons in the benchmarking context (3.1.2). These indicate formal statistical testing to validate results rather than purely descriptive reporting."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports statistical tests and provides p-values; it explicitly uses a significance threshold of p < 0.05 (i.e., alpha = 0.05) in its results discussion and tables (e.g., notes stating p-values behind standard deviations and references to p < 0.05)."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper reports p-values for multiple pairwise comparisons (e.g., single-best vs avg-best across many functions and dimensions and analyses like SHAP contributions) but does not describe or apply any multiple testing correction (e.g., Bonferroni, Holm, BH). Given the extensive number of tests performed, a correction would be expected to control familywise error or false discovery rate, but no such correction is mentioned."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/FacebookResearch/Nevergrad', 'https://doi.org/10.5281/zenodo.13341950']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The paper provides two artifact links: a GitHub main-page URL (https://github.com/FacebookResearch/Nevergrad) which is not a persistent archival URL, and a DOI-based Zenodo record (https://doi.org/10.5281/zenodo.13341950) which is persistent. Since not all artifact URLs are persistent (one is a non-archival link), the overall persistence assessment is N."
+      }
+    }
+  }
+}

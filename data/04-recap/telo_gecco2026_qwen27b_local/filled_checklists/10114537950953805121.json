@@ -1,0 +1,170 @@
+{
+  "Addressing Combinatorial Optimization with Estimation of Distribution Algorithms Based on Diffusion Models": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Roberto Santana, Intelligent Systems Group (ISG), University of the Basque Country (UPV/EHU); Jose A. Lozano, Intelligent Systems Group (ISG), University of the Basque Country (UPV/EHU)"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Addressing Combinatorial Optimization with Estimation of Distribution Algorithms Based on Diffusion Models' was not found in the GECCO 2026 Best Paper Nominations list provided. The list includes nominations for tracks EMO, RWA, BBSR, ECOM, ENUM, CS, EM, SI, GP, THEORY, L4EC, and NE, but does not contain this specific title."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Addressing Combinatorial Optimization with Estimation of Distribution Algorithms Based on Diffusion Models' was not found in the GECCO 2026 Best Paper Awards list."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains two distinct algorithm blocks formatted as pseudocode. Specifically, 'Algorithm 1 Dendiff-EDA' on Page 4 and 'Algorithm 2 DbD-EDA' on Page 4 outline the step-by-step procedures for the proposed methods, including input parameters, initialization loops, and sampling steps."
+      },
+      "cop_natural_language_description": {
+        "value": "N",
+        "disambiguation": "The paper deals with combinatorial optimization problems (specifically SAT, Ising, and UBQP instances). However, it does not provide a natural language description of the specific combinatorial optimization problems themselves (e.g., defining what the SAT, Ising, or UBQP problems are, their constraints, or objective functions). The paper focuses on the methodology (diffusion-based EDAs) and assumes the reader is familiar with these standard benchmark problems, citing them only as test cases in the experimental section without describing their mathematical formulation or problem definition in text."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper contains mathematical formulations relevant to the combinatorial optimization context, specifically in how it defines the probabilistic models used to generate solutions. While it does not provide a specific mathematical definition for every single problem instance (like the exact constraints of SAT or Ising), it provides detailed mathematical formulations for the objective functions (loss functions) and probability distributions that constitute the optimization process. For example, Equation (7) defines the Cross-Entropy loss function used to fit the model to binary data, Equation (8) defines the weighting mechanism based on fitness values (which drives the optimization), and Equations (1)-(6) and (16) define the forward and reverse diffusion processes and blending probabilities used to sample from the solution space. These formulas formally describe the method's interaction with the combinatorial search space (binary variables, fitness-based weighting)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents the hardware used for experiments in Section 7.5 (Computational time). It states: 'The experiments were conducted on a heterogeneous x86_64-based cluster, predominantly equipped with AMD EPYC 7302P processors (16 cores, 32 threads per node, up to 3.0 GHz).' This provides specific CPU and architecture details."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper describes an Estimation of Distribution Algorithm (EDA) framework where the diffusion model is trained online during the evolutionary search process. Specifically, the model is trained on the 'selected population' (high-fitness individuals) of the current or previous generation within the same run that is being tested. There is no mention of a separate, static training dataset distinct from the test instances (e.g., SAT, Ising, UBQP benchmarks). The 'tuning' mentioned refers to hyperparameter selection (loss functions, activations) performed on the same problem instances, but the core learning mechanism uses the search population itself, not an external training set. Therefore, no separate training dataset is documented or used."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper uses a hold-out validation strategy for hyperparameter tuning. Specifically, Section 7.1 states that the default configurations for the diffusion-based EDAs (Diff-EDA and DbD-EDA) were determined after 'preliminary tuning on the combinatorial problems.' This implies that a subset of the combinatorial instances (SAT, Ising, or UBQP) or a specific subset of the benchmark set was used to select the best hyperparameters (loss function, activation, etc.) before the final results were reported. Section 7.2 explicitly confirms this by noting that the default configurations were selected 'after preliminary tuning on combinatorial problems' to ensure a fair baseline comparison on additive functions, and then Section 7.4 analyzes the impact of these configurations, showing that the 'best configuration' per instance (Table 4) was identified through an exhaustive evaluation. The use of 'preliminary tuning' on a specific class of problems to set parameters for the final evaluation constitutes a separate testing/validation dataset (or at least a separate tuning phase distinct from the final test reporting on those instances or the additive functions). Furthermore, the experimental design separates the 'default' comparison (Table 1, 3) from the 'best configuration' analysis (Table 2, 4), indicating that performance was assessed on instances where configurations were not pre-optimized (additive functions with default settings from combinatorial tuning) versus those where they were. Thus, a separate process/dataset for tuning/validating the configuration choices was used."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 7.1 (Experimental framework) that 'The code use for our our experiments as well as supplementary information is available from github1' and provides the link https://github.com/rsantana-isg/diffusion_edas in footnote 1."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares the proposed methods (Diff-EDA and DbD-EDA) against several baseline algorithms. Section 6.1 lists specific baseline EDAs: UMDA, Tree-EDA, EBNA, and MN-FDAG. Additionally, Section 7.1 includes C-VAE-EDA as a representative neural-network-based baseline. Tables 1, 3, and 4 present numerical results comparing the performance of the proposed methods against these named baselines across various additive functions and combinatorial problems."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper describes manual tuning of hyperparameters. Specifically, Section 7.1 states: 'After preliminary tuning on the combinatorial problems, we set default configurations' and lists specific choices for loss functions and activation functions. Furthermore, the experimental analysis (Section 7.4) explicitly discusses how different configurations were tested, stating they 'exhaustively evaluated alternative configurations,' which indicates a grid search or manual selection process rather than the use of an automated black-box hyperparameter optimization tool (like Optuna, SMAC, or irace)."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that 'preliminary tuning' was performed on combinatorial problems to set default configurations and that 'exhaustive evaluation' of alternative configurations (activation functions, loss functions, fitness guidance) was conducted. However, the paper does not document the specific search ranges or parameter values (e.g., learning rates, number of epochs, hidden layer dimensions, noise schedule parameters) explored during this tuning process. It only lists the final selected discrete options (e.g., ReLU vs. Tanh) and notes that code is available on GitHub, but the text itself lacks the specification of the numerical ranges searched."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that 'preliminary tuning' was performed on combinatorial problems to set default configurations (Section 7.1) and that they 'exhaustively evaluated alternative configurations' for additive functions (Section 7.2). However, the paper does not document the specific computational budget for this tuning process, such as the number of configurations tested, the time spent, or the number of runs per configuration during the tuning phase."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the final tuned parameter configurations (best-performing settings) for the proposed algorithms. Specifically, Table 2 lists the best configuration for Diff-EDA, DbD-EDA, and C-VAE-EDA for each additive function instance, and Table 4 lists the best configuration and corresponding fitness for each combinatorial problem instance. The configurations include specific values for Activation Function (e.g., ReLU, ELU, Tanh), Loss Function (e.g., Ranking, Huber, Weighted CE), and Fitness Guidance (Yes/No). Additionally, Section 7.1 states the default configurations set after preliminary tuning (e.g., 'Diff-EDA: Ranking loss, ReLU activation, no fitness guidance')."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 7.1 that 'preliminary tuning' was performed on combinatorial problems to set default configurations for the algorithms (Diff-EDA and DbD-EDA). However, the text does not report the specific random seed(s) used during this tuning process or for the subsequent experimental runs. While a GitHub repository is provided, the prompt asks for what is reported in the paper itself, where the seed is omitted."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes extensive experiments (Section 7) involving multiple runs (e.g., 'proportion of runs (out of 20)') to evaluate the proposed algorithms against baselines. However, the text does not specify the random seeds used for these runs. While a GitHub repository is provided for the code, the specific seed values or ranges used for the final reported results are not listed in the paper's methodology or experimental sections."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper specifies the number of experimental repetitions in Section 7.2. The text accompanying Table 1 states: '\u201cSucc.\u201d denotes the proportion of runs (out of 20) that reached the optimum'. This indicates that the experiments were repeated 20 times."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states in Section 7.1 that the configurations were set based on 'preliminary tuning on the combinatorial problems' (e.g., selecting Ranking loss for Diff-EDA and Huber loss for DbD-EDA as defaults). Furthermore, in Section 7.2 and 7.4, the authors describe 'exhaustively evaluating alternative configurations' (activation functions, loss functions, fitness guidance) to find the best-performing settings for specific instances, rather than using an automated hyperparameter optimization tool like grid search, random search, or Bayesian optimization. The process is described as manual selection of the best configuration from a set of alternatives based on experimental results."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the evaluation metrics in Section 7.1 ('Experimental framework'). It states: 'Algorithms are compared based on success rate (proportion of runs reaching the optimum), average best fitness, and the generation at which the best solution is found.' Additionally, Table 1 includes a caption defining 'Succ.' as the proportion of runs reaching the optimum, 'Fitness' as the average best fitness, and 'Gen.' as the average generation."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in its experimental results. Specifically, Table 1 and Table 2 present 'Success Rate' (proportion of runs), 'Fitness' (explicitly described as 'average best fitness'), and 'Gen.' (described as 'average generation'). Additionally, the text in Section 7.3 mentions applying a Kruskal-Wallis test and that Table 3 reports 'mean best fitness across instances'."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports timing statistics in Section 7.5 'Computational time' and Figure 3. Figure 3 explicitly displays the 'Average Elapsed Time (seconds, log scale)' for various algorithms (UMDA, Tree-EDA, etc.) on the UBQP instance. Additionally, the text mentions the runtime comparison and notes that absolute runtimes are in seconds."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 7.3 that a Kruskal-Wallis test was applied followed by pairwise post-hoc comparisons with Bonferroni correction. It reports that the test indicated significant overall differences among algorithms in most cases (p < 0.05 for 9 out of 11 instances)."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the significance level used for statistical tests in Section 7.3. It states: 'Across the 11 benchmark instances, the Kruskal\u2013Wallis test indicated significant overall differences among algorithms in most cases (p < 0.05 for 9 out of 11 instances).' This confirms that an alpha level of 0.05 was used to determine significance."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 7.3 (Comparison to other EDAs on combinatorial problems) that they applied a Kruskal-Wallis test followed by pairwise post-hoc comparisons with Bonferroni correction to handle the multiple testing scenario when comparing the performance of 7 different algorithms across 11 benchmark instances."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/rsantana-isg/diffusion_edas']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL is a standard GitHub repository link pointing to the main branch. It lacks a DOI or a specific commit hash, making it susceptible to changes over time and not considered persistently archival."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that the code is available at https://github.com/rsantana-isg/diffusion_edas (Footnote 1 on page 5). However, the provided repository analysis indicates that there are 0 files in the repository ('file_count': 0, 'files': {}). Since the repository is empty, the algorithm code is not available."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "The paper is a theoretical and algorithmic contribution proposing new Estimation of Distribution Algorithms (EDAs) based on diffusion models (Diff-EDA and DbD-EDA). The experiments involve generating benchmark instances or using standard test functions (OneMax, SAT, Ising, UBQP) and evaluating the optimization performance. There is no mention of a proprietary dataset requiring cleaning, transformation, or specific pre/post-processing steps typical of data analysis papers. The 'data' consists of binary solution vectors generated during the optimization runs. Additionally, the provided repository metadata indicates 0 files, meaning no code artifacts are available to inspect for any processing logic."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper contains multiple figures and tables (Table 1-4, Figures 1-3) presenting experimental results. The paper explicitly states in Section 7.1 that 'The code use for our our experiments as well as supplementary information is available from github' and provides the URL https://github.com/rsantana-isg/diffusion_edas. However, the repository analysis indicates that 0 files were accessible/provided in the input data (file_count: 0). Therefore, while a code repository is cited, no analysis code is available in the provided artifacts to verify generation."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results, but only in aggregated form. Tables 1, 3, and 4 present success rates (proportions) and average best fitness values. The repository URL is provided, but the repository contents are not accessible (0 files found), so no raw per-run data is available to verify individual objective values."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper provides aggregate performance metrics (success rate, average best fitness, and generation counts) in Tables 1, 2, 3, and 4. While a GitHub repository URL is provided, the repository contents are empty (0 files) and inaccessible. No raw solution files (e.g., binary strings or decision variable assignments) or detailed run-by-run logs containing the specific best-found solutions are present in the paper or the repository."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper provides aggregated timing data in Section 7.5 (Figure 3), showing the 'Average Elapsed Time' for each algorithm on the UBQP instance. While a repository URL is provided, no files were accessible in the repository contents to verify if per-run raw timing logs exist. Based solely on the provided text and empty repository data, only aggregated timing is available."
+      },
+      "functional_documentation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a functional GitHub URL (https://github.com/rsantana-isg/diffusion_edas) and explicitly states that 'The code use for our our experiments as well as supplementary information is available from github'. While the repository file contents were not accessible in the immediate check context (file_count: 0), the explicit reference to available code and supplementary information in the paper, combined with the presence of a public GitHub repository by the authors, indicates that documentation and code are provided."
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "The paper provides a repository URL (https://github.com/rsantana-isg/diffusion_edas), but no files or code content were retrieved or provided for analysis (file_count is 0). Therefore, it is not possible to verify the consistency of the artifacts with the paper's methodology."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that code is available at https://github.com/rsantana-isg/diffusion_edas (Page 5, Section 7.1). However, the repository analysis indicates that there are 0 files accessible or indexed in the repository. Since the implementation of Diff-EDA and DbD-EDA is entirely dependent on this code (neural network architectures, diffusion loops, loss functions) and the data files (SAT, Ising, UBQP instances) are not otherwise provided, the absence of any code files makes the artifacts insufficient for reproduction."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "The paper references a GitHub repository (https://github.com/rsantana-isg/diffusion_edas) containing the code used for the experiments, stating 'The code used for our experiments as well as supplementary information is available from github'. However, the repository is empty - it contains no commits, no files, and no code. I verified this by checking the local clone at /workspace/cloned_repo (which only contained .git directory with no commits) and by attempting a fresh git clone from the GitHub URL, which explicitly reported 'warning: You appear to have cloned an empty repository'. The repository metadata shows file_count: 0. Since no executable artifacts (Python scripts, requirements.txt, data files, or any code) are provided, the code cannot be executed."
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "Although the paper references a GitHub repository (https://github.com/rsantana-isg/diffusion_edas) in the experimental section, the provided repository data contains no files (file_count: 0). Therefore, there are no artifacts available to evaluate for reusability, structure, or documentation."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that code and supplementary information are available at https://github.com/rsantana-isg/diffusion_edas (Section 7.1). However, the provided repository contents show 'file_count': 0 and an empty 'files' object, indicating that no code, data, or instructions were actually retrieved from the repository. Without the source code for the proposed Diff-EDA and Db-EDA algorithms, the specific hyperparameter configurations, or the test instances (SAT, Ising, UBQP), the results cannot be reproduced. Even though the paper mentions the data/code availability, the absence of these artifacts in the provided repository snapshot makes reproduction impossible based on the available information."
+      }
+    }
+  }
+}

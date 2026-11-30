@@ -1,0 +1,170 @@
+{
+  "Evolutionary Approaches to Optimization Problems in Chimera Topologies": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "University of the Basque Country (UPV/EHU), Texas A&M University"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Evolutionary Approaches to Optimization Problems in Chimera Topologies' was not found in the list of Best Paper Nominations for GECCO 2016 provided on the official website. The list contains nominations for tracks such as GP, GA, CS, EML, RWA, EMO, PES, CO, SBSE, ACO-SI, ECOM, DETA, and THEORY, but none of the titles match the specified paper."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Evolutionary Approaches to Optimization Problems in Chimera Topologies' was not found in the list of best paper awards for GECCO 2016. The listed winners are for the tracks ACO-SI+CO+THEORY, DETA+PES+SBSE, EMO, GP, ECOM, RWA, CS, GA, and EML, and none match the title or authors of the query paper."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains two distinct pseudocode blocks. 'Algorithm 1: EA' on Page 4 provides the general pseudocode for the Evolutionary Algorithms used. 'Algorithm 2: Greedy search' on Page 5 details the local search method. Both use standard pseudocode formatting with numbered steps and control structures."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the Ising spin glass problem, which is a combinatorial optimization problem (minimizing energy/finding ground state). Section 2.1 'Ising model' provides a clear natural language description of the problem, defining the Hamiltonian function, the spin variables (taking values 1 or -1), the interaction coefficients, and the objective of finding the configuration with minimum energy (ground state)."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper treats the Ising spin glass problem, which is a combinatorial optimization problem. Section 2.1 explicitly presents the mathematical formulation of the problem using the Hamiltonian function in Equation (1): H = -\u03a3 Jij\u03c3i\u03c3j - \u03a3 hi\u03c3i. It defines the variables (spins \u03c3i taking values 1 or -1), the objective (minimizing energy/finding ground state), and the constraints/domain (lattice L, couplings Jij)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes extensive experiments involving 1000 instances and multiple algorithm runs (Section 5), but it does not specify the hardware (CPU, GPU, RAM) or operating system used to execute these computations. There is no mention of computational resources in the experimental setup or implementation details sections."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not use a separate training and testing dataset in the traditional machine learning sense. The experiments involve evaluating six different Evolutionary Algorithms (GAs and EDAs) on a single benchmark set of 1000 Ising spin glass instances. The algorithms are 'blind' to specific instance data or utilize generic structural information (Chimera topology) rather than being trained on a specific subset to predict performance on another. While Tree-EDAs learn probabilistic models from the *selected solutions* within the population during the optimization run (which is part of the algorithm's execution on the test instance), there is no explicit separation of a 'training' dataset for algorithm configuration from a 'testing' dataset for evaluation. The same 1000 instances are used to evaluate the performance and analyze the characteristics of all algorithms."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper evaluates six Evolutionary Algorithms (EAs) and Simulated Annealing on a fixed set of 1000 benchmark instances of the Ising spin glass problem defined on Chimera topologies. This is a zero-shot optimization task, not a machine learning or statistical modeling task that involves training and testing splits. The algorithms are not 'trained' on a subset of the instances to learn a policy or model that is then tested on a separate holdout set; rather, each algorithm is run independently on every instance in the benchmark suite to measure success rates. Therefore, there is no separation of a 'training' dataset and a 'testing' dataset in the traditional sense."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper describes the implementation and evaluation of six specific Evolutionary Algorithms (3 GAs, 3 EDAs) and a local search method on 1000 specific Ising instances. These algorithms and experimental setups are reproducible components that typically exist as code artifacts. However, the provided text does not contain any links to GitHub, Zenodo, or supplementary data files, nor does it explicitly state that the code is available for download. Therefore, while artifacts likely exist to support the results, they are not provided in the paper itself."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares its proposed Evolutionary Algorithms (EAs) against baseline methods. Specifically, Section 5.4 ('Comparison with Simulated Annealing') details experiments where the best-performing EA (1PCX-GA) was compared against two variants of Simulated Annealing (SA) proposed in [12] (named 'an ss rn fi' and 'an ss ge nf bp'). The results of this comparison are presented in Figure 5, showing success rates for both the EA and the SA baseline."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not mention or use any automated hyperparameter tuning tools (such as Optuna, SMAC, etc.). The authors state that they used 'Extensive preliminary experiments' to determine settings like the mutation rate (pm = 0.2) and population size, which constitutes manual or heuristic tuning rather than the use of an automated optimization framework for hyperparameters."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents specific parameter values and ranges for the hyperparameters of the Evolutionary Algorithms (GAs and EDAs). Specifically, Section 4.1 states that 'Population size N = 512' and 'truncation selection with parameter T = 0.5'. Section 4.2 mentions that 'a high mutation rate of pm = 0.2 showed to produce the best results' and that the local optimizer allows 'a pre-defined number of transitions (5)'. Section 5.4 lists parameters for Simulated Annealing: 'Number SA sweeps 2000, beta0 = 0.1, beta1 = 3'. While these are presented as fixed settings chosen after preliminary experiments rather than full search ranges, the specific numerical values defining the configuration of the algorithms are explicitly documented."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper documents that hyperparameter tuning was performed (specifically mentioning 'Extensive preliminary experiments' to determine that a mutation rate of pm=0.2 produced the best results). However, the paper does not specify the computational budget for this tuning process, such as the number of configurations evaluated, the time spent on tuning, or the specific search space explored during these preliminary experiments."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports specific parameter values used for the evolutionary algorithms in Section 4.1 (Page 4). It states: 'Population size N = 512 and truncation selection with parameter T = 0.5 were used.' Additionally, it mentions that a 'high mutation rate of pm = 0.2 showed to produce the best results' based on preliminary experiments, and specifies termination criteria (max 1000 generations or low diversity). These constitute the final tuned/selected configuration parameters for the experiments."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper reports hyperparameter tuning (specifically for the mutation rate, stating 'Extensive preliminary experiments showed that... a high mutation rate of pm = 0.2 showed to produce the best results') and specifies fixed parameters for other aspects (population size, selection truncation, SA parameters). However, the paper does not report the specific random seed used for these tuning experiments or the main experimental runs."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes extensive experimental runs (250 runs for most algorithms, 100 for Tree-EDA/Tree-EDAr, and 10,000 for SA) on 1000 instances. However, the text does not report the specific random seed values used for these final experimental runs. It mentions using random solutions for initialization and random crossover/mutation steps, but no seed lists or ranges are provided."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly specifies the number of experimental runs in the methodology and results sections. Specifically, the caption for Table 1 states: 'For Tree-EDA and Tree-EDAr, 100 runs were executed. For all other algorithms, 250.' Additionally, Section 5.4 mentions that '10000 repetitions of the algorithm were executed' for the Simulated Annealing comparison."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper states that the EA parameters (population size N=512, truncation selection T=0.5, mutation rate pm=0.2) were determined through 'extensive preliminary experiments' and that a high mutation rate 'showed to produce the best results'. Additionally, the Simulated Annealing parameters were chosen such that 'increasing the number sweeps did not improve the results significantly'. The paper does not mention the use of automated tuning tools (like irace or SMAC) or systematic search methods (like grid search) for the final parameter configuration; instead, it relies on manual selection based on informal testing and prior work for the instance generation (Sidon sets from [14, 28])."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the evaluation metrics in Section 5.1. Specifically, it lists instance descriptors such as 'GRstate' (defined as the fitness value of the ground state solution), 'dJ+dh RES' (defined as the resilience of the instance to coupler and qubit noise/upper bound success probability), and parameters related to the P(q) distribution ('PEAK 1/2', 'HEIGHT 1/2', 'H SCORE', 'NOISE SCR') with clear textual descriptions of their calculations or meanings. Additionally, 'Success rate' is implicitly defined through its usage in Table 1 and Figure 2 as the proportion of runs where the ground state was found."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for its results. Specifically, Table 1 summarizes the performance by showing the number of instances where the ground state was found in a specific percentage of runs (aggregating over 100 or 250 runs per instance). Figure 3 explicitly reports the 'Average computational time' of the algorithms across all instances. Additionally, Table 3 presents Pearson's correlation coefficients between instance descriptors and success rates, which are statistical summaries derived from the experimental data."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "Figure 3 explicitly reports the 'Average computational time of the algorithms' with the y-axis labeled 'Time (s)'. The text in Section 5.2 also discusses these timing results, noting that Tree-EDA is approximately 8 times slower than 1PCX-GA."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5.2 that a multiple comparison statistical test was applied. Specifically, the authors used the Kruskal Wallis test followed by a post-hoc test with Bonferroni correction to look for significant differences between algorithms (p-value alpha = 0.01). Additionally, Section 5.3 reports Pearson's correlations with p-values to analyze the relationship between instance descriptors and algorithm success rates."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the significance level used for statistical tests in Section 5.2: 'All tests used as pvalue \u03b1 = 0.01.' Additionally, Section 5.3 mentions that correlations not found significant for p = 0.01 are underlined, and Figure 4 captions report specific p-values."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5.2 that it applied a Bonferroni correction to compensate for multiple comparisons when performing post-hoc pairwise tests after the Kruskal Wallis test. It also mentions using alpha = 0.01 for significance."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

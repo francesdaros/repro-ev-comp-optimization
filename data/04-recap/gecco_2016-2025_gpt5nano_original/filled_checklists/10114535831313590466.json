@@ -1,0 +1,170 @@
+{
+  "To Combine or not to Combine Graybox Crossover and Local Search?": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "INRIA; University of Lille; CNRS; Centrale Lille; UMR 9189 CRIStAL; ITIS Software, University of Malaga; University of Malaga; University of Stirling"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2023 Best Paper Nominations list; the page lists many tracks and titles, but no match for 'To Combine or not to Combine Graybox Crossover and Local Search?'. If the paper is listed under a different wording or track, please provide the alternative title."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper was not found in the GECCO 2023 Best Paper Awards list. The provided Best Paper Awards page lists one winning paper per track (CS, ECOM, EML, EMO, GECH + Theory, ENUM, GA, GP, NE + SBSE, RWA, ACO-SI) and the given title 'To Combine or not to Combine Graybox Crossover and Local Search?' does not appear among them."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit algorithm pseudocode blocks, including Algorithm 1 (Drils+) and Algorithm 2 (Prils), which present step-by-step procedures for the local-search and crossover operators, perturbations, and the two-phase scheme."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly discusses a combinatorial optimization problem in natural language and provides a readable description alongside a formal mathematical formulation. It describes maximizing a k-bounded pseudo-Boolean function f: {0,1}^n -> R (NK/NKQ landscapes) and explains the problem context in prose (e.g., Let us consider n binary variables and an unconstrained pseudo-Boolean function f (to be maximized)) and then gives the formal definitions and landscape models in Section 2.1. This constitutes a natural-language description of the combinatorial optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical formulation of the optimization problem via NKQ-landscapes. It defines the objective function f: {0,1}^n -> R as a k-bounded sum of subfunctions f(l) depending on up to k+1 variables, with parameters n, m, K, and Q (e.g., Q = 64). It discusses the decomposition f(x) = sum_l f(l)(x_{i_l,1}, ..., x_{i_l,j\u2264k}) and uses this to characterize the combinatorial landscape, thus giving a concrete objective and constraints structure for a maximization problem. Additional formal constructs (e.g., Local Optima Networks, VIG, and partition crossover) are presented to analyze and implement the problem, but the core problem is clearly defined mathematically."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "Hardware used is documented: experiments ran on a cluster with 64 Intel Xeon Gold 6130 @ 2.10 GHz; implementation in C with CPU-time based budgets. OS details are not specified, but hardware is described."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments on NK-landscape instances with multiple configurations and runs, but there is no explicit separation into a distinct training/tuning dataset versus a testing/validation dataset. Hyperparameters are selected within the same experimental framework (e.g., using best values obtained from other settings or prior runs) rather than using a separate held-out dataset for tuning."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments on NKQ-landscapes with multiple instances (e.g., 10 instances per configuration) and time budgets, but does not describe a separate testing/validation dataset distinct from the training/titting instances. No external benchmark or held-out test set is mentioned; evaluation is across generated problem instances rather than on a separate test set."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to supplementary materials, code repositories, or datasets are provided in the paper. The article describes the Drils/Prils algorithms and experimental setup but does not share source code, data, or any supplementary materials."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares against baseline methods: Drils+ (the latest variant of Drils) as a primary baseline, and Ils as a baseline in the LO-focused analysis. It reports results comparing Prils to Drils+ and also analyzes LO sets from Ils vs Drils+ to understand performance. GB-P3 is mentioned as related work baseline in prior studies, but it is not used as a direct baseline in the experiments of this paper."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper tunes hyperparameters (e.g., alpha, beta, gamma, lambda) by performing manual experiments and selecting the values that yield the best median fitness, then fixing these values for subsequent experiments. There is no mention of automated hyperparameter optimization tools (such as irace, SMAC, Optuna) being used."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents explicit hyperparameter search spaces and experimental settings. For Drils+ they explore perturbation parameters \u03b1 and \u03b2 over {0.01, 0.025, 0.05, 0.075, 0.1}, and termination time \u03c4 over {1, 5} minutes. For Prils, \u03b1 and \u03b2 are fixed from a preliminary Drils+ run, and they then vary \u03b3 over {0.0005, 0.001, 0.005, 0.01, 0.025, 0.05} and \u03bb over {60, 90, 120}. They also vary problem sizes with N in {10^4, 3\u00d710^4, 10^5, 3\u00d710^5, 10^6} and K in {3, 5}. These ranges are described in Section 4.2.1 and related tables (e.g., best parameters in Table 2). The paper thus documents the ranges actually searched or used during tuning, even noting that \u03b1 and \u03b2 for Prils are selected from Drils+ results rather than grid-tuned anew."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents tuning budgets: a CPU-time budget (tau) with settings tau \u2208 {1, 5} minutes for large-size NKQ landscapes; 20 independent runs per configuration; a total of 160000 runs across all configurations (representing 333 CPU days). It also describes parameter ranges and a procedure to select certain parameters based on the budget tau. Therefore, a clear tuning budget is provided."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports final tuned hyperparameters. In Section 4.2.4, Table 2 lists Best parameter values for Prils (\u03b1, \u03b2, \u03b3, \u03bb) across NK landscapes (N and K), and the text notes these are the parameters used to achieve the reported results (\u03c4=5 minutes). It also references the best Drils+ parameters, indicating final configurations are reported."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper reports hyperparameter tuning for Drils/Prils (varying alpha, beta, gamma, lambda, etc.) and uses 20 independent runs per configuration, but it does not disclose the random seed(s) used for these runs or for tuning. Therefore, tuning occurred but seeds are not specified."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper indicates the number of independent runs per configuration (e.g., 20 runs) but does not list any random seed values, seed lists, or seed ranges in the experimental methodology or supplementary materials provided. Therefore, final run seeds are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper states that each algorithm configuration is executed for 20 independent runs on every instance, and reports a total of 160000 runs, explicitly indicating the repetition count."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper uses a systematic experimental search to set hyperparameters: alpha and beta are chosen as the best values (by median fitness) from Drils+ runs for each tau, then fixed for Prils; gamma and lambda are varied over predefined sets ({0.0005, 0.001, 0.005, 0.01, 0.025, 0.05} for gamma and {60, 90, 120} for lambda) and the best results are reported (Table 2). This constitutes an automated/grid-search style tuning rather than manual, ad-hoc setting."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines and uses explicit metrics with formulas and descriptions. Key metrics include: (i) relative fitness deviation (rfd) defined as 100 * (f(s*) - f(s)) / f(s*), where s* is the best solution found by any run and s is the solution from a given run (lower is better); (ii) relative fitness improvement (rfi) defined as (f(x) - f(x')) / f(x), used to assess improvement between local optima x and a crossover-generated solution x' (higher is better); (iii) LON (Local Optima Network) features such as edge density and loop weight used to analyze landscape connectivity, with precise definitions and estimation method; and (iv) the use of a Mann-Whitney test to assess statistical significance (p-value = 0.05). The paper provides these definitions and formulas in the methodology/results sections, indicating that metrics are defined and not just assumed. "
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics of results, including medians and averages of relative fitness deviation (rfd) used to compare methods (e.g., \u201cbest median rfd-values\u201d and \u201caverage rfd-values\u201d in Table 2), and conducts Mann\u2013Whitney tests to assess significance across instances (e.g., 100 NKQ-landscapes). Convergence plots and phenotype/genotype analyses also rely on aggregated summaries over multiple runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper uses time units for experiments: termination by CPU-time budgets tau in minutes and reports total CPU time consumption (333 CPU days) across runs; thus aggregated timing statistics with units are provided. It does not present per-run timings, but aggregated resource usage is reported."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper reports a Mann-Whitney statistical test (p = 0.05) to compare two algorithms (Prils vs. Drils+) across NKQ landscapes, and provides counts of instances where Prils is statistically better. This indicates formal statistical testing of results."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports a statistical test (Mann-Whitney) and specifies a p-value threshold of 0.05, i.e., alpha = 0.05, for determining significance in the comparisons (Prils vs Drils+)."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper reports multiple statistical comparisons (Mann-Whitney tests) across many NKQ-landscape instances (e.g., Table 1 uses p=0.05 to judge if Prils is significantly better than Drils+ over 100 instances). There is no mention of applying any multiple testing correction (e.g., Bonferroni, Holm, BH). Hence, multiple testing corrections are not applied."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

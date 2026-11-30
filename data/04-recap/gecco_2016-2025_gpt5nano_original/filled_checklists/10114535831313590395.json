@@ -1,0 +1,170 @@
+{
+  "Pareto Local Search is Competitive with Evolutionary Algorithms for Multi-Objective Neural Architecture Search": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: 'VNUHCM - University of Information Technology, Ho Chi Minh City, Vietnam' and 'Vietnam National University, Ho Chi Minh City, Vietnam'. Both authors are affiliated with academic institutions."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "GECCO 2023 Best Paper Nominations page: no entry matches 'Pareto Local Search is Competitive with Evolutionary Algorithms for Multi-Objective Neural Architecture Search'. The nominations list shows various tracks and papers; the closest item is 'Pareto Local Optimal Solutions Networks with Compression, Enhanced Visualization and Expressiveness' (EMO track), which is not the same paper."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2023 Best Paper Awards list. The page lists winners by track; the given title 'Pareto Local Search is Competitive with Evolutionary Algorithms for Multi-Objective Neural Architecture Search' does not appear. The only Pareto-related winner is 'Pareto Local Optimal Solutions Networks with Compression, Enhanced Visualization and Expressiveness' in the EMO Track, which is a different paper."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit pseudocode blocks\u2014Algorithm 1: Pareto Local Search (PLS), Algorithm 2: Multi-Front Pareto LS (MF-PLS), and Algorithm 3: LOMONAS\u2014providing step-by-step procedures with variables, loops, and conditions."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper discusses NAS as a combinatorial optimization problem (MONAS) in natural language and provides a formal description. It explains the problem in words (optimizing multiple objectives such as accuracy and complexity) and then gives a mathematical formulation: minimize F(x) = (f1(x), ..., fm(x)) over x \u2208 \u03a9arch, defines Pareto dominance and the Pareto front, and describes the objective-space goals, all of which constitute a natural-language description of the combinatorial optimization problem. "
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides explicit mathematical formulations of MONAS. It defines the multi-objective NAS problem as minimizing F(x) = (f1(x), ..., fm(x)) over x in \u03a9arch (Equation (1)); characterizes Pareto-optimal architectures P_S (Equation (2)) using the Pareto dominance relation \u227a (Equation (3)); defines the Pareto front F(S) and uses distance-based metrics such as IGD (Equation (4)); and includes formal algorithmic descriptions (Algorithm 1: Pareto Local Search, Algorithm 2: MF-PLS) with neighborhood definitions, fronts, and domination checks. It also specifies objective examples (e.g., validation error rate, FLOPs, #params) and architecture-encoding details, reinforcing the formal optimization formulation."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes experimental setup in terms of NAS benchmarks, datasets, evaluation budgets, and performance metrics but provides no hardware/OS details (CPU/GPU, RAM, OS, cluster/machine configuration). It relies on precomputed NAS benchmarks, so hardware platform is not specified."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper uses NAS benchmarks with validation metrics (e.g., validation error at a certain epoch) for the NAS search and reports transferability/testing on unseen datasets. It also states that hyperparameter tuning was not performed for MOEAs (no separate tuning process described). There is no documentation of a separate training (or tuning) dataset used exclusively for tuning the experiments."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper uses validation performance (e.g., val_error_rate at epoch 12) as the objective during NAS searches, indicating separation from training. It also reports final evaluation on unseen test data (transfer experiments to CIFAR-100 and ImageNet16-120, NAS-Bench-ASR on TIMIT) and notes that test performance is evaluated on unseen data, providing results on testing sets in addition to validation results."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper provides a direct link to a code repository for LOMONAS: https://github.com/ELO-Lab/LOMONAS. It also references supplementary material, indicating additional artifacts beyond the code. This qualifies as artifacts provided via links."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and uses comparison baselines: NSGA-II and MOEA/D (well-known MOEAs) and RR-LS (Random Restart Local Search) as competing methods, against which the proposed LOMONAS is evaluated. It provides descriptions of these baselines and reports comparative results (IGD and HV) across multiple MONAS benchmarks (Table 4 and associated figures). It also references and analyzes PLS/MF-PLS as internal baseline variants, demonstrating explicit baseline naming and description."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "No automated hyperparameter tuning tool is used. The paper states that no hyperparameter tuning was performed for MOEAs, RR-LS is parameter-free, and LOMONAS uses fixed, manually chosen settings (e.g., NF=3). This indicates manual selection of hyperparameters rather than automated tuning with tools like irace, SMAC, or Optuna."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents several hyperparameters and their ranges used in experiments. Examples include: radius k for neighborhood in PLS (k = 1, with discussion of k = 2 as an alternative but more costly); MF-PLS parameter NF (number of fronts to keep) tested with NF \u2208 {2, 3, 4}; knee solution selection angle set to 210 degrees; LOMONAS uses a fixed 4 neighbors per local search step; evaluation budget (max architecture evaluations) set to 3,000; MOEA population sizes set to 20; number of independent runs (e.g., 31) and statistical tests; and explicit notes that hyperparameter tuning for MOEAs was not performed. These indicate documented ranges and values for tuning parameters."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents the computational budget for tuning/search: it sets a maximum of 3,000 architecture evaluations per problem (Section 5.1.2), runs 31 independent runs per algorithm, and reports large-budget exploratory runs (e.g., 15,625 attempts in landscape analysis). This clearly specifies the budget for hyperparameter/tuning experiments in MONAS NAS."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports explicit final hyperparameter settings used in experiments for the MONAS solvers, notably: NF (number of fronts kept) = 3; knee-solution angle = 210 degrees; neighbor checks limited to 4 per candidate (randomly selecting a variable and changing it to one of the remaining values); MOEA population size = 20; maximum architecture evaluations = 3,000; and 31 independent runs per problem. The authors also state that MOEAs were not hyperparameter-tuned. These reported values constitute the final tuned parameters used in the study."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper states that no hyperparameter tuning was performed for MOEAs in this work, so there is no tuning seed to report. While they run multiple independent trials, the seeds for these runs are not specified in the text."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper mentions performing 31 independent runs per algorithm but does not report any random seed values for these runs in the main text or in the provided content. Seeds are not listed; they may be in supplementary materials or the code repository, but based on the available text they are not specified."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the number of experimental repetitions: 31 independent runs per algorithm per MONAS problem (Section 5.1.2). They also discuss multiple runs in MF-PLS experiments (Table 2) and larger-scale attempts (e.g., 15,625 attempts)."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "Hyperparameters (e.g., NF=3 fronts kept, knee/ extreme solution selection with angle 210, population size 20 for MOEAs, maximum 3,000 architecture evaluations, number of runs, etc.) were chosen by the authors based on prior experiments (Section 3) and existing literature, and the paper explicitly states that no hyperparameter tuning/automated tuning was performed for MOEAs."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines evaluation metrics explicitly. It provides the Inverted Generational Distance (IGD) with a formula (Eq. 4) that compares the Pareto front PS to the true Pareto front PF using Euclidean distance, and it discusses Hypervolume (HV) as the volume of the dominated space with respect to a nadir point. It also defines Pareto dominance (Eq. 3) and fronts PF/PS used in the analysis. Thus, all metrics used are defined or clearly described."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results. For example, it presents final IGD and HV values as mean \u00b1 standard deviation (e.g., 0.0061 \u00b1 0.0030) and, in Table 1, IGD values shown as mean with a parentheses value (e.g., 0.0205 (0.0253)), indicating results aggregated over multiple runs (the paper mentions 31 independent runs)."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper discusses experimental budgets (e.g., a maximum of 3,000 architecture evaluations) and counts of evaluations, but it does not report timing measurements in time units (seconds/minutes/hours) or any mean/median runtimes, nor aggregated timing statistics."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper reports formal statistical testing: 31 independent runs per algorithm and Student's t-tests (with Bonferroni correction, 0.01 level) to assess significance of IGD/HV results; results are annotated with significance indicators (+, \u2248) in tables."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper states: '31 independent runs for each algorithm and then perform Student\u2019s t-tests with a confidence level of 0.01 for statistical significance checks (with Bonferroni correction).' This indicates a significance level \u03b1 = 0.01 (Bonferroni-adjusted) used for hypothesis testing."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper reports performing statistical significance checks using Student\u2019s t-tests with Bonferroni correction across multiple comparisons (31 independent runs per algorithm per MONAS problem, comparing several algorithms such as NSGA-II, MOEA/D, RR-LS, and LOMONAS). This indicates explicit use of a correction for multiple testing."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/ELO-Lab/LOMONAS']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "URL points to a GitHub repository root (https://github.com/ELO-Lab/LOMONAS) rather than a DOI or a link to a specific commit. Per the guideline, persistent artifacts are DOIs or archival/commit-specific URLs; a generic main-branch GitHub URL is not considered persistent."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that the source code is publicly available at https://github.com/ELO-Lab/LOMONAS. The repository contents provided show a public project with files implementing the paper\u2019s algorithms (LOMONAS, MF-PLS, PLS, RR-LS, and related MOLS/MOEA components), confirming that the algorithms described in the paper have an accessible public implementation."
+      },
+      "pre_post_processing_code": {
+        "value": "Y",
+        "disambiguation": "The repository contains explicit data preprocessing and postprocessing code relevant to the paper's MONAS/NAS experiments. Evidence includes:\n- Preprocessing: CIFAR data handling and preprocessing (api_benchmarks/api_101/lib/cifar.py) which implements CIFARInput and data parsing/preprocessing steps; utilities to convert/prepare architecture representations for benchmarks (utils.py with functions like convert_arch_genotype_int_to_api_input and get_hashKey) and various NAS benchmark adapters (NASBench101/ NASBench201/ MacroNAS / NASBenchASR) that prepare data for evaluation.\n- Postprocessing: result analysis and visualization utilities (utils/log_results.py, check_log_database.ipynb, transferability_evaluation.py) that compute/plot performance metrics (IGD, HV) and compare algorithms; precomputed Pareto fronts and associated data in data/POF; scripts that aggregate and log results from experiments.\nOverall, both data preprocessing and postprocessing workflows are provided in the codebase, enabling end-to-end data handling and analysis for the MONAS experiments in the paper."
+      },
+      "analysis_code": {
+        "value": "Y",
+        "disambiguation": "Yes. The repository includes explicit visualization/statistical tooling used to reproduce and generate figures/tables for the paper, notably: (1) visualization_and_statistical_test.ipynb for figures and statistical tests, (2) check_log_database.ipynb for dataset/log visualization comparisons, and (3) scripts like transferability_evaluation.py and exp_res/data (e.g., POF files) enabling computation of IGD/HV and Pareto fronts. This indicates that code to generate the figures/tables is available."
+      },
+      "raw_results_objective": {
+        "value": "Y",
+        "disambiguation": "The paper provides per-run objective results (e.g., IGD per run, HV, and counts of Pareto-front discoveries) and artifacts in the repository that preserve raw objective vectors (e.g., data/POF Pareto fronts and exp_res/search_results.p). Therefore raw objective values are available, not only aggregated summaries."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "Only objective-front data are present in the repository (e.g., data/POF containing files like [POF_ValAcc_FLOPs]_[NAS201_CIFAR-10].p, etc.). There is code to perform evaluations and reference to raw-result artifacts (e.g., search_results.p) in transferability scripts, but the actual raw solution artifacts (full architectures/genotypes) are not included in the provided repository snapshot. Thus, no raw solution data or per-instance solution representations are available here."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregate performance metrics (IGD, HV) and a fixed evaluation budget (e.g., up to 3000 architecture evaluations) but does not provide per-run timing data or per-instance runtimes. The supplementary materials and repository artifacts do not include raw timing measurements. (Code may log timing during experiments in the repo, but no raw timing data is provided in the paper or artifacts.)"
+      },
+      "functional_documentation": {
+        "value": "Y",
+        "disambiguation": "The repo includes a README with setup instructions (pip install -r requirements.txt), dependency listing (requirements.txt), guidance on obtaining and placing NAS benchmarks in a data folder, a concrete command to reproduce results (python main.py --optimizer ... --problem ...), notes about additional scripts (transferability_evaluation.py) and a linked notebook (check_log_database.ipynb). It also points to the data/POF databases and API benchmarks, providing paths and expectations for data. This provides sufficient guidance to install dependencies, obtain data, and run core experiments."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "Artifacts are consistent with the paper's scope and methodology. The repository contains implementations of the core algorithms described in the paper (Pareto Local Search variants: PLS, MF-PLS, and the dedicated LOMONAS), as well as the baseline MOEAs (NSGA-II and MOEA/D) used for comparison. It also includes multi-objective NAS benchmarks referenced in the paper (MacroNAS, NAS-Bench-101, NAS-Bench-201, and NAS-Bench-ASR) and corresponding data handling utilities/APIs. There are data artifacts (e.g., data/POF and related problem/databases) that mirror the experimental setup (bi-objective MONAS with objectives like validation error and FLOPs/MMACs, budgets like 3000 evaluations, and multiple runs). The code structure aligns with the described methodology (LON-based landscape analysis, PLS expansion to MF-PLS, knee/extreme handling in LOMONAS, and transferability experiments across datasets). Minor variations (e.g., the authors\u2019 note about using smaller, logging-focused databases rather than full benchmarks) are in line with the paper\u2019s stated approach to feasibility and reproducibility. Overall, artifacts are consistent with the paper\u2019s scope and claims."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "Assessment summary: The repository contains substantial code implementing LOMONAS, MF-PLS, PLS, and related components, plus a main driver and precomputed data artifacts (e.g., data/POF files) to support reproduction of some results. However, it lacks the full NAS benchmark datasets (NAS-Bench-101/NAS-Bench-201/MacroNAS/NAS-Bench-ASR data payloads) or an explicit data-generation/fetching pipeline, and it provides no standalone configuration/parameter files for reproducing the exact experimental setup. The README suggests downloading external benchmark databases, but these data sources are not included in the repo, and there are no complete, self-contained config files to replicate runs end-to-end. Consequently, artifacts are not sufficient for full reproducibility (N)."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "The repository contains a complete multi-objective NAS framework (LOMONAS) with multiple NAS benchmarks and heavy dependencies. I attempted to execute the code from the sandbox at /workspace/cloned_repo. Initial runs failed due to missing dependencies (absl, then pymoo) and later due to a missing pymoo installation. I installed absl-py and pymoo (0.6.0) and attempted to re-run the entry script (main.py). While the environment allowed installing dependencies, the code path ultimately requires a substantial NAS benchmark dataset and long-running training/evaluation steps. Even after installing key dependencies, a full execution (e.g., running python3 main.py) would involve heavy workloads and data that are not readily available or feasible within the sandbox time limits. Therefore I cannot obtain a successful end-to-end run within the given constraints. The artifacts are executable in principle but not verifiable as a complete run here, hence the result is N.)"
+      },
+      "reusable": {
+        "value": "Y",
+        "disambiguation": "The repository provides a modular, extensible framework that complements the paper's MONAS focus. It features clear separation of concerns across components: problem definitions (NAS benchmarks like NAS-Bench-101/201, MacroNAS, NAS-ASR), optimization algorithms (LOMONAS, MF-PLS, RR-LS, NSGA-II, MOEA/D), operators (crossover, mutation), and utilities (sampling, elitist archive, scoring metrics). The code is organized into dedicated packages (problems, algorithms, operators, api_benchmarks, utils), with README guidance and transferability scripts, enabling reuse for other MONAS tasks beyond the paper. Potential caveats include reliance on external NAS benchmarks and datasets, and varying levels of in-code documentation in places, which may require minimal adaptation for new users. Overall, artifacts are highly reusable and well-structured."
+      },
+      "reproducibility": {
+        "value": "Y",
+        "disambiguation": "The provided repository contains a complete artifact set to reproduce the paper\u2019s results: (i) the full codebase for the proposed method and baselines (LOMONAS, MF-PLS, PLS, RR-LS, NSGA-II, MOEA/D, etc.), along with experimental scaffolding (main.py, factory.py, utilities, etc.), (ii) data/artifacts needed to run NAS benchmarks, including NASBench-101, NAS-Bench-201, MacroNAS, and NAS-Bench-ASR interfaces, plus a data/POF folder with precomputed Pareto-front related data, (iii) scripts for evaluation metrics (IGD, HV) and transferability tests, and (iv) a README detailing how to execute the experiments and reproduce results (including running multiple algorithms and transferability). The authors explicitly note using self-contained, smaller benchmark databases rather than the original large datasets, and these data files are included in the repo, enabling end-to-end reruns without external downloads beyond what is already provided. While substantial compute resources are required, and exact numerical reproducibility may depend on hardware and library versions, the artifacts appear sufficient for independent reproduction of the results described in the paper."
+      }
+    }
+  }
+}

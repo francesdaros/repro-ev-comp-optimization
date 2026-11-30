@@ -1,0 +1,170 @@
+{
+  "Cellular Genetic Algorithm for Solving a Routing On-Demand Transit Problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Olfa Chebbi \u2013 Higher Institute Of Management Of Tunis; Ezzeddine Fatnassi \u2013 Higher Institute Of Management Of Tunis; Nouha Nouri \u2013 Higher Institute Of Management Of Tunis; Jouhaina Chaouachi \u2013 Institute of Higher Commercial Studies of Carthage (IHEC Carthage). The paper also references IHEC Carthage (Carthage, Tunisia) on page 1; Chaouachi is listed with IHEC Carthage in page 2. All authors are affiliated with academic institutions; no industry affiliations are stated."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper was not found in the GECCO 2016 Best Paper Nominations list. I checked the official nominations page; no entry matches 'Cellular Genetic Algorithm for Solving a Routing On-Demand Transit Problem' across the listed tracks (GP, GA, CS, EM, RWA, SBSE, etc.)."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Cellular Genetic Algorithm for Solving a Routing On-Demand Transit Problem' does not appear in the GECCO 2016 Best Paper Awards list on the official site (the listed winners are: Tracks ACO-SI + CO + THEORY; DETA + PES + SBSE; EMO; GP; ECOM; RWA; CS; GA; EML; no match)."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit pseudocode blocks: Algorithm 1 Multiple Crossover Cellular Genetic Algorithm, Algorithm 2 Local search Procedure, and Algorithm 3 self recombination method. These sections present step-by-step procedural descriptions (initialization, population updates, multiple crossover forms, mutation, evaluation via Split, improvement procedures, etc.), i.e., true pseudocode rather than prose."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper contains a natural-language description of the combinatorial optimization problem. It introduces the static routing problem for Personal Rapid Transit (PRT) vehicles with the objective of minimizing total energy consumption, given a set of pre-scheduled trips, battery constraints, and a directed, asymmetric graph of arcs between trips. It discusses decision variables (how trips are sequenced into routes), the depot, and how arcs exist under time/battery constraints, connecting to ADCVRP/VRP formulations. This narrative appears in the Introduction and Problem Definition sections (Sections 2 and 3)."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly formulates the problem as an ADCVRP (asymmetric distance-constrained VRP) for a Personal Rapid Transit routing problem. It defines the directed graph G=(V,E) with V including trips and depot nodes, a cost matrix cij representing energy consumption between nodes, and decision variables xij \u2208 {0,1} indicating arc usage. The objective is Min \u2211(i,j)\u2208E cij xij, with constraints \u2211j\u2208\u03b4+(i) xij = 1 and \u2211i\u2208\u03b4\u2212(j) xji = 1 for all i in V*, along with feasibility conditions (e.g., an arc (i,j) exists only if ATi + SP(DSi,OSj) \u2264 DTj). The model also incorporates battery constraints (max running time) and mentions a Split-based evaluation to produce feasible routes. This constitutes a formal mathematical formulation of a combinatorial optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents experimental hardware and OS: experiments run on a laptop with an Intel i5 2.3 GHz processor, Windows 7, and 6 GB of memory. It also notes the implementation in C++, confirming the computing environment was specified."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper includes a parameter tuning step (Section 4.4) that was performed on a subset of instances with 200 trips to determine MCCGA parameters (population size, max generations, crossover/mutation rates). This indicates a separate tuning/training dataset used for configuring the algorithm before evaluation on the broader set of 1320 instances."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper reports parameter tuning on a separate set of instances with 200 trips, while final evaluation is performed on a larger set of 1320 instances. This indicates a separation between a tuning/validation dataset (200-trip instances) and a testing/evaluation dataset (1320 instances)."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No GitHub/GitLab/Zenodo or other repository links are present, nor are there references to supplementary materials or code repositories. The paper describes the MCCGA algorithm in detail and provides experimental parameters (e.g., population size, generations, crossover/mutation rates) and instance sources, but does not provide downloadable artifacts or a code base."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents baseline methods and comparisons: (1) a simple genetic algorithm (GA) and a basic CGA variant (one-point crossover) used as ablation baselines; (2) linear-programming based heuristics from Mrad et al. (2014) used as a competitive baseline to the MCCGA; (3) the results are presented and discussed (e.g., ARPD/GAP/time) in the comparison sections. These baselines are named and described in the experimental results (Sections 4.6 and 4.9)."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper includes a Section 4.4 on Parameter Tuning and states that tuning was performed using a method inspired by Nguyen et al., with tuned values for population size, max generations, crossover/mutation rates, etc. It does not mention using an automated hyperparameter optimization tool (e.g., IRACE, SMAC, Optuna). Therefore, automated tuning tools are not evidenced; tuning appears to be done via a manual/heuristic tuning procedure rather than an automated tool."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper includes a Parameter Tuning section that lists the final tuned values (e.g., population size, max generations, crossover/mutation rates), but it does not report the search space, min/max values, or the set of values explored during tuning. Therefore hyperparameter ranges are not documented."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper includes a Parameter Tuning section (4.4) and lists the tuned parameter values (population size, maxgenerations, maxgenerationsWithoutImprovement, crossover rate, mutation rate) and states tuning was performed on 200-trip instances. However, it does not specify the tuning budget (e.g., number of configurations tried, time budget, or iterations) during this tuning process."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper includes a Parameter Tuning section (4.4) listing final tuned hyperparameters: population size = 16 (4 \u00d7 4), max generations = 1000, max generations without improvement = 200, crossover rate = 0.9, and mutation rate = 0.3. These values are presented as the final parameter settings used for experiments."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper performs parameter tuning (Section 4.4) and lists the tuned parameters (e.g., population size, max generations, crossover/mutation rates), but it does not specify any random seed used for the tuning process. It does mention using random seeds for the time-to-target runtime analysis (50 runs per instance), but these seeds are for performance measurement, not for hyperparameter tuning."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes running 50 trials on fixed instances using a random seed for time-to-target plots, but it does not provide the actual seed values or a seed list in the methodology or supplementary materials. Therefore, final run seeds are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that each algorithm was run 50 times on a fixed instance to generate time-to-target plots, indicating a specified number of repetitions."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper includes a Parameter Tuning section (4.4) where they describe tuning MCCGA parameters on a 200-trip instance set and report fixed values (population size 16, maxgenerations 1000, maxgenerationsWithoutImprovement 200, crossover rate 0.9, mutation rate 0.3). There is no explicit mention of automated tuning tools (e.g., irace, SMAC, grid/random search, Bayesian optimization). The tuning is described as using a tuning method inspired by prior work, implying a manual or semi-manual process rather than a formal automated hyperparameter optimization framework."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper defines the metrics it uses: (1) GAP = ((SOLheuristic \u2212 LB)/LB) \u00d7 100, where LB is the linear-relaxation lower bound and SOLheuristic is the heuristic solution from MCCGA; (2) Time, i.e., the runtime to reach the results; (3) ARPD = ((SOLheuristic \u2212 SOL*heuristic)/SOL*heuristic) \u00d7 100, where SOL*heuristic is the best obtained value from MCCGA, Mrad et al., and GA. These definitions, along with reported values (average GAP, average Time, and ARPD), provide clear metric descriptions for evaluation."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "Aggregated statistics are reported. The paper presents averages across 1320 instances (e.g., Table 1 shows Average Gap % and Average Time (sec) by instance size; an overall Average Gap of 1.632% and Average Time of 26.437 s). It also provides aggregated comparative metrics (ARPD averages) and uses nonparametric statistical tests (Wilcoxon) to compare methods. However, dispersion measures (e.g., standard deviations or confidence intervals) are not explicitly provided in the excerpt."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports timing statistics with units (seconds). It provides an average running time (e.g., 26.437 seconds) and per-class Average Time(sec) in Table 1, and discusses time-to-target plots and related runtime analyses."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper reports multiple statistical analyses: normality tests (Shapiro\u2013Wilk, Kolmogorov\u2013Smirnov, D\u2019Agostino\u2013Pearson) indicating non-normal data (p < 0.0001), followed by Wilcoxon matched-pairs signed-rank tests showing MCCGA outperforms the basic CGA (p < 0.05). It also includes Spearman correlation analysis for run-time versus problem size and time-to-target plots for runtime analysis."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports statistical tests (Shapiro-Wilk, KS, D\u2019Agostino-Pearson, and Wilcoxon). It explicitly states that p-values are less than 0.05 (e.g., p < 0.05 for the Wilcoxon tests), which implies an alpha level of 0.05 is being used as the significance threshold."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The study uses multiple statistical tests (Shapiro-Wilk, Kolmogorov\u2013Smirnov, D\u2019Agostino-Pearson for normality; Wilcoxon matched-pairs tests for comparisons) but there is no mention of any adjustment for multiple hypothesis testing (e.g., Bonferroni, Holm, FDR). Therefore, no multiple testing correction is applied."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "On Revealing the Hidden Problem Structure in Real-World and Theoretical Problems Using Walsh Coefficient Influence": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Wroclaw University of Science and Technology; ITIS Software, University of M\u00e1laga; University of S\u00e3o Paulo; Silesian University of Technology; KP Labs (affiliated with Silesian University of Technology); Opole University of Technology."
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Nominated in ECOM track: On Revealing the Hidden Problem Structure in Real-World and Theoretical Problems Using Walsh Coefficient Influence (Michal Witold Przewozniczek, Francisco Chicano, Renato Tin\u00f3s, Jakub Nalepa, Bogdan Ruszczak, Agata Maria Wijata) appears in the GECCO 2025 Best Paper Nominations list under the ECOM track."
+      },
+      "best_paper": {
+        "value": "Y",
+        "source": "Gecco 2025 Best Paper Awards list shows the paper as a Best Paper Award winner in the ECOM Track: 'On Revealing the Hidden Problem Structure in Real-World and Theoretical Problems Using Walsh Coefficient Influence'."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit pseudocode blocks: Pseudocode 1 (The general procedure of GBO-PHE) and Pseudocode 2 (Walsh denoise procedure), each providing step-by-step algorithmic descriptions with numbered lines, clearly indicating pseudocode content within the text."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper provides natural-language descriptions of the combinatorial optimization problem, not solely formal notation. It discusses binary/pseudo-Boolean decision variables (x in {0,1}^n), k-bounded additive problem structure (f(x) = sum_s f_s(x_{I_s})), and concepts like fitness value, dependencies, and masks. It also describes specific problem instances in words (e.g., onemax defined as the sum of bits, NK landscapes, Ising spin glasses) and mentions real-world problems, thereby offering a natural-language description of the combinatorial optimization problems it studies."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper presents explicit mathematical formulations related to combinatorial optimization. It includes: (1) additive problem representation f(x) = sum_s f_s(x_{I_s}) for k-bounded problems, (2) Walsh decomposition f(x) = sum_{i=0}^{2^n-1} w_i \u03c6_i(x) with \u03c6_i(x) = (-1)^{i^T x} and coefficient weights w_i, (3) definitions and usage of Walsh masks and the Variable Interaction Graph (VIG) to capture nonlinear dependencies, (4) detailed definitions of weighted VIG (wdVIG) and variants wdVIG_ns, wsVIG, wsVIG_ns with explicit formulas, and (5) weighted Partition Crossover (wPX) and gray-box optimizer mechanisms (GBO-PHE) that rely on these mathematical constructs. These constitute formal problem definitions, objective/value representations, and dependency-based constraints/structures central to the combinatorial optimization treatment in the paper. Thus, a mathematical formulation of the combinatorial optimization problem is present."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes experimental setups (FFE budget, replication, and code availability) but does not document hardware or operating system details (no CPU/GPU, RAM, OS, or machine configurations are specified)."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper reports optimization experiments on fixed benchmark problems (e.g., NK-landscapes, dec8, etc.) and real-world instances, with a parameter-less setup and a fixed budget of fitness evaluations. There is no separate training (or tuning) dataset or data split described; hyperparameters are not tuned (explicitly stated as parameter-less). Walsh coefficients and surrogates are used for analysis and gray-box optimization, not as training data for a model that is subsequently tested on a held-out dataset."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper conducts optimization experiments on benchmark and real-world problem instances (e.g., dec8, bim6, NK-landscapes, ISG, BS, OPS-SAT) with fixed budgets and multiple runs. There is no explicit train/test or validation split; no separate testing dataset is described. Evaluation is performed on the same problem definitions across runs, sometimes with simulated noise, rather than using a held-out test set."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides links to artifacts: a GitHub repository (https://github.com/przewooz/wVIG) and a Zenodo replication package (doi: https://doi.org/10.5281/zenodo.15179339) that includes the results and settings files for the work."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit baseline/competing methods: P3 and LT-GOMEA as black-box solvers; GBO-PHE-PX and standard PX as comparisons; Additionally, several variants of wdVIG/wsVIG are evaluated (ablation studies) against these baselines. Results (e.g., Table 6) compare performance across multiple problems and noise levels, and the baseline methods are clearly named and described, with code availability noted."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper uses parameter-less, automated optimization procedures (e.g., GBO-PHE with wPX, wdVIG, etc.) and explicitly states no hyperparameter tuning is performed or required. All optimizers are described as parameter-less, with a fixed evaluation budget, indicating no automated hyperparameter optimization tool or manual tuning was used."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states that all considered optimizers are parameter-less and no tuning was necessary, hence there is no documented hyperparameter search space, min/max values, or discrete options. They discuss algorithm variants (wdVIG, wsVIG, wPX, etc.) but these are design choices, not tunable hyperparameters, and no hyperparameter tuning is reported."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states a computation budget of 2\u00b710^6 fitness function evaluations (FFE) per run, and mentions 30 repetitions. It also notes that the optimizers are parameter-less (no hyperparameter tuning performed). Hence, a clear tuning/experiment budget is documented."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states that all considered optimizers are parameter-less and no tuning was necessary, meaning no final hyperparameter configurations or tuned values are reported."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper states that all considered optimizers are parameter-less and no hyperparameter tuning was performed, hence no tuning seed is reported or required. They also specify a fixed budget and 30 repetitions, with RNG usage not tied to any tuning process."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports that experiments were repeated (30 runs) and provides replication materials (Zenodo/GitHub), but does not list the random seeds used for the final evaluation runs in the experimental methodology or supplementary materials, so seeds are not specified."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper states that each experiment was repeated 30 times (Section 5.1: \u201cEach experiment was repeated 30 times.\u201d), e.g., in the Main Experiments setup. This indicates a specified number of repetitions for the experiments."
+      },
+      "parameter_setting": {
+        "value": "NA",
+        "disambiguation": "The paper states that all considered optimizers are parameter-less and no tuning was necessary. Parameters such as the fitness evaluation budget (2\u00b710^6 FFE) are fixed by the experimental setup, and no manual or automated parameter tuning tools are reported. Therefore, no parameter-setting process (manual or automated) is used."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines and employs multiple evaluation metrics and provides explicit formulas or clear descriptions for them. Examples include: (1) VIG epistasis defined as the percentage of non-zero entries in the Variable Interaction Graph (Section 4.1); (2) Weighted VIG variants wdVIG, wdVIGns, wsVIG, wsVIGns with explicit definitions/formulas (Equation (1) and its variants) describing dependency strength; (3) minimal/median absolute Walsh coefficient values (Table 3) and related terminology; (4) number of maximal full subgraphs (cliques) in VIGs (Table 5); (5) optimization performance metrics such as maximum problem size for which an optimizer solves at least 80% of runs (Table 6) and the fitness function evaluation budget (2\u00b710^6 FFE), including FFE until opt. (Figure 3); and (6) denoising surrogate vs. original function as a metric/construct. Hence metrics are defined or clearly described and used throughout the experiments."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics across runs and/or over problem instances. Specifically, it provides medians (e.g., median Walsh coefficients in Table 3 and median VIG epistasis in Table 4), means/averages and standard deviations (e.g., avr and std in Table 4), and results summarizing performance over multiple runs (the experiments are repeated 30 times). Hence aggregated statistics are clearly reported."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments and budgets in terms of fitness-function evaluations (FFE) and problem sizes, e.g., a computation budget of 2\u00b710^6 FFE, but does not provide timing measurements in standard time units (seconds, minutes, hours) or any mean/median runtimes. Therefore, aggregated timing statistics are not reported; the work instead uses FFE-based cost comparisons to assess performance."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments comparing optimization methods and provides descriptive statistics (min/max/avg/std/med) across runs and performance-based conclusions (e.g., largest solvable problem size at an 80% success rate). However, there is no report of formal statistical hypothesis testing (no p-values, t-tests, Wilcoxon, ANOVA, etc.). Therefore, statistical tests are not used, despite multiple comparisons."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No statistical tests with alpha, p-values, or confidence level specifications are reported. The paper uses empirical comparisons (e.g., 80% success criterion, FFE budgets) across multiple runs, but does not describe any statistical hypothesis tests requiring a significance level."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper does not report statistical hypothesis testing with p-values or multiple comparisons requiring correction (e.g., Bonferroni, Holm, FDR). It presents empirical results (e.g., medians, maximal problem sizes, and success rates over 30 runs) but does not perform or require statistical significance testing or corrections for multiple comparisons."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/przewooz/wVIG', 'https://doi.org/10.5281/zenodo.15179339']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "Artifacts found: 1) https://github.com/przewooz/wVIG is a GitHub repository main-branch URL (not a DOI or a commit-specific URL), thus not guaranteed persistent/archival. 2) https://doi.org/10.5281/zenodo.15179339 is a DOI to an archival Zenodo entry, which is persistent. Since not all artifact URLs meet persistence criteria, the overall assessment is N."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "Publicly available algorithm code is provided by the authors. The paper states that the source code of all optimizers is available on Zenodo and GitHub, and the repository/DOIs listed include https://github.com/przewooz/wVIG and the Zenodo replication package (doi linked in the paper). While the repository listing here shows binary ZIPs, the existence of these public links confirms that the code implementing the Walsh coefficient\u2013based wdVIG/wPX algorithms is publicly accessible for replication and inspection."
+      },
+      "pre_post_processing_code": {
+        "value": "Y",
+        "disambiguation": "The paper provides public replication code (Zenodo and GitHub) including Walsh-based data processing steps, such as Walsh coefficient computation, wdVIG construction, weighted VIGs, wPX, and the Walsh-based denoise procedure used to analyze toy-sized and real-world instances. This constitutes data preprocessing/postprocessing code accompanying the study."
+      },
+      "analysis_code": {
+        "value": "Y",
+        "disambiguation": "The paper states that a replication package with the source code for the optimizers and the results/settings is available on Zenodo and GitHub (GitHub link: pr\u017dzewooz/wVIG). The repository contains source code and results files intended for reproducing experiments and, by extension, generating figures and tables in the work. Therefore, code for generating figures/tables is available in the provided artifacts."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper presents aggregated results (e.g., medians, min/max, tables summarizing performance, and overall conclusions) and does not provide per-run or per-instance raw objective values in the text. The repository contents listed are binary archives and do not expose raw results in the provided excerpt; without inspecting those archives, we cannot confirm per-run raw objective values are available. Based on the available material, raw objective values are not provided."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper text reports on experiments and provides aggregated objective results (e.g., best sizes achieved, comparisons of optimizers) but does not include raw solution vectors or per-instance decision-variable data. The repository listing shows replication code and binary artifacts, not accessible raw solution artifacts within the provided materials. Therefore, raw solutions are not evidenced in the given artifacts."
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "The paper reports results in terms of fitness evaluations (FFE) and aggregated metrics (e.g., largest problem size achieving 80% success) rather than raw per-run wall-clock timings. There is no evident per-run timing data or timing artifacts published in the paper. The replication artifacts listed (binary archives in the GitHub/Zenodo links) do not appear to include raw timing measurements. Therefore, raw timing data is not provided."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The GitHub repository contents show only binary archives (ZIPs) and a PDF named readme.pdf, with no accessible README.md, setup instructions, usage tutorials, or explicit dependency manifests. There are no visible runnable build or run instructions, making it unclear how to install or execute the code. A replication package exists (Zenodo) and a GitHub link is mentioned in the paper, but the repository itself lacks sufficient documentation to run the code from scratch."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "Artifacts are consistent with the paper's methodology. The provided replication package and GitHub repository (GitHub: przewooz/wVIG; Zenodo DOI referenced in the paper) align with the paper's core contributions: wdVIG (and its variants wdVIGns), wsVIG (and wsVIGns), and the Weighted PX (wPX) approach; the Gray-box Optimizer for Problems with High Epistasis (GBO-PHE) and the P3/LT-GOMEA baselines described in the paper are represented in the artifacts. The files and structure described in the repository contents correspond to the methodological sections (Walsh decomposition, VIGs, weighted VIGs, wPX, and GBO-PHE) and the experimental setup, including the denoising and noise-injection concepts used in the experiments. However, the artifacts do not include the actual real-world datasets (Bare Soil Detection and OPS-SAT telemetry) within the listed files; the paper cites these datasets and provides a replication package, but the raw data files themselves are not evident in the provided artifact listing. Overall, the available artifacts support the paper's methodology and algorithms, with the caveat that dataset files are not present in the provided artifact list."
+      },
+      "functional_completeness": {
+        "value": "Y",
+        "disambiguation": "The paper provides a replication package referenced in the text (Zenodo DOI and a GitHub repository) containing the full codebase, experiments, and setting files. The repository contents show multiple archives (ZIPs) with source code and experimental materials, as well as mentions of results and setting files needed to reproduce the experiments. This indicates artifacts are sufficient to reproduce the study, assuming one can download and extract the archives and build/run the C++ code. Potential caveats include the need for a compatible toolchain and access to any external data cited, as well as unpacking binary ZIPs to obtain the actual source."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "Observed artifacts exist as multiple ZIP archives containing configuration files, results, and source-like packages, but there is no readily runnable entry point discovered (no clear run.py, train.py, or makefile visible in the repo listing). Attempts to inspect sample contents (unzip of Part1/Part2 archives and experiment ZIPs) showed only data/config files and surrogate logs, not an executable program launchable with a single command. The code appears to require extraction and compilation (likely C++ based, per the paper) and potentially dataset prerequisites not provided in the sandbox. Without a successful build/run attempt or explicit run instructions, I cannot confirm executability. Therefore, characterization: N (execution not demonstrably possible within the provided sandbox)."
+      },
+      "reusable": {
+        "value": "N",
+        "disambiguation": "The repository contains only binary archives (zip files) and a Zenodo DOI link, with no accessible source code, API, build instructions, or documentation. There is no modular or well-documented codebase evident, no clear licensing, and no apparent interfaces or scaffolding to facilitate reuse or adaptation. As-is, artifacts are not readily reusable beyond potentially extracting binaries for the original environment."
+      },
+      "reproducibility": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides a replication package containing the full code (wdVIG-based gray-box optimizers, wPX, GBO-PHE, etc.), experimental settings, and data, with a Zenodo DOI and a GitHub repository link referenced in the manuscript. This suggests that a complete rerun of the experiments is feasible given the artifacts. Potential caveats include the repository contents appearing as binary zip files in the provided listing (which would require extraction and proper build instructions), but the cited replication package and code/results files should enable reproduction when followed as described in the paper."
+      }
+    }
+  }
+}

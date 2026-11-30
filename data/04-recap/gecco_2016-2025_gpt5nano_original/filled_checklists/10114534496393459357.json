@@ -1,0 +1,170 @@
+{
+  "A graph coloring based parallel hill climber for large-scale NK-landscapes": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: University of Lille (Univ. Lille), CNRS, Inria, Centrale Lille, UMR 9189 CRIStAL (Lille, France). All authors list these academic institutions."
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Nominated in ECOMA track: 'ECOMA Graph Coloring based Parallel Hill Climber for Large-scale NK-landscapes' by Bilel Derbel and Lorenzo Canonne appears in the GECCO 2021 Best Paper Nominations list"
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "GECCO 2021 Best Paper Awards page search: the title 'A graph coloring based parallel hill climber for large-scale NK-landscapes' is not listed among the Best Paper Award recipients. The page lists papers such as 'Self-Adjusting Population Sizes for Non-Elitist Evolutionary Algorithms: Why Success Rates Matter' (CS Track), 'Biodiversity in Evolved Voxel-based Soft Robots' (ECOM Track), 'Genetic Algorithm Niching by (Quasi-)Infinite Memory' (EML + GECH + NE Tracks), 'Policy Gradient Assisted MAP-Elites' (EML + GECH + NE Tracks), 'Greedy Approximated Hypervolume Subset Selection for Many-objective Optimization' (EMO Track), 'A Novel Surrogate-assisted Evolutionary Algorithm Applied to Partition-based Ensemble Learning' (GP Track), 'A Generalizability Measure for Program Synthesis with Genetic Programming' (RWA Track), 'Evolutionary Minimization of Traffic Congestion' (RWA Track)."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes Algorithm 1: Coloring-based hill climber (CH), presented as a pseudo-code listing with numbered steps (lines 1\u201318) detailing color initialization, per-color processing, parallel updates, and the move/fitness updates. This clearly constitutes pseudocode in addition to the descriptive text."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper provides a natural language description of the combinatorial optimization problem by introducing NK-landscapes as k-bounded pseudo-Boolean optimization problems with n binary variables x1,...,xn and an objective to maximize f_NK(x) = sum over i f^(i)(x_i, x_{i1}, ..., x_{iK}). It explains the meaning of k-bounded, sub-functions, and the interaction structure, establishing it as a combinatorial optimization problem that the hill-climbing algorithm targets."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper formalizes the combinatorial optimization problem as NK-landscapes. It defines a binary vector x \u2208 {0,1}^n and an objective function f_NK(x) = \u2211_{i=1}^n f^(i)(x_i, x_{i1},\u2026, x_{iK}) (and, more generally, f(x) = \u2211 f^(\u2113)(\u2026)). It also describes k-bounded structure, sub-functions depending on at most k variables, and discusses graph-based representations (NK-graph, square graph NKG^2) and related concepts to enable the hill climbing. This provides explicit mathematical formulations of the objective and variables, i.e., a formal mathematical model of the combinatorial optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "Hardware/compute resources are documented: experiments run on a shared-memory multi-core system consisting of 2 Intel Xeon E5-2630 v4 CPUs (10 physical cores per CPU, total 20 cores); implementation in Java. Operating system is not specified."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The study uses random NK-landscape instances with varying n and K and seeds for multiple runs to evaluate algorithm performance. There is no separate training (tuning) dataset or train/test split described; experiments are conducted on synthetic instances only."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The experiments use random NK-landscape instances as test problems but there is no explicit separation into training/validation/testing data. They evaluate algorithms on the same instance sets (with multiple seeds/runs) and there is no held-out test set or external benchmark mentioned. Hence, no separate testing dataset is documented."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to code repositories or supplementary materials are provided in the paper. The text describes the algorithm and includes a pseudocode (Algorithm 1) and experimental setup, and mentions a Java implementation, but there are no external artifacts (GitHub/GitLab/Zenodo links or supplementary files) shared. The results appear reproducible from the described methodology, but artifacts are not provided."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents baseline comparison methods: first-ascent hill climbing (FAH) and best-ascent hill climbing (BAH) as competing algorithms, with descriptions and citations; it then compares the proposed CH variants against FAH and BAH across many NK-landscape configurations in both serial and parallel settings (tables and discussion). Hence baselines are clearly documented and used for evaluation."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not mention or use any automated hyperparameter optimization tool (e.g., irace, SMAC, Optuna). It only compares algorithm variants (CHdeg vs CHrnd) and manually explores parameter settings (K, n, coloring schemes, and number of cores) in a staged experimental setup, with no automatic hyperparameter search performed."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents hyperparameter ranges/search spaces: n takes values {10^3, 5\u00d710^3, 10^4, 5\u00d710^4, 10^5, 5\u00d710^5, 10^6}, K takes values {1, 2, 3, 5, 7, 10}, and the parallelization parameter p takes values {1, 2, 4, 6, 8, 10}. It also compares two coloring strategies (random vs degree-based) and two node orderings (random vs non-increasing degree). Additionally, they report the total number of instances (420 NK-landscapes) and seeds/runs, confirming a documented tuning/search space rather than missing ranges."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning budget is documented. The paper fixes algorithmic variants (coloring-based hill climber with rnd/deg colorings) and hardware parallelism, and reports results across multiple NK-landscape instances, but there is no reported budget (e.g., number of configurations tried, time budget, or iteration limits) for tuning hyperparameters."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper compares multiple hill-climber variants (CH_rnd and CH_deg), and experiments with different numbers of cores and initial coloring orders, reporting which variant performs best (CH_deg) and providing performance results across problem sizes (n) and ruggedness (K). However, it does not list a single final tuned set of hyperparameter values to reproduce the results. The configurations tested are described (e.g., color orderings, p \u2208 {1,2,4,6,8,10}, CH_rnd vs CH_deg), but no explicit final parameter vector is provided. "
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform hyperparameter tuning; it evaluates fixed algorithm variants and reports performance across NK-landscape instances. Seeds mentioned (10 random seeds for landscape generation) pertain to instance creation, not tuning, so no tuning seed is reported."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes an experimental setup using 10 seeds to generate NK-landscape instances and 20 runs per instance, but it does not provide the actual seed values or a seed list for the final evaluation runs."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper reports explicit repetition counts: 10 random seeds per configuration, 7 values of n, 6 values of K (420 NK-landscape instances), and each instance is run 20 times per algorithm (20 runs). This is described in the Experimental Setup (4.1): 'For each parameter configuration, we generate 10 random instances' and 'For each instance, we execute each competing algorithm 20 times'."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper describes parameter choices and variants as design decisions and heuristics rather than as the result of automated hyperparameter optimization. They compare two coloring heuristics (C_H rnd and C_H deg), use a standard greedy coloring, initialize with an initial solution, and report results for a range of core counts (p in {1,2,4,6,8,10}). There is no mention of automated tuning tools (e.g., grid/random search, Bayesian optimization, irace/SMAC) being used to set these parameters. Therefore, the parameter settings appear manual/manual-heuristic rather than automated."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper defines and uses several metrics: (i) relative fitness deviation (rfd) with an explicit formula rfd(x) = (f(x*) \u2212 f(x)) / f(x*), where x* is the best-known solution for the instance and f(x) is the solution\u2019s fitness; (ii) a statistical comparison metric based on Wilcoxon tests at significance 0.05 to compute average ranks of algorithms; (iii) CPU execution time metrics and the acceleration ratio tA/tB (and derived speed-up, e.g., t1(A)/tp(A)) to quantify parallel performance; (iv) they report average rfd across seeds/instances. These definitions (and how x* is determined) are provided in the methodology/results sections, enabling proper interpretation of the reported results."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results. Specifically, Table 1 presents average ranks and average relative fitness deviation across 10 instance seeds, with standard deviations in parentheses; Table 2 and the surrounding text provide average run-times and acceleration ratios across 20 runs, along with Wilcoxon test-based significance; Figure 1 shows average performance metrics across settings. These indicate summarized statistics (means with variability measures) rather than only raw per-run results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper includes aggregated timing statistics with units. It reports CPU execution times, average running times, and acceleration/speed-up metrics (e.g., references to 'few milliseconds for n=10^3' and 'some seconds for n=10^6', Table 2 'CPU Time statistics', and tA/tB acceleration ratios). This indicates that timing statistics are reported."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper reports statistical tests to compare results. Specifically, it states that algorithm performance (relative fitness deviation, rfd) is ranked based on a Wilcoxon test at a 0.05 significance level, and it also uses Wilcoxon tests to compare CPU times (speed-ups) versus other methods. This indicates both qualitative (significant differences in quality) and runtime comparisons are supported by statistical testing."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states using a Wilcoxon statistical test at a significance level of 0.05 for comparing rfd values (e.g., 'at a significance level of 0.05'), and similarly in its time analysis. This directly reports alpha = 0.05."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper uses Wilcoxon tests to compare algorithms (e.g., signficificance of rfd differences) but does not report applying any multiple-testing correction (e.g., Bonferroni, Holm, FDR). Given many pairwise/investigations across n and K configurations, several statistical tests are effectively performed without correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

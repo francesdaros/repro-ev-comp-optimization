@@ -1,0 +1,170 @@
+{
+  "Optimization through Iterative Smooth Morphological Transformations": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "University for Foreigners Perugia, University of Perugia, University of Lausanne"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Optimization through Iterative Smooth Morphological Transformations' does not appear in the provided list of Best Paper Nominations for GECCO 2024. I reviewed all entries under tracks SI, ECOM, EML, EMO, ENUM, GA, GECH, GP, NE, RWA, L4EC, THEORY, and CS, and the title was not found."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Optimization through Iterative Smooth Morphological Transformations' was not found in the GECCO 2024 Best Paper Awards list. The list includes winners from tracks such as CS + L4EC, ECOM, EML, EMO, ENUM + SI, GA + THEORY, GECH + NE, GP, and RWA, but the specific title in question does not appear in any of these categories."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains two explicit pseudocode listings: Algorithm 1 (Abstract scheme of SMorph) on page 3 and Algorithm 2 (SMorph for the LOP) on page 6. These are formatted as standard algorithm environments with numbered lines and comments."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly deals with the Linear Ordering Problem (LOP), which is a combinatorial optimization problem. In Section 3 ('THE LINEAR ORDERING PROBLEM'), the authors provide a clear natural language description of the problem: 'The goal of the LOP is to simultaneously reorder the rows and columns of H in such a way that its upper-triangular sum is maximized.' They further elaborate on the objective function and the context of the problem (e.g., graph theory equivalence, applications). This satisfies the requirement for a natural language description of the combinatorial optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides a mathematical formulation for the Linear Ordering Problem (LOP), which is a combinatorial optimization problem. Specifically, Section 3 defines the objective function to maximize the upper-triangular sum of a matrix using Equation (3): f(\u03c3; H) = \u2211\u2211 h_{\u03c3(i), \u03c3(j)}. Additionally, Section 2 provides a general mathematical definition of a Combinatorial Optimization Problem as a triple (I, S, f) and formulates the constraints for the transformation function using equations (1) and (2) involving distance and smoothness functions."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper includes an 'Experiments' section (Section 5) where computational experiments were conducted on 218 benchmark instances. However, the 'Experimental Setup' subsection (5.1) and the rest of the paper do not specify the hardware (CPU, GPU, RAM) or the operating system used to run these experiments."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "The paper describes an optimization method (SMorph) for combinatorial optimization problems, specifically the Linear Ordering Problem (LOP). It is not a machine learning paper that involves training a model on a dataset. The 'experiments' consist of applying the heuristic algorithm to fixed benchmark instances to evaluate solution quality (optimality/efficiency) compared to other heuristics. There is no concept of a 'training dataset' used to tune a model separate from a 'testing dataset' because no statistical model is learned from data; rather, a generic algorithm is applied directly to the test instances."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments conducted on a fixed set of 218 benchmark instances (IO, RandB, xLOLIB). The methodology does not involve splitting these instances into separate training and testing datasets. Instead, the algorithm is evaluated on all instances to validate its performance against competitor algorithms. There is no mention of a training phase to tune hyperparameters on a subset followed by testing on a held-out set."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper does not contain any links to code repositories (such as GitHub or GitLab) or supplementary materials containing the implementation of the proposed 'SMorph' algorithm. While the experiments use publicly available benchmark instances (with a link provided in Section 5.1), the code implementing the specific methodology is not provided. The paper includes sufficient algorithmic details (pseudocode and mathematical definitions) to be reproducible, but no artifacts are shared directly."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares its proposed method (SMorph) against several baseline algorithms in the 'Experiments' section (Section 5). The baselines include a multi-start version of Iterated Local Search (MS-ILS) and a long-run version of Iterated Local Search (Long-ILS), both with random and heuristic initialization variants. These methods are described in the text, and their performance is compared in Table 1 (average relative percentage deviations), Figure 1 (boxplots), and Table 2 (win-tie-loss comparisons) across multiple benchmark sets."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not mention the use of any automated hyperparameter tuning tools (such as SMAC, Optuna, irace, etc.). The authors explicitly state in Section 4.1 that the perturbation strength (7 random interchanges) was 'experimentally calibrated' in a previous work ([26]), and the number of ILS iterations is fixed to a small value (5) for the experiments. There is no indication of an automated search or tuning process being performed for the hyperparameters in this study."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper utilizes an Iterated Local Search (ILS) algorithm as a component (algorithm A) and specifies parameters such as the perturbation size (7 random interchanges) and the number of iterations ($n_{it} = 5$). The text explicitly states that the perturbation size is a value that was 'experimentally calibrated' in a previous work ([26]). However, the current paper does not document the specific search ranges or parameter spaces explored during this calibration or any tuning performed within this study. It simply reports the fixed values used."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper describes the use of a metaheuristic (Iterated Local Search) with specific parameters (e.g., 7 perturbations, n_it = 5 iterations), noting that the perturbation value was 'experimentally calibrated' in a previous work [26]. However, the current paper does not document the computational budget for any hyperparameter tuning performed for the specific setup or the SMorph components (such as the number of configurations tried or time spent tuning) within this study. It simply states the values used."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the final parameter values used for the experiments in Section 5.1. Specifically, it mentions that 'All the runs of the ILS, both in SMorph and MS-ILS, are set to terminate after nit = 5 iterations have been performed'. It also specifies the perturbation strength as '7 random interchanges' (referencing a calibration in a previous work, [26]) and the step-length for the transformation function as 'constant step-length \u03b4 = 1' (Section 4.3). These constitute the final tuned/configured hyperparameters for the algorithm."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments involving random initialization (SMorph-R) and the use of a stochastic algorithm (Iterated Local Search with random perturbations), which implies hyperparameter tuning or at least stochastic execution. However, the text does not report a specific random seed used to ensure reproducibility of the random number generation during these experiments or any tuning process."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes extensive computational experiments involving 15 runs per instance for multiple algorithms (SMorph-H, SMorph-R, MS-ILS-H, MS-ILS-R, Long-ILS-H, Long-ILS-R) across 218 benchmark instances. However, the text does not specify the random seeds used for these final experimental runs. It mentions that seeds were selected 'at random' for the SMorph-R variant initialization but does not list the specific seed values or ranges used to ensure reproducibility of the reported results."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5.1 (Experimental Setup) that 'SMorph is first executed 15 times per instance' and that 'MS-ILS and Long-ILS are executed 15 times per instance'. It further summarizes this by stating there were 'a total of 19 620 executions' (218 instances * 6 algorithms * 15 runs). Thus, the number of repetitions is specified."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The parameters were set manually or based on prior literature. Specifically, Section 4.1 states that the perturbation size (7 random interchanges) was 'experimentally calibrated' in a previous study ([26]). Section 5.1 states that the number of iterations for the ILS ($n_{it}$) was set to 5, and the comparison was designed based on a fixed evaluation budget. The transformation step-length was manually set to 1 (Section 4.3). There is no mention of automated hyperparameter tuning tools (like SMAC, irace, etc.) being used to determine these values in the current paper."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the primary evaluation metric, the relative percentage deviation (rpd), in Section 5.2. The definition is explicitly provided as a formula: 'rpd = 100\u00b7 (best \u2212 v)/best', where 'best' is the best objective value observed among all executions of each algorithm on the same instance, and 'v' is the final objective value of the execution. The paper also uses the Mann-Whitney U test for statistical comparison, which is a standard well-known test described by its name and confidence level."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for its results. Specifically, Table 1 presents the 'Average relative percentage deviations (rpds)' for each algorithm across different benchmark sets and the overall suite, which constitutes mean values aggregated across multiple runs (15 executions per instance) and instances. Additionally, Figure 1 provides boxplots showing the distribution (median, quartiles, range) of the rpds, and Table 2 presents win-tie-loss comparisons, which are aggregated counts based on statistical tests (Mann-Whitney U) or best-value comparisons across the 15 runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper conducts extensive computational experiments (Section 5), comparing the proposed SMorph algorithm against several variants of Iterated Local Search on 218 benchmark instances. However, the reported metrics focus on solution quality, specifically the relative percentage deviation (rpd) from the best observed value, as shown in Table 1 and Figure 1. While the text mentions 'computational time' in the context of using small instances to cut on time and mentions recording the 'number of evaluations', it does not report actual runtime statistics (e.g., mean execution time in seconds or minutes) for the algorithms. Therefore, timing statistics with units are not reported."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly mentions using the Mann Whitney U test with a confidence level of 0.05 to compare the results of the algorithms. Specifically, in Section 5.2, the text states: 'Two types of comparisons are presented: MWU, which employs the Mann Whitney U test (with a confidence level of 0.05) to compare results from all executions of both algorithms on a particular instance...'. Table 2 also presents results based on these statistical comparisons."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the significance level/confidence used for statistical tests in Section 5.2 (Experimental Results). When describing the Win-Tie-Loss comparisons in Table 2, the text states: 'MWU, which employs the Mann Whitney U test (with a confidence level of 0.05) to compare results from all executions of both algorithms on a particular instance'."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple statistical comparisons between six algorithms across 218 benchmark instances. Specifically, Table 2 presents win-tie-loss results based on the Mann-Whitney U test with a confidence level of 0.05 for numerous pairwise comparisons (e.g., SMorph-H vs SMorph-R, SMorph-H vs MS-ILS-H, etc., across different dataset subsets). While the Mann-Whitney U test is used for individual pairwise significance, the paper does not mention applying any multiple testing correction (such as Bonferroni, Holm, or Benjamini-Hochberg) to account for the multiple comparisons performed. Therefore, multiple tests were performed without correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

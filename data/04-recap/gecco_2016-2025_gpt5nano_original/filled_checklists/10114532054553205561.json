@@ -1,0 +1,170 @@
+{
+  "Enhancing partition crossover with articulation points analysis": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Francisco Chicano \u2014 University of M\u00e1laga (Malaga, Spain); Gabriela Ochoa \u2014 University of Stirling (Stirling, UK); Darrell Whitley \u2014 Colorado State University (Fort Collins, Colorado, USA); Renato Tin\u00f3s \u2014 University of S\u00e3o Paulo (Ribeir\u00e3o Preto, S\u00e3o Paulo, Brazil). All authors are affiliated with universities/research institutions. "
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "ECOM track nomination: Enhancing Partition Crossover with Articulation Points Analysis appears in GECCO 2018 Best Paper Nominations (listed as a Best Paper winner in the ECOM track)."
+      },
+      "best_paper": {
+        "value": "Y",
+        "source": "Won Best Paper Award in the ECOM track for 'Enhancing Partition Crossover with Articulation Points Analysis' at GECCO 2018. Listed as 'ECOM - Enhancing Partition Crossover with Articulation Points Analysis' with authors Francisco Chicano, Gabriela Ochoa, Darrell Whitley, Renato Tinos."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit pseudocode: Algorithm 1 (DRILS) with numbered steps showing a step-by-step procedure, and a variant DRILS+APX; thus pseudocode is present."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides a natural language description of the combinatorial optimization problems it tackles. It discusses pseudo-Boolean optimization, defines k-bounded pseudo-Boolean functions as sums of subfunctions, NK landscapes, and MAX-SAT, and explains the objective and problem structure in prose (e.g., Partition Crossover is a recombination operator for pseudo-Boolean optimization; the objective can be expressed as a sum of subfunctions; the concept of a variable interaction graph and recombination graph is described in words). This goes beyond symbolic equations and includes explanatory text about the problems."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit mathematical formulations of the optimization problem. It models pseudo-Boolean optimization as a sum of subfunctions f(x)=\u2211_{l=1}^M f_l(x_il,1,...,x_il,k) (Eq. 1), defines the Variable Interaction Graph (VIG) and a recombination graph, and derives a formal recombination framework (Partition Crossover) with equations such as \u0434(x\u2032)=a+\u2211 \u0434_i(x\u2032) (Eq. 2) and d_C(z) expressions (Eq. 3\u20135, 7). It introduces Theorem 2.1 (Partition Crossover) and Theorem 3.2, Lemma 3.1, providing explicit objective-function computations for offspring f(z) (Eq. 4\u20137), as well as Tarjan-based articulation-point analysis with O(|V|+|E|) complexity. The modeling covers NK landscapes, MAX-SAT, and their subfunctions, and discusses complexity O(N) in the k-bounded case. Thus, a clear mathematical formulation of the combinatorial optimization problem is present."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The Experiments section lists the hardware and OS: a multicore machine with four Intel Xeon CPUs (E5-2670 v3) at 2.3 GHz (total 48 cores), 64 GB RAM, and Ubuntu 16.04 LTS; memory usage was limited to 3 GB during executions."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "No separate training (or tuning) dataset is documented. The experiments are conducted on randomly generated NKQ landscapes and MAX-SAT instances, with parameter settings (e.g., perturbation factor \u03b1) taken from prior work rather than tuned on a dedicated training set. There is no explicit train/test split of data reported."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper evaluates the APX operator within the DRILS framework on NK landscapes and MAX-SAT benchmarks. There is no explicit train/validation/test split or held-out testing dataset described. They use random instances and established benchmark instances for evaluation, with multiple independent runs, but no separate testing dataset distinct from training/tuning data is documented."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper provides a GitHub link to the source code: https://github.com/jfrchicanog/EfficientHillClimbers, indicating artifacts (code) are available for replication. No other supplementary files are mentioned."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and uses baselines: Partition Crossover (PX) and the DRILS algorithm that uses PX. It introduces DRILS+APX (APX replacing PX) and reports comparisons against DRILS (PX-based) and against PX runtimes, with statistical tests on NKQ landscapes and MAX-SAT. Hence baselines are named, described, and used for comparison."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper discusses a Gray-Box optimization framework (DRILS) and introduces APX, with hyperparameters (e.g., perturbation factor \u03b1) set manually and tested across fixed values. There is no mention of automated hyperparameter tuning tools (e.g., irace, SMAC, Optuna) or automated parameter search; thus tuning is manual/not tool-assisted."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper does not report any hyperparameter search or tuning. It uses fixed settings for perturbation factor \u03b1 based on K from prior recommendations, with a 60s time limit and 10 independent runs; no tuning search space or ranges are documented."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning is reported in the paper. The authors use fixed algorithmic parameters (e.g., perturbation factor values taken from prior work) and a fixed per-run time limit, but there is no documentation of a tuning budget (e.g., number of configurations tried) for hyperparameter optimization."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper lists explicit final hyperparameter settings used in the experiments, notably the perturbation factor \u03b1 values (\u03b1=0.05 for K=2,3 and \u03b1=0.01 for K=4,5) and a fixed time limit of 60 seconds, along with the number of independent runs (10). These constitute the final tuned parameter values applied in their evaluation."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform hyperparameter tuning. It uses fixed settings (perturbation factor \u03b1 values from prior work) and reports 10 independent stochastic runs, but it does not state random seeds used for these runs. Therefore, a tuning seed is not applicable."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper mentions performing 10 independent runs per instance, but it does not disclose any random seeds, seed lists, or seed ranges (no seeds are reported in the methods or supplementary materials)."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states multiple independent repetitions: (i) "
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper sets key running parameters manually: a time limit of 60 seconds for DRILS and specific perturbation factor values \u03b1 (\u03b1 = 0.05 for K = 2,3 and \u03b1 = 0.01 for K = 4,5), with the \u03b1 values taken from recommendations in a prior work [1]. There is no report of automated tuning tools (e.g., grid/random search, irace, SMAC, Bayesian optimization). Hence, parameters were chosen manually, largely guided by prior literature."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines and uses several metrics with explicit descriptions/formulas. It introduces APX-specific metrics: number of connected components (#Comp.), number of articulation points (#APs), and da (number of connected sub-components created when removing an articulation point). It also defines the derived metric E(x,y) = number of solutions implicitly explored by APX/PX and uses log2 E(x,y) for comparison (Section 3, Equations 6\u20137; Lemma 3.1; Theorem 3.2; Corollary 3.3). Additionally, the objective value f(z) and its decomposition into \u0434C(z) and subcomponent contributions are formalized (Equation 4 and related exposition). The experiments report runtime and average fitness over time as performance metrics and use Mann\u2013Whitney tests to assess statistical significance, with p < 0.05, all of which are described in the text. Hence metrics are defined and/or clearly referenced."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics (means/averages) for results. For example, Table 1 presents averages over 10 random NKQ instances and 10 runs per configuration, across metrics such as number of components, articulation points, da, and log2 E(x,y). It also provides average runtimes (Tables 2 and 3) and an average fitness over time (Figure 8), indicating multiple-run aggregation."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics in time units. For NK landscapes (Section 4.2, Table 2), it presents average runtimes in milliseconds (Runtime (ms)) comparing APX and PX. For MAX-SAT (Section 4.3, Table 3), it reports runtimes in microseconds (Runtime (\u00b5s)). These are averaged over instances/runs, providing aggregated timing statistics. "
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper includes experimental comparisons between DRILS and DRILS+APX and explicitly uses a statistical test (Mann-Whitney) to assess significance, with a 0.05 cutoff. They report how many instances the methods are statistically different or similar (e.g., DRILS+APX vs DRILS) across NKQ landscapes and MAX-SAT, based on 10 independent runs per instance."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports statistical tests (Mann-Whitney) for comparing algorithms and explicitly states the significance threshold p < 0.05 (\u03b1 = 0.05) in the results descriptions (e.g., Table 2)."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper uses Mann-Whitney tests to compare DRILS vs DRILS+APX and declares significance at p < 0.05. There is no indication of applying any multiple-testing correction (e.g., Bonferroni, Holm, FDR) across the many instance comparisons (NKQ, MAX-SAT) or across multiple runs; thus multiple tests appear to be conducted without correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/jfrchicanog/EfficientHillClimbers']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided repository URL points to a GitHub repository (main branch) and does not resolve to a DOI or a specific archived commit. It is not an archival or DOI-based persistent artifact."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "Public implementation exists: the repository includes APX-related code (PartitionCrossoverArticulationPoints.java) and a DRILS+APX example illustrating the paper's algorithm. The project\u2019s GitHub (jfrchicanog/EfficientHillClimbers) explicitly hosts DRILS and DRILS+APX sources, confirming public availability of the 2018 APX method."
+      },
+      "pre_post_processing_code": {
+        "value": "Y",
+        "disambiguation": "Pre/post-processing code is present. The repository includes implementations for articulation-point based preprocessing/post-processing used by the paper: PartitionCrossoverArticulationPoints (APX) and ArticulationPointsCalculator (Tarjan-based articulation points). These enable breaking recombination components and evaluating subcomponents during recombination, aligning with the paper\u2019s APX preprocessing/postprocessing steps. Additional related support code for PX, DRILS integration, and graph components is also available, indicating concrete artifacts to perform the described data processing in code. There isn't explicit dataset cleaning, but the required preprocessing/postprocessing logic for the APX operator exists in the codebase."
+      },
+      "analysis_code": {
+        "value": "Y",
+        "disambiguation": "The repository includes direct artifacts related to the paper: APX implementation and utilities for generating figures/tables. In particular:\n- PartitionCrossoverArticulationPoints.java and ArticulationPointsCalculator.java implement the APX operator and articulation-point analysis described in the paper.\n- DRILS+APX experiments and related components (e.g., DRILS, NKLandscape/MAX-SAT workflows) are present, enabling reproduction of the paper\u2019s experimental results (Sections 4.1\u20134.3).\n- PartitionCrossoverResultsIntoLaTeX.java and related parsing/generating utilities exist to create LaTeX tables from experimental results (e.g., APX statistics, NKQ/MAX-SAT results) as shown in Tables 1\u20133 of the paper.\n- Supporting utilities for plotting/visualization of recombination graphs and articulation points are present (e.g., graph structures, articulation points handling in the PX/APX implementation).\nOverall, code to generate the paper\u2019s figures and tables is available in the repository, so the answer is Y with the above rationale. "
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated results (e.g., averages of statistics such as log2 E(x,y) for APX statistics, average fitness over time, and runtime averages) and statistical comparisons, but does not provide per-run or per-instance raw objective values. There is no evident artifact in the repository containing raw objective values for individual runs."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "No raw solution data artifacts are present. The provided paper text discusses APX (articulation points PX) and reports objective results and statistics, but the repository contents show code, tests, and datasets, not per-instance raw solutions or best-found solution vectors. There are references to solution objects during execution, and some test data/file placeholders exist, but no artifacts storing raw solutions or explicit best-found solutions per instance are provided."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated runtimes (e.g., average runtimes in ms/us per configuration) for comparisons (PX vs APX) and states a 60s time limit per run, but it does not provide per-run timing data, nor per-instance runtimes. The repository contents appear to include code and summary statistics but no raw timing artifacts or per-run timing logs."
+      },
+      "functional_documentation": {
+        "value": "Y",
+        "disambiguation": "The repository provides a Maven-based Java project (pom.xml) and a README with build/run guidance, including how to package a jar and an example command (java -jar <jarfile> ...). It also contains runnable entry points (drivers/experiments) and tests, giving sufficient setup, usage examples, and dependency information to run the code."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "Artifacts are consistent with the paper \"Enhancing Partition Crossover with Articulation Points Analysis\" (GECCO 2018).\n\nWhat matches the paper:\n- APX implementation: The repository includes PartitionCrossoverArticulationPoints.java, which extends the Partition Crossover (PX) with articulation-point analysis, flipping articulation points to break components and increase the search space, consistent with the paper\u2019s description of APX.\n- Recombination graph and articulation points: The code defines mechanisms to identify articulation points and to partition connected components, aligning with the theoretical framework described (Tarjan-style articulation-point detection and component-based decomposition).\n- Evaluation framework: DRILS + APX configuration and evaluation against NK landscapes and MAX-SAT, as described in the paper, including the integration of APX into the DRILS pipeline and the reported experimental setup (60s time limit, multiple runs).\n- Datasets and problem formulations: The repository contains NKLandscapes and NKLandscapeConfigurator for NK landscapes, and MAXSAT implementations and datasets, matching the paper\u2019s benchmark problems (NK landscapes and MAX-SAT). There are also supporting modules for Gray-Box optimization and Pseudo-Boolean functions, consistent with the paper\u2019s methodological context.\n- Complexity and theoretical notes: The APX description in the paper emphasizes that time remains O(N) per k-bounded PBF, with a larger space of solutions due to articulation points. The repository\u2019s APX-related components and data structures reflect a linear-time exploration approach per connected component, consistent with the claimed asymptotic bounds.\n\nArtifacts that support consistency tests, such as articulation-point calculators and related utilities (e.g., ArticulationPointsCalculator, various graph utilities) are present, corroborating the methodological alignment between the paper and the repository contents."
+      },
+      "functional_completeness": {
+        "value": "Y",
+        "disambiguation": "Artifacts appear complete to reproduce the paper's results: the repository includes the APX implementation (PartitionCrossoverArticulationPoints) and its integration into the DRILS framework, NK landscape and MAX-SAT problem generators, and utilities for problem configuration. Data sets for MAX-SAT (weighted and unweighted) are present, and NK landscape generation/configuration is supported via NKLandscapes, NKLandscapeConfigurator, and related classes. Build instructions are available via the Maven pom.xml, and problem configurators (MAXSATConfigurator, NKLandscapeConfigurator) provide the parameter files needed. Example experimental runners (e.g., DRILS and DRILS+APX) are included, along with supporting utilities and tests. While reproducing large NK landscapes may require substantial compute and time, all necessary components appear to be present to reproduce the study's results."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "The repository contains a large Java-based project with many components. I attempted to run code to verify executability. Key observations:\n- The project appears to be a Java/Maven multi-module-like codebase (lots of Java sources under /workspace/cloned_repo/src).\n- No prebuilt artifacts or a runnable entry point was readily found from quick inspection (main entry points in papers often use a CLI launcher). However, building requires Maven, which is not installed in the sandbox (mvn: not found).\n- I attempted a minimal Python-based compile check on a Java file (py_compile), which is inappropriate and failed due to Java source syntax; that was an example mistake and not a valid Python compile step.\n- The environment lacks Maven (and likely other build tooling) to compile and run the Java project as-is. Internet access exists, but absence of Maven prevents dependency resolution unless vendored or alternative build scripts are used.\n- There are numerous test files and dependencies, but without a proper build, we cannot confirm successful execution.\n\nConclusion: The code artifacts cannot be executed in the current sandbox state due to missing build tooling (Maven). Therefore, functional_exercisable = N."
+      },
+      "reusable": {
+        "value": "Y",
+        "disambiguation": "The provided artifacts show a modular, extensible codebase implementing the APX variant and related Partition Crossover (PX) within a Gray\u2011Box optimization framework. The repository is organized into clear modules (px for crossovers, util for utilities, graphs for articulation/graph components, hillclimbers for optimization strategies, and exact solvers/tests). Key reusable qualities include:\n- Interfaces and configurators (e.g., CrossoverInternal, CrossoverConfigurator) enabling plug\u2011and\u2011play of crossovers and problem configurations.\n- Separation of concerns: problem representation (NKLandscapes and related classes), crossover implementations (PX, APX, DPX), and orchestration/experimentation code.\n- Documentation and tests: unit tests and example experiments demonstrate usage and facilitate reuse, validation, and extension.\n- Extensibility: APX is designed to work with PX and other crossovers, and the code appears ready to host additional crossovers or problems with minimal integration effort.\nOverall, artifacts are designed for reuse in related pseudo-Boolean optimization tasks and Gray\u2011Box research, beyond the single paper\u2019s context."
+      },
+      "reproducibility": {
+        "value": "Y",
+        "disambiguation": "The repository includes a full artifact set to reproduce the paper's results: (i) APX implementation (PartitionCrossoverArticulationPoints.java) and the articulation-points analysis algorithm (Tarjan-based), (ii) integration with the DRILS framework and variants (e.g., DRILS+APX), (iii) NK landscape and MAX-SAT problem support including NKLandscapes, NKLanscapesConfigurator, NKLandscapes variants, and MAXSAT classes, (iv) problem instance generators and data parsers (NKLandscapeConfigurator, NKLandscapes, NKLandscapesCircularDynProg, MAXSAT configurators), (v) problem instance datasets and example experiment harnesses (APX statistics, NKQ/NK/NK landscapes, MAX-SAT benchmarks), and (vi) tests and experiment scaffolding (PartitionCrossover test components, DPX/APX/PX variants, and related utilities). Together these artifacts cover pre-processing, the core APX algorithm, evaluation code, data/dependencies, and runnable experiments, enabling independent replication of the reported results (subject to hardware/time constraints typical for large NK instances and MAX-SAT runs). Notes: reproducing the exact figures for very large instances (up to 1e6 variables) will be resource-intensive and require hardware capable of handling large NK landscape and MAX-SAT runs; seeds and configuration parameters in the code provide the means to obtain comparable results."
+      }
+    }
+  }
+}

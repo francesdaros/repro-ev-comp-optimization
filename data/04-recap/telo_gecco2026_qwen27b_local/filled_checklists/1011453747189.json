@@ -1,0 +1,170 @@
+{
+  "Learning by Viewing: Generating Test Inputs for Games by Integrating Human Gameplay Traces in Neuroevolution": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Patric Feldmeier: University of Passau, Gordon Fraser: University of Passau"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Learning by Viewing: Generating Test Inputs for Games by Integrating Human Gameplay Traces in Neuroevolution' was not found in the list of Best Paper Nominations for GECCO 2026. I reviewed all nominated papers across all tracks (EMO, RWA, BBSR, EC, OM, ENUM, CS, SI, GP, THEORY, L4E, NE) and this specific title does not appear."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Learning by Viewing: Generating Test Inputs for Games by Integrating Human Gameplay Traces in Neuroevolution' was not found in the list of GECCO 2026 Best Paper Awards."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper proposes a modified algorithm (extending the Neatest framework with a gradient descent mutation operator) but does not present the algorithmic steps in a pseudocode format (e.g., no 'Algorithm 1' block, no numbered lines of code, or procedural listing). The method is described narratively in Section 3, and specific parameters are listed in tables, but no formal pseudocode is provided."
+      },
+      "cop_natural_language_description": {
+        "value": "NA",
+        "disambiguation": "The paper addresses the problem of generating test inputs for games using neuroevolution and gradient descent. While this involves optimization (searching for neural network weights and topologies that maximize code coverage), it is not a combinatorial optimization problem. Combinatorial optimization typically involves discrete search spaces with explicit constraints (e.g., Traveling Salesman Problem, Knapsack Problem, Scheduling). The problem here is continuous/structural optimization of neural networks (weights are real numbers, topology is a graph structure) guided by an evolutionary algorithm, which falls under the domain of Machine Learning and Search-Based Software Testing, not combinatorial optimization."
+      },
+      "cop_mathematical_formulation": {
+        "value": "NA",
+        "disambiguation": "The paper addresses automated software testing for games using neuroevolution and gradient descent. While the underlying search process (neuroevolution) is an optimization problem, it is a continuous parameter optimization (neural network weights and topology) rather than a combinatorial optimization problem (involving discrete variables, integer constraints, or combinatorial structures like scheduling, routing, or graph partitioning). The objective is to maximize code coverage or reach specific program states, not to solve a combinatorial instance. Therefore, it does not involve a combinatorial optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper specifies the hardware used for the experiments in Section 4.2 (Methodology), stating: 'All experiments were conducted on a dedicated computing cluster of nine AMD EPYC 7443P CPU nodes running on 2.85 GHz.'"
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the use of a separate training dataset derived from human gameplay recordings. In Section 3.1, the authors describe synthesizing 'Training Datasets' (denoted as D) from snapshots of game states and player actions. In Section 3.2, they specify that for early stopping, a 'validation split' is extracted from this training dataset and is 'not used for computing gradients and updating the weights'. The experiments (Section 4) utilize these recorded traces as the training data for the gradient descent mutation operator, distinct from the test suites generated and evaluated on the game programs (the testing/validation of the final artifact)."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not document the use of a separate testing dataset distinct from the training/tuning process. The experiments are evaluated based on the performance of the generated test suites (measured by code coverage and win rates) on the same set of 10 Scratch games used to record the human gameplay traces (the training data for the gradient descent operator). While a validation split is mentioned for early stopping during the gradient descent phase (Section 3.2), this is an internal regularization mechanism for the learning algorithm, not a separate benchmarking dataset for the final experimental evaluation. The evaluation metrics (coverage, bug detection via mutation testing in RQ5) are applied to the programs themselves, which are the source of the training traces, rather than a held-out set of unseen games or test instances."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4 (Evaluation) that 'The dataset, parameter configurations, raw results of the experiments and scripts for reproducing the results are publicly available on fighsare: https://doi.org/10.6084/m9.figshare.28330343.' Additionally, the text mentions that the approach is implemented as an extension to the 'publicly available testing framework Neatest'."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares against baselines. Specifically, in Section 4.2 (RQ3), the authors state that they compare different probabilities of applying gradient descent against the '0% baseline, which does not apply gradient descent at all' (i.e., the original Neatest approach using only probabilistic weight mutation). Furthermore, in Section 4.2 (RQ5), test suites generated with gradient descent are compared against 'test suites generated by Neatest without gradient descent (0%) as a baseline'. Tables 7 and 8 provide statistical comparisons (p-values and effect sizes) between the proposed method and this 0% baseline."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper employs automated hyperparameter tuning (specifically for the learning rate of the gradient descent component) through preliminary experiments to determine optimal configurations (e.g., selecting a fixed learning rate of 0.1 based on best results among tested configurations). However, no specific automated tuning tool (such as Optuna, SMAC, or irace) is mentioned; the process is described as manual selection from preliminary experimental results or fixed values based on prior work."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents the ranges searched for specific hyperparameters during its experiments. In Section 4.2, it specifies that the no-operation threshold ($\u0017_t$) was evaluated over the range $[10, 100, \u0015]$ (with recording durations of 30s, 1m, 3m), and the gradient descent probability was evaluated at discrete options $[0\\%, 30\\%, 60\\%, 100\\%]$. These values are explicitly listed in the methodology and presented in Tables 2 and 7."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the computational budget for the neuroevolution search. In Section 4.2 (Methodology), it states: 'Together with a population size of 150 networks and a search duration of 5 hours, we ensure a reasonable amount of exploration and exploitation...'. It also specifies that 'each algorithm configuration is run 30 times per project throughout all research questions.' Additionally, for the gradient descent component, it specifies a limit of '1,000 training epochs' and early stopping after '30 epochs without progress'."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the final tuned hyperparameter values in Section 4.2 (Methodology). It states: 'For the gradient descent algorithm, the learning rate is set to a fixed value of 0.1 for all experiments since this value achieved the best results... in preliminary experiments.' It also specifies other final parameter settings such as the no-operation threshold (\u03b4t = \u221e inferred in RQ1), recording duration (1 minute), early stopping patience (\u03b4e = 30), and various Neat evolution parameters (population size 150, species count 5, etc.)."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper performs hyperparameter tuning, specifically evaluating different configurations for recording properties (no-operation thresholds, recording durations) and gradient descent probabilities (0%, 30%, 60%, 100%) to determine the best settings for the neuroevolution algorithm. However, the text does not specify a fixed random seed used for these tuning experiments or the final evolutionary runs. While it mentions that results are available in a replication package and that randomization is mitigated by running experiments 30 times, it does not explicitly report the specific random seed values used to initialize the evolutionary search or the random number generators during the tuning process."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes extensive experimental evaluations involving neuroevolution and gradient descent on 10 Scratch games. The methodology section (Section 4.2) states that each algorithm configuration was run 30 times per project to mitigate the effects of randomisation. However, the specific random seeds used for these 30 runs are not listed in the text, tables, or explicitly mentioned in the reproducibility section. While the paper provides a Figshare link for raw results and scripts, the seeds themselves are not reported within the paper's text."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.2 (Methodology) that 'each algorithm configuration is run 30 times per project throughout all research questions' to mitigate randomization effects. Additionally, Section 4.3 (Threats to Validity) confirms this, stating they repeated the experiments of RQ5 10 times and the remaining RQs 30 times."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The parameters were set manually based on prior literature and informal preliminary experiments. The paper states that many Neat parameters (e.g., mutation probabilities, crossover probability, population size) were set 'according to prior work' or 'following the approach of Neatest'. The learning rate for gradient descent was set to a fixed value of 0.1 because it 'achieved the best results... in preliminary experiments', which constitutes manual tuning/informal experimentation rather than an automated optimization tool. Other parameters like the early stopping threshold and recording thresholds were selected by the authors based on experimental analysis within the study."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the evaluation metrics used in the experiments. Specifically, in Section 2.3, the 'Likelihood-Based Surprise Adequacy (LSA)' metric is described as using kernel density estimation to determine how surprised a network behaves, with a threshold for identifying faults. In Section 4.3 (Threats to Validity), 'block coverage' is defined as the equivalent of statement coverage. The 'winrate' is defined in the RQ descriptions (Section 4.2) as the number of reached winning states. The 'mutation score' is standard in mutation analysis (Section 4.8) and derived from the 'surprise adequacy metric' threshold."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics, including mean coverage and mean winrates across multiple experiment runs (30 repetitions per configuration). Tables 5, 6, and 7 present these mean values, and statistical significance is evaluated using the Mann\u2013Whitney U test and Vargha and Delaney effect sizes (Table 8), confirming the use of aggregation across repeated experiments."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports timing statistics. In the abstract and Section 4.6 (RQ3), it states that the approach 'reduces the average search time from 5 hours down to only 97 minutes.' Additionally, Section 4.4 mentions that optimizing a single network via gradient descent takes a median of '0.31 seconds.' These are aggregated runtime measurements with explicit units."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly uses the Mann-Whitney U test to determine statistical significance in multiple research questions (RQ2, RQ3, RQ4, and RQ5). P-values are reported in Table 8, and effect sizes (Vargha and Delaney) are calculated to support the conclusions about the performance differences between experimental configurations."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the significance level used for statistical tests. In Section 4.2 (Methodology), under RQ2, it states: 'Statistically significant differences between the experiment outcomes are determined via the Mann\u2013Whitney U test with a significance threshold of \ud6fc< 0.05'. It reiterates this in RQ3 ('We determine statistical significance using the Mann\u2013Whitney U test with \ud6fc= 0.05') and RQ4 ('Statistical significance is determined using the Mann\u2013Whitney U test with a threshold of \ud6fc< 0.05'). Additionally, Table 6 and Table 7 captions and footnotes specify that boldface indicates significance with '\ud6fc< 0.05'."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple statistical tests (Mann-Whitney U tests) across several research questions (RQ2, RQ3, RQ4, RQ5) and across 10 different games for each test. However, no multiple testing correction (such as Bonferroni, Holm, or Benjamini-Hochberg) is mentioned or applied to adjust the significance level for these multiple comparisons."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://doi.org/10.6084/m9.figshare.28330343']"
+      },
+      "availability_persistent": {
+        "value": "Y",
+        "disambiguation": "The provided URL is a DOI (Digital Object Identifier) resolving to Figshare, which is a persistent and archival repository for data and code. DOIs are designed for long-term identification and resolution."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states on Page 11 that 'The experiment dataset, parameter configurations, raw results of the experiments and scripts for reproducing the results are publicly available on fighsare: https://doi.org/10.6084/m9.figshare.28330343.' Although the repository metadata provided in the prompt indicates 0 files, the paper text confirms the public availability of the scripts and replication materials required to run the proposed algorithm (Neatest extended with gradient descent)."
+      },
+      "pre_post_processing_code": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4 that 'The dataset, parameter configurations, raw results of the experiments and scripts for reproducing the results are publicly available on fighsare: https://doi.org/10.6084/m9.figshare.28330343'. Although the repository contents list shows 0 files parsed (likely due to the DOi pointing to a Figshare dataset rather than a direct code repository or the crawler not indexing the files), the paper confirms the availability of the artifacts (dataset and scripts) which would include the code for recording and processing the human gameplay traces (preprocessing) and the reproduction scripts (postprocessing/results). Therefore, the code/artifacts are available."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper contains several figures and tables (e.g., Figure 4, 5, 6, 7, 8 and Tables 5, 6, 7, 8) that present the results of the experiments. The text explicitly states that 'scripts for reproducing the results are publicly available on fighsare: https://doi.org/10.6084/m9.figshare.28330343'. However, the provided repository information indicates that no files were successfully retrieved or inspected from this URL (file_count is 0). Therefore, while the code is claimed to be available, it is not accessible or provided in the current context to verify its existence."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that 'raw results of the experiments' are available in the Figshare repository (DOI: 10.6084/m9.figshare.28330343). However, the repository content provided for inspection shows 0 files (empty object), making it impossible to verify the presence or content of these raw data files directly. Based solely on the provided artifacts, only the aggregated results presented in the paper's tables (e.g., average coverage, win rates) are accessible."
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "The paper is a methodological study proposing a new algorithm (integrating gradient descent into neuroevolution) rather than a benchmarking paper where specific 'solutions' (e.g., optimal parameters for a static problem) are the primary artifact. The 'solutions' generated are dynamic neural networks (test suites). The repository URL provided is a Figshare link, but the file listing is empty, meaning no artifacts (code, data, or model files) are accessible for verification. Furthermore, raw neural network weights for the 10 games and multiple configurations would typically be large and are usually distributed as executable frameworks or model files rather than simple raw solution files in this context. Given the empty repository access and the nature of the contribution (algorithm improvement verified by coverage/metrics), specific raw solution data availability cannot be confirmed or is not the standard format for such dynamic agent outputs in this dataset's context without the actual files to inspect."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper provides aggregated timing data, specifically average coverage over time graphs (e.g., Figure 6) and specific time-to-coverage metrics (e.g., 'reduces the average search time from 5 hours down to only 97 minutes'). However, the repository files are not listed in the provided context (file_count is 0), and the paper text does not contain the raw per-run timing logs or CSV data files. Therefore, only aggregated timing results are available."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The paper references a public repository on figshare (https://doi.org/10.6084/m9.figshare.28330343) containing the dataset, parameter configurations, raw results, and scripts for reproducing the results. However, the provided repository file list is empty (`file_count: 0`), meaning no files (including READMEs, scripts, or configuration files) were accessible or provided for analysis. While the paper explicitly states that scripts are available, the absence of visible documentation (such as a README with setup instructions or usage examples) in the provided data means the documentation cannot be verified as sufficient. Therefore, it is rated as lacking sufficient visible documentation."
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "The paper mentions a dataset and replication package available at https://doi.org/10.6084/m9.figshare.28330343, but the provided repository contents show an empty file list (file_count: 0). As no artifacts (code, data, or scripts) were provided in the input to verify against the methodology described in the paper, a consistency check cannot be performed."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The paper states that the dataset, parameter configurations, raw results, and scripts are available via the Figshare link (https://doi.org/10.6084/m9.figshare.28330343). However, the provided repository analysis indicates that the URL is inaccessible or contains no files (file_count: 0, files: {}). Consequently, the necessary code, data, and scripts for reproduction are missing from the provided artifacts."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No executable code artifacts are provided in the repository. The repository contents contain only a FigShare URL (https://doi.org/10.6084/m9.figshare.28330343) referencing the replication package, with zero files cloned (file_count: 0) and no /workspace/cloned_repo directory present. The paper describes the approach as an extension to the Neatest/Whisker framework and states the dataset and scripts are on FigShare, but no actual code, entry points, or scripts are available in the sandbox to execute. Therefore, executability cannot be verified and is marked NA (no artifacts provided)."
+      },
+      "reusable": {
+        "value": "N",
+        "disambiguation": "The paper references a publicly available artifact on Figshare (https://doi.org/10.6084/m9.figshare.28330343) containing the dataset, parameter configurations, raw results, and scripts for reproducing the results. However, the repository analysis indicates that no files were successfully retrieved or analyzed from this URL in the provided context (file_count: 0). Furthermore, the primary contribution is described as an extension to the 'Neatest' framework. While the paper claims the approach is implemented as an extension to a publicly available framework, without access to the specific modular code structure, documentation, or the ability to inspect the Figshare archive's organization, the artifacts cannot be assessed as highly reusable in the sense of a well-documented, modular software package. They are likely functional for reproduction but lack the verified reusability characteristics (clear structure, docs, modularity) required for a 'Y' rating, and since the files are not present in the analysis scope, it falls to N as functional artifacts are claimed but not demonstrably reusable/structured in the provided data."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that the dataset, parameter configurations, raw results, and scripts for reproducing the results are publicly available at the provided FigShare link (https://doi.org/10.6084/m9.figshare.28330343). However, the repository analysis indicates that the file count is 0 and the 'files' object is empty, meaning no artifacts were successfully retrieved or provided for inspection. While the paper provides a link to a data repository, without access to the actual contents (code, data, configurations) to verify they exist and are sufficient, and given the standard requirement for the *provided* artifacts to allow for reproduction, the absence of accessible files in the provided context means reproduction cannot be confirmed or performed based on the available inputs. More strictly, if the repository is empty or inaccessible in the analysis context, the artifacts are missing."
+      }
+    }
+  }
+}

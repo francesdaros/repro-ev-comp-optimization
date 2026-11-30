@@ -1,0 +1,170 @@
+{
+  "Obtaining Partition Crossover masks using Statistical Linkage Learning for solving noised optimization problems with hidden variable dependency structure": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Wroclaw Univ. of Science and Techn., University of S\u00e3o Paulo"
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Nominated in ECOM track"
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Obtaining Partition Crossover masks using Statistical Linkage Learning for solving noised optimization problems with hidden variable dependency structure' was not found in the list of best paper award receivers for GECCO 2026."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly presents pseudocode for the proposed algorithms. Specifically, 'Pseudocode 1' describes the 'PX-like Linkage Tree construction algorithm' and 'Pseudocode 2' describes the 'PX-like Optimal Mixing' operator. These blocks use structured algorithmic syntax (e.g., 'function', 'for', 'while', 'return') to detail the step-by-step logic of the new methods."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly deals with combinatorial optimization problems, as indicated by the CCS Concepts ('Combinatorial optimization') and the focus on pseudo-boolean functions, variable dependencies, and binary vectors. The natural language description of the combinatorial optimization problem is present in Section 2.1 ('Variable dependencies'), where the problem is defined using the additive form $f(\\mathbf{x}) = \\sum f_s(\\mathbf{x}_{I_s})$ for binary vectors, and specific problem instances (e.g., $f_{e1}$) are described in detail along with their dependency structures (VIGs). Section 5.1 also lists specific combinatorial benchmark problems like NK-landscapes, Ising Spin Glasses, and max3sat."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper addresses combinatorial optimization problems (specifically pseudo-boolean functions and benchmark problems like NK-landscapes, Ising Spin Glasses, and Max3SAT). It contains explicit mathematical formulations, including the additive form of objective functions $f(\\mathbf{x}) = \\sum f_s(\\mathbf{x}_{I_s})$, specific definitions of benchmark functions such as deceptive functions ($dec_k$, $bim_k$), the formulation of noised problems ($f_{noised}(\\mathbf{x}) = f_{true}(\\mathbf{x}) + f_{noise}(\\mathbf{x})$), and the mathematical definition of dependency strength using Mutual Information ($I(X,Y)$) and Normalized Mutual Information for the Dependency Structure Matrix (DSM). It also provides a formal theorem and proof regarding the properties of the proposed Linkage Tree construction algorithm."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper includes an experiments section (Section 5) with detailed results, but the 'Experiment setup and considered optimizers' subsection (Section 5.1) does not specify the hardware (CPU, GPU, RAM) or operating system used to run the simulations. It only mentions that the code was written in C++ and is available on GitHub."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments on benchmark optimization problems (NK-landscapes, Ising Spin Glasses, etc.). The algorithms (P3, LT-GOMEA, etc.) are black-box optimizers that learn linkage structures from the population during the run; there is no separate labeled training dataset distinct from the test instances. The 'training' refers to the internal statistical linkage learning process within the optimization run on the same instances being tested, not a separate supervised training set."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments on combinatorial optimization benchmark functions (NK-landscapes, Ising Spin Glasses, max3sat, deceptive functions). The 'testing' involves running optimizers on these specific problem instances to measure performance (success rate, FFE). There is no mention of a separate validation dataset or a split between training and testing data; the optimization process itself is the evaluation, and the 'training' (linkage learning) happens concurrently within the search process on the same instance. This is typical for black-box optimization papers where the objective is to solve the problem instance, not to generalize from a training set to a distinct test set."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper provides a link to a GitHub repository in Section 5.1 (Experiment setup and considered optimizers), stating: 'All problems and optimizers were joined in one C++ project available at GitHub1' with the footnote '1https://github.com/przewooz/PXwithDSM'. Additionally, references to supplementary material sections (e.g., Section S-I, Section S-II) are included, implying additional artifacts are available."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares against several baseline methods. Specifically, in Section 5 (Experiments), the authors compare their proposed optimizer (P3-PX-OM-LTopWS) against existing state-of-the-art optimizers: P3, P3-FIHCwLL, and LT-GOMEA-FIHCwLL. Table 4 explicitly lists results for P3 (the base SLL optimizer), P3-PX-OM-All (a variant using all masks), and the proposed method. Figure 3 further compares the scalability of LT-GOMEA-FIHCwLL, P3, P3-FIHCwLL, and the proposed P3-PX-OM-LTopWS across different noise levels. These baselines are named, described in the background or as known methods, and used for direct performance comparison in terms of maximum solved instance size and fitness function evaluations."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper describes the design and evaluation of a new optimization operator (PX-OM-LTopWS) based on Statistical Linkage Learning. The optimizers used in the experiments (P3, LT-GOMEA) are described as 'parameter-less' or have fixed internal mechanisms (like the LTopWS strategy) rather than requiring user-tuned hyperparameters. The paper does not mention any automated hyperparameter tuning tools (e.g., irace, SMAC) or manual tuning of parameters for the proposed methods. The 'user-defined parameters' mentioned in Section 4 (Nsize, Lnoise, Fnoise) are parameters for the noise injection mechanism in the benchmark generation, not hyperparameters of the optimizer itself that were tuned."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper does not describe any hyperparameter tuning process for the proposed optimizer (P3-PX-OM-LTopWS) or the comparison optimizers. The optimizers used (P3, LT-GOMEA, and their variants) are described as parameter-less or using fixed, standard configurations. The only parameters varied in the experiments are problem-specific parameters used to generate noise ($N_{size}$, $L_{noise}$, $F_{noise}$) and problem instance sizes, which are part of the experimental setup to test robustness to noise, not hyperparameters of the algorithm being tuned. There is no mention of searching for optimal settings for algorithmic parameters like population size or mutation rates."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper does not document a hyperparameter tuning budget because no hyperparameter tuning was performed. The optimizers used (P3, LT-GOMEA) are explicitly described as parameter-less or using fixed strategies. The paper introduces a new mechanism (PX-LT/PX-OM) and compares its effectiveness by varying the problem's noise level ($N_{size}$), which is an experimental independent variable, not a hyperparameter of the algorithm that was tuned. There are no mentions of grid searches, Bayesian optimization, or evaluation of different algorithm configurations to select the best parameters."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments where the noise parameter N_size was varied (0%, 30%, 50%, 70%, 100%) to test robustness, and compares different optimizer variants (P3, P3-FIHCwLL, P3-PX-OM-LTopWS). However, it does not report a 'best' or 'final tuned' hyperparameter configuration for the proposed method (PX-OM-LTopWS) that was selected via a tuning process. The results are presented as a comparison of fixed variants under different noise conditions, rather than reporting specific optimal values for internal parameters (like population size or mutation rate, which are not explicitly listed as tuned in the main text) for a single final configuration."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments using evolutionary optimizers (P3, LT-GOMEA) and a code repository (GitHub link provided), implying stochastic processes where a seed would be relevant. However, the text does not specify a random seed used for the experiments or any hyperparameter tuning. While the optimizers used (e.g., P3, LT-GOMEA) are known for being parameter-less or having fixed parameters described in prior literature, the specific execution seed for the reported runs is not reported."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports extensive experiments (Section 5) involving evolutionary optimizers, which are stochastic processes. However, the experimental methodology described in Section 5.1 does not specify any random seeds used for the runs. It mentions a stop condition and problem parameters, but no seed values or ranges are provided in the text or referenced as being available for reproducibility in the supplementary materials cited."
+      },
+      "number_of_repetitions": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments comparing several optimizers on multiple problem instances and noise levels (Section 5). The results are presented as success rates (e.g., 'at least 80% success rate') and medians (Table 4), which implies that multiple runs/repetitions were performed to generate these statistics. However, the specific number of runs or repetitions (e.g., '30 independent runs') is not explicitly stated in the methodology or results sections of the provided text."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper specifies that parameters were set manually based on experimental design choices rather than an automated tuning process. For example, in Section 5.1, the stop condition was manually set to 20 \u00b7 10^7 FFE, and the noise level parameter (N_size) was manually varied across specific fixed percentages (0%, 30%, 50%, 70%, 100%) to test robustness. There is no mention of using tools like irace, SMAC, or grid search to optimize the hyperparameters of the optimizers (P3, LT-GOMEA, etc.); standard defaults from prior literature or fixed experimental protocols were used."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the primary evaluation metrics used to compare optimizer effectiveness: 'Success rate' (referenced in Section 5.1 as targeting instances with 'at least 80% success rate') and 'Maximum solved instance size' (used in Figure 3 and Table 4, where optimizers are compared by the largest problem size they can solve). Although standard evolutionary computation metrics, their specific application criteria (e.g., the 80% threshold, the comparison based on maximum size rather than FFE alone) are clearly described in the methodology."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in the results section. Specifically, Table 4 reports the 'Med' (Median) for the problem size and Fitness Function Evaluations (FFE) for the compared optimizers. Additionally, Table 5 reports the 'median of the average percentage' of PX masks, which represents aggregated summary statistics across runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments measuring optimizer effectiveness using 'Fitness Function Evaluations' (FFE) and success rates for different problem sizes. While FFE is a computational cost metric, it is a count of evaluations, not a measure of wall-clock time (seconds, minutes, etc.). The paper does not report aggregated timing statistics (e.g., mean/median execution time in seconds)."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 5.1 that the experimental protocol 'does not require statistical test confirmation' because comparing the maximum solved instance size (where an optimizer solves a larger size than another) is considered sufficient for determining superiority. Although multiple comparisons were performed (e.g., Table 4, Figure 3), no statistical tests (such as t-tests, Wilcoxon, or ANOVA) were applied to validate the results."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states in Section 5.1 that the experimental protocol 'does not require statistical test confirmation' because it compares the maximum instance sizes solved by the optimizers. Consequently, no statistical significance tests (e.g., t-tests, Mann-Whitney U) were performed, and no alpha level or p-values are reported."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states in Section 5.1 (Experiment setup) that the experimental protocol 'does not require statistical test confirmation' because it relies on comparing the maximum instance size solved. Consequently, no statistical hypothesis tests (such as t-tests or Mann-Whitney U) were performed, and therefore no multiple testing corrections were applied or needed."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/przewooz/PXwithDSM']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL (https://github.com/przewooz/PXwithDSM) points to the main branch of a GitHub repository. It does not include a specific commit hash, and GitHub main branch links are not considered persistent as the content can change or be deleted. It is not a DOI or an archival DOI link."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The paper proposes a new algorithm (PX-like Linkage Tree construction and PX-OM) and provides a GitHub link (https://github.com/przewooz/PXwithDSM) in Section 5.1. However, the repository content provided indicates that it is empty (0 files), meaning no code is available to verify or access the algorithm implementation."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No artifacts are provided. The repository content is empty (0 files), so no preprocessing code is available."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper contains figures (Figure 1, Figure 2, Figure 3) and tables (Table 1, Table 2, Table 3, Table 4, Table 5) generated from experimental data. The paper provides a repository URL (https://github.com/przewooz/PXwithDSM) which contains the C++ code for the optimizers and problem instances used to generate these results. However, the repository files are listed as empty in the provided context ('files': {}, 'file_count': 0), meaning no specific scripts for visualization (e.g., Python/Matplotlib) or analysis (e.g., for creating the specific plots in Figure 3 or tables) were found in the provided artifacts. Since the generation code for the figures/tables is not provided in the accessible artifacts, the value is N."
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository files were provided or accessible for analysis. While the paper mentions a GitHub repository (https://github.com/przewooz/PXwithDSM), the repository contents object indicates an empty file list, meaning no code or data files were available to verify the presence of raw objective values."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results in terms of objective values (specifically, the maximum problem size solved with a high success rate and the number of function evaluations), but it does not provide the raw decision variable values (solutions) for the instances. The repository URL is provided, but no files were accessible to verify the presence of solution data, and the text explicitly states results in terms of performance metrics rather than listing solutions."
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No artifacts are provided in the repository (file count is 0). While the paper presents aggregated results (median FFEs in Table 4 and success rates in Figures), there is no access to raw per-run timing or runtime data."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The paper provides a repository URL (https://github.com/przewooz/PXwithDSM) containing the code for the proposed PX-OM-LTopWS algorithm and experiments. However, the provided repository contents show an empty file list (0 files), meaning there are no README files, setup instructions, dependency lists, or usage examples available in the artifact data. While the code is referenced in the paper, the lack of documentation within the repository contents prevents a determination of sufficient documentation to run the code."
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No artifacts provided. The repository metadata indicates 0 files were retrieved, so a consistency check cannot be performed."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that 'All problems and optimizers were joined in one C++ project available at GitHub' and provides the URL https://github.com/przewooz/PXwithDSM. However, the repository analysis indicates that the number of accessible files is 0. Since no code, data generation scripts, or configuration files are available for inspection or execution, the artifacts are insufficient to reproduce the results, despite the claim of code availability in the text."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "The repository (github.com/przewooz/PXwithDSM, paper Section 5.1) contains a single C++ project (OptFrame) distributed as zip archives: OptFrame.zip (the C++ source plus a Visual Studio solution OptFrame.sln and many *.vcxproj project files), plus experiment data/config zips and a pre-compiled Windows binary IslandGA.exe (in zz_introduction.zip and the exp_* folders, e.g. 'IslandGA.exe', '3lo_example'). The paper states 'All problems and optimizers were joined in one C++ project available at GitHub'. I attempted to execute the artifacts in the Linux sandbox: (1) The only directly executable binaries are Windows .exe files (IslandGA.exe), which cannot run on Linux (no Wine/mono available in the environment, and none was installable). (2) The C++ source is only bundled as Visual Studio projects (.sln/.vcxproj) targeting Windows; there is no CMakeLists.txt, Makefile, or Linux build script, and the build relies on Windows-only MSVC projects and the ALGLIB/Windows runtime. I could not build a Linux binary from the provided vcxproj/sln, and no Linux instructions or build toolchain configuration were provided in the readme (readmePXwithDSM.pdf) or the repo. The experiments reference stop conditions of 2*10^7 FFE, which would be impractical anyway, but the more fundamental blocker is that the artifacts are Windows-only (.exe binaries + MSVC .sln project) with no Linux-compatible build or run path. Therefore the provided code artifacts cannot be successfully executed in this environment."
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "Although the paper mentions a GitHub repository (https://github.com/przewooz/PXwithDSM), the repository analysis indicates that it contains no files (file_count: 0). Therefore, no code artifacts are available to assess for reusability, structure, or documentation."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper cites a GitHub repository (https://github.com/przewooz/PXwithDSM) containing the C++ code for the experiments. However, the provided repository analysis indicates that no files were accessible or retrieved (file_count: 0, files: {}). Without the source code, configuration files, and build instructions, the experiments involving P3, LT-GOMEA, and the proposed PX-OM operator cannot be reproduced. Additionally, specific parameters for the noise generation and problem instances (NK-landscapes, etc.) are not fully detailed in the text to allow for an independent implementation without the code."
+      }
+    }
+  }
+}

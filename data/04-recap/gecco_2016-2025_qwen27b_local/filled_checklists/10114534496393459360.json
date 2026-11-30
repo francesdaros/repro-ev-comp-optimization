@@ -1,0 +1,170 @@
+{
+  "On the design and anytime performance of indicator-based branch and bound for multi-objective combinatorial optimization": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "University of Coimbra, CISUC, DEI, Univ. Lille, CNRS, Centrale Lille, Inria, UMR 9189 - CRIStAL"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'On the design and anytime performance of indicator-based branch and bound for multi-objective combinatorial optimization' was not found in the list of GECCO 2021 Best Paper Nominations provided on the official website. The nominations listed include papers in tracks such as ECOM, CS, EML, RWA, GP, ENUM, NE, GA, GAA, GECH, ACO-SI, EMO, Theory, EMO, ECOM, and EMO, but none match the title or authors of the target paper."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'On the design and anytime performance of indicator-based branch and bound for multi-objective combinatorial optimization' was not found in the GECCO 2021 Best Paper Awards list. The EMO track award went to 'Greedy Approximated Hypervolume Subset Selection for Many-objective Optimization' by Ke Shang, Hisao Ishibuchi, and Weiyu Chen."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains a formal pseudocode block labeled 'Algorithm 1: Eager branch-and-bound' on page 4. This block outlines the general framework for the proposed indicator-based branch and bound approach, including input, output, and step-by-step procedural logic."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with multi-objective combinatorial optimization. In Section 4.1 ('Problem'), there is a clear natural language description of the specific problem instance used for the empirical study: the multi-objective binary knapsack problem. The text explains that the problem involves maximizing multiple objective functions (values) subject to a cost constraint, defining variables such as item values, costs, and the overall capacity."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides explicit mathematical formulations for the combinatorial optimization problems discussed. Specifically, Section 4.1 defines the multi-objective binary knapsack problem with equations (8) and (9), detailing the objective functions (sum of item values) and the constraint (sum of item costs <= capacity). Additionally, Section 2.1 provides a general mathematical definition of a Multi-Objective Combinatorial Optimization (MOCO) problem in equation (1)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents the hardware specifications in Section 5 (Empirical Study). It states that the experiments were carried out 'on a machine with two Intel(R) Xeon(R) Silver 4210R processors' and mentions an '8Gb memory limit'. Additionally, it specifies the software environment: 'The algorithms were implemented in C++20, compiled with GCC 10.2.0'."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper describes an empirical study on a deterministic algorithm (indicator-based branch and bound) for solving multi-objective knapsack instances. There is no machine learning component or model training involved. The experiments evaluate the algorithm's performance directly on the test instances without any prior training, tuning phase, or separate training dataset."
+      },
+      "testing_instances": {
+        "value": "NA",
+        "disambiguation": "The paper describes experiments on a multi-objective combinatorial optimization problem (specifically the multi-objective binary knapsack problem). These are deterministic optimization tasks where the goal is to find the optimal solution set for given instances. There is no concept of 'training' data or a 'training/testing' split in this context, as the algorithms are exact or heuristic search procedures that do not learn parameters from a dataset in the machine learning sense. The instances are randomly generated benchmarks used for evaluation, but they are not split into separate training and testing sets."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper proposes a new algorithm (Indicator-based Branch and Bound) and provides implementation details (C++20, specific algorithms for hypervolume calculation), but it does not contain any links to a code repository (e.g., GitHub, Zenodo) or supplementary materials in the abstract, main text, or conclusion. The only link provided is the DOI for the published paper itself."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper compares the proposed Indicator-based Branch and Bound (I-BB) approach against standard baseline search strategies: Depth-First Search (DFS), Breadth-First Search (BFS), and variants of Best-First Search using specific indicators. These baselines are explicitly named in the Abstract, Section 3.2 (Node Selection), and Section 5 (Empirical Study), and their performance is quantitatively compared against the proposed methods in Figures 3 and 4 and Table 1."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not mention the use of any automated hyperparameter tuning tools (such as irace, SMAC, or Optuna). The parameters discussed, such as the branching order (Random vs. Rank Sum), selection strategies (DFS, BFS, I-BB variants), and a specific threshold for priority queue updates (value 10), were chosen based on preliminary experiments or empirical analysis rather than an automated search procedure. The text states that the value 10 'was chosen empirically during preliminary testing,' indicating manual selection rather than automated optimization."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper proposes a deterministic branch and bound algorithm (I-BB) and compares different structural variants (DFS, BFS, BeFS, BeDFS) and indicators (Hypervolume, epsilon-indicator) rather than tuning hyperparameters of a single algorithm. The one specific parameter mentioned is a threshold of '10' for priority queue maintenance, which is described as being chosen 'empirically during preliminary testing' without listing the range of values tested. Since the core method is an exact search heuristic with fixed logical structures rather than an optimizer with tunable hyperparameters (like population size, learning rate, or crossover probability), and the empirical study focuses on comparing these fixed strategies, formal hyperparameter tuning with documented ranges is not applicable or performed in the standard sense."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper proposes a specific branch and bound algorithm (I-BB) and compares different design choices (selection strategies like DFS, BFS, BeFS, and branching orders). It does not perform hyperparameter tuning (e.g., using AutoML or grid search) to optimize a configuration space. The specific value '10' for the priority queue update frequency is mentioned as being chosen empirically during preliminary testing, but this is a single implementation detail/design choice rather than a documented hyperparameter tuning process with a specified computational budget (number of runs, time, etc.) for the tuning itself. The main experiments are performance evaluations of the selected configurations, not a tuning study."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform standard hyperparameter tuning (e.g., using grid search, random search, or Bayesian optimization to find optimal values for parameters like population size, mutation rate, or penalty coefficients). While the authors mention an implementation detail where a threshold of '10' was chosen 'empirically during preliminary testing' for the priority queue update logic, the core of the paper is a comparative study of different algorithmic designs (selection strategies: DFS, BFS, BeFS, BeDFS) and branching orders (Random, Rank Sum). They report the results of these comparisons but do not present a 'best tuned configuration' of hyperparameters, as the algorithms tested are defined by their structural choices rather than tunable scalar parameters that were optimized in the final study."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes an empirical study where 10 instances were independently generated using a random uniform distribution for item values and costs. This generation process involves randomness that would require a specific seed to be fully reproducible. Additionally, one of the branching strategies tested is a 'Random (Default)' ordering of items. However, the paper does not report the specific random seeds used for instance generation or the random ordering in the implementation details or experimental setup sections."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes an empirical study where 10 instances were independently generated for each combination of parameters. While the text mentions that item values and costs were randomly generated following a uniform distribution, and that a 'random (default) ordering of the items' was used for one of the branching orders, specific random seed values for these final experimental runs are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper specifies in Section 5 (Empirical Study) that 'For each combination of these parameters 10 instances were independently generated.' This indicates that the experiments were repeated across 10 independent instances for each parameter setting."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The parameters and design choices were determined manually through preliminary experiments and informed decisions. The paper explicitly states that the eager design was chosen over lazy design based on preliminary experiments showing better performance. The branching strategy was set to dichotomic after preliminary results showed politomic branching rarely achieved better performance. The branching order was chosen as 'Rank Sum' based on preliminary results comparing it to Omax and Omin orders. Additionally, a specific implementation detail (building a priority queue after 10 consecutive calls without updates) was set because 'the value 10 was chosen empirically during preliminary testing.' No automated tuning tools like irace, SMAC, or grid search were used."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the evaluation metrics used in Section 2 (Background). It provides mathematical formulas for the hypervolume indicator (Equation 2), the binary hypervolume indicator (Equation 3), and the epsilon-indicator (Equation 4). Additionally, it defines the performance profile and the bi-dimensional integral measure used to aggregate anytime performance (Equations 5 and 6) in Section 2.2."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in its empirical study. Specifically, Figure 3 displays 'Runtime averages' across multiple instances, and Table 1 presents the 'Ratio for the number of times a given selection strategy obtains the best anytime quality,' which is a summary statistic calculated over the 10 independently generated instances for each parameter combination. Additionally, Section 2.2 describes aggregating runs into performance profiles, and the text explicitly mentions using these aggregated measures (e.g., 'the results are not shown if at least one instance did not finish', 'ratio of instances')."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics. Specifically, Section 5.1 (Runtime Analysis) presents Figure 3, which plots the 'average runtime' (y-axis labeled 'CPU time (s)') for various algorithm configurations. The text explicitly mentions 'average runtime' and 'timeout of 300 seconds', and the figure displays these average values in seconds."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper performs an extensive empirical study comparing multiple algorithms (DFS, BFS, I-BB variants) across various problem instances and configurations. However, the results are presented using average runtimes (Figure 3), anytime performance traces (Figure 4), and ratios of instances where a strategy was best (Table 1). There is no mention of statistical hypothesis tests (such as t-tests, Wilcoxon, Mann-Whitney, or Friedman tests) or p-values to validate the significance of the observed differences."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper presents an empirical study comparing different branch and bound selection strategies using runtime and anytime performance metrics (hypervolume). However, it does not employ statistical hypothesis testing (e.g., t-tests, Mann-Whitney U tests) to determine the statistical significance of the differences between the algorithms. The results are reported as averages and ratios of winning instances without specifying p-values or confidence intervals for the differences. Therefore, no significance level (alpha) is reported because no statistical tests of significance were used."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "This paper is an operations research/evolutionary computation study that proposes a new algorithm (Indicator-based Branch and Bound) and evaluates its performance using standard metrics such as runtime and hypervolume quality indicators (performance profiles). It does not involve statistical hypothesis testing (e.g., t-tests, Mann-Whitney U) between groups that would necessitate corrections for multiple comparisons. Therefore, the concept of multiple testing correction is not applicable."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

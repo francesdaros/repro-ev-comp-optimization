@@ -1,0 +1,170 @@
+{
+  "Adaptive large neighborhood search for scheduling of mobile robots": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Masaryk University, Eindhoven University of Technology, Ho Chi Minh City University of Technology"
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Nominated in ECOM track"
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Adaptive large neighborhood search for scheduling of mobile robots' by Quang-Vinh Dang et al. is listed under the 'Nominations' section for the ECOM track. However, it is not listed among the final 'Best Paper Award' winners, where 'Algorithm Selection Using Deep Learning Without Feature Extraction' by Mohamad Alissa et al. is listed as the winner for the ECOM track."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly presents pseudocode blocks within the text. Specifically, Section 3 contains 'procedure: ALNS' (lines 1-22), Section 3.1 contains 'procedure: makespan computation' (lines 1-5), Section 3.2.1 contains 'procedure: h1' (lines 1-12), and Section 3.3.1 contains 'procedure: h11' (lines 1-13). These are formatted as numbered lines with keywords like 'input', 'output', 'procedure', 'if', 'for', and 'while', which constitutes pseudocode."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly deals with a combinatorial optimization problem (scheduling of mobile robots and machines in a Flexible Manufacturing System). Section 2, titled 'Problem Description,' provides a detailed natural language description of the problem. It defines the components (jobs, machines, mobile robots, L/U station), the constraints (precedence constraints, processing times, robot capabilities for both transportation and processing, exclusivity of robot tasks), and the objective (minimizing makespan $C_{max}$). It describes the goal as computing operation sequences, robot assignments for transportation, and robot assignments for processing."
+      },
+      "cop_mathematical_formulation": {
+        "value": "N",
+        "disambiguation": "The paper treats a combinatorial optimization problem (scheduling of mobile robots for makespan minimization) and provides a detailed mathematical description of the problem variables, constraints (e.g., precedence constraints $o_{ij} \\rightarrow o_{i,j+1}$), and the objective function calculation procedure (makespan computation pseudocode using max operations). However, it explicitly states that the Mixed-Integer Programming (MIP) model describing the problem was formulated in a previous work [15] and does not provide the formal mathematical formulation (such as a set of linear equations/inequalities defining the MIP) in the body of this text. It focuses on the algorithmic implementation (ALNS) rather than the formal mathematical model definition."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents the hardware specifications in Section 4 (Experimental Evaluation). It states: 'All experiments run on a PC which has an Intel\u00ae Core i7 2.10 GHz processor and 8 GB RAM.' It also mentions the software environment as the Java language."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly describes a 'Parameter Tuning' phase (Section 4.2) separate from the main evaluation (Sections 4.3 and 4.4). In Section 4.2, the authors state that they selected 'problem instance EX101' to tune the ALNS parameters using ANOVA. In contrast, Sections 4.3 and 4.4 present the experimental evaluation on the full set of '82 test problems'. Thus, a specific instance (EX101) was used for tuning the algorithm parameters before being tested on the broader dataset, constituting a separate tuning dataset/instance."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper evaluates the proposed ALNS algorithm on a set of 82 benchmark instances derived from the work of Bilge and Ulusoy [23] and extended by Dang et al. [15]. The authors use a single instance (EX101) for parameter tuning (Section 4.2) and then evaluate the performance on the full set of 82 instances (or subsets thereof, e.g., 40 with t/p > 0.25 and 42 with t/p < 0.25) in Sections 4.3 and 4.4. There is no explicit documentation of a separate held-out test set distinct from the training/tuning data; rather, the standard benchmark suite is used for both tuning (on one instance) and final evaluation (on the suite). In the context of combinatorial optimization/heuristic comparison papers, using the same benchmark instances for parameter selection (often on a subset or single representative instance) and final performance comparison is standard, but it does not constitute a separate 'testing dataset' distinct from the 'training' or 'tuning' data in the strict sense of data splitting (train/test split). The question asks if a separate testing dataset was documented. Since the tuning was done on one instance from the same benchmark pool used for the final evaluation (Tables 5 and 6 include EX101), and no distinct external test set or strict hold-out validation set was defined, the answer is N."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper provides a link to supplementary artifacts in footnote 2 on page 7 (Section 4.2). The footnote states: 'The tuning results are available from https://sites.google.com/site/alnsmobilerobot'. This link provides access to data/results related to the algorithm parameter tuning, which constitutes a shared artifact."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares its proposed Adaptive Large Neighborhood Search (ALNS) algorithm against two baseline methods from previous work (Dang et al. [15]): a hybrid heuristic (HH) combining Genetic Algorithm and Tabu Search, and a Mixed-Integer Programming (MIP) model. Section 4.4 presents detailed results in Tables 5, 6, and 7 comparing the performance of ALNS against the HH and MIP in terms of makespan and computational time."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper describes a manual parameter tuning process in Section 4.2. The authors tested each of the seven parameters (Tstart, \u03c3best, \u03c3better, \u03c3accept, \u03c9, d, maxExploit) independently at five different levels. They used Analysis of Variance (ANOVA) and compared mean/standard deviation results to manually select the best value for each parameter. No automated hyperparameter optimization tools (such as irace, SMAC, or Optuna) were used or mentioned."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "Section 4.2 (Parameter Tuning) explicitly lists the discrete values tested for each hyperparameter. Specifically, it states: 'These are Tstart(0.1, 0.2, 0.3, 0.4, 0.5), \u03c3best(0.6, 0.7, 0.8, 0.9, 1.0), \u03c3better(0.2, 0.25, 0.3, 0.35, 0.4), \u03c3accept(0.1, 0.15, 0.2, 0.25, 0.3), \u03c9(0.2, 0.4, 0.6, 0.8, 1.0), d(0.2, 0.4, 0.6, 0.8, 1.0) and maxExploit (100, 150, 200, 250, 300).' This constitutes documentation of the search ranges."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the parameter tuning budget in Section 4.2. It states that 7 parameters were tuned, each tested at 5 different levels, with 30 observations (runs) under each level. This amounts to 150 runs per parameter (5 levels * 30 runs). The total number of tuning runs and the specific levels tested are clearly specified."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the final tuned hyperparameter values in Section 4.2 (Parameter Tuning). The text states: 'The values of \u03c3best, \u03c3better, \u03c3accept, \u03c9, d and maxExploit are set to 0.6, 0.2, 0.1, 0.6, 0.2 and 200, respectively'. Additionally, the value for Tstart is set to 0.3 in the same section based on ANOVA analysis."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly describes a parameter tuning process in Section 4.2, where parameters such as Tstart, sigma values, and omega were tuned using ANOVA on experimental runs. However, the text does not report the specific random seed (or seeds) used to initialize the random number generator for these tuning runs or for the final experiments. Therefore, the tuning seed is not specified."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes experimental runs (30 runs per instance for final evaluation, 35 runs for warm-up) involving stochastic algorithms (ALNS, Genetic Algorithm). While the text mentions that the initial solution is 'randomly generated' and heuristics use 'randomly selects', it does not specify the random seeds used for these final performance evaluation runs or how the random number generator was initialized."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the number of runs in the Experimental Evaluation section (Section 4). It mentions a warm-up phase of 5 runs followed by 30 counted runs for parameter tuning. Furthermore, in Section 4.4, it states: 'For each problem instance in Tables 5 and 6, we perform 30 runs for ALNS and HH to calculate the mean value of makespan and computational time.'"
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper describes a 'Parameter Tuning' process in Section 4.2 where each parameter was tested at five different levels. The authors used Analysis of Variance (ANOVA) to test for statistical significance and then manually selected the best value for each parameter based on the mean and standard deviation of the results (e.g., 'the value of Tstart is set to 0.3'). This is a manual process using statistical analysis (One-Way ANOVA) rather than an automated hyperparameter optimization tool like irace, SMAC, or Bayesian optimization."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the primary metric, makespan ($C_{max}$), in Section 3.1. It provides the formula $C_{max} = \\max\\{c_g^O | 1 \\leq g \\leq n\\}$ and a detailed pseudocode algorithm to compute the starting and completion times of operations, which determines the makespan. The results sections report performance based on this defined metric and computational time."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics in multiple places. In the parameter tuning section (Section 4.2), Table 3 presents the 'Mean' and 'Std. Dev.' of the objective value Cmax for different parameter levels, and ANOVA results are provided in Table 2. In the main results section (Section 4.4), Tables 5 and 6 report 'Gap in mean' and 'Gap in best' calculated from 30 runs for each algorithm. Table 7 summarizes 'Avg. gap' and 'Max gap' across all problem instances."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics in Tables 5 and 6. These tables include columns for 'C. Time (ALNS)' and 'C. Time (HH)' (Computational Time) in seconds ('in s'), providing mean execution times for each problem instance under different settings. The text also confirms that these are mean values calculated from 30 runs."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly uses Analysis of Variance (ANOVA) for parameter tuning in Section 4.2. Table 2 presents an ANOVA table with F-statistics and p-values to test the null hypothesis regarding the effect of the parameter Tstart on the objective value."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports the significance level used for statistical testing in Section 4.2 (Parameter Tuning). Table 2 includes an ANOVA test with a column labeled 'F0.05,4,145', indicating that a significance level (alpha) of 0.05 was used to determine the critical F-value for rejecting the null hypothesis. Additionally, the text states 'Since F = 2.821 > 2.434, we reject H0', where 2.434 is the critical value associated with this alpha level."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs statistical tests (ANOVA) on 7 distinct parameters to determine their effect on the objective value. While the ANOVA itself uses a significance level (implied by the comparison to the F-critical value at 0.05), the paper reports these results sequentially without mentioning any correction for multiple comparisons (such as Bonferroni, Holm, or FDR) to account for the family-wise error rate across the seven different parameter tests."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://sites.google.com/site/alnsmobilerobot']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL is a Google Sites personal website (sites.google.com). It is not a DOI, an archival repository (like Zenodo), or a specific persistent commit in a version control system. Therefore, it is not considered persistent for archival purposes."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The paper mentions that tuning results are available at 'https://sites.google.com/site/alnsmobilerobot' (Page 7, footnote 2), but the repository content provided shows 0 files. Furthermore, a Google Sites URL is a static webpage host, not a code repository. There is no indication that the Java source code for the ALNS algorithm is publicly available in a git repository or downloadable archive. The link provided is specifically for 'tuning results' (likely data), not the algorithm implementation itself, and no other code links were provided or found."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "The paper proposes a meta-heuristic algorithm (ALNS) for a scheduling problem using existing benchmark instances. It does not involve collecting raw data, nor does it require data cleaning, transformation, or preparation in the typical sense of data preprocessing. The 'data' consists of deterministic problem parameters (processing/traveling times) from benchmarks. While the repository URL is provided, it is a Google Site for results, not a code repository containing preprocessing scripts. Since no data processing was required or performed, the field is NA."
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "The paper contains figures (Fig. 1) and multiple tables (Tables 1-7) generated from experimental data. However, the provided repository URL (https://sites.google.com/site/alnsmobilerobot) is a Google Sites link, not a code repository, and the analysis shows 0 files were found/inaccessible. Since no code artifacts were provided in the repository, analysis code availability is determined as NA."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper provides aggregated results in the form of mean and best makespan values, along with gaps and computational times, for 82 test instances (Tables 5 and 6). It also provides means and standard deviations for parameter tuning (Table 3). However, the individual raw objective function values (e.g., the specific makespan for each of the 30 runs per instance) are not provided in the text or the linked repository, which contains no data files."
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository artifacts or raw solution files were provided for analysis. The paper text mentions a website link (https://sites.google.com/site/alnsmobilerobot) where tuning results are available, but no actual code or data files were retrieved from the repository to verify the presence of raw solutions (decision variable values). The paper itself only reports objective values (makespan) and gaps in percentages in Tables 5-7, without listing the specific schedule sequences (operation orders, robot assignments) for the best-found solutions per instance."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated timing data (means and standard deviations) in Tables 5 and 6 for 82 instances, noting that 30 runs were performed for each. However, the repository URL provided (https://sites.google.com/site/alnsmobilerobot) contains no files or raw per-run timing logs. Therefore, only aggregated results are available."
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "The paper mentions a URL (https://sites.google.com/site/alnsmobilerobot) for tuning results, but no code repository (e.g., GitHub, GitLab) containing the source code is provided or accessible in the metadata. Since there is no code repository to document, the value is NA."
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository files were provided in the input (file_count is 0). Therefore, it is not possible to verify the consistency of the artifacts with the paper's methodology."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The paper cites a URL (https://sites.google.com/site/alnsmobilerobot) as containing the tuning results and implying the availability of code/data ('The ALNS algorithm is written in the Java language'). However, the repository analysis shows that no files were retrieved from this URL (file_count: 0). Furthermore, the paper does not provide the source code for the ALNS algorithm itself, nor does it include the specific benchmark instance files (extended from Bilge and Ulusoy) directly in the artifacts. Without the implementation code or the specific data files, the results cannot be reproduced."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No executable code artifacts were provided. The repository contents show zero files (file_count: 0); the only resource associated with the paper is a Google Sites URL (https://sites.google.com/site/alnsmobilerobot), which is the authors' tuning results site, not a code repository. Attempting to access that URL only returns a Google sign-in/redirect page rather than any downloadable source code (the paper itself states the ALNS was written in Java and the tuning results are at that Google site, but no Java source, jar, or data files are present in the repo). Since there is no source code present to compile or run (and no Java/Python files anywhere in the sandbox filesystem), executability cannot be assessed and is therefore Not Applicable (NA)."
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "The repository URL provided in the paper (https://sites.google.com/site/alnsmobilerobot) points to a Google Sites landing page, likely for additional tuning results, but no code artifacts or source files were found or accessible for evaluation. Consequently, no artifacts are provided for reuse."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper does not provide a repository containing the source code for the proposed Adaptive Large Neighborhood Search (ALNS) algorithm or the baseline Hybrid Heuristic (HH). The only link provided in the paper (https://sites.google.com/site/alnsmobilerobot) is a static Google Site, not a code repository, and the analysis of it shows it contains no downloadable code, data files, or executable artifacts. While the benchmark data is referenced from an external source (Bilge and Ulusoy [23]) and extended in a previous work [15], the core computational contribution\u2014the ALNS algorithm itself\u2014is not available in an executable form. Without the code, independent reproduction of the specific results (Tables 5-7) is not possible."
+      }
+    }
+  }
+}

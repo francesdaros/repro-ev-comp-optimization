@@ -1,0 +1,170 @@
+{
+  "A Population-based Local Search Technique with Random Descent and Jump for the Steiner Tree Problem in Graphs": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Angus Kenny: RMIT University, Melbourne, Australia; Xiaodong Li: RMIT University, Melbourne, Australia; A. K. Qin: RMIT University, Melbourne, Australia; Andreas T. Ernst: Monash University, Melbourne, Australia. Affiliations found: RMIT University, Melbourne, Australia; Monash University, Melbourne, Australia."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2016 Best Paper Nominations page. The page lists nominees by track (GP, GA, CS, EM, RW, ECOM, etc.), and none correspond to 'A Population-based Local Search Technique with Random Descent and Jump for the Steiner Tree Problem in Graphs'."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2016 Best Paper Awards list on the official site. The listed winners span tracks ACO-SI+CO+THEORY, DETA+PES+SBSE, EMO, GP, ECOM, RWA, CS, GA, and EML; the given paper title does not appear among them."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper describes the jumpLS algorithm and its components (random descent, random jumps, population-based evaluation) in prose with figures, but contains no explicit pseudocode blocks, Algorithm environments, or code-like listings. It provides algorithmic descriptions rather than formatted pseudocode."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly describes the Steiner Tree Problem in Graphs (STPG) in natural language (see Section 2.1 and surrounding text). It provides a verbal problem statement and a formal mathematical formulation: given an undirected weighted graph G=(V,E,c), a terminal set T\u2286V, the objective is to find a set V'\u2286V that contains T and induces a minimum-weight tree (i.e., a Steiner tree), with explanations of terminals, Steiner vertices, and representations. This constitutes a natural language description of a combinatorial optimization problem (STPG), which is NP-hard."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper presents a formal definition of the Steiner Tree Problem in Graphs (STPG): Given an undirected weighted graph G=(V,E,c) with terminal set T\u2286V, the goal is to find a vertex set V'\u2286V with T\u2286V' that induces a minimum-weight spanning tree over T. It defines the objective (minimum total edge weight of the resulting tree), variables (V', Steiner vertices within V'), and mentions solution representations (vertex representation) and connections to MSTs, constituting a formal mathematical formulation of the combinatorial optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The Experimental Setup section states the experiments were implemented in MATLAB and run on a Lenovo Thinkpad X131e laptop with an Intel Core i3-2367M processor (1.40 GHz) and 8 GB RAM, running Fedora 19, documenting both hardware and operating system used."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper conducts experiments on standard steinlib category B and C instances and discusses parameter settings (i, j, pd, pp, po) with sensitivity analyses. There is no explicit separate training/tuning dataset distinct from the testing data; parameter values appear to be decided empirically during the reported experiments on the same datasets, with no train/test split or cross-validation described."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper evaluates algorithms on standard SteinLib benchmark instances (category B and C) and compares against other methods. There is no training/validation split or separate testing dataset documented; the results are reported on fixed benchmark instances (with some pre-processing for testing) rather than a held-out test set."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper does not provide links to supplementary materials, code repositories, or other artifacts. It mentions MATLAB implementation and the SteinLib dataset but provides no URLs or downloadable artifacts (no GitHub, Zenodo, or supplementary materials section is present)."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents baselines: a baseline greedy local search algorithm and the simulated annealing heuristic from Dowsland (1991); it also compares against two metaheuristics from the literature (JPSOMR and GRASP) as referenced from Qu et al. (2013/2006). These baselines are named and described in the text and their results are shown in Tables 2\u20133, fulfilling baseline documentation for comparison."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "No automated hyperparameter tuning tool is mentioned. The paper states that parameter values (i, j, pd, pp, po, etc.) were decided empirically and analyzes their effects manually (sensitivity analysis), rather than using an automated tuning framework."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper reports explicit tuning ranges for several hyperparameters. In the experiments, idle time i is tested with values {25, 50, 100, 200, 400}, and the population-related parameters pp and po are tested as (pp, po) in {(1,2), (2,2), (3,3)}. They also specify fixed values used for others (pd = 5, t = 0.8, j = 5) and mention a maximum of 5000 epochs. This demonstrates documented hyperparameter search ranges and configurations."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents a tuning budget: each run is capped at 5000 epochs, and the hyperparameters are explicitly listed (i = 200, t = 0.8, j = 5, pd = 5, pp = 3, po = 3). They also report the experimental setup with the number of trials (30 runs on category B, 20 runs on category C) and provide sensitivity analyses over parameter values (e.g., i and combinations of pp/po), indicating a defined tuning budget and exploration plan."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports final parameter settings used in experiments: i=200, t=0.8, j=5, pd=5, pp=3, po=3 (and maximum epochs = 5000). It also discusses sensitivity analyses and justifies these choices, indicating these are the final tuned values used for evaluation."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper reports parameter settings (i, j, pd, pp, po) and includes a sensitivity analysis to select values, but it does not provide any random seed used for tuning or the stochastic experiments. Seeds are not specified in the text or supplementary materials."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "Experiments were run (category B: 30 runs per instance; category C: 20 runs per instance), but the paper does not report random seed values or a seed list. It describes random components (random descent, random jumps, population-based evaluation) and parameter settings, but seeds for the final evaluation runs are not provided."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper reports explicit numbers of repetitions: category B experiments were run 30 times and category C experiments were run 20 times, indicating the repetition counts were specified."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper states that the parameter values (e.g., i, j, pd, pp, po, t) were decided empirically through sensitivity analyses and experiments, using fixed values (i=200, j=5, pd=5, pp=3, po=3, t=0.8) across runs. There is no description of automated hyperparameter tuning tools (grid search, random search, Bayesian optimization, IRACE, SMAC, etc.)."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines and uses explicit evaluation metrics: (i) solution cost and the known optimal value opt (from SteinLib) for each instance, (ii) the optimality gap \u0394 = (cost \u2212 opt) / opt reported as \u2206mean in tables, (iii) average time to find optimality (time\u00b5) for successful runs, and (iv) a population-based fitness metric defined as the number of vertices covered by a solution (used for selecting tournament champions during jump moves). The text and tables provide definitions for these metrics (and note when optimal solutions were not found in trials)."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for its results, including mean optimality gap and average time to find optimality across multiple runs (category B: 30 runs; category C: 20 runs). Tables present \u2206mean and time\u00b5 values, and notes on how results are averaged, indicating aggregation over multiple trials."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics in seconds. In Table 2, time\u00b5 [s] gives the average time to find optimality over 30 runs for category B instances, and Table 3 provides time\u00b5 [s] values for category C (20 runs), with text stating that the mean time to reach the optimal solution was reported. Therefore, timing statistics with units (seconds) and means are provided."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper conducts multiple runs and reports mean optimality gaps and average times, comparing methods, but it does not report any statistical significance tests (no p-values, confidence intervals, or formal hypothesis testing)."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No alpha level is stated in the paper. The experimental results compare methods using means and counts (e.g., number of runs achieving optimality) but there is no indication of statistical hypothesis testing, p-values, or a significance threshold (alpha)."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "No statistical hypothesis tests or p-values are reported in the paper. The study compares algorithms across multiple instances using descriptive statistics (means, times) but does not perform statistical tests that would require multiple testing corrections (e.g., Bonferroni, Holm, FDR). Therefore no correction is applied or needed."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

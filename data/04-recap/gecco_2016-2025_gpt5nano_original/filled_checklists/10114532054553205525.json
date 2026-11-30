@@ -1,0 +1,170 @@
+{
+  "Improving the run time of the (1 + 1) evolutionary algorithm with luby sequences": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Hasso Plattner Institute for Digital Engineering gGmbH, Potsdam, Brandenburg, Germany (Tobias Friedrich; Timo K\u00f6tzing; Francesco Quinzan) and University of Minnesota Duluth, Duluth, MN, United States (Andrew M. Sutton)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Improving the run time of the (1 + 1) evolutionary algorithm with luby sequences' does not appear in the GECCO 2018 Best Paper Nominations list. I checked the Best Paper Nominations page, which enumerates nominees across tracks (e.g., CS, DETA, ENUM, ECOM, EMO, EML, GA, GP, RW A, etc.), and there is no matching title."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "GECCO 2018 Best Paper Awards list does not include the paper 'Improving the run time of the (1 + 1) evolutionary algorithm with luby sequences'. The official GECCO 2018 Best Papers page lists the award recipients by track (CS, DETA+THEORY+GECH, ECOM, EML, EMO, ENUM, GA, GP, RWA); the queried paper is not among them."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit algorithm blocks in pseudocode form: Algorithm 1: (\u00b5 + 1) EA and Algorithm 2: The Universal Strategy U for A, each presented with step-by-step procedures (including population handling, mutation, selection, and restart behavior)."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit natural-language descriptions of combinatorial optimization problems. For example, it states: (i) Minimum Vertex Cover (MVC) as finding a minimal subset of vertices such that every edge is incident to a vertex in the set and notes MVC is NP-complete; (ii) Makespan Scheduling and its relation to the Partition problem; (iii) The Section 4 definitions narrate the problems in plain language and then provide formal pseudo-Boolean representations. These passages constitute natural language descriptions of the combinatorial optimization problems studied. "
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper presents formal mathematical formulations of combinatorial optimization problems, expressed in binary (0-1) variables with explicit objective/functions and constraints. It defines the run time via first hitting times \u03c4, uses a fitness function f:{0,1}^n\u2192R\u22650 with OPT as the global optimum, and analyzes approximation concepts (\u03c4\u03b5). It provides concrete problem formulations such as: - pseudo-Boolean landscapes TwoMax and fh with explicit f(x) definitions; - Minimum Vertex Cover (MVC) with a defined f(x) (Equation (2)) over graphs G=(V,E) including complete bipartite and Papadimitriou-Steiglitz instances; - Partition problem with f(x)=max{\u2211j Wj xj, \u2211j Wj(1\u2212xj)}; - Makespan scheduling objective (minimizing the maximum of machine loads) also in binary encoding. These constitute explicit mathematical formulations of combinatorial optimization problems treated in the paper. "
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The experiments section explicitly documents the hardware and OS used: a MacBook Pro (13-inch Retina, early 2015) with Mac OS X 10.13.2, a 2.7 GHz dual-core Intel Core i5 CPU, 8 GB RAM; software: Xcode 9.2, running as OSX command-line executables."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not document a separate training (or tuning) dataset. Experiments are conducted on fixed problem instances (e.g., pseudo-Boolean landscapes like TwoMax and fh, MVC graphs, and a Facebook network) with specified time budgets and multiple runs, and there is no train/test split or separate tuning dataset described. The universal restart strategy is presented as parameter-free, not as tuned to a training set."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "No separate testing (or validation) dataset is used. The paper conducts theoretical analysis and experiments on benchmark instances (TwoMax, fh) and on a single real-world graph for MVC, but does not describe a train/test split or a distinct testing dataset separate from the data used in experiments. In optimization research, a training/validation split is not typically applicable."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to code repositories or supplementary materials are provided in the paper. While the article includes algorithmic pseudocode (e.g., Algorithm 1 and Algorithm 2) and describes experimental setups, there is no downloadable code, data, or supplementary files, nor an explicit artifact availability statement. The experiments reference external datasets (e.g., a Facebook network) but these are not supplied by the authors within the paper."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents baseline comparison methods and reports experiments comparing the proposed (1+1) EAU to baselines: the simple (1+1) EA and the (\u00b5+1) EA with several \u00b5 values (\u00b5 = 10, 30, 70, 80). The baselines are named and described (Section 2) and are used in experiments (Section 5, Fig. 2). Bet-and-Run is also discussed as a comparative approach in the theoretical framing (Section 3)."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper presents the Luby universal restart strategy for the (1+1) EA, which is explicitly described as not requiring parameter tuning. There is no mention of automated hyperparameter optimization tools (e.g., irace, SMAC, Optuna) being used; experiments compare fixed configurations and do not perform automated tuning."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper reports discrete hyperparameter settings used in experiments: the (\u00b5+1) EA is tested with \u00b5 \u2208 {10, 30, 70, 80}, and the parameter-free universal restart strategy (EAU) is also evaluated. Time budget is described in terms of fitness evaluations. Although there is no full grid search, the specific tested hyperparameter values/ranges are explicitly documented."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents tuning budget: it uses a universal restart strategy (Luby sequence) and reports budgets in terms of the number of fitness evaluations (time budget). The experiments run with a fixed time budget (calls to the fitness function) and define restart blocks t1, t2, ... per Algorithm 2, indicating a documented hyperparameter tuning budget."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "The paper uses the Luby universal restart strategy, which is parameter-free, and reports no final tuned hyperparameter values for the (1+1) EA. While experiments compare several baselines with different \u00b5 values (\u00b5 = 10, 30, 70, 80) and study restart behavior, there is no single final configuration of tunable hyperparameters reported for the optimized algorithm."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper studies a tuning-free restart strategy (Luby universal strategy) for the (1+1) EA and does not perform hyperparameter tuning. Consequently, no tuning seed is reported; experiments use fixed restart schedules and fixed algorithmic settings rather than tuned hyperparameters."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports conducting multiple runs (e.g., 50 runs per setting in Figure 2), but it does not list or provide the random seed values or seed lists used for the final experimental runs. Reproducibility details such as seeds or a link to supplementary materials are not present in the provided text."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The Experiments section reports that each dot in the results corresponds to the sample mean of 50 runs, i.e., 50 repetitions per setting (the figure caption explicitly states 'Each dot corresponds to the sample mean of 50 runs')."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper relies on the Luby universal restart strategy, which is parameter-free and does not require automated tuning. However, in the experiments they still manually select algorithmic settings, notably the population size for the (\u00b5+1) EA (\u00b5 = 10, 30, 70, 80) and standard operators (e.g., mutation flipping each bit with probability 1/n). No automated hyperparameter tuning tools (e.g., irace, SMAC, grid/random search, Bayesian optimization) are used. Therefore, parameter choices are manual rather than automated."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the evaluation metrics and runtime/approximation measures used. It formalizes run time as the hitting time \u03c4 to the optimum and the \u03b5-approximation variant \u03c4_\u03b5 (Definition 2.1), and discusses p(t), q(t), and the associated expectations E[\u03c4], E[\u03c4_R], E[\u03c4_U], etc. It also frames experiments around the number of fitness evaluations (time budgets) and reports results via sample means and standard deviations. Hence the metrics are explicitly defined and used throughout."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in experiments: it states it computes the sample mean and sample standard deviation of the best solution over runs (50 runs), and Figure 2 shows those aggregates (each dot is the sample mean with dot size representing the sample standard deviation)."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated runtime statistics in the experiments: it uses a fixed time budget measured as the number of fitness evaluations and reports the sample mean and sample standard deviation of the best solution found within that budget. No wall-clock time in seconds/minutes is provided, but runtime is quantified via aggregated fitness-evaluation counts."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results using means and standard deviations (sample mean and sample standard deviation) but does not mention any statistical hypothesis tests (e.g., t-tests, Wilcoxon, ANOVA) or provide p-values for significance testing when comparing algorithms."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No alpha level is reported or used in statistical tests. The paper presents theoretical results and experiments reporting means/standard deviations, but does not perform or report statistical significance tests or an associated alpha level."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper conducts theoretical analysis and reports experimental results (means and standard deviations from multiple runs) but does not perform multiple statistical hypothesis tests with p-values that would require a multiple testing correction (e.g., Bonferroni, BH)."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

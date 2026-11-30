@@ -1,0 +1,122 @@
+{
+  "Interpretable Algorithm Selection via Multi-Objective Evolutionary Decision Trees": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Instituto Federal de Educa\u00e7\u00e3o, Ci\u00eancia e Tecnologia do Sul de Minas Gerais, CSDT School Aston University, Universidade Federal de Ouro Preto"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Interpretable Algorithm Selection via Multi-Objective Evolutionary Decision Trees' was not found in the GECCO 2026 Best Paper Nominations list. The list includes papers from tracks such as EMO, RWA, BBSR, ECOM, ENUM, CS, SI, GP, THEORY, L4EC, NE, and EM, but none of the nominated titles match the given paper."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper titled 'Interpretable Algorithm Selection via Multi-Objective Evolutionary Decision Trees' was not found in the provided list of GECCO 2026 Best Paper Award winners. The list includes papers from various tracks such as BBSR+ENUM, CS+NE, ECOM, EML, EMO, GA+SI, GECH+THEORY, GP, L4EC, and RWA, but the specific title in question does not appear among them."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains a clearly formatted pseudocode block titled 'Algorithm 1 MODT-ASP: Core Implementation Algorithm' on Page 2. It uses standard algorithmic notation with 'Require', line numbers, 'while' loops, and 'if-then-else' structures to describe the evolutionary process."
+      },
+      "cop_natural_language_description": {
+        "value": "N",
+        "disambiguation": "The paper treats the Algorithm Selection Problem (ASP), which involves selecting the best algorithm for a specific instance, often solved using combinatorial methods (e.g., Integer Programming for decision trees, as mentioned in the literature review and comparisons). However, the text does not provide a natural language description of the underlying combinatorial optimization problem (i.e., the ASP itself is described as a learning/statistical problem, and the decision tree construction is described via algorithms and heuristics rather than a detailed natural language definition of a combinatorial search space and constraints). The paper focuses on a multi-objective evolutionary heuristic approach to solve the selection problem, describing the *method* (genetic operators, objectives) rather than providing a standard natural language definition of a combinatorial optimization problem (like 'given a set of items...'). Therefore, while combinatorial optimization techniques are referenced or used in baselines, the paper itself does not present a natural language description of a combinatorial optimization problem as its primary subject matter in the required sense."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides formal mathematical formulations for the combinatorial optimization problem (constructing decision trees via multi-objective optimization). Specifically, Section 2.1 defines the objective functions: minimizing performance degradation and minimizing the number of non-representative leaves. Section 2.2 provides an explicit equation (Equation 1) for the continuous penalty function $P(l)$ used in the enhanced formulation. Additionally, the paper formalizes the genetic operators (crossover and mutation) using set notation (e.g., $T' = T \\ s \\cup s'$) and defines selection probabilities mathematically. These constitute a mathematical formulation of the problem's objectives and solution space."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes extensive experimental evaluations (Section 3) involving large-scale benchmarks (COIN-OR LP Solver with 1,004 instances and 532 algorithms, and 8 OASC scenarios). However, the text does not specify the hardware (CPU, GPU, RAM) or operating system used to run these experiments. While it mentions timeout values for the algorithms being evaluated (4,000s) and computational tractability concerns, it lacks the specific machine configuration details required for 'Y'."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the use of a separate training dataset distinct from the testing dataset in its experimental evaluations. Specifically, in Section 3.1.2, the authors describe using '10-fold cross-validation' where '9 partitions formed the training set, and the remaining partition formed the test set.' Furthermore, the text states that 'EMODT-ASP was trained on the training set to produce a Pareto front' and these solutions were 'evaluated on the corresponding test fold.' This confirms a clear separation between training (tuning) and testing instances."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the use of separate testing datasets. In Section 3.1.2, the authors describe a 10-fold cross-validation protocol where the dataset is divided into 10 partitions; 9 partitions are used for training and the remaining partition serves as the 'test set' on which solutions are evaluated. Furthermore, in Section 3.2, the authors evaluate the model on the Open Algorithm Selection Challenge (OASC) scenarios using 'standardized 10-fold cross-validation partitions' from the ASLib repository, ensuring that the test data is distinct from the training data used to build the decision trees."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper does not provide a link to a repository containing the implementation code (MODT-ASP/EMODT-ASP) or supplementary materials specific to this work. While it references public datasets (ASLib, MIPLIB) and compares against existing literature, it does not explicitly state that its own code is available for download or reproduction via a GitHub/GitLab/Zenodo link."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares the proposed methods (MODT-ASP and EMODT-ASP) against several established baselines. In the experimental evaluation section, the authors compare their results against: 1) The Oracle Selector (theoretical lower bound), 2) The Single Best Solver (practical lower bound), 3) The default CBC solver, 4) The Integer Programming (IP) approach from prior work [20], 5) Random Forest (RF) used as an additional benchmark, and 6) Various OASC competitors (ASAP, Sunny, star-zilla, AS-RF, AS-ASL) and IP+VND variants. These comparisons are presented in multiple tables (Tables 6, 7, 10, and 12) with named methods and specific performance metrics."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper states in Section 3.1 that 'After tuning baseline MODT-ASP, EMODT-ASP experiments explored a refined set of 24 parameter combinations to maintain computational tractability.' It further mentions in Section 3.1.2 that 'All 24 parameter combinations from Table 3 were systematically tested.' This indicates an automated grid search or systematic parameter tuning was performed, but no specific automated tuning tool (such as Optuna, SMAC, or irace) is mentioned or cited."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the parameter ranges searched during hyperparameter tuning in Table 3 ('Parameter settings for EMODT-ASP evaluation'). This table lists specific discrete values for parameters such as Maximum Generations (1000), Generations Without Improvement (50), Population Size (10, 100), Crossover Rate (0.9, 0.8, 0.7), Mutation Rate (0.1, 0.3), Maximum Tree Depth (7, 10), and others. Additionally, Section 3.1.3 describes hypothesis testing with further specific parameter adjustments (e.g., D_max = 15, 3, 5; N = 50, 200; G_max = 2000, 10000)."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the tuning budget in Section 3.1 and Section 3.1.2. It states that for the EMODT-ASP experiments, a 'refined set of 24 parameter combinations' was explored. Table 3 lists the specific parameters and values (e.g., 2 population sizes, 3 crossover rates, 2 mutation rates, 2 max depths) that define this grid. Furthermore, Section 3.1.2 confirms that 'All 24 parameter combinations from Table 3 were systematically tested.' This provides a clear count of the configurations evaluated during the hyperparameter tuning process."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the final tuned hyperparameter values. In Section 3.1.2, it states: 'The best-performing configuration, MR = 0.3, CR = 0.9, Dmax = 7, N = 100, is reported in Table 7'. Additionally, Table 9 in Section 3.1.3 lists specific optimized parameter configurations (e.g., H3+H51+H60: N=200) used for the final performance comparisons in Table 10 and the OASC evaluation in Section 3.2."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly describes hyperparameter tuning, stating that 'After tuning baseline MODT-ASP, EMODT-ASP experiments explored a refined set of 24 parameter combinations' and later mentions 'systematic hypothesis testing yielded a 13.9% improvement' based on parameter adjustments (H1-H6). However, throughout the methodology, experimental setup, and discussion, there is no mention of a specific random seed used for the stochastic evolutionary process (population initialization, crossover, mutation) to ensure reproducibility."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports extensive experimental results using evolutionary algorithms and cross-validation (Sections 3.1 and 3.2), which are stochastic processes requiring random seeds. However, the text does not specify the random seeds used for initialization or genetic operators in the experimental methodology or anywhere else in the provided document."
+      },
+      "number_of_repetitions": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results from running the MODT-ASP and EMODT-ASP algorithms on two datasets (COIN-OR LP and OASC). The methodology section describes using 10-fold cross-validation and testing multiple parameter combinations (24 for EMODT-ASP), which implies the experiments were run multiple times (either repeated runs for statistical stability or different folds/configurations). However, the text does not explicitly specify the number of independent statistical repetitions or runs performed for each configuration to calculate means or standard deviations (e.g., 'run 30 times with different random seeds'). It only states that the best-performing configuration is reported, without detailing the repetition count for that evaluation."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The parameters were determined using a systematic search process described as 'controlled parameter optimization'. The authors defined specific research hypotheses (H1-H6) corresponding to specific parameter adjustments (e.g., tree depth, population size, generation count) and systematically tested these combinations (e.g., 24 combinations initially, then further hypothesis-driven testing). They identified the 'best-performing configuration' based on cross-validation results, which constitutes an automated or systematic search/tuning process rather than purely manual selection or using fixed literature values without testing."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the metrics used for evaluation. In Section 3.2, the 'Gap Closure' metric is provided with a clear formula: `Gap Closure = 1 - (F(S) - F(Oracle)) / (F(SB) - F(Oracle))`, along with definitions for the variables F(S), F(SB), and F(Oracle). Additionally, the 'Performance Degradation' and 'Leaf Penalty' objectives are clearly described and formalized in Section 2.1 (e.g., defining performance degradation as the difference between assigned algorithm performance and oracle performance, and leaf penalty based on representativeness thresholds)."
+      },
+      "aggregated_statistics": {
+        "value": "N",
+        "disambiguation": "The paper reports results as single point estimates (specific performance degradation values or gap closure scores) for each method in the tables (Tables 6, 7, 9, 10, 12). While the experiments involve cross-validation and multiple runs (e.g., 'All 24 parameter combinations... were systematically tested'), the final reported figures do not include aggregated statistics such as standard deviations, confidence intervals, or interquartile ranges. The values appear to be the mean or a single representative result from the runs, but without explicit statistical aggregation metrics (std/CI) provided in the results tables or text, it is classified as N."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper conducts extensive experimental evaluations (Section 3) on two datasets, reporting performance metrics such as 'Performance Degradation' and 'PAR10 gap closure'. While the experimental setup mentions a '4,000s timeout' and the use of 'completion time' as a penalty value for failed runs to calculate performance metrics, the paper does not report the aggregated runtime (wall-clock time) of the algorithm selection process itself (e.g., training time or inference time) in tables or text. The reported numbers (e.g., 16687.79) are performance loss metrics derived from solver runtimes, not the execution time of the MODT-ASP/EMODT-ASP framework. Therefore, timing statistics for the proposed method are not reported."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper conducts extensive empirical evaluations comparing the proposed MODT-ASP/EMODT-ASP against multiple baselines (Integer Programming, Random Forest, Single Best Solver, etc.) across two datasets and multiple scenarios. However, the results are presented solely as point estimates (means/averages) in tables (e.g., Tables 6-10, Table 12). There are no mentions of statistical significance tests (such as t-tests, Wilcoxon signed-rank, or ANOVA), no reporting of standard deviations or confidence intervals, and no p-values to validate the observed differences between methods. The comparisons rely on single-run or averaged performance metrics without statistical validation."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper evaluates the proposed algorithmic framework using performance metrics (performance degradation, leaf penalty, PAR10 gap closure) and compares them against baselines. There is no mention of statistical hypothesis testing, p-values, confidence intervals, or significance levels (alpha) in the text."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on a multi-objective evolutionary optimization framework (MODT-ASP) and does not report inferential statistical tests (e.g., t-tests, ANOVA) to determine the significance of performance differences. The evaluation relies on deterministic performance metrics (performance degradation, PAR10 scores) and 10-fold cross-validation to estimate generalization, but no statistical hypothesis testing or multiple comparison corrections were performed."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/coseal/aslib_data']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL points to the main branch or root of a GitHub repository (https://github.com/coseal/aslib_data) without a specific commit hash or archival DOI. Therefore, it is not considered persistent."
+      }
+    }
+  }
+}

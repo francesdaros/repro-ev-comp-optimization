@@ -1,0 +1,170 @@
+{
+  "Advanced statistical analysis of empirical performance scaling": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: The University of British Columbia (Yasha Pushak); LIACS, Leiden University (Holger H. Hoos)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in the provided GECCO 2020 Best Paper Nominations page. I scanned all tracks listed (ACO-SI, CS, ECOM, EML, Neuroevolution of Self-Interpretable Agents, Improving Neuroevolutionary Transfer Learning, EMO, ENUM, GA, GECH, GP, RWA, SBSE, THEORY). The paper 'Advanced statistical analysis of empirical performance scaling' does not appear among nominated papers."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2020 Best Paper Awards list. The awards page lists winners across tracks (GECH, ECOM, EMO, EML, GA, GP, RWA, SBSE-ENUM-THEORY, ACO-SI+CS); the title 'Advanced statistical analysis of empirical performance scaling' does not appear among them."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper describes the ESA v2 methodology through high-level step descriptions and mathematical formulas, but it does not present any pseudocode blocks or algorithmic listings (no Algorithm-like pseudocode is shown in the provided text)."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper references combinatorial optimization problems (e.g., SAT and TSP) and provides natural-language descriptions of them in the Case Studies and narrative sections. For example, it describes bounded model checking SAT instances, how circuits are unrolled to depths to generate instances, and discusses SAT solvers like Lingeling. While the main contribution is methodological (empirical scaling analysis), there are explicit, human-readable descriptions of the combinatorial problems involved."
+      },
+      "cop_mathematical_formulation": {
+        "value": "N",
+        "disambiguation": "The paper focuses on empirical performance scaling and presents mathematical models for runtimes (e.g., exp(x)=a\u00b7b^x, poly(x)=a\u00b7x^b, quantile regression objectives, etc.), but it does not provide a formal mathematical formulation of a combinatorial optimization problem (no explicit objective and constraints for a problem like SAT or TSP). SAT/TSP appear as case studies, not as originally defined optimization problems within the paper."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents experimental hardware and OS: 32x 2.10 GHz Intel Xeon E5-2683 v4 CPUs with 96 GB RAM, cache size specified, running openSUSE Leap 42.1 (x86_64); experiments used a single core per CPU with 3 GB RAM limit."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly describes partitioning the data into training and test sets (Section 2, Step 2: divide running time data by instance size into a training and test set; Case Studies note using the first 30% of data as training data) and then using the training data to fit scaling models (Section 2.1) before evaluating predictions against the test data (Section 2.4 and Case Studies). This constitutes a separate training/tuning dataset distinct from the testing/validation data."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly partitions the data into training and test sets by instance size: \"We partition the running time data set by instance size into a training and test set\" and later \"evaluate the consistency of the models\u2019 predictions with observations on the test set.\" It also states that \"the first 30% of the running time data as training data\" and uses larger test instance sizes to validate extrapolations, indicating a separate testing dataset used for evaluation."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper announces and provides access to ESA v2 (Empirical Scaling Analyzer version 2) and includes explicit URLs to the software project (e.g., https://www.cs.ubc.ca/~w-esa/ESA/ and the related ESA project page). This constitutes a tangible software artifact made available by the authors for reuse."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents baselines and comparisons: it explicitly compares ESA v2 against ESA v1 as a baseline methodology (Section 4), discusses comparisons to prior results by Mu and Hoos (and Mu et al.) on selected scenarios (e.g., 3-SAT phase transition and EAX on TSP) to assess consistency, and reports results for multiple scaling-model baselines (exp(x), poly(x), linlog, linlog+lin, etc.) to determine best-fit models. This shows documented baselines and reference comparisons. "
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper states that SMAC was used to perform hyper-parameter optimization for all three machine learning algorithms (Random Forest, KNN, and SVM) because the default SVM configuration did not yield good test performance, indicating automated hyperparameter tuning."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper states that SMAC was used to perform hyperparameter optimization for RF, KNN, and SVM (Section 3.2) with 25 runs of SMAC and budgets of 1,000 target algorithm runs. However, it does not document the exact hyperparameter search spaces or the value ranges explored for these models."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents hyperparameter tuning budgets in the machine learning experiments: for all three ML algorithms (RF, KNN, SVM), they performed 25 SMAC runs, each with budgets of 1000 target algorithm runs, and selected the best hyperparameter configurations based on validation performance on a held-out training set. This provides an explicit tuning budget (number of configurations evaluated and budget per run)."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper mentions using SMAC to optimize hyperparameters for RF, KNN, and SVM and reports the average validation performance of the final configurations, but it does not provide the actual final hyperparameter values or a table/list enumerating the best configuration."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes hyperparameter tuning using SMAC (25 runs with a budget of 1000 target algorithm runs) but does not disclose the random seed(s) used for tuning nor provide a reproducibility statement about seeds. Hence the tuning seed is not specified."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes experimental methodology with randomization of run order and bootstrap sampling, but it does not report any random seeds or seed lists used for the final evaluation runs (nor supplementary material listing seeds)."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports repetition counts for its experiments. In Section 3.1 (Bounded Model Checking), they generate 500 problem instances per circuit across 5 circuits and run the solver lingeling once on each instance (total 2500 runs). They also describe additional instance sets studied later. In Section 3.2 (Machine Learning), they perform 25 SMAC runs for hyperparameter optimization (with budgets of 1000 target runs per run). In Section 3.3 (Sorting), each configuration is run once per instance size (no repeated runs per setup). Bootstrap sampling (e.g., 500 bootstrap samples) is used for statistics, not as experimental repetitions."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper uses automated hyper-parameter optimization (SMAC) to tune the hyperparameters for Random Forests, K-Nearest Neighbours, and SVM in Section 3.2.1 (25 SMAC runs with budgets of 1,000 target runs, selecting the best validation performance). Meanwhile, several experimental settings for ESA v2 (e.g., window size 101, use of 30% of data for training, 500 bootstrap samples) are fixed manual choices. Overall, there is automated tuning present for some parts of the study, hence Automated. "
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines evaluation metrics and statistical measures used to assess scaling models. Target metric is running time (CPU seconds). It defines observed statistics (mean, median, or quantiles) of running times, and model predictions \u0177[i]. It introduces loss functions for fitting (L2 loss on logs, L1 loss for median/quantile regression via \u03c1_q as in Equation 2), and a bootstrap-based procedure to obtain 95% confidence intervals. It also defines criteria for model evaluation: a model \u201cfits\u201d if at least 90% of bootstrap confidence intervals for test observations overlap with the model\u2019s bootstrap intervals; it defines \u201cover-/under-estimates\u201d based on CI overlaps. Additional metrics include the bootstrap interval size (upper bound divided by lower bound) and the test loss used to select best-fit models. These definitions cover both the target performance metric (running time) and the statistical metrics used to evaluate and compare models."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results, including median running times (not just means), quantile regression analyses, and bootstrap-based 95% confidence intervals. It discusses observed medians, 95% bootstrap intervals for model predictions vs observations, and provides confidence intervals for model parameters (e.g., degree of polynomial scaling), across multiple experiments and scenario cases (e.g., Lingeling SAT scaling, ML training times, QuickSort extrapolations). Hence, aggregated statistics are clearly reported."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports timing data in time units (CPU seconds) and uses aggregated statistics such as medians and quantiles, with bootstrap confidence intervals. Examples include: (i) Section 2.1 discusses fitting to mean/median/quantiles and Section 3.1/3.2 present observed median training times and median runtimes; (ii) Figures show Observed Medians and 95% bootstrap intervals; (iii) Table 4 reports 95% intervals in CPU seconds for extrapolation tests. Thus aggregated timing statistics with units are provided."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper employs statistical inference methods: bootstrap sampling to obtain 95% confidence intervals for model predictions and observed statistics, a hypothesis-testing-like framework to assess consistency between data and scaling models (e.g., checking whether observed scaling is consistent with exp(x) or poly(x)), and uses quantile regression with weighted losses. Although p-values are not reported, bootstrap-based confidence intervals and hypothesis-testing-style criteria indicate formal statistical testing is used."
+      },
+      "significance_level_reported": {
+        "value": "N",
+        "disambiguation": "The paper uses bootstrap procedures and reports 95% bootstrap confidence intervals and a 90% overlap criterion for model fit, but it does not explicitly state a significance level \u03b1 (e.g., \u03b1 = 0.05) for statistical tests. Therefore, the explicit significance level is not reported."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple analyses (fitting several models across different instance sizes and circuits) and uses bootstrap confidence intervals to assess fit, but it does not report or apply any formal multiple testing correction (e.g., Bonferroni, Holm, BH) for adjusting p-values or confidence intervals across the multiple comparisons."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['http://www.cs.ubc.ca/labs/beta/Projects/ESA', 'https://www.cs.ubc.ca/~w-esa/ESA/']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided artifact links are to institutional/personal web pages (http://www.cs.ubc.ca/labs/beta/Projects/ESA and https://www.cs.ubc.ca/~w-esa/ESA/). They are not DOIs and not links to archival repositories or commits. Therefore they are not persistent artifacts. If a DOI or a link to a persistent/archival repository (e.g., Zenodo, Figshare, or a GitHub repo with a specific commit) were provided, the value would be Y."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "The paper discusses ESA (Empirical Scaling Analyzer) and its public release (ESA v2). Public repositories are listed at http://www.cs.ubc.ca/labs/beta/Projects/ESA and https://www.cs.ubc.ca/~w-esa/ESA/. The repository contains code (e.g., ESA-v1.0/ESA/main.py, summarizeRuntimes.py, bootstrapHelper.py, modelFittingHelper.py, etc.) implementing the described algorithmic components (quantile regression, bootstrap sampling, model fitting for scaling laws), indicating that the artifact is publicly available."
+      },
+      "pre_post_processing_code": {
+        "value": "Y",
+        "disambiguation": "Pre-/post-processing code is present in the ESA toolchain bundled with the paper (e.g., ESA-v1.0/ESA, ESA-v1.1/ESA directories). The repository contains multiple Python modules and scripts for data loading, cleaning, transforming, and preparing data for analysis, including:\n- getRuntimesFromFile / summarizeRuntimes for loading runtimes, handling censored runs, and normalizing instance data\n- bootstrapHelper, summarizeRuntimes, csvHelper, gnuplotHelper, latexHelper for preprocessing steps (cleaning missing values, computing statistics, bootstrapping)\n- modelFittingHelper, csvHelper, and run pipelines (main.py) implementing transformations like log-space conversions and quantile regression setup for fitting models\n- example_scenarios (WalkSAT MNIST experiments) and runtimes CSV inputs demonstrating data preparation pipelines\nThis indicates that full preprocessing and postprocessing code is available (Y)."
+      },
+      "analysis_code": {
+        "value": "Y",
+        "disambiguation": "The repository includes substantial ESA (Empirical Scaling Analyser) tooling used in the paper: Python scripts (e.g., ESA-v1.0/ESA/*.py, ESA-v1.1/ESA/*.py, main.py, modelFittingHelper.py, summarizeRuntimes.py, bootstrapHelper.py, csvHelper.py, gnuplotHelper.py, latexHelper.py), LaTeX templates (template-AutoScaling.tex, template-PlotModels.plt, templatePlotResidues.plt, template-Residues plots, etc.), and example scenarios/configs (e.g., example_scenarios/WalkSAT, configurations.txt). These artifacts indicate that code to generate figures, tables, and plots described in the paper is provided (ESA v2/v1 workflows, bootstrap intervals, RMSE tables, and plots via gnuplot/LaTeX)."
+      },
+      "raw_results_objective": {
+        "value": "Y",
+        "disambiguation": "The paper's repository artifacts include sample_runtimes.csv with per-instance, per-run runtime values (raw objective values). The main paper reports medians and bootstrap confidence intervals, but the artifacts preserve per-run data (e.g., multiple columns of runtimes for each instance), enabling per-run objective extraction."
+      },
+      "raw_results_solutions": {
+        "value": "Y",
+        "disambiguation": "Raw results data are present in the repository. Notably, sample_runtimes.csv contains per-instance runtime measurements (with multiple runs per instance) for a solver on SAT/bounded model checking instances, which are the raw empirical results used in ESA analyses. While the repo includes extensive tooling and model definitions, there is no explicit file storing per-instance solved solutions or decision-variable assignments; the raw artifacts available are runtime data (and supplementary materials)."
+      },
+      "raw_results_time": {
+        "value": "Y",
+        "disambiguation": "The repository includes a data file named sample_runtimes.csv which contains per-instance runtimes, with columns for instance name, instance size, and multiple running times (e.g., runtime #1, runtime #2, etc.). This constitutes per-run raw timing data rather than only aggregated timings. While the paper primarily reports medians and bootstrap analyses, the artifacts provide raw per-run measurements."
+      },
+      "functional_documentation": {
+        "value": "Y",
+        "disambiguation": "Sufficient documentation is present. The repository includes ESA (Empirical Scaling Analyser) code across versions (v1.0, v1.1), with example scenarios (WalkSAT) and runtimes data, plus quickstart and user guides. There are explicit setup instructions and dependencies (Python with numpy, GNUPlot) in Quickstart.md and UserGuide.pdf. The WalkSAT example directory provides runnable configurations (configurations.txt), models, runtimes CSV, run scripts (runESA.cmd, runESA.sh), and LaTeX templates to reproduce figures. Therefore, users can install dependencies, run ESA, and reproduce results described in the paper."
+      },
+      "functional_consistency": {
+        "value": "N",
+        "disambiguation": "The GECCO 2020 paper describes ESA v2 (Advanced Statistical Analysis of Empirical Performance Scaling) with novel methodology: direct training-data fitting using quantile regression (IRLS), a bootstrap procedure that does not require bins, and explicit model-extrapolation validation on test data. The repository contents provided show multiple ESA-related artifacts (ESA-v1.0, ESA-v1.1, WalkSAT example scenarios, templates) but no clear ESA v2 implementation. The code files appear to implement older ESA workflows (bin-based or classic regression approaches) rather than the IRLS-based quantile regression, sliding-window statistics, and novel bootstrap scheme emphasized in the paper. Although the artifacts include the paper's PDF and supplementary, the executable artifacts do not substantiate the paper\u2019s claimed methodological innovations in ESA v2, indicating inconsistencies between the paper\u2019s methodology and the repository artifacts."
+      },
+      "functional_completeness": {
+        "value": "Y",
+        "disambiguation": "The repository appears to contain a full ESA-based reproduction pipeline as described in the paper. It includes multiple ESA tool versions (ESA-v1.0, ESA-v1.1), example scenarios with configuration/model files (e.g., WalkSAT scenario), and runtime data (sample_runtimes.csv and example data under ESA/example_scenarios). Core components for reproduction are present: data generation/collection scripts, model fitting, bootstrap/statistical analysis utilities, and LaTeX table generation helpers. While some paper-specific external datasets (e.g., exact Lingeling/MNIST experiment data) are not necessarily bundled, the provided artifacts supply the end-to-end workflow to reproduce the ESA analysis and to run experiments on user-supplied data within the same framework. Potential caveats include the need to supply external datasets or compute resources for full replication across all tasks, but the essential components to reproduce the methodology are present."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "Repository clone was not found at /workspace/cloned_repo. Instead, the sandbox contains a data/uploads directory with ESA-related ZIPs and PDFs, but no executable code found to run. Therefore execution viability cannot be assessed (Not Applicable)."
+      },
+      "reusable": {
+        "value": "Y",
+        "disambiguation": "Artifacts are present and designed with reuse in mind. The ESA toolkit in the repo is modular and well-structured, featuring separate components for statistics/runtimes (summarizeRuntimes), model fitting (modelFittingHelper), bootstrap procedures (bootstrapHelper), CSV/LaTeX support (csvHelper, latexHelper), and plotting/gnuplot integration (gnuplotHelper). There are LaTeX templates and helper scripts, plus documentation and example scenarios (WalkSAT, MNIST ML cases) that illustrate reuse across domains. This indicates high reusability: the components can be adapted to different algorithms/datasets, extended with new models, and combined with the provided documentation to reproduce or extend the study. Caveats include legacy Python 2-style code in older ESA versions and reliance on GNUPlot, which may require porting or environment tweaks for modern Python 3 workflows, but these are manageable and do not preclude reuse."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "Assessment explains why reproduction is not feasible purely from provided artifacts.\n\nWhat is present:\n- Some artifacts for a WalkSAT-based case (e.g., example runtimes CSVs and template files) are available under ESA-v1.0/ESA and ESA-v1.1/ESA (WalkSAT example data is provided). These could support reproducing at least that particular, narrowly scoped example.\n\nWhat is missing or problematic for full reproducibility:\n- The paper conducts multiple broad empirical studies (e.g., Lingeling SAT runtime scaling on bounded model checking instances, MNIST-based ML scaling with Random Forests/KNN/SVM, QuickSort scaling experiments, EAX on TSP) that require substantial datasets and environment settings not fully provided in the artefacts. The repository primarily contains WalkSAT example data; there is no complete Lingeling/ACLib/HWMCC data, MNIST training sets, or EAX TSP data in the provided files.\n- Data availability: No complete Lingeling/ACLib/HWMCC08 instance sets or MNIST training data are included, which are essential for reproducing the main empirical results described in the paper. While some data for WalkSAT is included, that covers only a subset of the paper\u2019s experiments.\n- Code compatibility and scope: Much of the code appears to be written for Python 2 (e.g., print statements of the form print >>file, etc.) and uses older library versions (e.g., scikit-learn 0.18.1). Reproducing the exact results on contemporary environments would require porting the code to Python 3 and ensuring compatible dependencies, or running in an old environment. The presence of multiple ESA versions (v1.0, v1.1) but not a clear ESA v2 artifact further complicates exact replication of the paper\u2019s claimed methodology (ESA v2) as described in the text.\n- Dependencies and environment details: The paper references precise hardware and software configurations (e.g., specific CPU models, environment noise handling, and Python/package versions) that are not fully captured or enforceable from the provided artifacts alone.\n\nConclusion:\n- While there are partial artifacts (WalkSAT example data and ESA code scaffolding) that could allow reproducing at least a subset of the paper's experiments, the full set of empirical results (Lingeling/ACLib/HWMCC, MNIST-based ML scaling, EAX on TSP, etc.) cannot be reproduced purely from the provided artifacts. Therefore, the paper should be classified as N (not reproducible purely from the supplied artifacts).\n\nNotes for future reproducibility improvements:\n- Include complete datasets for all reported experiments (Lingeling/ACLib/HWMCC, MNIST subsets, EAX data).\n- Provide a documented reproducible environment (e.g., a Docker/conda environment file) with the exact Python version and dependencies, or port code to Python 3 with clear compatibility notes.\n- Include a detailed step-by-step reproduction guide for each case study, including data preprocessing, model fitting steps, and random seeds. "
+      }
+    }
+  }
+}

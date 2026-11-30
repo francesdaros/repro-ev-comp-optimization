@@ -1,0 +1,170 @@
+{
+  "Local ranking explanation for genetic programming evolved routing policies for uncertain capacitated Arc routing problems": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Shaolin Wang, Victoria University of Wellington; Yi Mei, Victoria University of Wellington; Mengjie Zhang, Victoria University of Wellington"
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Nominated in ECOM track"
+      },
+      "best_paper": {
+        "value": "Y",
+        "source": "Won best paper in ECOM track"
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains a distinct pseudocode block labeled 'Algorithm 1: Local Ranking Explanation (LRE)' on page 5. This block lists specific input, output, and step-by-step procedural instructions (lines 1-20) describing how the LRE method processes data to generate a linear model."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly deals with the Uncertain Capacitated Arc Routing Problem (UCARP), which is identified as a combinatorial optimization problem. In Section 2.1 ('Problem Description'), the authors provide a detailed natural language description of the problem, defining the graph structure, the depot, the stochastic nature of task demands and costs, the vehicle capacity constraints, and the objective of minimizing cost while serving all tasks."
+      },
+      "cop_mathematical_formulation": {
+        "value": "N",
+        "disambiguation": "The paper treats the Uncertain Capacitated Arc Routing Problem (UCARP), which is a combinatorial optimization problem. However, the paper does not provide a mathematical formulation (such as an objective function or a set of constraints) for the UCARP itself. In Section 2.1, the problem is described textually (serving edges with a fleet, minimizing cost, capacity constraints) without using formal mathematical notation to define the optimization problem's structure. The mathematical formulations present in the paper (Equations 1-7) are related to the proposed Local Ranking Explanation method, specifically defining the linear model, its loss function, attribute importance, and evaluation metrics, rather than the underlying routing problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes the experimental setup in Section 4.1, specifying the use of the ECJ package for Genetic Programming and the Scikit-learn package for linear regression. However, it does not specify the hardware (CPU, GPU, RAM) or the operating system on which these experiments were conducted."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not document a separate training dataset for the proposed Local Ranking Explanation (LRE) method distinct from the testing/validation data. The experiments are conducted on 6 specific UCARP instances (Ugdb1, Ugdb2, etc.). The LRE method trains a linear model locally for each decision situation within these instances using the candidate tasks available at that specific decision point. There is no description of splitting these instances into separate training and testing sets for the purpose of evaluating the LRE method itself; the 'training' of the linear model happens on the fly for each local explanation, and the evaluation metrics (error, correlation, consistency) are calculated on the same decision situations where the model is applied. Furthermore, while the GP routing policies are evolved (which involves some form of training/evolution), the question specifically concerns the experimental setup for the proposed method, which does not utilize a separate training set for model selection or validation in the traditional machine learning sense described in the prompt."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly distinguishes between the data used for evolving (training/tuning) the routing policies and the datasets used for the experimental evaluation (testing) of the proposed explanation method. In Section 4.1 (Experiment Setup), the authors state that they selected 6 representative UCARP instances from the 'commonly used Ugdb and Uval datasets' for experiments. The term 'Uval' typically denotes validation/test instances in this problem domain, distinct from the training instances used to evolve the GP policies (which are referenced in the background as being from the 'Ugdb' or similar training sets in prior literature [20, 23]). The experiments evaluate the Local Ranking Explanation (LRE) on these selected instances to determine how well the linear model fits the pre-trained routing policies, constituting a separate testing phase different from the policy evolution process."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper describes the implementation of the proposed Local Ranking Explanation (LRE) method using standard tools (ECJ for Genetic Programming and Scikit-learn for linear regression) and references common datasets (Ugdb, Uval). However, there are no explicit links provided in the text, abstract, or footnotes to a code repository (such as GitHub or Zenodo) or supplementary files containing the code or data. Therefore, no artifacts are directly provided via links."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper compares the proposed Local Ranking Explanation (LRE) linear models against the original GP-evolved routing policies (RP-GP) in terms of complexity (Tables 3 and 4) and behavior (correlation/consistency). It also compares different variants of the linear model (LR-0, LR-0.5, LR-1) as baselines within the proposed framework. While it does not compare against other specific external *explanation* methods (like LIME) in the experiments, it establishes a clear baseline (the original complex model) and compares different regularization levels against each other to evaluate the trade-off between accuracy and complexity."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not describe the process of tuning hyperparameters for the main algorithm (Genetic Programming) using an automated tool. The GP parameters (population size, crossover rate, etc.) are fixed manually in the experimental setup. The linear models used for explanation are trained on specific datasets to fit a pre-existing policy; while regularization parameters (lambda) are selected from a small set of fixed values (0, 0.5, 1) to compare model complexity, this is a methodological choice for analysis rather than automated hyperparameter optimization for a predictive model. No automated tuning tools (like Optuna, SMAC, etc.) are mentioned or used."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper describes the setup for evolving routing policies using Genetic Programming (GP) in Section 4.1. It provides specific fixed values for the GP parameters (e.g., population size 1000, generations 100, crossover rate 0.85, mutation rate 0.15, max depth 8). However, it does not document any hyperparameter tuning process for the GP algorithm itself (i.e., it does not state that these values were searched over a range of possibilities). Additionally, for the Linear Regression models, the authors fix the regularization parameter $\u007f\u007f\u007f\u007f\u007f\u007f$ to specific values (0, 0.5, 1) to compare model complexity, rather than tuning it to find an optimal value within a search range. Thus, while parameters are set, no search ranges for tuning are provided."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents the computational budget for the Genetic Programming (GP) hyperparameter configuration in Section 4.1. It specifies that the routing policies were evolved with a population size of 1000 for 100 generations, along with specific parameters for crossover, mutation, and selection. This defines the total number of evaluations (approx. 100,000) and the scope of the evolutionary search."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the final hyperparameter settings used for the Genetic Programming (GP) process in Section 4.1 (Experiment Setup). It lists specific numeric values for generations (100), population size (1000), tournament selection size (7), maximal depth (8), crossover rate (0.85), and mutation rate (0.15). Additionally, the regularization parameters for the linear regression models (0, 0.5, and 1) are defined and used in the experiments."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes the use of Genetic Programming (GP) to evolve routing policies, which is a form of hyperparameter tuning/search. The experimental setup section details the GP parameters (population size, generations, crossover/mutation rates) and mentions using the ECJ package. However, the text does not specify any random seed value used for initializing the GP population or for the 30 simulations performed. Therefore, tuning was performed, but the seed was not reported."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results based on 30 simulations (runs) for each instance and routing policy, and provides mean and standard deviation statistics in Tables 2, 3, and 4. However, the experimental setup section (Section 4.1) does not specify the random seeds used for the Genetic Programming evolution or the stochastic simulations. No list of seeds or specific seed values is provided in the text or supplementary information mentioned."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper specifies in Section 4.1 (Experiment Setup) that 'We use 30 full simulations for each GP-evolved routing policy for each instance.' Additionally, Table 2 and Table 3 captions explicitly state that the results are the 'mean and standard deviation... over 30 simulations'."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The parameters for the Genetic Programming (GP) algorithm (population size, generations, mutation/crossover rates, etc.) were manually set with specific values listed in Section 4.1 ('The number of generations is 100. The population size is 1000...'). No automated tuning tools (like irace or random search) were mentioned for these settings. Additionally, the regularization parameter lambda for the linear regression models was manually selected (0, 0.5, and 1) to compare different levels of complexity."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the three evaluation metrics used in the experimental analysis in Section 4.2. Equation 4 defines the 'Error' metric (Mean Square Error between the linear model output and the routing policy's ranked value), Equation 5 defines the 'Correlation' metric (Spearman correlation between the linear model output and the routing policy's ranked value), and Equation 6 defines the 'Consistency' metric (the proportion of decision situations where the top-ranked task by the linear model matches the top-ranked task by the routing policy). Additionally, Equation 3 in Section 3 defines the 'Importance' metric used for attribute importance analysis."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics in multiple results tables. Specifically, Table 2 is titled 'The mean and standard deviation for three metrics... over 30 simulations' and presents mean values with standard deviations in parentheses (e.g., '3.11(0.07)'). Tables 3 and 4 similarly report 'mean and standard deviation' for model complexity metrics across 30 simulations."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper conducts extensive experiments evaluating the performance, complexity, and interpretability of the proposed Local Ranking Explanation (LRE) method and Genetic Programming (GP) evolved routing policies. It reports detailed statistical metrics such as Mean Square Error, Correlation, Consistency, and the number of nodes (complexity) in Tables 2, 3, and 4. However, the paper does not report any aggregated timing statistics, such as execution time, runtime in seconds/minutes, or computational cost comparisons in terms of wall-clock time."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper performs experiments comparing different linear regression models (LR-0, LR-0.5, LR-1) across multiple instances and reports results as mean and standard deviation over 30 simulations (Tables 2, 3, and 4). However, the text does not mention any specific statistical hypothesis tests (such as t-tests, Wilcoxon, Mann-Whitney, or ANOVA) to validate the significance of the differences between the models. The comparisons are based on observing mean values and trends rather than formal statistical testing."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper evaluates the proposed Local Ranking Explanation (LRE) method using descriptive metrics such as Mean Square Error, Spearman correlation, and consistency rates. It reports means and standard deviations across 30 simulations. However, no formal statistical hypothesis tests (such as t-tests, ANOVA, or Wilcoxon signed-rank tests) are performed to determine statistical significance between methods or instances. Consequently, no significance level (alpha) or confidence interval is reported or required."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper does not employ statistical hypothesis testing for comparing models or determining the significance of differences. The experiments report mean and standard deviation of performance metrics (error, correlation, consistency) and model complexity (number of nodes) over 30 simulations. The authors describe these results using descriptive comparisons (e.g., 'LR-0 performs best', 'maintain a high positive correlation', 'complexity of RP-GP is the greatest') without p-values or confidence intervals. Since no statistical tests (such as t-tests or ANOVA) are performed to test hypotheses, there is no scenario of multiple comparisons requiring correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "Understanding the cost of fitness evaluation for subset selection: Markov chain analysis of stochastic local search": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Mixed",
+        "notes": "Norwegian University of Science and Technology, Norwegian Labour Inspection Authority, Carnegie Mellon University, Boston Consulting Group Inc."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Understanding the cost of fitness evaluation for subset selection: Markov chain analysis of stochastic local search' was not found in the list of Best Paper Nominations for GECCO 2022 provided in the text."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Understanding the cost of fitness evaluation for subset selection: Markov chain analysis of stochastic local search' was not found in the GECCO 2022 Best Paper Awards list. The awards listed include papers in the CS, ECOM, EML, EMO, ENUM + Theory, GA, GECH, GP, NE + SBSE, and RWA tracks, but this specific title and its authors are not among them."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit pseudocode in 'Algorithm 1: SLS4CFF Algorithm' on Page 4. This block uses standard pseudocode formatting with input/output declarations and numbered lines defining the procedure."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with a combinatorial optimization problem, specifically subset selection. In Section 2 ('Problem Statement') and Section 5 ('Enabling Cost-Aware Markov Chain Analysis: Fitness and Cost Functions'), the authors provide a detailed natural language description of the problem. They define the search space as bit-strings, describe the fitness function as a pseudo-Boolean function, and explicitly define specific synthetic combinatorial optimization problems (Cosine Trap and Hurdle problems) in natural language, explaining their structure, difficulty parameters, and objective."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper treats a subset selection problem, which is a combinatorial optimization problem (search space is B = {0, 1}^n). Section 2 'PROBLEM STATEMENT' provides the formal mathematical formulation, specifically Equation (1): b* = arg max_{b \u2208 B} f(b). Additionally, Section 5 defines specific fitness functions (Equations 2 and 3) and cost functions (e.g., g(b) = \u03b1w(b) + \u03b2) using mathematical notation, and Section 6 formulates the Markov chain transition matrix T (Equation 4) and expected hitting time m(b) (Equation 6)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents the computational resources used for experiments in Section 7 ('Numerical Examples and Experiments'). It states: 'Experiments in Section 7.2 are executed in NTNU's IDUN cluster environment, using one CPU and 24 GB of memory per run.' Additionally, it mentions the software environment: 'implemented in Python with libraries including NumPy, SciPy, and Scikit-learn'."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not use a separate training dataset for the core experiments. The primary experiments (Section 7.1, 7.3, 7.4) rely on synthetic problems (cosine trap and hurdle) where the fitness function is analytical and known, so no data training is involved. The empirical experiments in Section 7.2 use real-world datasets (CIFAR-10, gas-drift, bioresponse) solely to validate a cost model (training time vs. number of features) by fitting a linear regression to observed training times; there is no mention of splitting these datasets into training and testing/validation sets for the purpose of evaluating the SLS algorithm's performance on unseen data, nor is there a distinct tuning dataset used to optimize the SLS hyperparameters separately from a testing set."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper focuses on theoretical analysis (Markov chains) and numerical experiments using synthetic problems (cosine trap, hurdle) and real-world datasets (CIFAR-10, gas-drift, bioresponse) to validate a cost model. There is no mention of splitting these datasets into separate training and testing sets. For the real-world experiments, the goal was to measure training time to fit a linear cost function, not to evaluate model accuracy on a held-out test set. For the synthetic problems, the 'test' is the analytical calculation of expected hitting times, not a separate dataset split. Therefore, no separate testing dataset is documented."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments implemented in Python using standard libraries (NumPy, SciPy, Scikit-learn) and references specific tools, but it does not provide links to a code repository (e.g., GitHub), supplementary files, or datasets. While the methods are reproducible with the given pseudocode and standard tools, no artifacts are directly shared via links."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares its new method, SLS4CFF, against a baseline model. In Section 7.1 and Figures 3 and 4, the authors state that subplot (a) serves as a 'baseline, namely the constant cost model of SoftSLS [31]'. They use this baseline to highlight the impact of integrating a linear cost model into their proposed Markov chain analysis, directly comparing the expected hitting times of the baseline (constant cost) against their new model (linear/quadratic/exponential cost)."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper proposes and analyzes a new algorithm, SLS4CFF, using Markov chain theory to determine optimal hyperparameter settings (specifically the noise probability $P_n$). The hyperparameters are set manually based on the theoretical analysis (e.g., selecting values that minimize expected hitting time as shown in the figures) rather than by running an automated hyperparameter optimization tool like Optuna, SMAC, or irace. While Bayesian Optimization is mentioned in the introduction as a general method for tuning SLS, the authors explicitly state that their approach uses Markov chain analysis to guide the tuning instead of treating the SLS algorithm as a black box for such tools. No automated tuning tool is used in the experiments."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents the specific ranges and discrete values used for the hyperparameters in its numerical experiments and Markov chain analyses. Specifically, in Section 7.1, the paper states that the restart probability is set to Pr = 0 for some variants and Pr = 1/14 for others. It also explicitly analyzes the noise probability Pn by varying it across the range shown in Figures 3 and 4 (0 to 1), identifying optimal values (e.g., P*n \u2248 0, 0.2 \u2264 P*n \u2264 0.4). Furthermore, Section 5.1 specifies ranges for problem difficulty parameters (z \u2208 [0, 12] for cosine trap, w \u2208 {2, 3, 4} for hurdle). The combination of these specific parameter settings and the continuous range analysis for Pn constitutes documentation of the parameter ranges/search spaces utilized in the study."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper explicitly discusses hyperparameter tuning in Section 4.1, stating that SLS4CFF uses 'offline tuning' for hyperparameters such as restart probability ($P_r$), noise probability ($P_n$), and greedy type ($X$). The experiments in Section 7 analyze the impact of these parameters. However, the paper does not document the specific computational budget used for this tuning process (e.g., the number of configurations evaluated, the time budget, or the optimization method's iteration limits). Instead, the study relies on Markov chain analysis and selected parameter settings to illustrate behavior, without detailing the search budget used to determine or validate the specific hyperparameter values if they were optimized empirically."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper performs hyperparameter analysis to determine optimal settings (specifically for the noise probability P_n and restart probability P_r) using Markov chain analysis to minimize expected hitting times. While the paper identifies optimal or near-optimal values for these parameters for specific synthetic problem instances (e.g., in Figures 3, 4, and 6, and the text in Sections 7.1 and 7.3), it does not provide a single final set of tuned hyperparameters for the SLS4CFF algorithm itself. Instead, it demonstrates that the optimal values depend heavily on the specific problem instance (fitness landscape and cost function). The authors explicitly list 'automatically optimize hyperparameters... in a comprehensive way' as future work, indicating that a general final tuned configuration was not established or reported as the definitive setting for the proposed method."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes hyperparameter tuning (specifically offline tuning of SLS4CFF hyperparameters like restart probability P_r and noise probability P_n) and presents numerical examples/experiments where these hyperparameters are varied to analyze expected hitting times (Section 7.1, Figures 3 and 4). The text mentions that 'tuning problem' is a key aspect and references tuning methods like Bayesian Optimization. However, no specific random seed is reported in the methodology, experimental setup, or supplementary details provided in the text for any of the stochastic components (e.g., the uniform random filter F_U or random tie-breaking in Greedy steps)."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments, specifically in Section 7.2 ('Linear Cost Models for CFF'), where real-world machine learning experiments were conducted. The text states: 'For each dataset, each method is trained on 100 different feature subsets... a subset of n_subset = w(b) features is chosen uniformly at random'. Since random subset selection was used in the experiments, random seeds would be relevant for reproducibility. However, the paper does not specify which random seeds were used, nor does it provide a list of seeds for the 100 runs. The numerical examples in Sections 7.1, 7.3, and 7.4 are analytical (solving systems of linear equations for expected hitting times) and do not involve stochastic simulation runs that require seed reporting in the same manner, but the ML experiments in 7.2 do involve stochastic elements (random feature selection) without reporting seeds."
+      },
+      "number_of_repetitions": {
+        "value": "N",
+        "disambiguation": "The paper conducts experiments, specifically in Section 7.2 ('Linear Cost Models for CFF'), where it states that 'each method is trained on 100 different feature subsets' and records training times. However, the paper does not specify the number of independent repetitions or runs of these experiments (e.g., it does not state 'we repeated this experiment 5 times' or report standard deviations/variance across multiple independent trials). The '100 different feature subsets' refers to the sample size of data points for the regression, not the number of experimental replications of the entire study setup."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states in Section 3 (Related Research) and Section 4 that hyperparameter tuning is 'guided by cost-aware Markov chain analysis' rather than using automated tools like Bayesian Optimization (which is mentioned as an alternative they are *not* using because it treats SLS as a black box). In Section 7.1, the authors manually select specific hyperparameter values (e.g., $P_r=0$, $P_r=1/14$, specific noise probabilities $P_n$) to generate expected hitting time curves. They identify 'optimal' values analytically from these curves (e.g., observing that $P^*_n$ increases with difficulty $z$) rather than running an automated optimization algorithm to find the best parameters. The ML experiments in Section 7.2 also use 'default parameter settings' for the classifiers."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the metrics used in its analysis. In Section 2 (Problem Statement), the 'fitness' is defined as a pseudo-boolean function $f$, and the 'cost' is defined as a function $g$ mapping states to non-negative reals. In Section 4.2 and Section 6, the 'expected hitting time' (which serves as the primary metric for analyzing the cost of fitness evaluation) is formally defined using equations. Specifically, Equation (5) defines the expected computational cost of a transition $E[C_b]$, and Equation (6) defines the first passage time/metric $m(b)$ (expected hitting time) as a system of linear equations. Additionally, specific cost functions (linear, quadratic, exponential) are explicitly defined in Section 5.2 with formulas."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in Section 7.2 (Linear Cost Models for CFF) and Figure 5. Specifically, it reports the R-squared ($R^2$) values for linear regression models fitted to training time data across multiple datasets and ML classifiers. These values (e.g., $R^2 = 0.996$, $R^2 = 0.781$) are summary statistics derived from the experimental runs (100 different feature subsets per dataset/method), representing the goodness of fit of the linear cost model."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics in Section 7.2 ('Linear Cost Models for CFF'). Specifically, Figure 5 plots 'Training time (sec)' against the number of features for three ML models (Decision Tree, Naive Bayes, SVM) across three datasets. The y-axis explicitly labels the unit as seconds, and the data points represent recorded training times (costs) for feature subsets, fitting a linear regression model. Additionally, Section 7.4 discusses the computational time feasibility of the Markov chain compression method, though the primary explicit unit-based statistics are the training times in Figure 5."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper primarily relies on theoretical Markov chain analysis to derive expected hitting times. While it includes experiments (Section 7.2) to validate a linear cost model, the results are presented using linear regression with R-squared values (e.g., R^2 = 0.996) to demonstrate the goodness of fit. There are no mentions of hypothesis testing such as t-tests, Wilcoxon signed-rank tests, ANOVA, or p-values to statistically compare the performance of different algorithm variants or hyperparameters. The comparisons are based on observed trends and model fit rather than formal statistical significance tests."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on theoretical analysis using Markov chains and expected hitting times. While Section 7.2 involves fitting linear regression models and reporting R-squared values to validate cost models, the paper does not employ statistical hypothesis tests (such as t-tests, ANOVA, etc.) to compare algorithms or determine statistical significance. Consequently, no significance level (alpha) is reported or required."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on the theoretical analysis of Stochastic Local Search (SLS) using Markov chains and expected hitting times, rather than performing statistical hypothesis testing. While it includes experimental validation of a linear cost model using linear regression (reporting R^2 values in Figure 5), it does not perform multiple statistical hypothesis tests (such as t-tests or ANOVA) comparing multiple groups or conditions where multiple comparisons correction (e.g., Bonferroni, Holm, FDR) would be applicable. The primary analysis is deterministic/analytical (solving linear equations for hitting times) and descriptive (regression fit quality), not inferential multiple testing."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

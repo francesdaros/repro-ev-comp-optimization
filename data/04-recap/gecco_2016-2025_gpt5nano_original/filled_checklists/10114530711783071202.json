@@ -1,0 +1,170 @@
+{
+  "Toward evolving dispatching rules for dynamic job shop scheduling under uncertainty": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations: School of Engineering and Computer Science, Victoria University of Wellington, P.O. Box 600, Wellington, New Zealand (shared by Deepak Karunakaran, Yi Mei, Gang Chen, Mengjie Zhang)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The GECCO 2017 Best Paper Nominations page lists nominees across multiple tracks (ECOM, EM L, EMO, ACO-SI, GA, RWA, GECH, CS, ENUM + THEORY, GP, EML, DET A, etc.). I did not find the title \u201cToward evolving dispatching rules for dynamic job shop scheduling under uncertainty\u201d among the Best Paper Award Nominations, so the paper does not appear on the nominations list."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in the GECCO 2017 Best Paper Award Winners or Best Paper Award Nominations lists you provided. The Winners list includes tracks such as ACO-SI + SBSE, CS, DETA + GECH, ECOM, EML, EMO, ENUM + THEORY, GA, GP, and RWA; the Nominations list contains other papers; the target title 'Toward evolving dispatching rules for dynamic job shop scheduling under uncertainty' is not present in either list, so it did not win a Best Paper Award."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit pseudocode blocks for algorithms, labeled as Algorithm 1 (GP2-K training), Algorithm 2 (K-means clustering GP2-K & CGP2-K), and Algorithm 3 (Co-evolutionary CGP2-K). These blocks present step-by-step procedures with inputs/outputs and iterative processes, indicating clear pseudocode usage throughout the methods."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly describes the combinatorial problem as Dynamic Job Shop Scheduling under Uncertainty (DJSS). It provides a natural language description of the setting (continuous arrival of jobs, routes of operations on machines, processing times with uncertainty, sources of disruption), defines the objective (total flow time F = sum_j (C_j - r_j)), and discusses how dispatching rules operate within this context. Thus, there is a clear natural-language description of the problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a mathematical formulation of the combinatorial optimization problem: dynamic job shop scheduling under uncertainty. It defines processing times p'_{j,i} = (1+\u03b8_{j,1}) p_{j,i}, original times p_{j,i}, and completion times C_j and release times r_j, and uses the total flow time objective F = sum_j (C_j \u2212 r_j). It also notes constraints typical of JSSP (no preemption, no recirculation, no alternate routing) and discusses NP-hardness, thereby giving a formal optimization problem setup suitable for mathematical treatment."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes simulation-based experiments (using Jasima, a Java-based simulator) and provides algorithmic parameters (population sizes, generations, GP terminals, etc.), but it does not specify hardware/OS details such as CPU type, RAM, or operating system. No explicit hardware configuration or computing environment is reported."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly describes a training phase for GP2-K and CGP2-K using dedicated training configurations (III and VI) to learn dispatching rules, while testing is performed on a broader set of configurations (I\u2013VI). This constitutes a separate training/tuning dataset (the training configurations) distinct from the test data used for evaluation."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly separates training and testing data. Table 3 lists training configurations (III, VI) and test configurations (I, II, III, IV, V, VI). Methods are trained under specific uncertainty configurations and then evaluated on a broader set of test configurations with 30 problem instances per method, indicating a held-out testing dataset separate from the training data."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to supplementary materials or code repositories are provided in the paper as given. The article details algorithms (GP2-K, CGP2-K) and experimental setup, including parameter configurations, but does not include downloadable artifacts."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and uses several baseline/reference methods for comparison. It defines standard GP baselines (GP1(l) and GP1(h)), uses GP3 (the method from Jakobovi\u0107 et al. 2006) as a baseline, and compares its proposed GP2-K and CGP2-K against these baselines in the results tables (Tables 5\u20139) with Wilcoxon tests. The text also notes that GP3 is a baseline from prior work [12], and reports performance relative to standard GP and GP3 methods, indicating clear baseline documentation and comparison."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper uses GP-based automated search (GP2-K, CGP2-K) to evolve dispatching rules and classify botlenecks, i.e., automated tuning of heuristics is performed. However, there is no mention of external hyperparameter-tuning tools such as irace, SMAC, or Optuna; thus automated tuning is used but no tuning tool is cited."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper describes fixed GP hyperparameters (population size 1000, 50 generations, tree depth max 8, crossover 0.85, mutation 0.1, elitism 0.5) and reports training/test configurations, but does not document any hyperparameter tuning process or ranges searched. Therefore hyperparameter search ranges are not specified."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents hyperparameter-tuning budgets for GP-based methods: GP training uses population size 1000, 50 generations, max tree depth 8, crossover 0.85, elitism 0.5, mutation 0.1; GP2-K training uses G\u03c4 = 50 generations with two separate subpopulations (low and high uncertainty) and a testing phase; CGP2-K uses Gc = 30 generations for the first stage and G\u03c4 = 50 total generations with a cooperative co-evolution stage. The experiments also run 30 independent runs per method on the same training data. These details constitute explicit budgets for tuning hyperparameters."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper specifies several fixed GP system parameters (e.g., population size, generations, max tree depth, crossover rate, elitism, mutation) and staging values for CGP2-K, but it does not present a listed 'best' or 'optimal' hyperparameter configuration or final tuned parameter values derived from tuning. Therefore, final tuned hyperparameters are not reported as a single declared set."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper states that 30 independent runs were performed for each method on the same training data, but it does not report any random seeds used for the GP evolution or the simulation runs. There is no supplementary material or code repository linked that lists seeds."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper states that 30 independent runs were conducted for each method, but it does not specify or list the random seed values used for these final performance evaluation runs, nor is there a reproducibility section or supplementary material providing seeds."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the number of repetitions: 30 independent runs were conducted for each method on the same training data (Experiment Design section 5.1)."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper specifies GP hyper-parameter settings explicitly (population size = 1000, generations = 50, maximum tree depth = 8, crossover rate = 0.85, elitism = 0.5, mutation = 0.1) and training configurations. There is no indication of automated hyperparameter optimization tools or systematic search (e.g., grid/random search, irace, SMAC, Bayesian optimization) being used to set these parameters."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines total flow time (F) as the scheduling objective and provides a formula involving release times r_j and completion times C_j (F = sum_j (C_j \u2212 r_j); the text shows a formatting glitch but the concept is clear). It also uses mean flow time as the metric in experiments, with boxplots and Wilcoxon tests to compare methods."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results. It runs 30 independent trials per method, reports mean total flow time (Boxplots of mean flowtime in figures), and uses Wilcoxon-rank-sum tests to summarize performance (tables with [win\u2013draw\u2013lose] across configurations). Hence results are presented with aggregated statistical summaries rather than only raw per-run data."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results in terms of total flow time and statistical comparisons (e.g., Wilcoxon tests) but does not provide aggregated timing/runtime statistics (no CPU/wall-clock times, no mean/median execution times in seconds/minutes)."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly uses a Wilcoxon rank-sum test (nonparametric) to compare methods, with a significance level of 0.05. They report results in triplet form [win-draw-lose] across multiple test configurations and 30 problem instances, indicating formal statistical comparisons of performance."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper states they use the Wilcoxon-rank-sum test and explicitly mentions a significance level of 0.05 for determining significance."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper uses Wilcoxon rank-sum tests with a significance level of 0.05 to compare methods across configurations, but there is no mention of any correction for multiple comparisons (e.g., Bonferroni, Holm, or FDR). Given multiple pairwise comparisons across several configurations and methods, uncorrected p-values could inflate Type I error, indicating that no multiple testing correction was applied."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

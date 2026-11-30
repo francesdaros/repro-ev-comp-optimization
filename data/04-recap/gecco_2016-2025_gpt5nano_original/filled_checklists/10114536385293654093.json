@@ -1,0 +1,170 @@
+{
+  "Optimization through Iterative Smooth Morphological Transformations": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Valentino Santucci \u2014 University for Foreigners Perugia; Marco Baioletti \u2014 University of Perugia; Marco Tomassini \u2014 University of Lausanne."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2024 Best Paper Nominations. Searched the Best Paper Nominations page and did not find any entry matching 'Optimization through Iterative Smooth Morphological Transformations' across all tracks."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2024 Best Paper Awards list on the official site. The listed Best Paper winners by track are: CS + L4EC Tracks \u2014 Quality with Just Enough Diversity in Evolutionary Policy Search; ECOM Track \u2014 Letting a Large Neighborhood Search for an Electric Dial-A-Ride Problem Fly: On-The-Fly Charging Station Insertion; EML Track \u2014 Survival-LCS: A Rule-Based Machine Learning Approach to Survival Analysis; EMO Track \u2014 Analysis of Real-World Constrained Multi-Objective Problems and Performance Comparison of Multi-Objective Algorithms; ENUM + SI Tracks \u2014 Markov Chain-based Optimization Time Analysis of Bivalent Ant Colony Optimization for Sorting and LeadingOnes; GA + THEORY Track \u2014 Evolutionary Computation Meets Graph Drawing: Runtime Analysis for Crossing Minimisation on Layered Graph Drawings; GECH + NE Track \u2014 Tensorized NeuroEvolution of Augmenting Topologies for GPU Acceleration; GP Track \u2014 Learning Traffic Signal Control via Genetic Programming; RWA Track \u2014 Quality Diversity Approaches for Time-Use Optimisation to Improve Health Outcomes. No entry matches the title provided."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit pseudocode blocks: Algorithm 1 (Abstract scheme of SMorph) describing the SMorph loop, and Algorithm 2 (SMorph for the LOP) detailing its concrete implementation. These blocks use line-numbered steps and resemble pseudocode, confirming presence of algorithmic pseudocode in the text."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper provides a natural language description of a combinatorial optimization problem. It discusses COPs in general, notes NP-hardness, and gives a concrete natural-language and mathematical description of the Linear Ordering Problem (LOP), including its objective function and normalization, as well as describing SMorph as a general COP methodology."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit mathematical formulations of a combinatorial optimization problem. It defines a COP as a triple (I, S, f) with I the instance set, S the solution space, and f: S \u00d7 I \u2192 R the objective function, and provides a concrete instance\u2014the Linear Ordering Problem (LOP)\u2014with its objective f(\u03c3; H) given in Eq. (3). It also discusses normalization of H and NP-hardness. Moreover, it formalizes the SMorph scheme with a preparation function P and a transformation function T, including distance d (Eq. (1)), a smoothness function s, and selection of the next instance via Eq. (2) and Eq. (7), plus specific constructions like Eqs. (4)\u2013(6) for the LOP implementation. Collectively these constitute explicit mathematical formulations of a COP (objective, variables, and transformation dynamics)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes the experimental setup (benchmark sets, sizes, iteration budgets, and methods) but does not report any hardware/OS details (CPU, RAM, GPU, operating system, or machine/cluster specifications) used to run the experiments."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "No separate training (or tuning) dataset is documented. The experiments are conducted on a fixed set of benchmark LOP instances (IO, RandB, xLOLIB) with a fixed evaluation budget; there is no train/validation split. Some hyperparameters (e.g., perturbation of 7 random interchanges) are cited as calibrated in prior work [26], not tuned within this study."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "Experiments are run on a set of benchmark instances (IO, RandB, xLOLIB) and comparisons are made across algorithms on these instances. There is no explicit separation into a training/validation/test split or a held-out test set; no separate testing dataset is documented."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper provides a link to publicly available LOP benchmark data at https://grafo.etsii.urjc.es/optsicom/lolib.html, which qualifies as shared artifacts (data). No explicit code repository link is evident in the provided text."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper includes documented baselines for comparison: it compares SMorph against a multi-start version of ILS (MS-ILS) and against Long-ILS, with results reported in Tables 1 and 2 and discussed in the text. It also cites state-of-the-art LOP methods in the introduction, though the experimental comparisons focus on MS-ILS and Long-ILS."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "Manual tuning: The paper specifies fixed parameter settings (e.g., 7 random interchanges in perturbation, nit = 5 iterations, etc.) and compares variants, but does not mention or employ any automated hyperparameter optimization tools (such as IRACE, SMAC, Optuna)."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper uses fixed parameter values (e.g., 7 random interchanges for perturbation, delta = 1, nit = 5, and 15 runs per instance) and does not report any hyperparameter search or ranges for tuning; therefore, no tuning parameter ranges are documented."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the tuning budget. It fixes the inner optimization budget as nit = 5 iterations for the ILS, runs SMorph 15 times per target instance, and ensures MS-ILS and Long-ILS budgets equal the average number of evaluations observed in SMorph (totaling 19,620 executions over 218 instances). It also notes that the number of SMorph iterations equals the Hamming distance d(A, H), i.e., O(n^2). Time budgets are not provided, but the budget is clearly described in terms of evaluation counts and iteration limits."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports specific parameter values used in experiments (e.g., nit = 5 iterations for the ILS, a perturbation phase of 7 random interchanges, and a transformation step-length delta = 1). It also mentions initialization strategies (SMorph-H and SMorph-R) and the fact that the number of SMorph iterations equals the Hamming distance between the initial and target instances in the LOP setup. These constitute the final settings used for their experiments. The paper does not present a formal hyperparameter tuning process to identify a single best configuration, but the listed values are explicitly stated as the final experimental parameters."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes randomized aspects (e.g., 7 random interchanges in perturbation and two seed strategies SMorph-R and SMorph-H) but does not report a specific random seed used for tuning experiments, nor provide a reproducibility statement or code/repository seed information."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The article describes that 15 runs per instance were performed and that two initialization strategies (SMorph-R random seed and SMorph-H heuristic seed) were used, with a total of 19,620 executions. However, it does not disclose any explicit random seed values or a seed list for the final evaluation runs, so seeds are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "Yes. The Experimental Setup states that SMorph is executed 15 times per instance (and there are two initialization variants), and all six algorithms are run 15 times on each of 218 benchmark instances, for a total of 19,620 executions. This explicitly provides the number of repetitions/runs."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper specifies fixed, manually chosen parameter values (e.g., 7 random interchanges in the perturbation; nit = 5 iterations for the ILS; seed strategies SMorph-R and SMorph-H; distance d = Hamming; step length delta = 1) and notes these choices are calibrated or selected based on prior experiments or literature. There is no mention of automated hyperparameter tuning tools (grid search, random search, Bayesian optimization, irace, SMAC, etc.) being used to tune these parameters."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the evaluation metric relative percentage deviation (rpds) used to compare algorithms. rpds is defined as rpds = 100 * (best - v) / best, where best is the best objective value observed among all executions of an algorithm on the same instance, and v is the value obtained in a run. The authors describe how best is computed, report average rpds and boxplots, and also present pairwise comparison results (win/tie/loss) and mention the Mann\u2013Whitney U test for significance. Thus, metric definitions are provided (rpds and related comparison metrics)."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results, notably Table 1 showing average relative percentage deviations (rpds) aggregated across benchmark sets (IO, RandB, xLOLIB_150, xLOLIB_250) and overall. rpds are defined as 100\u00b7(best \u2212 v)/best, where v is the run result, i.e., a summary statistic over multiple runs. They also provide distributional insight via a boxplot and Mann\u2013Whitney U test results, all indicating aggregated reporting (means and summarized comparisons) across 218 instances with multiple executions (e.g., 15 runs per instance)."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments with multiple runs and uses metrics like number of evaluations, iterations, and relative deviation (rpds) to compare performance, and provides algorithmic cost comments (e.g., \u0398(n^2) for initial cost), but it does not report timing measurements in standard time units (seconds, minutes, etc.). Therefore, aggregated timing statistics are not provided."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper reports statistical comparisons using the Mann-Whitney U test (MWU) with a 0.05 significance level to compare results across algorithms on benchmark instances (Table 2), including statements about statistically indistinguishable performance and win/tie/loss counts, indicating formal statistical testing."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports using the Mann-Whitney U (MWU) test to compare results and explicitly states a confidence level of 0.05, i.e., alpha = 0.05."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper uses Mann-Whitney U tests (MWU) to compare algorithm performance, with a fixed alpha of 0.05, across multiple instances and algorithm pairs. There is no reported correction for multiple testing (e.g., Bonferroni, Holm, or FDR). Therefore, multiple testing corrections are not applied."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://grafo.etsii.urjc.es/optsicom/lolib.html']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The repository URL provided (https://grafo.etsii.urjc.es/optsicom/lolib.html) is a university-hosted HTML page, not a DOI and not an archival repository (e.g., Zenodo, GitHub with a specific commit). Such pages are typically non-persistent and can change, so this URL is not a persistent artifact."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The repository URL points to LOLIB benchmark data (publicly accessible page). The listed files are binary archives (zip/xls) and do not contain source code or an implementation of SMorph. Although the paper describes an SMorph implementation for the Linear Ordering Problem, no publicly available algorithm code artifacts are present in the provided repository snapshot."
+      },
+      "pre_post_processing_code": {
+        "value": "N",
+        "disambiguation": "The repository linked in the paper contains only benchmark data for the Linear Ordering Problem (LOP) (e.g., zip archives of matrices and an Excel file). No data preprocessing or postprocessing code or scripts are present. The paper includes a description and pseudocode of SMorph but does not provide code artifacts in the repository."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper includes figures and tables, but the repository only contains binary data files (zips) and an Excel file; there is no source code or plotting/statistical scripts provided to reproduce the figures or tables."
+      },
+      "raw_results_objective": {
+        "value": "Y",
+        "disambiguation": "The paper reports per-run experiments (six algorithms, multiple repetitions across 218 benchmark instances) and the accompanying repository contains data artifacts (e.g., lolib_method_exp.xls and lolib_bestvalues.zip) that include per-run/per-instance objective values, not only aggregated metrics like rpds. This provides raw objective values for individual runs and instances."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results (rpds, win/tie/loss) and best-value comparisons, and the repository contains binary archives and a best-values Excel file. There is no accessible release of raw per-instance solutions or explicit best-found solution permutations; only objective values or aggregated metrics are provided."
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "The paper reports results in terms of objective values, relative performance (rpds), and the number of evaluations, but does not provide wall-clock per-run timing data or raw time measurements. The repository contains benchmark data artifacts, yet there are no documented per-run timing files or raw timing measurements in the paper text."
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "The provided URL points to LOLIB benchmark data (zip and xls files) rather than a runnable code repository. There is no code repository or README/setup instructions available in the supplied materials, so documentation is not sufficient to run any code (and no code repository is provided in this paper\u2019s materials)."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "The repository provides LOP benchmark datasets and supplementary materials that match the paper\u2019s experimental scope. Specifically, it contains IO.zip, RandB.zip, and xLOLIB.zip (the IO, random B, and xLOLIB instance sets used in the paper), along with RandA1.zip, RandA2.zip, SGB.zip, Spec.zip, lolib_bestvalues.zip, and lolib_method_exp.xls, which align with the paper\u2019s described data sources and evaluation workflow. The LOLIB URL cited in the paper (- the benchmark repository) is present, confirming consistency of data sources. While the repository contents appear to focus on data/supplementary materials rather than the SMorph implementation code, they do not contradict the methodology described in the paper and provide the datasets necessary to reproduce the experiments. Thus, artifacts are consistent with the paper\u2019s scope and claims."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The repository provides data sets (e.g., IO.zip, RandB.zip, xLOLIB.zip) and a link to LOLIB resources, matching the paper's data sources. However, there is no runnable code, experiment scripts, or configuration/parameter files included to reproduce the SMorph implementation and its experiments. While the paper includes pseudocode and parameter details, lacking actual code or scripts makes full reproducibility impractical from the artifacts alone."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No executable code artifacts were found at the expected repository path. The sandbox indicated /workspace/cloned_repo does not exist, and the available repository data consists of binary zip placeholders and data files with no runnable scripts or setup. As a result, code execution cannot be attempted or verified. If code artifacts exist in a different path, please provide the correct path or ensure the repository is cloned at /workspace/cloned_repo so we can attempt to install dependencies and run the main entry point."
+      },
+      "reusable": {
+        "value": "N",
+        "disambiguation": "The repository contains binary data artifacts (several .zip and .xls files) and a URL to LOlib benchmarks, but there is no accessible source code, modular library, or well-documented reusable software. While the data sets can be reused as benchmarks, the absence of runnable, modular code and documentation makes the artifacts not easily reusable for reproducing or extending the SMorph methodology. If code and clear documentation were provided, reusability could be rated higher."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The repository provides only the benchmark data (via the lolib URL and several binary zip files) but no runnable source code, scripts, or clear experiment pipeline for SMorph. The paper describes the SMorph framework (A, P, T) and provides detailed algorithmic steps and parameter choices, but to reproduce results one would need an implementation of SMorph and the exact experiment workflow (random seeds, number of executions, preprocessing/normalization steps, and evaluation scripts). Without author-provided code or runnable artifacts, exact replication would require re-implementing the entire method from the paper, which introduces variability due to randomness and implementation choices. Therefore, the results cannot be reproduced purely from the provided artifacts. If a code release and reproducible scripts were supplied, the answer would be Y. "
+      }
+    }
+  }
+}

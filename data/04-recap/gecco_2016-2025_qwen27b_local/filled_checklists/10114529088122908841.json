@@ -1,0 +1,170 @@
+{
+  "Fast Heuristics for the Multiple Traveling Thieves Problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Shelvin Chand is affiliated with the University of New South Wales at Australian Defence Force Academy; Markus Wagner is affiliated with The University of Adelaide."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Fast Heuristics for the Multiple Traveling Thieves Problem' was not found in the GECCO 2016 Best Paper Nominations list provided on the official website. The nominations include papers from tracks such as GP, GA, CS, EML, RWA, EMO, PES, CO, SBSE, ACO-SI, ECOM, DETA, and THEORY, but the specific title in question does not appear among them."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Fast Heuristics for the Multiple Traveling Thieves Problem' was not found in the GECCO 2016 Best Paper Awards list. The awarded papers for each track are: ACO-SI + CO + THEORY: 'The (1+1) Elitist Black-Box Complexity of LeadingOnes is \u0398(n^2)'; DETA + PES + SBSE: 'Demonstrating the Feasibility of Automatic Game Balancing'; EMO: 'A Multi-Objective Evolutionary Algorithm based on Parallel Coordinates'; GP: 'A Dispersion Operator for Geometric Semantic Genetic Programming'; ECOM: 'Extension of the CMSA Algorithm: An LP-based Way for Reducing Sub-instances'; RWA: 'Planning Inspection Paths through Evolutionary Multi-objective Optimization'; CS: 'Quantifying Deception: A Case Study in the Evolution of Antimicrobial Resistance'; GA: 'Breaking the Billion Variable Barrier in Real-World Optimization Using a Customized Evolutionary Algorithm'; EML: 'Evaluation of a Tree-based Pipeline Optimization Tool for Automating Data Science'."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper proposes several heuristics and local search routines (e.g., Drop City, Cross Thief Mutation, Heuristics S1-S5, C1-C3) for solving the Multiple Traveling Thieves Problem. However, these algorithms are described textually in Sections 4 and 5 (e.g., 'The DropCity operator... takes in a solution...', 'Heuristic C3: initialization, then repeat...') rather than being presented in a formal pseudocode block or algorithm environment."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the Multiple Traveling Thieves Problem (MTTP), which is explicitly described as a combinatorial optimization problem in the abstract and introduction. Section 3.2 ('Multiple-Traveling Thief Problem') provides a detailed natural language description of the problem formulation. It defines the entities (multiple thieves, cities, items), the constraints (shared start/end city, knapsack capacity limits, item exclusivity), and the objective (maximizing collective profit). This constitutes a clear natural language description of the combinatorial optimization problem being treated."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical formulation for the Traveling Thief Problem (TTP) in Section 2.1. It defines the objective function $Z(\\Pi, P)$ using summation notation, variables for profit ($p_{ik}$), weights ($w_{ik}$), binary selection variables ($y_{ik}$), distance ($d_{ij}$), speed limits ($\\nu_{max}, \\nu_{min}$), and renting rate ($R$). This formula explicitly represents the optimization goal (maximizing profit minus rental cost) and the dependencies between the routing and packing decisions, which is the core of the combinatorial optimization problem discussed."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents the hardware used in Section 5.1 (Experimental Setup). It states: 'All computations are performed on machines with Intel Xeon E5430 CPUs (2.66GHz) and Java 1.8.'"
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper proposes heuristic algorithms (local search routines and complex heuristics) for a combinatorial optimization problem (Multiple Traveling Thieves Problem). The experiments are conducted by running these deterministic or randomized heuristics on a fixed set of benchmark instances (72 TTP instances) to evaluate performance (objective score and rankings). There is no machine learning model, neural network, or statistical classifier being trained on a labeled dataset. The terms 'training' or 'tuning dataset' do not apply in the standard sense of separating data for model learning versus testing. The algorithms are tested directly on the benchmark instances without a separate training phase to learn parameters from data."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper presents experiments for the Multiple Traveling Thieves Problem (MTTP) using a fixed set of 72 benchmark instances derived from the original Traveling Thief Problem (TTP) datasets. The paper does not mention any process of splitting these instances into training and testing sets, nor does it describe using one subset to tune or select algorithms (training) and a separate held-out subset to evaluate generalization performance (testing). All 72 instances are used directly to evaluate and rank the proposed heuristics."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5.1 ('Note that our code and results are available online') and Section 6 ('All code and results presented in this paper is also available online to encourage further research') that artifacts are provided. Footnote 2 provides a specific link to the resources (http://cs.adelaide.edu.au/~optlog/research/ttp.php)."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares against baseline methods. Specifically, Section 2.2 reviews the state-of-the-art for the single-thief Traveling Thief Problem (TTP), citing heuristics from Polyakovskiy et al. [14], Bonyadi et al. [4], Mei et al. [11], and Faulkner et al. [6]. In the experimental section (Section 5), the authors implement and evaluate these existing operators (Bit Flip, Insertion, 1+1 EA) as part of their heuristics S1-S3. Furthermore, the paper explicitly compares its new Multiple Traveling Thieves Problem (MTTP) results against the best-performing TTP algorithm from Faulkner et al. [6] (referred to as the equivalent of heuristic C1 with one thief), noting that the MTTP approaches outperform it by 50% to 100%. Figure 6 also includes a reference value from [6] for comparison."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper proposes specific heuristic algorithms (S1-S5, C1-C3) and evaluates them using a decision tree to select the best configuration for different instance characteristics. There is no mention of automated hyperparameter tuning tools (such as irace, SMAC, or Optuna) or automated parameter search methods. The number of thieves and algorithm selection are treated as configuration choices guided by experimental results (decision tree) rather than parameters tuned by an automated optimizer within the paper's scope."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper proposes heuristic algorithms (S1-S5, C1-C3) for the Multiple Traveling Thieves Problem. While the authors compare different strategies such as the number of thieves (1-5) and initialization methods (Init1-Init4), they do not describe a process of hyperparameter tuning (searching for optimal values of algorithmic parameters like mutation rates, population sizes, or specific operator probabilities via a search space). The parameters used are fixed or selected based on the heuristic design (e.g., using Init4 based on prior study results), rather than being tuned within defined ranges."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper proposes a new problem variant (MTTP) and evaluates fixed heuristic algorithms (S1-S5, C1-C3) against a time budget of 10 minutes per instance. The authors do not perform hyperparameter tuning (e.g., search for mutation rates, population sizes, or specific operator probabilities); the number of thieves and initialization methods are treated as experimental variables or fixed based on preliminary results (Study I), rather than as tuned hyperparameters of a single algorithm. Consequently, there is no computational budget dedicated to the hyperparameter tuning phase."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "The paper proposes a new problem (MTTP) and evaluates different heuristic strategies (algorithms and initialization methods) rather than tuning specific numerical hyperparameters (such as population sizes, mutation rates, or learning rates). The 'parameters' involved are discrete choices of algorithm components (e.g., using C1 vs C3, Init4 vs Init1, number of thieves) selected based on experimental performance rankings, not a continuous tuning process with a final optimized value set."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that the algorithms are of a 'randomized nature' and were run for '30 independent repetitions' to ensure statistical significance (Section 5.1). This confirms that stochastic tuning/evaluation was performed. However, the text does not report a specific random seed value used to initialize these random processes for the 30 runs. While it mentions code availability online, the specific seed value is not listed within the paper itself."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments where 30 independent repetitions were performed for each instance (Section 5.1). However, the specific random seeds used for these runs are not listed in the text or the experimental setup section. The authors mention that code and results are available online, but the paper itself does not report the seed values."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "In Section 5.1 (Experimental Setup), the paper explicitly states: 'Due to their randomized nature, we perform 30 independent repetitions of the algorithms on each instance.'"
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper does not mention any automated parameter tuning tools (such as grid search, Bayesian optimization, or irace). The algorithm settings are defined manually. Specifically, in Section 5.3, the authors state: 'Based on the results of our previous study, we use two thieves and Init4.' This indicates that the configuration for the subsequent experiments was chosen manually based on preliminary informal experiments (Study I) rather than a systematic automated search process. The number of thieves was varied in the experimental design (Studies I and III) to analyze performance, but no tool was used to optimize a single set of hyperparameters."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the primary evaluation metric, the objective function (profit), in Section 2.1. It provides the mathematical formula for Z(\u03a0, P) which calculates the total profit minus the rental cost based on travel time and item weights. The experiments in Sections 5.2-5.4 utilize this objective score (referred to as 'average objective scores' or 'ranks' based on these scores) to evaluate the performance of the proposed heuristics. Since the core metric is mathematically defined within the problem formulation and used consistently for evaluation, the value is Y."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for its experimental results. Specifically, Section 5.1 states that 30 independent repetitions were performed for each algorithm on each instance. The results presented in Figures 2, 3, and 4 show 'average ranks' along with their 'standard deviations'. Figure 7 displays 'Average objective scores'. These summaries across multiple runs constitute aggregated statistics."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports that experiments were run with a maximum time limit of 10 minutes per instance (Section 5.1). However, the results presented in Figures 2, 3, 4, and 7, and the accompanying text, focus exclusively on objective scores (profit), average ranks, and standard deviations of these scores. There are no reported statistics (mean, median, min, max) for the actual runtime or execution time in seconds, minutes, or other time units for the individual runs or aggregated across instances."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper performs extensive experiments comparing multiple heuristics (Init1-4, S1-S5, C1-C3) across 72 instances with 30 independent runs. The results are presented using average ranks and standard deviations (Figures 2, 3, 4). However, there is no mention of statistical hypothesis tests (such as t-tests, Wilcoxon, Mann-Whitney, or ANOVA) or p-values to determine if the observed differences in performance are statistically significant. The comparisons rely solely on descriptive statistics (averages and standard deviations)."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper evaluates heuristic algorithms for the Multiple Traveling Thieves Problem by comparing average objective scores and ranks over 30 independent runs. The results are presented using descriptive statistics (average ranks and standard deviations in Figures 2-4) and decision trees (Figure 5). There are no references to inferential statistical tests (such as t-tests, ANOVA, or Wilcoxon signed-rank tests), nor is a significance level (alpha) or confidence interval specified for hypothesis testing."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper is a combinatorial optimization study that evaluates heuristic algorithms based on average objective scores and ranks over 30 independent runs. It does not perform statistical hypothesis tests (e.g., t-tests, ANOVA) or pairwise comparisons of mean differences where multiple testing corrections (like Bonferroni or Holm) would be applicable. The evaluation metric is the average rank of algorithms, which does not involve multiple hypothesis testing in the statistical sense requiring correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['http://cs.adelaide.edu.au/~optlog/research/ttp.php']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL is a directory link on a university server (cs.adelaide.edu.au) pointing to a research page (~optlog/research/ttp.php). It is not a DOI, a Zenodo deposit, or a specific commit hash on a code repository. University homepages and personal research directories are subject to changes in directory structure, faculty employment status, or server maintenance, making them non-persistent compared to archival repositories."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The paper states that code is available at the URL http://cs.adelaide.edu.au/~optlog/research/ttp.php (referenced in footnotes and Section 5.1). However, the repository analysis indicates that 0 files were retrieved from this URL (\"file_count\": 0). This suggests the link is broken, the page does not contain the source code directly, or the code is no longer publicly accessible at that location. Therefore, the algorithm code is not publicly available via the provided link."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "The repository URL provided in the paper is a general project page for the Traveling Thief Problem, not a direct link to the source code repository for this specific paper. Furthermore, the file list returned is empty, indicating that no files could be accessed or retrieved for analysis. While the paper mentions that code and results are available online, no accessible code containing data preprocessing or postprocessing logic was found in the provided repository contents."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper contains multiple figures (Figures 1-7) and implicitly tables of results. The text states that 'code and results are available online' and provides a URL (http://cs.adelaide.edu.au/~optlog/research/ttp.php) for the data/code. However, the repository analysis shows that this URL contains 0 files ('file_count': 0, 'files': {}). Since the linked artifact is empty or inaccessible, the code for generating the figures and tables is not available in the provided artifacts."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that code and results are available online at the provided URL (http://cs.adelaide.edu.au/~optlog/research/ttp.php). However, the repository data indicates that no files were accessible or parsed (file_count: 0). Within the text of the paper itself, raw per-run objective values are not listed in tabular form. The results are presented as aggregated metrics, specifically average ranks with standard deviations (Figures 2-4) and average objective scores for specific extreme instances (Figure 7). Since the raw data files cannot be accessed and the paper text only contains aggregated statistics, raw objective values are not available."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results as average objective scores and average ranks for various heuristics (Figures 2-4, 7). While the text mentions that 'code and results are available online' and provides a URL to the TTP research page, the repository check indicates that no files (solution files, data files, or code) were retrieved or provided for inspection. Therefore, only objective values (as presented in the paper's charts) are effectively available, with no raw solution data (tours/packing plans) accessible in the provided artifacts."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper reports results based on 30 independent repetitions for each instance and presents aggregated metrics such as average ranks, standard deviations, and average objective scores in Figures 2, 3, 4, and 7. While the authors mention that code and results are available online, no specific repository URL containing the raw data files is provided in the text or metadata. The 'repository' URL listed is a general research page, not a data archive, and the file count is 0. Therefore, only the aggregated statistics presented in the paper are available, not the raw per-run timing or score data."
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "The provided repository URL is a web page for research resources (http://cs.adelaide.edu.au/~optlog/research/ttp.php) rather than a direct code repository (e.g., on GitHub or GitLab). The file list is empty, indicating that no code files or documentation (README, etc.) were accessible or provided for analysis. Therefore, code documentation cannot be assessed."
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "The repository URL provided in the paper (http://cs.adelaide.edu.au/~optlog/research/ttp.php) is a general project page for the Traveling Thief Problem, not a specific code repository. Furthermore, the file count is 0 and no file contents are provided to compare against the paper's methodology (e.g., MTTP formulation, specific heuristics like DropCity or CrossThiefMutation). Therefore, no artifacts are available to assess for consistency."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The paper states that code and results are available online and provides a URL (http://cs.adelaide.edu.au/~optlog/research/ttp.php). However, the repository analysis shows that the provided URL contains no accessible files (file_count: 0). Without the specific source code implementing the MTTP heuristics, operators (like Cross Thief Mutation and Drop City), and the experimental setup, the results cannot be reproduced. The link provided is a general research page, not a direct repository containing the artifact code."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No executable code artifacts were provided. The repository contents consist only of a reference URL (http://cs.adelaide.edu.au/~optlog/research/ttp.php) with file_count 0 and an empty files dictionary. The /workspace/cloned_repo directory does not exist and the workspace is empty. The paper is a 2016 GECCO paper proposing the Multiple Traveling Thieves Problem; the authors mention code is available online at the Adelaide TTP research page, but no actual source code, scripts, or data files were provided in the repository for me to execute. Since there are no code artifacts to run, executability is Not Applicable (NA)."
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "The provided repository data indicates that no files were found (`file_count`: 0). Although the paper text mentions that code and results are available online at `http://cs.adelaide.edu.au/~optlog/research/ttp.php`, the analysis input does not contain any code artifacts to evaluate. Therefore, no artifacts are provided for this assessment."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper claims that 'code and results are available online' at a specific URL (http://cs.adelaide.edu.au/~optlog/research/ttp.php). However, the repository analysis indicates that no files were retrieved from this URL (file_count: 0). Without the source code implementing the specific heuristics (DropCity, CrossThiefMutation, etc.) and the experimental framework, the results cannot be reproduced. Additionally, the paper relies on external dependencies like the Concorde TSP solver and specific benchmark instances, but the primary lack of code prevents independent verification of the custom algorithms and results."
+      }
+    }
+  }
+}

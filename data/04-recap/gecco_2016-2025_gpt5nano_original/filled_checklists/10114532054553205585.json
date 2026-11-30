@@ -1,0 +1,170 @@
+{
+  "Algorithm selection on generalized quadratic assignment problem landscapes": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Beham (and Affenzeller) list '1 Research Group HEAL FH Upper Austria Hagenberg, Austria' and '2 Institute for Formal Models and Verification Johannes Kepler University Linz, Austria'; Wagner lists 'Research Group HEAL FH Upper Austria Hagenberg, Austria'. Page 2 of the paper shows these affiliations for all authors."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2018 Best Paper Nominations list. Searched the Best Paper Nominations page; the listed nominees across tracks do not include a paper titled 'Algorithm selection on generalized quadratic assignment problem landscapes'."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2018 Best Paper Awards list. The official GECCO 2018 Best Paper Awards page lists winners across tracks CS, DETA+THEORY+GECH, ECOM, EML, EMO, ENUM, GA, GP, and RWA; the paper 'Algorithm selection on generalized quadratic assignment problem landscapes' is not among them."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains an explicit algorithm block titled 'Algorithm 1 Discrete Location Crossover (DLX)' with a multi-line procedure and step-by-step instructions, i.e., pseudocode describing the discrete location crossover operator."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper includes a natural language description of the combinatorial optimization problem: Generalized Quadratic Assignment Problem (GQAP). It states that the GQAP is an NP-hard combinatorial optimization problem and provides a narrative description of the objective (minimizing installation costs plus a term for pairwise interactions with a cost factor e) and constraints (capacity constraints for resources, one-to-one assignment per task). The text also describes the decision variables xtr and the problem in words before presenting the mathematical formulation."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly formulates the generalized quadratic assignment problem as a quadratic integer programming problem: objective function (Eq. 1) min \u2211_{t\u2208N} \u2211_{r\u2208M} x_{tr} I_{tr} + e \u00b7 \u2211_{u\u2208N} \u2211_{s\u2208M} x_{tr} x_{us} W_{tu} D_{rs}; binary decision variables x_{tr} \u2208 {0,1}; constraints (2): \u2211_{t\u2208N} x_{tr} Q_t \u2264 C_r for all r; (3): \u2211_{r\u2208M} x_{tr} = 1 for all t; (4): x_{tr} \u2208 {0,1}. It also discusses feasibility, penalties, etc. indicating a formal mathematical formulation of a combinatorial optimization problem is present."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the experimental hardware/OS: a target machine with an Intel Xeon E5\u20112660 @ 2.0 GHz running Windows 10 (version 1607) inside a VM, with 125 GB RAM and 28 cores. Open\u2011source implementations were in C#/.NET Framework 4.5 (single-threaded), while CPLEX used up to 28 cores. This confirms hardware and OS specifications were reported."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper uses leave-one-out cross-validation (LOOCV) to evaluate the k-NN recommender. Each fold trains on 188 problem instances and tests on 1, so there is no separate, fixed training/tuning dataset; there is no dedicated tuning dataset described beyond the cross-validation splits. The hyperparameter k is set to 1 and not tuned on a separate dataset."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper uses a leave-one-out cross-validation (LOOCV) framework to evaluate the recommender (k-NN) in section 6, creating 189 folds with 188 training problem instances and 1 held-out testing instance per fold. This indicates a separate testing dataset per evaluation fold."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper includes online supplementary materials and data: it states that all generated GQAP instances are available online and that the experiment data is available online, with links such as dev.heuristiclab.com/AdditionalMaterial, indicating external artifacts are provided for sharing."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper explicitly documents a broad set of baselines for comparison, including Random Search as a baseline and a range of algorithm instances (Iterated Local Search, Evolution Strategy, Iterated Genetic Algorithm, GRASP with path-relinking, Late-acceptance Hill Climber, Age-Layered Population Structure) as open-source or approximate methods, plus two commercial solvers (Linearized IP models solved with CPLEX FY/KB and LocalSolver). These baselines are named and described in detail (Section 3), and results comparing them (e.g., Table 2) are presented to benchmark against their proposed approach."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that irace 2.4 was used to auto-tune several parameters: the 10% perturbation used in the MLS perturbation, and the ES/GA-like parameters (\u00b5=10, \u03bb=1000) along with the use of recombination and selection settings. This indicates automated hyperparameter/configuration tuning."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper notes tuning of several algorithm parameters using irace (e.g., perturbation level in ILS set to 10%, ES mutation strength \u00b5=10, \u03bb=1000, and defaults for GRASP and LocalSolver configurations). However, it does not report the hyperparameter search spaces or the min/max values, candidate lists, or ranges explored during tuning; it only provides the final or recommended parameter values. Therefore, tuning parameter ranges are not documented."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents hyperparameter tuning budgets: (i) the perturbation parameter in Iterated Local Search was tuned with irace, stated as \u201cThe value of 10% was determined using irace 2.4 on several benchmark instances in 5,000 experiments,\u201d (ii) the k parameter for the k-NN recommender is admitted to be tunable by enumeration, and (iii) the experimental setup reports 60,000+ runs with 30\u201345 repetitions per algorithm/problem pair and a maximum execution time of 1 minute per run, indicating explicit budgets for tuning and evaluation."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports final tuned hyperparameters obtained via automated configuration (irace). Specifically, for the Iterated Local Search (ILS) variants, the mutation parameters were fixed to mu = 10 and lambda = 1000, with recombination and comma selection; the second ILS instance uses a perturbation of 10% of tasks (i.e., MLS perturbation of about 10%). These values were determined by irace over multiple benchmark experiments (5,000 runs). Other algorithms are described as using default or recommended parameters rather than tuned values."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "Hyperparameter tuning was performed (e.g., irace was used to determine parameters such as the 10% perturbation for ILS variants and ES settings), but the paper does not report any random seed used for the tuning process or for the experimental runs."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "Experiments were performed with multiple repetitions (30-45 per algorithm/problem for open-source, single repetition for commercial solvers), but the paper does not list any random seed values, seed lists, or seed ranges. There is no reproducibility section or supplementary material providing seeds for final performance evaluation runs."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper reports explicit repetition counts: open-source algorithm instances were tested with 30 to 45 repetitions per algorithm/problem combination, while commercial solvers used a single repetition; the total number of runs is stated as over 60,000."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper explicitly states that key tuner parameters were determined with automated configuration using irace 2.4. Specifically, the perturbation percentage for the MLS instance (10%) was chosen by irace after 5,000 experiments, and the ES parameters (\u00b5 = 10, \u03bb = 1000) along with its use of recombination and comma selection were also determined by irace. Other components sometimes use default or literature-based settings, but the presence of irace-driven parameter choices means the overall parameter setting is automated rather than manually tuned."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines and describes the metrics it uses. It defines and discusses ERT (expected runtime) as a measure of algorithm performance under a target quality and explains clustering by log10(ERT). It defines NDCG in the context of ranking quality, including its normalization via iDCG (NDCG, iDCG, and NDCGn). It uses Spearman\u2019s rho (\u03c1) as a correlation metric in its results/tables (while not providing a full formula in-text, it is a standard, well-known statistic and is referenced in results). Therefore, all metrics used are defined or clearly described, with standard metrics explicitly explained or appropriately cited."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results. It performs many runs (30\u201345 repetitions per algorithm/problem instance, totaling over 60,000 runs) and presents summary statistics and aggregates such as ERT-based clustering, tables of results (e.g., percentage ranks per algorithm, averages in Tables 1\u20134), correlation measures (Spearman's \u03c1), and performance metrics like NDCG; it also uses ECDF curves to summarize distributions. These constitute aggregated statistics rather than only raw per-run data."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports runtime statistics: wall-clock time per run is measured with a 1-minute time limit, and it uses an aggregated timing metric (expected runtime, ERT) to compare algorithm instances, including clustering by log10(ERT). They also note the total number of runs (>60,000). This constitutes timing statistics with units and an aggregated runtime measure."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper uses statistical analysis to validate results. It reports Spearman rank correlations between fitness-landscape features and algorithm performance, with p-values (Bonferroni-adjusted) and significance markers in Tables 1 and 3. It also uses evaluation metrics like NDCG and Spearman\u2019s \u03c1 for assessing the recommender, indicating formal statistical validation rather than only qualitative comparisons."
+      },
+      "significance_level_reported": {
+        "value": "N",
+        "disambiguation": "Statistical tests are used (e.g., Spearman correlations with p-values) and significance markers are described in Tables (e.g., p-values and Bonferroni-adjusted thresholds such as p<1e-6, p<1e-3, p<0.05). However, the paper does not explicitly state a global significance level (alpha) used for all tests, so alpha is not reported."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that 'All p-values are Bonferroni-adjusted' for Table 1, indicating multiple correlation tests among landscape features and algorithm ranks are corrected. Hence a multiple testing correction is applied."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://dev.heuristiclab.com/AdditionalMaterial']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL (https://dev.heuristiclab.com/AdditionalMaterial) points to a supplementary materials page on the HeuristicLab project site. It is not a DOI and does not appear to be an archival repository (e.g., Zenodo, Figshare, arXiv) or a specific commit in a version-controlled repository. Therefore it is not a persistent, archivable artifact link according to the given criteria."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "The paper reports author-created, open-source algorithm implementations and references public supplementary material at https://dev.heuristiclab.com/AdditionalMaterial, indicating publicly available code artifacts. A QAPLIB link is listed as inaccessible, but the presence of a public Additional Material URL supports code availability."
+      },
+      "pre_post_processing_code": {
+        "value": "Y",
+        "disambiguation": "The paper states that all generated benchmark instances and experiment data are available online as Additional Material, and the repository entry points to dev.heuristiclab.com/AdditionalMaterial. This suggests preprocessing/postprocessing artifacts (e.g., data generation, feature extraction scripts) are provided for reproducibility, despite the external QAPLIB link being inaccessible at the moment."
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "The paper contains figures and tables but the provided repository snapshot contains no files (file_count: 0). Although the paper mentions online supplementary material (AdditionalMaterial) with experiment data, no visualization/plotting or analysis scripts are present in the given artifacts to inspect. Therefore, no code for generating figures or tables is available in the provided repository view."
+      },
+      "raw_results_objective": {
+        "value": "Y",
+        "disambiguation": "The paper states that experiment data are available online and that per-run results (best fitness per run) were recorded. The cited AdditionalMaterial (dev.heuristiclab.com/AdditionalMaterial) is listed as the data source, indicating that raw objective values on a per-run basis are provided in the artifacts rather than only aggregated metrics."
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No raw solution data or artifacts are present in the provided repository materials. The paper notes that experiment data are available online, but the given repository (https://dev.heuristiclab.com/AdditionalMaterial) contains no files or data; therefore raw solutions/decision-variable values are not provided here."
+      },
+      "raw_results_time": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that wall-clock time was measured for all runs and mentions that the experiment data are available online. The repository provides an AdditionalMaterial link, indicating raw timing data (per-run timings) are available rather than only aggregated timings."
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "The paper references online supplementary material containing code (via a link in the text), but the provided repository listing has no files (file_count: 0) and the external link to qaplib is inaccessible. Because there is no accessible code repository with documentation to evaluate (README/setup instructions, usage examples, dependencies), we cannot assess documentation sufficiency. Therefore, value is NA."
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No artifacts were provided to verify against the paper. The repository contents show an empty file collection (file_count: 0) and an inaccessible external data source; thus there are no first-1000-token files or datasets available to compare with the paper's described methodology (GQAP benchmarks, algorithm implementations, and evaluation setup). Hence consistency cannot be assessed."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "Artifacts are not sufficient for reproduction. The provided repository contains no code, data files, or configuration/parameter files. While the paper describes a heterogeneous set of algorithm implementations (ILs, ES, OSGA, ALPS, GRASP with path-relinking, CPLEX models, LocalSolver, etc.) and mentions generated/benchmark instances (e.g., 168 generated instances and 21 from Cordeau/QAPLIB) as available online, none of these artifacts are present in the repository snapshot. External links are provided (including to qaplib and an AdditionalMaterial site), but the qaplib link is inaccessible and the AdditionalMaterial contents are not included or verifiable here. Consequently, essential components for reproduction (code for all algorithm instances, data generation scripts or data files, and configuration/parameter files) are missing from the provided artifacts."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No executable artifacts are provided. The repository contents consist of the paper text and links to supplementary material; there is no runnable code, scripts, dependencies, or datasets included to execute."
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No artifacts (code, data, or documentation) were provided in the repository snapshot. The repository lists zero files and only external links (an AdditionalMaterial URL and an inaccessible QAPLIB URL). Without actual artifact files, it is not possible to evaluate code structure, modularity, documentation quality, or reusability beyond the paper text itself."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper's results rely on multiple artifacts (open-source and commercial solvers, data sets, and generated benchmark instances) that are not included in the submission. The provided repository is empty (no code, data, or scripts) and only a link to AdditionalMaterial is given; crucial data (the 168 GQAP instances and 21 baseline instances), the algorithm implementations, and reproducible execution instructions appear to be missing. In addition, the work depends on licensed tools (CPLEX, LocalSolver) and a specific hardware setup, with no packaged environment or build scripts. Therefore, the results cannot be reproduced purely from the artifacts provided."
+      }
+    }
+  }
+}

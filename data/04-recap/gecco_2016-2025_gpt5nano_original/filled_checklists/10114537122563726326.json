@@ -1,0 +1,170 @@
+{
+  "PGU-SGP: A Pheno-Geno Unified Surrogate Genetic Programming For Real-life Container Terminal Truck Scheduling": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Leshan Tan \u2014 University of Nottingham Ningbo China (Ningbo, China); Chenwei Jin \u2014 University of Nottingham Ningbo China (Ningbo, China); Xinan Chen \u2014 University of Nottingham Ningbo China (Ningbo, China); Rong Qu \u2014 University of Nottingham (Nottingham, UK); Ruibin Bai \u2014 University of Nottingham Ningbo China (Ningbo, China). All authors are affiliated with universities/research institutions; no industry affiliations detected."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in the GECCO 2025 Best Paper Nominations list. I checked the Best Paper Nominations page across all tracks (BBSR, CS, ECOM, EMLE, ENUM, GA, GECH, GP, L4EC, NE, RWA, RW A, SIC, THEORY) and did not see a paper titled 'PGU-SGP: A Pheno-Geno Unified Surrogate Genetic Programming For Real-life Container Terminal Truck Scheduling'."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2025 Best Paper Awards list on the official site. The Best Paper Awards page shows winners per track (BBSR + ENUM; CS + NE; ECOM; EML; EMO; GA + SI Tracks; GECH + THEORY; GP; L4EC; RWA). The paper 'PGU-SGP: A Pheno-Geno Unified Surrogate Genetic Programming For Real-life Container Terminal Truck Scheduling' is not listed among these winners."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper describes an algorithmic framework (three stages: clustering, sampling/grouping, fitness calculation/estimation) and provides figures (flowcharts) and equations, but it does not include pseudocode blocks or algorithmic listings in a pseudocode format. Only descriptive text and flowcharts are used to convey the methods."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly discusses a dynamic container terminal truck scheduling problem (DCTTS/CTTS) and provides a natural-language description of the problem setup, objectives (maximize throughput TEUs/h), resources (quay cranes, yard cranes, trucks), tasks, constraints, environment (dynamic/uncertain), and how GP/surrogates apply to solve this combinatorial optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper formulates the Dynamic Container Terminal Truck Scheduling (DCTTS) as a combinatorial optimization problem and provides explicit mathematical expressions: (i) objective to maximize throughput (TEUs/h) and definitions of problem variables (e.g., ALT, AUT, RTN, CTN, etc.); (ii) phenotypic distance PD and genotypic distance GD; (iii) a pheno-geno unified (PGU) distance defined as a weighted combination of normalized PD and GD; (iv) a GP fitness function F(I) with instance-based objectives and a size penalty; and (v) GC representation via node frequency and the corresponding GD. Equations (1)-(4) illustrate these components, confirming a formal COP formulation."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "Experiments are described (e.g., training times, dataset sizes, and simulation details) but the paper does not specify hardware specifications (CPU/GPU, RAM, OS, or machine configurations) or cloud/cluster platforms used to run the experiments."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper constructs four datasets of 100 instances each, with a 50/50 split: 50 training instances and 50 testing instances per dataset. The best dispatching heuristic is evolved during the training set and then applied/evaluated on the testing set, indicating a clearly separated training (tuning) dataset."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper reports four datasets with 100 instances each, split into 50 training and 50 testing, indicating a held-out testing dataset used to evaluate performance separately from training."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to supplementary materials or code repositories (e.g., GitHub, GitLab, Zenodo) are provided in the paper. The manuscript includes detailed methodological descriptions, parameter settings (Tables 3\u20134), and experimental design, which could support reproducibility, but there are no downloadable artifacts or repository references."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and uses baselines for comparison: (i) GP (basel ine GP without surrogate), (ii) SGP_PC (state-of-the-art surrogate GP using phenotypic characterization), and (iii) PGU-SGP (the proposed method). Section 4.3 (\u201cDesign of Comparisons\u201d) and Tables 5\u20138 describe and compare these methods across multiple datasets, with clear naming and descriptions of each baseline and their results."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "No automated hyperparameter optimization tool is mentioned or used. The paper manually explores parameter settings (e.g., weights for PD/GD, PGU distance threshold \u03b4, K in the KNN surrogate, surrogate size, etc.) and reports results for a few manually chosen configurations, without employing tools like irace, SMAC, or Optuna."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents hyperparameter tuning ranges that were actually explored: it investigates three weight configurations for combining phenotypic and genotypic distances (PD and GD) to form the PGU distance, namely 1:0, 0.5:0.5, and 0:1, and sets a PGU distance threshold \u03b4 of 0.1 for clustering. It also lists fixed parameter values used (e.g., PC size 40, GC size 22, surrogate size limit 500, pf 1e-7, etc.). These reported options constitute the ranges actually explored during tuning, though they do not indicate a full exhaustive grid search over all parameters."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents tuning budgets: termination criteria of 50 generations, population size 500, and 30 independent runs; a time-budget experiment with a 210-minute maximum training time; surrogate size limit 500; PGU distance threshold delta 0.1; PC size 40 and GC size 22; and weights for PD/GD (1:0, 0:1, 0.5:0.5). These details collectively constitute the hyperparameter tuning budget and evaluation limits, indicating tuning budget is documented."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports the final tuned configuration for the PGU-SGP surrogate GP. It explicitly shows that the best trade-off is achieved with PGU distance weights 0.5:0.5 (PD:GD), and provides the accompanying numeric hyperparameters used in experiments (e.g., PGU distance threshold \u03b4 = 0.1; surrogate size limit = 500; PC size = 40; GC size = 22; termination = 50 generations; population = 500; crossover/mutation/reproduction = 0.8/0.15/0.05; large individual penalty 1e-7). Thus final tuned parameter values are listed."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper does not report any hyperparameter tuning or tuning seeds. Hyperparameters are fixed (Table 4) and adopted from prior work, and results are based on multiple independent runs without disclosure of random seeds, so no tuning seed is provided."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports using 30 independent runs to evaluate performance but does not list or specify the random seed values, seed list, or a seed range. There is no reproducibility section or supplementary material providing seeds."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the number of repetitions: results are based on 30 independent runs for statistical evaluation, and tables 5\u20138 present mean and standard deviation across 30 runs over four datasets (GP, SGP_PC, PGU-SGP in various weight configurations), with accompanying Wilcoxon and Friedman tests."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper specifies explicit GP training parameters (e.g., population size 500, generations 50, tournament size 5, Crossover 0.8, Mutation 0.15, Reproduction 0.05, Large Individual Penalty p_f = 1e-7, PC size 40, GC size 22, Surrogate size 500, PGU distance threshold \u03b4 = 0.1) and notes these values are adapted from prior work [4,28] with some empirical choices (e.g., \u03b4 set to 0.1). There is no mention of automated hyperparameter tuning tools (grid search, random search, Bayesian optimization, IRACE, SMAC, etc.). Therefore, parameter settings appear to be manually chosen."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines and uses multiple metrics with explicit formulas: PD, GD, and PGU distance (Eq. 1\u20133) for phenotypic/genotypic similarities; GC representation and its distance; the PGU distance (Eq. 3) with normalization; the fitness function F(I) (Eq. 4); the fitness correlation \u03c1 (Eq. 5); and throughput TEUs/h as the objective in DCTTS. It also discusses ARD conceptually as a metric for evaluating fitness across instances, and reports training time, average fitness, and statistical comparisons (Friedman\u2019s test, Wilcoxon test) with Average Rank. Hence, metrics are defined or clearly referenced."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics (mean and standard deviation) for results: training times (Table 5: mean (std) across 30 runs over 4 datasets), evolved dispatching heuristic fitness (Tables 6 and 7: mean (std) across 30 independent runs on 4 datasets; results are presented with mean and std across multiple runs), and surrogate model quality (Table 8: mean (std) fitness correlation across 30 runs). These indicate aggregation beyond raw results. The experiments also include significance tests (Friedman/Wilcoxon) to compare methods."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics with units. Table 5 provides mean (std) training times in minutes over 30 independent runs across 4 datasets, and the text notes a ~76% reduction in training time for PGU-SGP compared to baselines. This shows time-based statistics aggregated over runs with explicit units."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper reports using statistical tests to compare methods: Wilcoxon rank-sum test and Friedman\u2019s test at a 0.05 significance level across 30 independent runs, along with average ranks and significance markers to evaluate performance differences."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states a significance level of 0.05 for statistical tests (Wilcoxon rank-sum test and Friedman\u2019s test) used to compare algorithms."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper reports using Wilcoxon rank-sum tests and Friedman\u2019s test with a significance level of 0.05 across multiple datasets/runs, but there is no mention of applying any multiple testing corrections (e.g., Bonferroni, Holm, FDR). Therefore, multiple tests are performed without correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

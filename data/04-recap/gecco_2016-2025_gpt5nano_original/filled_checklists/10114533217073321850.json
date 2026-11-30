@@ -1,0 +1,170 @@
+{
+  "A characterisation of S-box fitness landscapes in cryptography": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: University of Zagreb (Croatia); Delft University of Technology (Netherlands); Federal University of Technology (Brazil); The University of Adelaide (Australia)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'A characterisation of S-box fitness landscapes in cryptography' (2019) does not appear in the GECCO 2019 Best Paper nominations list. The Nominations section lists papers across tracks (EML, ECOM, ENU, EMO, ENUM, GP, CS/GECH, DETA/SBSE/THEORY, RWA) but none match this title."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "GECCO 2019 Best Paper Awards page: the paper 'A characterisation of S-box fitness landscapes in cryptography' is not listed among winners or nominations."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper includes a pseudocode block labeled Algorithm 1, titled \"A greedy local search heuristic\", with 10 steps showing a deterministic hill-climbing procedure and two permutation-neighborhood variants (swap and invert) used for S-box optimization."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper includes a clear natural language description of the combinatorial optimization problem: designing high-quality, bijective S-boxes for cryptographic use, with the objective of maximizing nonlinearity. It discusses the search space (permutation encoding to preserve bijectivity), the goal (maximising nonlinearity NF), and two fitness formulations NL and NLf, which together provide a qualitative description of the optimization problem in addition to the mathematical definitions."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper presents formal definitions related to S-boxes as (n,m)-functions, introduces the Walsh-Hadamard transform and nonlinearity NF, and defines two objective-based fitness functions NL and NLf (equations (4) and (5)) to be maximized. It uses a permutation-encoded representation of S-boxes with a defined neighbourhood (swap and invert) and discusses an optimization setup (search space S, fitness F, and local search algorithm), i.e., a formal combinatorial optimization formulation."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes experimental setup (S-box sizes, sample counts, neighbourhood operations, and methods) but does not report any hardware, operating system, CPU/GPU details, RAM, or machine configurations used to run the experiments."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper conducts fitness landscape analysis using local search on S-box permutations. For 3\u00d73, an exhaustive search is performed; for larger sizes, a fixed sample of initial solutions is used. There is no separate training (tuning) dataset or train/test split reported for experiments."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "No separate testing or validation dataset is reported. The experiments perform either exhaustive search for 3\u00d73 S-boxes or sampling of initial solutions (10k, 100k, 500k) to build Local Optima Networks; there is no held-out test set or external benchmark used for evaluation."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to code repositories or supplementary materials were found in the paper. It provides a clear methodology and even includes pseudocode for the local search (Algorithm 1) and details of experimental parameters, which supports reproducibility, but there are no external artifacts (code, datasets, or supplementary files) shared."
+      },
+      "baselines_documented": {
+        "value": "N",
+        "disambiguation": "The paper conducts internal comparisons between variants of its own setup (two fitness functions NL and NLf and two neighbourhood operators swap and invert) and uses exhaustive search only for 3\u00d73 to compare NL vs NLf. There is no documentation of external baseline algorithms, reference implementations, or baselines from prior work used for comparison against their proposed methods."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "No automated hyperparameter tuning tool is mentioned or used. The paper uses a greedy deterministic local search framework with manual parameter sweeps (S-box size, fitness function NL/NLf, neighbourhood type, and sample counts) rather than an automated tuning/AutoML tool."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper specifies the tuning/search-space options and ranges: S-box size {3\u00d73, 4\u00d74, 5\u00d75, 6\u00d76, 7\u00d77} with exhaustive search for 3\u00d73; fitness functions NL and NLf; neighbourhoods swap and invert; and sample counts (e.g., 10,000; 100,000; 500,000). They clearly describe which ranges are explored and provide the exact values used, indicating documented hyperparameter ranges."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper documents tuning budget via explicit counts of configurations evaluated: exhaustive search for 3\u00d73 S-boxes and fixed-sample runs for larger sizes. Reported budgets include numbers of initial solutions/samples such as 20,000, 100,000, and 500,000 (for 4\u00d74, 5\u00d75, 6\u00d76, etc.), with NL and NLf fitness functions and swap/invert neighborhoods. The authors also state that almost one million greedy searches were conducted. A wall-clock time budget is not provided, but the tuning budget in terms of configurations evaluated is clearly documented."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning was performed in the study. The paper conducts an exploratory fitness landscape analysis using fixed experimental settings (two fitness functions NL and NLf, two neighbourhood operators swap and invert, and various sample sizes across S-box sizes). It does not report final tuned hyperparameter values or a single best configuration."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning is described in the paper. The experiments use a deterministic greedy local search with variations in experimental settings (fitness function NL vs NLf, swap vs invert neighborhoods, and different sample counts), but there is no reported random seed for tuning or a tuning process."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes using random permutations to generate initial solutions and specifies the number of samples (e.g., 10k, 100k, 500k) for experiments, but it does not provide any explicit random seed values or seed lists for the final runs. There is no reproducibility section or supplementary material listing seeds. Therefore, final run seeds are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper reports the number of repetitions. It describes exhaustive search for 3\u00d73 S-boxes and, for larger sizes, uses a fixed number of initial solutions (samples) per experiment (e.g., 10k, 100k, 500k samples in various configurations as shown in the tables). It explicitly states that almost one million greedy searches (runs) were conducted, with each initial solution\u2019s local search run until no improvement is possible. Hence, the repetition count is specified."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The authors explicitly describe experimental design choices (S-box sizes, fitness functions NL/NLf, neighbourhoods swap/invert, and the number of samples) and how these are varied (exhaustive search for 3\u00d73, fixed sample sizes for larger sizes) without mentioning any automated hyperparameter-tuning tools (e.g., grid search, random search, irace, SMAC, Bayesian optimization). Initial solutions are generated in a specified way (lexicographic order seeded from a random permutation). Hence parameters were set manually rather than through automated tuning."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the metrics it uses: it specifies nonlinearity NF and two fitness functions NL and NLf (NL = NF; NLf = NF + Indicator, with Indicator = 1/(number of components with smallest nonlinearity)), and provides the computation framework via Walsh\u2013Hadamard transforms. It also defines Local Optima Network (LON) metrics used in tables: nv (vertices), ne (edges), z (average degree), Cr (average clustering vs random), C (clustering coefficient), l (average shortest path length), \u03c0 (connectivity), and S (number of components), along with basins of attraction concepts. Additionally, the paper uses Kolmogorov\u2013Smirnov tests for distribution modeling (power-law vs exponential) with reported p-values. These constitute explicit metric definitions for the experiments."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results: Tables 2\u20134 present summary graph metrics (nv, ne, z, Cr, C, l, \u03c0, S) aggregated over samples/runs and S-box sizes; Table 4 provides p-values from KS tests summarizing distributions. The analyses are described as across many initial solutions and sample sizes (e.g., 10k, 100k, 500k), indicating aggregated statistics rather than only raw results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper conducts experiments with local search on S-box representations and reports numbers of samples, sizes, and theoretical computational costs (e.g., neighbourhood size, \u0398(n!) time factors) but provides no actual runtime measurements in standard time units (seconds/minutes/hours) or aggregated timing statistics."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper uses statistical tests. It explicitly applies the Kolmogorov\u2013Smirnov test to assess whether degree distributions in the Local Optima Networks follow power-law or exponential models, reports p-values (Table 4) with a significance level of 0.1, and discusses which model is plausible across instances."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper states that the Kolmogorov\u2013Smirnov tests used to evaluate degree-distribution fits are performed with a significance level of 0.1 (see: 'with a significance level of 0.1' and the interpretation rule 'If p-value > 0.1')."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple Kolmogorov\u2013Smirnov tests to assess degree distribution models (power-law vs exponential) across many configurations (3x3, 4x4, 5x5, 6x6, 7x7; NL/NLf; swap/invert; various sample sizes) and reports corresponding p-values in Table 4. There is no mention of applying any multiple-testing correction (e.g., Bonferroni, Holm, or FDR). As such, the study conducts multiple tests without correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

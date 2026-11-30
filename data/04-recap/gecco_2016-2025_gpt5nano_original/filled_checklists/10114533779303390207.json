@@ -1,0 +1,170 @@
+{
+  "Just-in-time batch scheduling subject to batch size": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations identified: Sergey Polyakovskiy \u2014 School of Information Technology, Deakin University, Australia; Dhananjay Thiruvady \u2014 School of Information Technology, Deakin University, Australia; Rym M\u2019Hallah \u2014 Department of Statistics and OR, Kuwait University, Kuwait. All authors affiliated with universities/research institutions (Academic)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in the GECCO 2020 Best Paper Nominations list. I scanned the provided nominations across all tracks (ACO-SI, CS, ECOM, EML, EMO, ENUM, GA, GECH, GP, RWA, SBSE, THEORY) and did not find a paper titled 'Just-in-time batch scheduling subject to batch size'."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in the GECCO 2020 Best Paper Awards list on the official site. The page lists winners across tracks (GECH, ECOM, EMO, EML, GA, GP, RWA, SBSE-ENUM-THEORY, ACO-SI+CS); the paper titled \"Just-in-time batch scheduling subject to batch size\" does not appear among them."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit pseudocode blocks for three algorithms: Algorithm 1 LTGA for JITBS, Algorithm 2 ACS for JITBS, and Algorithm 3 CMSA for JITBS, each with step-by-step procedural descriptions and variable definitions."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper contains a clear natural-language description of the optimization problem. In the abstract and introduction it defines Just-in-Time Batch Scheduling (JITBS) on a single machine where jobs have weights, due dates, and earliness/tardiness penalties per unit time, and are grouped into batches with a weight capacity constraint. It states the batch processing time depends on its jobs, each job inherits the batch completion time, and the objective is to minimize the total weighted earliness-tardiness penalties. This is a combinatorial optimization problem (NP-hard) that motivates the matheuristic approaches discussed (LTGA, CMSA) and the MIP/LP formulations that follow."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical formulation of the combinatorial optimization problem: a detailed MIP model for Just-in-Time Batch Scheduling (JITBS) with decision variables \u03c7_jb (assignment of job j to batch b), z_b (batch non-emptiness), \u03a9_b (batch completion times), E_j (earliness), T_j (tardiness), and S_jb (auxiliary terms). The objective (Eq. (1)) minimizes the total weighted earliness/tardiness across jobs, subject to constraints (Eq. (2)-(13)) that enforce one-batch assignment, compute E_j and T_j, time and capacity constraints, non-overlap, and symmetry breaking. The paper also presents a reduced LP formulation (Eq. (14)-(19)) for a given assignment. This constitutes a complete mathematical formulation of the problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents the experimental hardware and related software: LTGA is implemented in Java, it uses IBM CPLEX 12.8 and GUROBI 8.0 as MIP solvers, and the experiments are run on a machine with up to 30 GB of RAM and an Intel Xeon E5-2680 v3 @ 2.5 GHz processor on a single core. The operating system is not specified in the text."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "No separate training (or tuning) dataset is clearly documented. The paper evaluates LTGA and CMSA on a fixed benchmark of 500 generated JITBS instances and reports results under various runtime budgets. There is a mention that ACS parameters were obtained via tuning experiments, but this is described without using a distinct dataset separate from the evaluation instances."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper includes a dedicated '6.1 Test Instances' section describing a benchmark set of 500 instances (derived from a 2D bin-packing benchmark) used to evaluate LTGA, CMSA, and MIP solvers. This constitutes a separate testing/benchmark dataset used for experimentation and comparison, distinct from any training or tuning data."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to supplementary materials, code repositories, or other artifacts are provided in the paper. The text details the algorithms and experiments but does not include any GitHub/Zenodo links or downloadable supplements. The paper does provide sufficient methodological detail for reproduction, which aligns with 'N' (no artifacts provided but reproducible components)."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares baselines: (i) CMSA, described in detail as a competing matheuristic, (ii) exact/solver baselines using MIP solvers (CPLEX and GUROBI) with warm-started formulations, and (iii) related ACS components used within CMSA. Results tables (e.g., Table 1) compare LTGA against CMSA and MIP-based baselines across runtimes, confirming documented baselines and explicit comparisons."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "No automated hyperparameter tuning tool is used. The paper performs manual tuning of parameters (e.g., ACS parameters are reported as the result of a tuning experimental investigation) and does not mention using automated platforms like irace, SMAC, or Optuna."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper states that parameters (e.g., LTGA: \u03bc=40, \u03bb=15; MIP time limits; ACS parameters \u03c1=0.1, ntants=10; CMSA time limits) are a product of tuning experiments, but it does not report any ranges or search spaces explored for these hyperparameters. No explicit min/max values or discrete option ranges are provided in the text."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper states that ACS parameters were obtained via a tuning experimental investigation, indicating tuning occurred. However, it does not report a tuning budget (no explicit number of configurations tried or total tuning time). It does provide runtime budgets for algorithm components (e.g., 100s initialization MIP, 20s per GOM call, 20s per MIP call for CMSA, and overall runtime targets like 10/30/60 minutes), but these are not tuning budgets."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly lists hyperparameter settings used in experiments for LTGA and CMSA, e.g., LTGA: population size \u03bc=40, \u03bb=15, MIP initialization time limit 100 seconds and 20 seconds for each GOM call; CMSA: 20-second time limit per MIP call; ACS component (when integrated) uses learning rate \u03c1=0.1 and ntants=10; solver choices include CPLEX 12.8 and GUROBI 8.0. These constitute the final tuned parameter values used in the study."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper notes a tuning experimental investigation for ACS parameters but does not report any random seed used for hyperparameter tuning; there is no seed mentioned in the text or supplementary material provided."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes experimental setups and performance comparisons (runtime limits, population sizes, MIP time limits, etc.) but does not report any random seeds used for the final evaluation runs, nor a seed list or range for multiple runs. There is no reproducibility detail listing seeds in the methodology or supplementary material; randomness is present in the algorithms, but seeds are not disclosed."
+      },
+      "number_of_repetitions": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments over 500 problem instances and uses stochastic LTGA/CMSA with time-limited runs, and provides mean performance ratios with 95% CIs across instances. It does not specify how many independent repetitions were performed per instance, so the exact repetition count is not stated."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper does not report using automated hyperparameter optimization tools (e.g., irace, SMAC, grid/random search, Bayesian optimization). It states that ACS parameters were the result of a tuning experimental investigation, and it lists various design-time choices (e.g., LTGA mu=40, lambda=15, MIP time limits, rho=0.1, ants=10, CMSA time limits) as manual tuning or problem-specific design decisions rather than automated tuning during runtime."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the evaluation metrics used. The core objective is the total weighted earliness and tardiness penalties (ETP) for all jobs, with E_j and T_j defined per job and the batch completion times \u03a9_b (Eq. (1), Eq. (3)-(7), and Eq. (15) describing E_j and T_j). The overall objective min \u03a3_j (\u03b5_j E_j + \u03c4_j T_j) is stated (Eq. (1)). For experiments, they introduce a performance ratio z_H / z*, where z_H is the total weighted ETP produced by heuristic H within a time limit and z* is the best obtained solution across heuristics/run times; they also discuss z_MIPpref (best MIP bound) and comparisons between solvers. Thus metrics are clearly defined."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results, including average performance ratios (means) in Table 1 and 95% confidence intervals for mean performance ratios in Figure 3, plus summary statistics such as the LTGA median and mean values. This indicates aggregation over instances/runs rather than only raw results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments and compares solution quality under fixed run-time budgets (10/30/60 minutes) and mentions solver time-limits (e.g., 100 seconds for initialization, 20 seconds per MIP call), but does not provide aggregated timing statistics (mean/median runtimes in seconds/minutes) or explicit timing-cost comparisons."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper includes statistical tests in its experiments, explicitly mentioning analysis of variance (ANOVA) tests and paired t-tests, and it reports 95% confidence intervals for mean performance ratios, indicating statistical comparison of methods."
+      },
+      "significance_level_reported": {
+        "value": "N",
+        "disambiguation": "The paper reports use of statistical tests (analysis of variance tests and paired t-tests) and presents 95% confidence intervals, but does not state an alpha value or explicit significance threshold for these tests. The phrase 'at any level of significance' indicates lack of a specified \u03b1."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper conducts multiple statistical comparisons (ANOVA tests, paired t-tests, and uses 95% confidence intervals) to compare LTGA, CMSA, and MIP across problem classes and runtimes. However, there is no mention of applying any multiple testing corrections (e.g., Bonferroni, Holm, FDR) to adjust p-values or significance levels for these multiple comparisons."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

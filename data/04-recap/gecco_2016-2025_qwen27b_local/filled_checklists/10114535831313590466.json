@@ -1,0 +1,170 @@
+{
+  "To Combine or not to Combine Graybox Crossover and Local Search?": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Univ. Lille, Inria, CNRS, Centrale Lille, UMR 9189 CRIStAL; INRIA Institut National de Recherche en Informatique et en Automatique; University of Malaga; University of Stirling"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'To Combine or not to Combine Graybox Crossover and Local Search?' was not found in the GECCO 2023 Best Paper Nominations list provided in the source text."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'To Combine or not to Combine Graybox Crossover and Local Search?' was not found in the list of GECCO 2023 Best Paper Award recipients."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains two explicit pseudocode listings in Algorithm environments. Algorithm 1 on Page 4 presents 'A high-level pseudo-code of Drils+', and Algorithm 2 on Page 6 describes 'Prils (Pipelined Recombination and Iterated Local Search)' with numbered steps and control structures."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly deals with combinatorial optimization, specifically on NK-landscapes (a class of k-bounded pseudo-boolean functions). Section 2.1 ('k-bounded functions and NKQ-landscapes') provides a clear natural language description of the problem: it defines the objective function f(x) over binary variables, the decomposition into sub-functions, the constraints on variable interactions (epistasis), and the specific parameters (N, K, Q) that define the landscape structure."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper treats the optimization of NK-landscapes, which are combinatorial optimization problems over binary variables. In Section 2.1, the paper provides a mathematical definition of the fitness function f(x) as a summation of sub-functions f^(l) depending on specific variable indices, and defines the domain of the problem as binary vectors {0, 1}^n. It also formally describes the Variable Interaction Graph (VIG) and the probabilistic transitions in Local Optima Networks (LONs) using mathematical notation (e.g., edge weights p_{i,j}, partitioning of VIG into q components leading to 2^q offspring). These constitute a mathematical formulation of the problem structure and objective."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents the hardware used for the experiments in Section 4.2.1 (Experimental set-up). It explicitly states: 'The experiments were conducted on a cluster equipped with 64 Intel Xeon Gold 6130 2.10 GHz processors.'"
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper investigates the performance of evolutionary algorithms (Drils, Prils) on NK-landscapes. It does not employ a machine learning framework where a model is trained on a separate dataset and tested on another. While parameters were tuned (e.g., selecting best alpha/beta for Drils+ to use in Prils), this was done by selecting the best performing configurations from the same set of instances used for the final comparison, or by fixing values based on previous literature. There is no explicit separation of a 'training dataset' for building a model and a 'testing dataset' for evaluation in the standard supervised learning sense. The experiments are comparative benchmarks on specific problem instances."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "This paper focuses on algorithm design and performance evaluation on synthetic benchmark instances (NK-landscapes), not on supervised learning or data-driven models where distinct training and testing datasets are typically defined. The experiments involve generating instances for specific sizes and parameters, and the algorithms are evaluated directly on these instances. While parameter tuning (selecting alpha, beta, gamma, lambda) was performed to find the best configuration, the paper does not document a separate, held-out test dataset distinct from the data used for this tuning process; rather, the best parameters are selected based on performance across the generated instance set, and results are reported for these configurations."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper does not provide any links to code repositories (such as GitHub, GitLab, or Zenodo) or supplementary data files. The authors mention implementing the algorithms in C and taking care of efficiency, but do not share the source code or data generated during the experiments. Since the paper proposes a new algorithm (Prils) and performs reproducible experiments, the absence of provided artifacts is noted as 'N'."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares the proposed algorithm (Prils) against a baseline method, Drils+ (a variant of Drils). Drils+ is described in Section 2.2.2 with its algorithmic details, and the experimental section (Section 4.2) presents detailed comparisons of performance (rfd values), statistical significance (Table 1), and convergence profiles (Figure 4) between Prils and Drils+. Additionally, the preliminary analysis in Section 3 compares the effects of local search with and without crossover using Local Optima Networks (LONs)."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper describes a manual grid search for parameter configuration. The authors explicitly state in Section 4.2.1 that they experiment with specific discrete ranges for parameters (e.g., alpha and beta in {0.01, 0.025, 0.05, 0.075, 0.1}, gamma in {0.0005, ..., 0.05}, and lambda in {60, 90, 120}). They then select the values providing the best median fitness. This is a standard manual/manual-experiment tuning approach, not an automated tuning tool like irace, SMAC, or Optuna."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the parameter ranges tested for both algorithms in Section 4.2.1 (Experimental Results, Experimental set-up). Specifically, for Drils+, the perturbation parameters alpha and beta were tested in the range {0.01, 0.025, 0.05, 0.075, 0.1}. For the proposed Prils algorithm, the perturbation strength gamma was tested in {0.0005, 0.001, 0.005, 0.01, 0.025, 0.05} and the number of time slices lambda in {60, 90, 120}. Additionally, Section 3.2 documents the perturbation strength alpha values {2, 4, 6, 8, 10} used for the LON analysis on small landscapes."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the computational budget for the hyperparameter tuning experiments in Section 4.2.1. It states: 'Overall, we have 5(N) \u00d7 2(K) \u00d7 10(NKQ) \u00d7 ... \u00d7 2(\u03c4) \u00d7 20(runs) = 160000 runs representing 333 CPU days.' This provides the specific number of configurations evaluated and the total time budget used for the experiments."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports the final tuned parameter values in Table 2 (Page 8). This table lists the best parameter values for the Prils algorithm, including specific numeric values for the perturbation strengths (\u03b1, \u03b2, \u03b3) and the number of time slices (\u03bb) for different problem configurations (N and K)."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes a hyperparameter tuning process in Section 4.2.1 where parameters (alpha, beta, gamma, lambda) were selected by executing the algorithms over a range of values and selecting the best performing ones (e.g., 'extract the value of alpha and beta providing the best median fitness'). However, the text does not report a specific random seed used for these tuning runs or the final evaluation runs. It only mentions that multiple independent runs were conducted."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports extensive experimental results using 20 independent runs per configuration (Section 4.2.1) and mentions that instances and initial solutions are generated randomly. However, the text does not specify the random seeds used for these final performance evaluation runs, nor does it provide a list or range of seeds in the methodology, reproducibility, or supplementary sections."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly specifies the number of repetitions in Section 4.2.1 ('Experimental set-up'). It states: 'Each algorithm configuration is executed for 20 independent runs on every instance.' Additionally, it calculates the total number of runs as 160,000. In the analysis sections (5.1 and 5.2), specific run counts of 10 and 100 independent runs are also mentioned."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The parameters were set manually or based on prior work. Specifically, for the Drils+ baseline, the perturbation parameters alpha and beta were chosen from a discrete range ({0.01, 0.025, 0.05, 0.075, 0.1}). The authors state they extracted the values providing the best median fitness to fix for the new Prils algorithm, noting these values are 'consistent with the initial work on Drils+'. For the new parameters in Prils (gamma and lambda), they experimented with small, manually selected discrete sets ({0.0005, ..., 0.05} for gamma and {60, 90, 120} for lambda) and selected the best performing combinations based on the results. No automated tuning tools (like irace, SMAC, etc.) were used."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper clearly defines the evaluation metrics used in the experimental sections. Specifically, in Section 4.2.1, the primary performance metric, relative fitness deviation (rfd), is defined with the formula: 100 \u00b7 (f(s\u0303\u2605) \u2212 f(s))/f(s\u0303\u2605). Additionally, in Section 5.1, the metric relative fitness improvement (rfi) is defined as (f(x) \u2212 f(x\u2032))/f(x). The LON features (edge density and loop weight) are also described in Section 3.2."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in multiple ways. First, in Section 4.2.2, the results in Figure 3 are explicitly described as 'rfd-values (averaged over instances and runs)'. Second, Table 1 summarizes statistical significance using the Mann-Whitney test across 20 independent runs per instance. Third, Table 2 reports 'average rfd-values' and 'best median rfd-values' derived from multiple runs. Finally, Section 5 analyzes aggregated features like 'average self-loop weight' and percentages of variable changes across runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper conducts extensive experiments (160,000 runs, 333 CPU days) and uses CPU time (1 and 5 minutes) as a termination criterion and for comparing convergence profiles. However, it does not report aggregated timing statistics such as mean, median, or standard deviation of execution times for the algorithms. The performance metric reported is the 'relative fitness deviation' (rfd), not runtime."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.2.2 that a Mann-Whitney statistical test with a p-value of 0.05 was used to compare the performance of Prils and Drils+ on each group of instances. The results of this test are summarized in Table 1, indicating which instances showed statistically significant differences."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports the significance level used for statistical testing. In Section 4.2.2, the authors state that they compare Prils and Drils+ 'using a Mann-Whitney statistical test with a p-value of 0.05'."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 4.2.2 that it compares Prils and Drils+ using a 'Mann-Whitney statistical test with a p-value of 0.05' across 100 different NKQ-landscapes (instances). Table 1 summarizes the results for each of the 10 groups (combinations of N, K, and time). While the Mann-Whitney test was applied to each comparison, the paper does not mention any correction for multiple comparisons (such as Bonferroni, Holm, or Benjamini-Hochberg) to adjust the significance level for the numerous tests performed. Thus, multiple statistical tests were performed without stated correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "Genetic algorithm niching by (Quasi-)infinite memory": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Technical University of Darmstadt"
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Nominated in ECOM track"
+      },
+      "best_paper": {
+        "value": "Y",
+        "source": "Won best paper in ECOM Track"
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains 'Algorithm 1' on Page 4, which provides the step-by-step pseudocode for the proposed GA variant with Bloom filters."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly applies the proposed genetic algorithm to a combinatorial optimization problem, specifically the ground states of Ising spin glasses (Section 4). In Section 4.1 ('A Complex Test Instance'), the authors provide a natural language description of this problem. They define the Ising model, explain that variables are restricted to two discrete values (+1 and -1), describe the energy function (Hamiltonian) involving interactions between neighbors on a 2D grid, and explicitly state that the goal is to find the vector describing the optimal state (lowest energy) and that this energy minimization problem is NP-hard."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper treats a combinatorial optimization problem, specifically the ground states of Ising spin glasses, which is identified as NP-hard. In Section 4.1 ('A Complex Test Instance'), the paper provides the mathematical formulation of the problem's objective function (the Hamiltonian/energy function) in Equation 1: min E(s) = 1/4 * sum J_ij s_i s_j, along with the constraints on the spin variables (s_i in {-1, +1}) and the definition of the grid structure."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper documents the hardware used for computations in the 'ACKNOWLEDGMENTS' section on page 9, stating: 'Computations were conducted on the Lichtenberg high performance computer of the TU Darmstadt, Germany.' While specific CPU/GPU/OS details are not provided, the identification of the specific HPC cluster satisfies the requirement for hardware documentation."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "The paper describes experiments on a specific combinatorial optimization problem (Ising spin glasses). In this context, 'training' refers to the hyperparameter tuning process, but there is no separate machine learning training dataset distinct from the evaluation data. The hyperparameters are tuned via scans on the same type of instances used for performance evaluation, or specifically on smaller instances (8x8) before testing on larger ones (10x10, 12x12), but this is standard algorithm benchmarking rather than dataset splitting for a learning model. More importantly, the question asks about a 'training (or tuning) dataset' in the context of experiments. While hyperparameter tuning (a form of tuning) is performed, it is done on the optimization problems themselves, not a separate labeled dataset. However, looking at the definition provided: 'Y if yes, N if no separate training set'. In evolutionary algorithm papers, 'training' usually isn't applicable in the ML sense. The 'tuning' refers to hyperparameter selection. The paper uses hyperparameter scans. Section 4.2.3 states: 'The mutation rate... were scanned... on Ising spin glass models of three different sizes. First a scan with instances of size 8x8... Then two more with 10x10 and 12x12...'. This implies a workflow where parameters might be selected on smaller systems or jointly, but it does not explicitly document a strict 'training' vs 'testing' dataset split in the sense of ML (e.g., 80/20 split of instances). Furthermore, the primary purpose is to evaluate the algorithm's performance on optimization tasks, not to train a model that generalizes from a training set. Therefore, the concept of a 'training dataset' is not applicable or documented as such. Given the options, NA is appropriate because 'training' in the sense of fitting a model on a dataset is not the paradigm here; it's algorithmic optimization. If forced to choose Y/N based on 'tuning', one might argue Y because they tune parameters, but the prompt specifies 'training (or tuning) dataset is documented... separate from testing'. They use instances to tune and instances to test. But typically, 'NA' is used when the concept doesn't apply (e.g., no ML model training). Let's re-read the schema description: 'NA if no experiments were run or if training is not applicable'. Since this is a heuristic optimization paper, not a supervised/unsupervised learning paper that requires a training set, 'training' is not applicable in the standard sense. The 'tuning' is done on the problem instances. I will select NA."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper applies the proposed algorithm to a combinatorial optimization problem (Ising spin glasses) where the objective is to find the ground state (global optimum). The experiments involve running the algorithm on specific instances (test instances) generated for different system sizes. Since this is an optimization study rather than a machine learning or supervised learning task, there is no distinction between a 'training/tuning' dataset and a separate 'testing' dataset. The performance is measured on the same instances used to evaluate the algorithm's effectiveness, and hyperparameters are scanned across these instances. Therefore, the concept of a separate held-out testing dataset distinct from training data is not applicable in the standard sense used for predictive models."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.2.1 (Availability) that 'All results in csv-format, the source code, as well as an interactive viewer for the parameter-hypercube are available on the Internet under http://biosrv0.compbiol.bio.tu-darmstadt.de/ga-bloom.'"
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly compares the proposed method (Genetic Algorithm with (Quasi-)infinite memory/Bloom filter) against a standard baseline, described as the 'traditional GA' or 'non-Bloom' GA. This baseline is defined in Section 3 as the algorithm where '\u03b11 = \u03b12 = 0' (no filtering). The results in Figure 1 and Table 1 directly compare the performance metrics (relative error, success rate) of the proposed method against this standard GA variant for various system sizes and parameter settings."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper performs extensive automated hyperparameter optimization using 'large-scale hyperparameter scans' (grid search over values {0.1, ..., 1.0}^4) and a 'preliminary hyperparameter scan' to select the selection method. However, it does not mention any specific automated tuning tool (such as Optuna, SMAC, or irace); the process is described as a manual setup of a grid scan."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the parameter search spaces in Section 4.2.3 ('Parameter Scan'). It states that the mutation rate (\u00b5), recombination rate (\u03c1), and filtering parameters (\u03b11, \u03b12) were scanned on an equally-sized grid for the values {0.1, 0.2, . . . , 1.0}. Additionally, Table 2 details specific scans with varying resolutions for \u03b11 and \u03b12."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the hyperparameter tuning budget in Section 4.2.3 ('Parameter Scan'). It states that the mutation rate (\u03bc), recombination rate (\u03c1), and filtering parameters (\u03b11, \u03b12) were scanned on a grid with values {0.1, ..., 1.0} for each, implying 10^4 combinations. It further specifies that 'For each parameter combination 100 runs... were performed' and details the limits (generations and system sizes) for these runs. This constitutes a clearly documented number of configurations evaluated."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the best-performing hyperparameter settings in Table 1, titled 'The best parameter sets for \"non-Bloom\" GAs... and GAs using Bloom filter...'. It lists specific numeric values for mutation rate (\u00b5), recombination rate (\u03c1), and filtering parameters (\u03b11, \u03b12) for different system sizes. Additionally, Tables 2a and 2b provide detailed optimal parameter combinations resulting from the hyperparameter scans."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that large-scale hyperparameter scans were performed to determine optimal parameters for mutation rate, recombination rate, and filtering probabilities (Section 4.2.3). While the paper mentions the use of the xoshiro256** pseudo-random number generator and notes that 100 runs with different instances were conducted, it does not specify the random seed used to initialize these runs or the pseudo-random number generator for the tuning process."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes extensive experimental runs involving 100 iterations per parameter combination to evaluate the genetic algorithm's performance on Ising spin glasses. It mentions using 'xoshiro256**' as the pseudo-random number generator but does not specify the random seeds used for these runs. While data is available on a website, the specific seeds for the reported results are not listed in the paper."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.2.3 (Parameter Scan) that 'For each parameter combination 100 runs with different spin glass instances were performed.' Additionally, Section 4.5 mentions that 'for each system size 100 instances were generated,' and Figure 1 caption confirms results are 'Averaged over 100 runs'."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper explicitly states that hyperparameters were determined through 'large-scale hyperparameter scans' and 'Parameter Scan'. Specifically, Section 4.2.3 describes scanning the mutation rate, recombination rate, and filtering parameters on an 'equally-sized grid' for values ranging from 0.1 to 1.0. Additionally, the authors mention restricting the selection method to tournament selection based on a 'preliminary hyperparameter scan'. This systematic grid search process qualifies as an automated parameter setting method."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the metrics used in Section 4.2.2 ('Metrics'). It provides the formula for relative error (Eq. 2), defines the success rate P as the percentage of runs finding the ground state, defines the selection intensity (Eq. 3) with a clear description of the terms, and references the 'loss of diversity' metric as defined by Blickle and Thiele. The false positive rate formula (Eq. 4) is also provided in Section 4.7."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in multiple places. Specifically, Table 2 (parts a and b) explicitly lists the 'mean' and 'std' (standard deviation) for the relative error (\u0394Erel) and spins up (U) for various parameter configurations. Additionally, Figure 1 is described as showing the 'average relative error... Averaged over 100 runs', and Figure 3 shows 'distributions and means'. The text also references 'mean minimal relative error' in the context of parameter selection (Table 1)."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports timing statistics with units. Section 4.6 ('Computational Overhead') discusses run times, and Figure 4 presents histograms of 'Run time [s]' and 'Time per generation [ms]'. Additionally, Figure 5 plots 'Mean time per run [s]' against the false positive rate. Figure 1b also compares performance using 'Time [s]' on the x-axis."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper performs extensive experiments comparing a Genetic Algorithm with Bloom filters against a standard GA. It reports performance metrics such as mean relative error, standard deviation, and success rates over multiple runs (100 runs per configuration). However, the text does not mention any statistical hypothesis tests (such as t-tests, Wilcoxon, Mann-Whitney, or ANOVA) to determine if the observed differences are statistically significant. The conclusions are based on the magnitude of the performance differences and visual inspection of plots/tables, without formal statistical validation of the difference between the compared methods."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper presents a heuristic optimization study using large-scale parameter scans and deterministic metrics (such as mean relative error, success rate percentage, and selection intensity). It does not employ inferential statistical tests (like t-tests, ANOVA, or Wilcoxon tests) to determine the statistical significance of the differences between the GA variants, nor does it report a significance level (alpha) or confidence intervals."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper is a computational study in evolutionary computation (genetic algorithms). It evaluates the performance of a new algorithm variant by comparing optimization metrics (relative error, success rate, run time) across different parameter settings and problem sizes. The paper does not employ statistical hypothesis testing (such as t-tests, ANOVA, or chi-square tests) to determine significance; instead, it relies on deterministic comparisons of mean performance over 100 runs and visual analysis of trends. Consequently, there is no multiple testing scenario requiring correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "Repository URLs found but not accessible: [{'url': 'http://biosrv0.compbiol.bio.tu-darmstadt.de/ga-bloom', 'error': 'Connection failed'}]"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

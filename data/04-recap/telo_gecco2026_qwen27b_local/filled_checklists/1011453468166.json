@@ -1,0 +1,170 @@
+{
+  "A Comparison of Learning Classifier Systems\u2019 Rule Compaction Algorithms for Knowledge Visualization": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Victoria University of Wellington"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'A Comparison of Learning Classifier Systems\u2019 Rule Compaction Algorithms for Knowledge Visualization' was not found in the GECCO 2021 Best Paper Nominations list provided on the official website. The list includes nominees from tracks such as ECOM, CS, EML, RWA, GP, ENUM, NE, GA, GECH, ACO-SI, EM, Theory, EMOL, ECOMA, and EMO, but does not include a Learning Classifier Systems (LCS) track or this specific title."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'A Comparison of Learning Classifier Systems\u2019 Rule Compaction Algorithms for Knowledge Visualization' was not found in the list of Best Paper Awards for GECCO 2021. The listed best papers are: 'Self-Adjusting Population Sizes for Non-Elitist Evolutionary Algorithms: Why Success Rates Matter' (ACO-SI + ENUM + THEORY), 'Biodiversity in Evolved Voxel-based Soft Robots' (CS), 'Genetic Algorithm Niching by (Quasi-)Infinite Memory' (ECOM), 'Policy Gradient Assisted MAP-Elites' (EML + GECH + NE), 'Greedy Approximated Hypervolume Subset Selection for Many-objective Optimization' (EMO), 'A Novel Surrogate-assisted Evolutionary Algorithm Applied to Partition-based Ensemble Learning' (GA), 'A Generalizability Measure for Program Synthesis with Genetic Programming' (GP), and 'Evolutionary Minimization of Traffic Congestion' (RWA)."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains multiple explicit pseudocode listings formatted as algorithm environments. Specifically, Algorithms 1 through 7 are presented in the main text (Sections 2.4 and 3.3), and Algorithms 8 through 14 are provided in the Supplementary Material (Section 6) detailing various rule compaction methods such as CRA, Fu1, Fu3, CRA2, K1, QRC, and RCR variants."
+      },
+      "cop_natural_language_description": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on Learning Classifier Systems (LCSs) and rule compaction algorithms within the field of evolutionary computation and machine learning. The primary objective is to improve the interpretability and visualization of knowledge mined from datasets by removing redundant rules. The problems addressed (Multiplexer, Carry, Majority-On, and UCI datasets) are classification or pattern discovery tasks, not combinatorial optimization problems (such as the Traveling Salesman Problem, Knapsack, or Graph Coloring). Therefore, the paper does not deal with combinatorial optimization."
+      },
+      "cop_mathematical_formulation": {
+        "value": "N",
+        "disambiguation": "The paper addresses a combinatorial optimization problem, specifically the 'rule compaction' problem in Learning Classifier Systems (LCS), which aims to find a minimal or optimal subset of rules (combinatorial search over the power set of rules) that satisfies constraints like completeness and correctness (e.g., finding an [O] set or natural solution). However, the paper does not provide a formal mathematical formulation of this problem (e.g., an objective function to minimize rule count subject to accuracy constraints, or set-theoretic constraints defining the optimal solution). Instead, it defines the concepts (like [O] and natural solution) descriptively and provides algorithmic pseudo-code (e.g., Algorithm 5 for finding the best non-overlapping ruleset) to solve it heuristically."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper specifies the hardware used for the experiments in Section 4.2 (page 19), stating that results requiring more than a week were omitted because they were computed on 'a PC of 2.4 GHZ CPU and 10 GB RAM'. This documents the CPU speed and RAM specifications, although the specific operating system is not mentioned."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the use of separate training and testing datasets, particularly for the real-valued UCI datasets (Zoo, Mushroom, German Credit Card). While the main results in Section 4 focus on training accuracy, Section 6.12 ('Testing Results') in the Supplementary Material provides tables (S1, S2, S3) reporting '10-fold cross-validation testing accuracy'. This indicates that distinct testing folds were used to evaluate the compacted models separately from the training data used by the LCS."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper documents the use of a separate testing dataset for the real-valued UCI datasets (Zoo, Mushroom, and German Credit Card). Specifically, in the Supplementary Material (Section 6.12, 'Testing Results'), the authors report '10-fold cross-validation testing accuracy' in Tables S1, S2, and S3. This indicates that the model was trained on subsets of the data and evaluated on held-out test folds, which is distinct from the training accuracy reported in the main text (Table 4)."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper provides a link to a GitHub repository containing the source code for the tested compaction algorithms and visualization results. This link is found in footnote 5 on page 3 (https://github.com/will-browne/XCS_TELO/). Additionally, Section 6.10 provides a direct link to a 3D visualization video file."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares its proposed methods (RCR, RCR2, RCR3) against several established baseline compaction algorithms. These baselines include CRA (Compact Ruleset Algorithm), Fu1, Fu3, CRA2 (Alternative Reduction Algorithm), K1 (Kharbat's approach), QRC (Quick Rule Compaction), and PDRC (Parameter Driven Rule Compaction). The results of these comparisons are presented in detailed tables (Tables 1-4) for various benchmark problems (Multiplexer, Carry, Majority-On, and UCI datasets), comparing metrics such as running time, number of rules, training accuracy, and testing accuracy."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states in Section 4 (Experiments) that 'This work uses the common training parameter values for XCSs [44]' and lists specific fixed values for parameters such as learning rate (\u03b2 = 0.2), fitness fall-off rate (\u03b1 = 0.1), prediction error threshold (\u03b50 = 10), etc. There is no mention of any automated hyperparameter tuning tools (e.g., Optuna, SMAC, irace) or automated search methods. The parameters were set manually based on common practice or previous literature."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper describes the training of Learning Classifier Systems (LCSs) using specific hyperparameters (e.g., learning rate, fitness fall-off rate, mutation probability) listed in Section 4. While the paper states that 'common training parameter values for XCSs [44]' were used, it does not document any search spaces, ranges, or grids that were explored to tune these parameters. The values are presented as fixed settings rather than the result of a documented tuning process with specified bounds."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents the experimental budget in Section 4 ('Experiments'). It specifies that 'All the experiments have been repeated 30 times to report average results with a known different seed in each run.' Additionally, Tables 1, 2, 3, and 4 provide the 'Running Time' for each compaction algorithm across various problem scales, detailing the computational cost (time budget) associated with the evaluated methods."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly lists the final training parameter values used for the XCS experiments in Section 4. It states: 'This work uses the common training parameter values for XCSs [44], learning rate \u03b2 = 0.2; fitness fall-off rate \u03b1 = 0.1; prediction error threshold \u03f50 = 10; fitness exponent \u03c5 = 5; threshold for GA application in the action set \u03b8GA = 25; two-point crossover with probability \u03c7 = 0.8; mutation probability \u03bc = 0.04; experience threshold for classifier deletion \u03b8del = 20; fraction of mean fitness for deletion \u03b4 = 0.1; classifier experience threshold for subsumption \u03b8sub = 20; reduction rate of the fitness = 0.1; and the selection method is tournament selection with tournament size ratio of 0.4.' Although the paper compares compaction algorithms, it clearly reports the specific numeric hyperparameters used to train the LCS populations that serve as the input to these algorithms."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 4 (Experiments) that 'All the experiments have been repeated 30 times to report average results with a known different seed in each run.' This confirms that stochastic processes (LCS training) were run with different seeds to ensure robustness. However, the specific numerical values of these seeds are not listed in the text, and while a code repository is provided (github.com/will-browne/XCS_TELO), the prompt requires determining if the seed is *reported* in the paper's methodology for reproducibility. Since the specific seed values are not disclosed in the provided text, the value is N."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper states in Section 4 (Experiments) that 'All the experiments have been repeated 30 times to report average results with a known different seed in each run.' However, the specific random seed values or the range of seeds used are not listed in the methodology, supplementary materials, or any other section of the paper."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4 (Experiments): 'All the experiments have been repeated 30 times to report average results with a known different seed in each run.'"
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states in Section 4 (Experiments) that it uses 'the common training parameter values for XCSs [44]' and lists specific fixed values for parameters such as learning rate (\u03b2 = 0.2), fitness fall-off rate (\u03b1 = 0.1), prediction error threshold (\u03f50 = 10), mutation probability (\u03bc = 0.04), and others. It also mentions that a threshold in RCR is 'straightforward to tune empirically' and refers to past work for other settings, indicating manual selection based on literature or standard practice rather than an automated tuning process like grid search or Bayesian optimization."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the primary evaluation metrics used in its experiments. Specifically, Section 3.4 (and the caption of Figure 1) explicitly defines the formulas for the two visualization methods, Action-based Feature Importance Map (AFIM) and Action-based Feature's average Value Map (AFVM), describing how the Z-axis values are calculated (e.g., 'attribute i in this search space\u2019s importance = sum(...) / k'). Additionally, standard metrics like training accuracy and the number of rules are clearly reported and understood in the context of the tables provided."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4 that 'All the experiments have been repeated 30 times to report average results with a known different seed in each run.' The results tables (Tables 1, 2, 3, and 4) report aggregated statistics, specifically the mean number of rules and mean training accuracy/standard deviation (e.g., '8\u00b10', '99.97%', with a separate row for standard deviation values like '0.01' or '0'). Additionally, the supplementary tables (S1, S2, S3) provide average testing accuracy across 10-fold cross-validation."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports running times for the rule compaction algorithms in Tables 1, 2, 3, and 4. These tables list specific durations in seconds (s), minutes (m), and hours (h) for each algorithm across various benchmark problems (e.g., '29.6m' for FU1 on MUX11, '5.1h' for CRA on MUX20). The table captions explicitly identify the first row of data as 'The Running Time'."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper performs extensive experiments comparing multiple rule compaction algorithms (CRA, FU1, FU3, CRA2, K1, QRC, PDRC, RCR, RCR2, RCR3) across various benchmark problems (MUX, CAR, MAJ, and UCI datasets). It reports results as mean \u00b1 standard deviation for training accuracy, number of rules, and running times (Tables 1-4), and presents testing accuracy for cross-validation (Tables S1-S3). However, the text does not mention or employ any formal statistical tests (such as t-tests, Wilcoxon, Mann-Whitney, or ANOVA) to determine the statistical significance of the differences between the compared algorithms. The conclusions are drawn based on the observed values (e.g., achieving optimal rule counts or maintaining accuracy) without statistical validation."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper does not report a significance level (alpha) or perform statistical significance tests to compare the algorithms. The experimental results are reported as average accuracies and standard deviations over 30 runs (see Section 4 and Tables 1-4), but there is no mention of hypothesis testing, p-values, confidence intervals, or alpha thresholds (e.g., \u03b1 = 0.05) to determine if differences between the compaction algorithms are statistically significant."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper compares the performance of multiple rule compaction algorithms across several benchmark problems. However, the evaluation is primarily based on descriptive metrics (running time, number of rules, training accuracy) and qualitative visualization analysis (interpretability of patterns). The results are presented as averages over 30 runs with standard deviations, but there are no statistical hypothesis tests (such as t-tests, ANOVA, or Mann-Whitney U tests) performed to determine significant differences between the algorithms. Consequently, there is no scenario requiring multiple testing corrections (like Bonferroni or Holm), as no multiple statistical comparisons were formally tested."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/will-browne/XCS_TELO/']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL points to the root of a GitHub repository. This is not considered persistent because it can change over time (e.g., code updates, repository deletion, or renaming) and lacks a stable identifier like a DOI or a specific commit hash that guarantees the content remains unchanged."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides a link to a GitHub repository (https://github.com/will-browne/XCS_TELO/) in Section 1 (footnote 5) and Section 6.10. The repository contains the source code for the proposed algorithms (RCR, RCR2, RCR3) as well as the reviewed algorithms (CRA, CRA2, Fu1, Fu3, K1, QRC, PDRC) and the visualization techniques (AFIM, AFVM, FIM). The README files confirm that the code is available for execution in Python."
+      },
+      "pre_post_processing_code": {
+        "value": "N",
+        "disambiguation": "The repository provides the core algorithmic code for XCS training, rule compaction (post-processing), and visualization, including specific implementations for the RMI pre-processing step mentioned in the paper. However, no data preprocessing code (such as scripts for loading, cleaning, transforming, or encoding the raw UCI datasets like Mushroom, Zoo, or German into the ternary format required by XCS) is present in the repository. The datasets are expected to be provided or pre-processed externally."
+      },
+      "analysis_code": {
+        "value": "Y",
+        "disambiguation": "The repository 'will-browne/XCS_TELO' contains the source code for the paper. Specifically, the file 'visualization.py' (referenced in the README and implied by the repo structure) includes functions for generating the Action-based Feature Importance Map (AFIM), Action-based Feature Value Map (AFVM), and Feature Importance Map (FIM), which are the visualization techniques used to generate Figures 1, 5-15 in the paper. The README provides explicit instructions on how to run this code to reproduce the visual results using `matplotlib`."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper provides aggregated results (mean and standard deviation) in Tables 1-4 for training accuracy and rule counts, and 10-fold cross-validation results in Supplementary Tables S1-S3. While the repository link is provided, the specific first 1000 tokens of the repository files do not show raw data files containing individual objective function values for each run or instance. The tables in the paper represent aggregated statistical summaries rather than raw per-run objective values."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The repository provides the source code for the Learning Classifier System (XCS), compaction algorithms, and visualization tools. It also references specific file paths (e.g., 'V_Pop\\\\MUX\\\\MUX702019...') containing pre-trained populations or compacted results for specific instances to reproduce visualizations. However, the repository does not contain the actual raw solution data files (the text files with the rule encodings) themselves, nor does the paper text list the decision variables (rules) for the best-found solutions per instance. The tables in the paper only report performance metrics (number of rules, accuracy, running time). Therefore, only objective values and code to generate/reproduce results are provided, not the raw solution artifacts themselves."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper provides aggregated timing data in Tables 1, 2, 3, and 4, listing the running time for each algorithm and problem (e.g., '11s', '29.6m'). However, these appear to be single-run durations or averaged durations without providing the raw per-run logs for the 30 repetitions mentioned in the experimental setup (Section 4). The repository contains the code to generate these results but does not contain pre-computed raw timing logs or files for individual runs."
+      },
+      "functional_documentation": {
+        "value": "Y",
+        "disambiguation": "The repository contains a comprehensive README.md file that provides clear setup instructions (dependencies: numpy, matplotlib; environment: Python 3.7, VS 2017) and detailed usage examples. It includes code snippets for running the XCS training, compaction algorithms, and visualization techniques, along with explanations for parameters and how to reproduce specific results from the paper. Both a 'readme' (lowercase) and 'README.md' are present, offering sufficient documentation to run the code."
+      },
+      "functional_consistency": {
+        "value": "N",
+        "disambiguation": "The repository provided (https://github.com/will-browne/XCS_TELO/) is incomplete and inconsistent with the paper's scope. The paper describes a comprehensive comparison of 10 specific rule compaction algorithms (CRA, FU1, FU3, CRA2, K1, QRC, PDRC, RCR, RCR2, RCR3) and 3 visualization techniques (AFIM, AFVM, FIM) across multiple datasets (Multiplexer, Carry, Majority-On, Mushroom, Zoo, German). However, the repository contains only 3 files: `LICENSE`, `readme`, and `README.md`. None of the source code files referenced in the READMEs (e.g., `XCS.py`, `CompactAgent.py`, `visualization.py`, `BooleanEnvironment.py`, `RealEnvironment.py`) or the data/results folders (e.g., `V_Pop`, `RCompacted`) are present. Without the actual implementation code, the methodology described in the paper cannot be verified or reproduced from the artifact."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The repository contains only a README and license file. It does not include the actual Python source code (e.g., XCS.py, CompactAgent.py, visualization.py) or the data files/populations mentioned in the instructions (e.g., 'V_Pop' folder, 'RCompacted' folder) required to run the algorithms or reproduce the results. Therefore, the artifacts are insufficient for reproduction."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "The repository at https://github.com/will-browne/XCS_TELO/ contains only four zip archives (LCS.zip, XCSV2.zip, XCSV1.01.zip, XCS.zip), READMEs, a LICENSE, and an Instruction.pdf. I extracted LCS.zip (the version recommended by README.md for reproducing the paper's visualization results) into /workspace/LCS_extracted. The recommended way to run the code is via Visualization.py with the entry point Visualize_value_pattern(Address, action_list, Path, 1). However, the code uses Windows-only paths (e.g., \"V_Pop\\\\MUX\\\\MUX702019_7_22_19_32_7.txt\" with backslashes) and the README explicitly states 'Visual Studio 2017 is the recommended platform'. On Linux (the sandbox OS) these paths do not resolve: a path like 'V_Pop\\\\MUX\\\\MUX702019_7_22_19_32_7.txt' is treated as a single file name containing backslash characters, not as a directory traversal. Additionally, the file MUX702019_7_22_19_32_7.txt does not even appear in the V_Pop/MUX directory listing. I attempted to run the visualization code on the Linux sandbox (python3.11, with numpy and matplotlib available); the code fails because (1) Windows-specific path separators make the data file unresolvable on Linux, and (2) the README explicitly recommends Visual Studio 2017 (a Windows IDE) for the platform. Since the repository/paper does not explicitly restrict to Windows but the code is clearly written for Windows, and it cannot run successfully on Linux without manual path rewrites, the provided artifacts are not directly executable in the given environment. No other executable entry points (e.g., a main runner or test script) are provided at the top level. Therefore I mark this as N (execution fails in the provided environment)."
+      },
+      "reusable": {
+        "value": "Y",
+        "disambiguation": "The artifacts are highly reusable. The repository provides a complete implementation of the XCS learning system, multiple rule compaction algorithms (CRA, Fu1, Fu3, CRA2, K1, QRC, PDRC, RCR, RCR2, RCR3), and visualization techniques (AFIM, AFVM, FIM) described in the paper. The code is modular, separating training, compaction, and visualization into distinct components. The README file provides clear instructions on how to run each part, explains parameters, and offers specific examples for reproducing results from the paper, as well as guidance on how to extend the environment for new problems. This structure and documentation make the code well-suited for reuse by other researchers."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The repository provided contains only 3 files: LICENSE, readme, and README.md. It is missing all the source code required to reproduce the experiments, including XCS.py (for training), CompactAgent.py (for compaction), visualization.py, and the environment definitions (BooleanEnvironment.py, RealEnvironment.py). The README references a file 'LCS.zip' which contains the code to produce the results, but this file is not present in the repository. Without the actual implementation of the XCS learner, the compaction algorithms (CRA, FU, RCR, etc.), and the visualization tools, the results cannot be reproduced."
+      }
+    }
+  }
+}

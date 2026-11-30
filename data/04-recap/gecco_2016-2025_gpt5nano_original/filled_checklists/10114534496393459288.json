@@ -1,0 +1,170 @@
+{
+  "Real-like MAX-SAT instances and the landscape structure across the phase transition": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Francisco Chicano \u2014 ITIS Software, Universidad de M\u00e1laga, M\u00e1laga, Spain (University of M\u00e1laga); Gabriela Ochoa \u2014 Computing Science and Mathematics, University of Stirling, Stirling, United Kingdom; Marco Tomassini \u2014 Information Systems Department, University of Lausanne, Lausanne, Switzerland."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Real-like MAX-SAT instances and the landscape structure across the phase transition' (2021) was not found in the GECCO 2021 Best Paper nominations list on the official site. The Best Paper nominations page lists papers under tracks such as ECOM, CS, EML, RW A, GPTowards, ENUMA, and others, but this title does not appear in the nominations."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in the GECCO 2021 Best Paper Awards list. The GECCO 2021 Best Paper Awards page lists Best Papers across several tracks (ACo-SI + ENUM + THEORY, CS, ECOM, EM L + GECH + NE, EMO, GA, GP, RWA) and none match 'Real-like MAX-SAT instances and the landscape structure across the phase transition'."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit pseudocode for an algorithm: Algorithm 1 Iterated Local Search, with numbered steps 1-11 describing x0 generation, local search, perturbation, local search again, reportEdge, and selection logic. This constitutes pseudocode; no other algorithm blocks are shown."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper contains a natural-language description of the combinatorial optimization problem. It discusses SAT and MAX-kSAT (specifically MAX-3SAT) and explicitly states the objective: to assign boolean variables to maximize the number of satisfied clauses, i.e., a natural-language description of a combinatorial optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper analyzes MAX-3SAT (an optimization version of 3-SAT) and provides a formal mathematical framework: a fitness function f counting satisfied clauses (the objective to maximize) over binary strings with a Hamming-1 neighborhood; definitions of local optima, perturbation edges, and LON/CLON graphs with weighted, directed edges; problem parameters \u03b1=m/n and \u03b2 for power-law distributions; and a theorem deriving the expected number of SAT assignments. This constitutes explicit mathematical formulation of a combinatorial optimization problem with objective, variables, and constraints."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper details experimental methodology, instance generation (n=500, \u03b2/\u03b1 ranges), solvers (WalkSAT, MaxHS, MiniSat, ILS) and sampling procedures, with parameters and time limits, but does not report any hardware specifications (CPU, RAM, OS, or machine used). It mentions software libraries (R/igraph, specific solver versions) but not the hardware on which experiments ran."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper conducts experiments on synthetically generated MAX-SAT instances across a grid of parameters (\u03b1, \u03b2) and uses multiple solver runs per instance to evaluate performance. There is no separate training/tuning dataset distinct from the evaluation data; instead, no model was trained (it's an analysis of landscape structure using generated instances)."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper uses synthetic MAX-SAT instances generated for experimentation and reports results across multiple seeds/runs. There is no explicit separation into a training vs. testing (or validation) dataset; results are measured on the generated instances with multiple runs and seeds, and ground-truth (optimal) values are obtained per instance using different solvers rather than a separate test set."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper provides links to artifact repositories: (1) Power-Law Random-SAT Generator on GitHub (https://github.com/RalfRothenberger/Power-Law-Random-SAT-Generator) and (2) WalkSAT v56 on GitLab (https://gitlab.com/HenryKautz/Walksat/-/tree/master/Walksat_v56). These code repositories accompany the experimental methodology and results, satisfying the presence of artifacts. (No explicit supplementary-material file is mentioned beyond these repositories.)"
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and uses explicit baseline/reference methods for comparison: Iterated Local Search (ILS) as the sampling method to build LONs/CLONs, WalkSAT as a baseline local-search solver, and complete solvers MaxHS and MiniSat to certify/global-optimum results (with time limits). These baselines are named and described in the methodology (Sections 4.2\u20134.4) and are used to contextualize experimental results (e.g., performance metrics, success rates). Hence baselines are clearly documented and used for comparison."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "No automated hyperparameter tuning tool is mentioned. The paper uses fixed algorithmic settings (e.g., Iterated Local Search with a perturbation of 10% of variables, 50 flips for n=500, a first-improvement local search, and a maximum of 10,000 iterations; WalkSAT/MaxHS steps are also fixed) and does not report using tools like IRACE, SMAC, or Optuna for automated hyperparameter optimization."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents the hyperparameter search spaces used to generate instances: power-law exponent \u03b2 is varied from 2.5 to 8.0 in steps of 0.5 (12 values), clause-to-variable ratio \u03b1 = m/n is varied from 2.0 to 5.0 in steps of 0.2 (16 values). For every (\u03b1, \u03b2) pair, 100 random instances are generated (total 12 \u00d7 16 \u00d7 100 = 19,200). Seed values 1\u2013100 are used. This clearly specifies the ranges and granularity of the hyperparameter search as part of Benchmark Instances in the methodology. The paper also lists related tuning-like parameters (e.g., perturbation size for ILS, time limits for solvers) but the primary search spaces for hyperparameters are \u03b2 and \u03b1 with the stated ranges. "
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper does not document a hyperparameter tuning budget. It uses fixed experimental settings (e.g., 100 ILS runs per instance with a 10,000-iteration stopping condition, 50-bit perturbations for n=500, WalkSAT with 100 restarts and 10,000 steps, and a 1-hour MaxHS time limit). It mentions preliminary experiments to justify the perturbation value but provides no explicit budget (number of configurations tested or time budget) for hyperparameter tuning."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports a tuned value for the ILS perturbation: flips 10% of the variables (50 bit flips for n = 500). They state they used this value because preliminary experiments showed it performed better than other perturbation values, thereby providing the final tuned hyperparameter setting for that component (perturbation rate)."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform hyperparameter tuning or report any tuning seeds. It uses fixed algorithm configurations (ILS perturbation, WalkSAT, etc.) and reports random seeds only for instance generation, not tuning. Therefore no tuning seed is reported."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper specifies seeds used for generating benchmark instances (100 seeds per \u03b1,\u03b2 combination, seeds 1\u2013100 in section 4.1), but does not list seeds used for the final evaluation runs (e.g., the 100 ILS walks or WalkSAT runs per instance). Therefore, final-run seeds are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states repetition counts: 100 runs of Iterated Local Search (ILS) used to sample the Local Optima Networks (Section 4.3), 100 runs of ILS per instance to measure performance (Section 4.4), and 100 restarts (runs) of WalkSAT per instance (Section 4.4). Hence the number of repetitions is specified."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper describes the parameter choices for the Iterated Local Search (ILS) and related components (e.g., perturbation of 10% of variables, 50 bit flips for n = 500; stopping conditions of 10,000 iterations or 5,000 non-improving iterations) and explicitly notes that these values were chosen based on preliminary experiments rather than using automated tuning tools. No automated hyperparameter tuning (grid search, random search, Bayesian optimization, irace, SMAC, etc.) is mentioned."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines all metrics it uses. Table 1 provides explicit descriptions for each metric: Hardness metric prop-sat (proportion of satisfiable formulas); Performance metrics walksat-steps, walksat-success, ils-steps, ils-success; Network metrics lon-nodes (number of unique local optima in LON), clon-nodes (number of nodes in CLON), sinks (sub-optimal nodes with no outgoing edges), and strength (incoming weighted degree of global optima). The section describing LON/CLON and the text around Figure 2/Figure 3 further clarifies how edges are weighted and how these metrics are computed. Hence, definitions for all metrics are present."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics (medians) across multiple runs/instances: e.g., medians of performance metrics (walksat-steps, ils-steps) and network metrics (lon-nodes, clon-nodes, sinks, strength) computed across 100 instances for each (\u03b1, \u03b2) setting and across 100 runs per instance. This indicates use of aggregated statistics rather than only raw results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports performance metrics as iterations/steps and other network statistics, but does not provide runtime measurements in time units (seconds/minutes/hours) or aggregated timing statistics. A time limit is specified for a solver, but no empirical timing results are presented."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper reports descriptive statistics (e.g., medians across 100 instances) and provides visualizations of network metrics vs. \u03b1/\u03b2 to discuss relationships with difficulty. It does not report any statistical hypothesis tests (no p-values, t-tests, Wilcoxon, ANOVA, etc.) to assess significance of differences across parameter settings or methods."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper does not report a statistical significance level for hypothesis testing. It uses \u03b1 as the clause-to-variable ratio and discusses a critical \u03b1 (phase transition) in that problem setting, but there are no statistical tests reported that require a significance threshold or confidence level."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper reports descriptive statistics (e.g., medians across 100 instances) and visualizations for varying \u03b1 and \u03b2, without reporting p-values or conducting statistical hypothesis tests. There is no evidence of multiple pairwise statistical tests or corrections (e.g., Bonferroni, Holm, BH). Therefore, no multiple testing correction is applied, and NA is appropriate."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/RalfRothenberger/Power-Law-Random-SAT-Generator', 'https://gitlab.com/HenryKautz/Walksat/-/tree/master/Walksat_v56']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "Both artifact URLs point to non-archival, non-DOI resources: a GitHub repository root and a GitLab tree view, neither of which is a DOI nor a specific commit. They are not guaranteed persistent snapshots. A persistent link would be a DOI, an archived snapshot, or a URL to a specific commit (e.g., .../commit/<hash>) or to an archival repository."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "Public repositories are linked in the paper and are accessible. The provided repository contents include a Power-Law Random SAT Generator with files such as CreateSAT.cpp, SATGeneration.hpp, Clause.hpp, Formula.hpp, and README.md, which implement the power-law distribution-based instance generation described in the paper. Additionally, public WalkSAT resources are listed (Walksat v56). These artifacts cover the algorithmic components (generation of power-law distributed SAT instances and SAT solving routines) used in the study, indicating that the authors\u2019 executable code is publicly available."
+      },
+      "pre_post_processing_code": {
+        "value": "Y",
+        "disambiguation": "The repository provides data preparation code for generating synthetic MAX-SAT/variable-distribution instances, e.g., CreateSAT.cpp and SATGeneration.hpp (Power-Law Random SAT Generator, with supporting Formula.hpp/.cpp, Clause.hpp, and a Makefile). This counts as preprocessing/data preparation. There is no explicit postprocessing or analysis pipeline (e.g., scripts to compute LON/CLON metrics) present in the repo."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "No code for generating figures/tables is present in the repository snapshot. The available files implement a Power-Law Random SAT generator (C++: CreateSAT.cpp, SATGeneration.hpp, Formula.hpp/CPP, Clause.hpp) and a Makefile, plus a README describing usage. The paper discusses network-based visualizations (LON/CLON) and mentions using R igraph for visualizations, but there are no plotting/visualization scripts or figure-generation code in the provided repository files."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated results (e.g., medians, proportions, and various network metrics like lon-nodes, clon-nodes, sinks, strength) over many instances and runs, but does not publish per-run or per-instance raw objective values. The provided repository contents include code to generate instances but no raw per-instance objective data, only summarized metrics."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper describes storing the best-found solutions for each instance (via ILS, MaxHS, Minisat) and reports objective/fitness metrics, but there is no raw solution data (actual solution strings or assignments) available as artifacts in the paper or in the provided repository. The repository contains only the SAT instance generator and solvers, not per-instance solution data."
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "The paper reports aggregated performance metrics (e.g., ils-steps, walksat-steps, ils-success, walksat-success, prop-sat) and discusses solver time limits (e.g., 1 hour for MaxHS), but there are no per-run wall-clock timing measurements or raw timing artifacts published. Therefore, no raw timing data is provided."
+      },
+      "functional_documentation": {
+        "value": "Y",
+        "disambiguation": "The repository provides a README with installation (make), usage instructions, and concrete example commands for the Power-Law Random SAT generator, plus a Makefile and standard-code dependencies. This is sufficient to build and run the code without additional setup. (There is a separate WalkSAT repo listed, but the generator repo itself is well-documented.)"
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "The repository provides code that aligns with the paper\u2019s methodology: generation of power-law distributed MAX-SAT like instances (via power-law variable frequencies and 3-SAT clauses), use of a sampling procedure (Iterated Local Search) to build local optima networks (LON) and compressed LONs (CLON), reporting perturbation edges and focusing on neutral/improving transitions, and a multi-step approach to identify global optima (ILs, MaxHS, Minisat). Parameterization supports the paper\u2019s setup (n around 500 in descriptions, \u03b2 and \u03b1 ranges, k=3). While the paper\u2019s exact dataset of 19,200 instances isn\u2019t included, the codebase facilitates reproducing the experiments and generating the datasets described in the text."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The provided repository contains a power-law SAT instance generator (CreateSAT.cpp, SATGeneration.hpp, Formula.hpp, Clause.hpp, Makefile, README) which could reproduce basic instance generation. However, it does not include the full workflow necessary to reproduce the paper\u2019s results: local optima network (LON/CLON) construction, integration with solvers (Iterated Local Search, WalkSAT, MaxHS, MiniSat), and the complete experimental pipeline (the 12 \u03b2 values \u00d7 16 \u03b1 values \u00d7 100 instances per setting, data collection, and analysis/visualization scripts). External repos for WalkSAT and related tools exist but are not provided within this artifact set, so end-to-end reproduction is not achievable from the supplied artifacts alone."
+      },
+      "functional_exercisable": {
+        "value": "N",
+        "disambiguation": "The sandbox did not contain the repository at /workspace/cloned_repo. An initial attempt to list the path failed with: 'ls: cannot access '/workspace/cloned_repo': No such file or directory'. I inspected /workspace and only found data and uploads directories, no cloned code artifacts. Without executable code (e.g., CreateSAT.cpp, SATGeneration.hpp, Formula.hpp, etc.), I cannot run or verify executability. If allowed, I would clone/fetch the repository into /workspace/cloned_repo, install any dependencies (via requirements.txt or build tools), and perform a minimal run (e.g., compile the C++ components or execute a small Python script) to confirm successful execution."
+      },
+      "reusable": {
+        "value": "Y",
+        "disambiguation": "The repository provides a modular, reusable C++ library for generating power-law SAT instances, aligning well with the paper\u2019s focus on real-like distributions. Key reusable qualities include: \n- Clear separation of concerns: Clause, Formula, and SATGeneration.hpp encapsulate data structures and generation logic, enabling reuse in other experiments or solvers.\n- Public API for extensibility: SATGeneration exposes static methods GenerateDoublePowerLaw, GeneratePowerLaw, and GenerateUniform, allowing easy extension to additional distributions or parameters without touching core data structures.\n- Self-contained, minimal dependencies: The codebase appears to be self-contained with a simple build setup (Makefile) and a README describing usage, facilitating reuse in other projects.\n- Documentation and accessibility: README provides usage examples and options, aiding adopters in integrating the generator into their workflows.\n- Extensibility potential: The modular design makes it straightforward to add new distributions, clause generation strategies, or interfaces to downstream solvers.\n\nCaveats: the provided snippet shows CreateSAT.cpp truncation in the prompt, so ensure the full file is present and compiles in your environment. Otherwise, the core components (Clause, Formula, SATGeneration) offer strong reusable foundations for generating real-like SAT instances as discussed in the paper."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper\u2019s empirical results rely on constructing local optima networks (LONs/CLONs) via a full experimental pipeline including an Iterated Local Search (ILS) procedure, multiple runs per instance, and solving/verification using exact solvers (MaxHS, Minisat) as well as WalkSAT for performance metrics. The provided artifacts include a power-law SAT instance generator (CreateSAT.cpp, SATGeneration.hpp, Formula.hpp/.cpp, README) and references to external WalkSAT/MaxHS, but there is no included implementation of the ILS, the LON/CLON construction, the data of the 19,200 instances, nor the analysis scripts to compute network metrics. While the generator could reproduce the instance family (n=500, variable frequencies, \u03b2, \u03b1 ranges) in isolation, the end-to-end reproducibility of the paper\u2019s main results is not possible purely from the supplied artifacts without acquiring or re-implementing the missing ILS, LON/CLON tooling, and solver backends. External dependencies are referenced but not provided in the repo. "
+      }
+    }
+  }
+}

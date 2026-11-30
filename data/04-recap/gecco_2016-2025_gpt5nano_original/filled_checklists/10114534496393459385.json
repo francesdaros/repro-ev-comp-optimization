@@ -1,0 +1,170 @@
+{
+  "Diversifying greedy sampling and evolutionary diversity optimisation for constrained monotone submodular functions": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: The University of Adelaide; University of M\u00fcnster."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in the GECCO 2021 Best Paper Nominations list. The page enumerates nominated papers across multiple tracks, and a search for 'Diversifying greedy sampling and evolutionary diversity optimisation for constrained monotone submodular functions' did not yield a match."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in the GECCO 2021 Best Paper Awards list on the official site. The Best Paper winners across tracks (AC0-SI + ENUM + THEORY, CS, ECOM, EML + GECH + NE, EMO, GA, GP, RWA) include titles such as 'Self-Adjusting Population Sizes for Non-Elitist Evolutionary Algorithms: Why Success Rates Matter', 'Biodiversity in Evolved Voxel-based Soft Robots', 'Policy Gradient Assisted MAP-Elites', 'Greedy Approximated Hypervolume Subset Selection for Many-objective Optimization', 'A Generalizability Measure for Program Synthesis with Genetic Programming', 'Evolutionary Minimization of Traffic Congestion', 'A Novel Surrogate-assisted Evolutionary Algorithm Applied to Partition-based Ensemble Learning', etc. The queried title 'Diversifying greedy sampling and evolutionary diversity optimisation for constrained monotone submodular functions' does not appear among these awards."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit algorithm blocks: Algorithm 1 (Diversifying Greedy Sampling), Algorithm 2 (Generalized Diversifying Greedy Sampling), and Algorithm 3 (Diversifying EA), each with step-by-step pseudocode listings. These blocks show inputs, iterative steps, and outputs, confirming the presence of pseudocode in the paper."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper includes a Problem Formulation section that describes the combinatorial optimization problem in natural language: given a ground set V, an objective f:2^V\u2192R\u22650 that is monotone and \u03b1_f-submodular, a cost function c:2^V\u2192R\u22650 with a budget B, and the constraint c(X)\u2264B, the goal is to find a subset X\u2286V that maximizes f(X). It also discusses producing a set of high-quality feasible solutions P={P1,...,P\u03bc} with f(Pi)\u2265f_min and c(Pi)\u2264B, emphasizing diversity of the solution set. This clearly provides a natural language description of a combinatorial optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal combinatorial optimization problem formulation. It defines a ground set V, a nonnegative objective function f: 2^V -> R>=0, a cost function c: 2^V -> R>=0, and a budget constraint c(X) <= B. The classical goal is OPT = arg max_{X\u2286V} f(X) subject to c(X) \u2264 B, with assumptions about monotonicity and \u03b1_f-submodularity. It also extends to multi-solution sets P = {P1,...,P\u03bc} with quality guarantees f(Pi) \u2265 f_min and constraint feasibility, and analyzes diversifying greedy sampling and evolutionary diversity optimization within this formal framework."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes experimental setups, datasets, and parameter settings (e.g., budgets, margins, iterations) and reports statistics, but there is no mention of hardware specifications (CPU/GPU, RAM, OS, or computing cluster). Therefore hardware/OS details are not documented."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper conducts experiments on submodular optimization problem instances (influence maximisation and maximum coverage) with uniform/knapsack constraints, using a fixed real-world graph (frb30-15-01) and other problem instances. There is no mention of a separate training/tuning dataset or train/test data splits; parameter choices are explored within the experimental setup rather than on a distinct training dataset."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The experiments evaluate algorithm performance on problem instances (e.g., the frb30-15-01 graph and other benchmark settings) with varying budgets and margins. There is no separate testing/validation dataset distinct from any training or tuning data, nor a held-out test set or external benchmark dataset described."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No artifacts (code repositories, supplementary materials, or data releases) are provided by the authors. The paper includes algorithm descriptions and experimental settings that are reproducible in principle, and it cites external benchmark data (e.g., a benchmark site [22]), but there are no hosted artifacts such as GitHub/Zenodo links or supplementary files."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents baseline methods and comparisons. It defines and describes Diversifying Greedy Sampling (DGS) and its generalized form (GDGS) as greedy baselines, and introduces Evolutionary Diversity Optimisation (DIVEA) as the proposed method. Experimental results compare DIVEA against DGS (and include GDGS in the discussion), with results tables reporting both baseline (DGS/GDGS) and proposed (DIVEA) performance, indicating established baselines for comparison."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not use automated hyperparameter tuning tools. It performs manual parameter exploration (grid-like experiments) over the margin m and population size mu across budgets B, with multiple runs, rather than employing an automated tuner (e.g., irace, SMAC, Optuna)."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents hyperparameter ranges used in experiments. Specifically, for uniform constraints the tested values are B in {10, 15} and margin m in {2, 5, 8} with population size \u03bc in {5, 10, 15, 20}; for knapsack constraints B = 100 with m in {10, 20, 30} and \u03bc in {5, 10, 15, 20}. They discuss how m and \u03bc influence quality vs. diversity and present results across these ranges in the tables. While a full continuous search space is not reported, the discrete ranges used for tuning are clearly specified."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper reports explicit tuning budget: it tests a grid of hyperparameters (m \u2208 {2,5,8}, \u03bc \u2208 {5,10,15,20}, B \u2208 {10,15}) and runs 30 repeats per setting. It also states an iteration budget per run of 10\u00b7m iterations. Therefore, both the number of configurations evaluated and the per-run iteration limit (budget) are documented."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper reports results across multiple parameter settings (margin m and population size \u03bc) for uniform and knapsack constraints and discusses trade-offs, but it does not provide a single final tuned parameter configuration or a section explicitly labeled as the best/optimal parameter set."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes randomized components (e.g., uniform random choices in the algorithms) and reports running multiple trials (e.g., 30 runs) but does not specify any random seed used for tuning or reproducibility. There is no reproducibility statement mentioning seeds, nor any indication of a code repository with seed information in the provided text."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports running multiple experiments (e.g., 30 runs for each setting) and discusses randomness in the algorithms (random sampling steps) but does not provide the actual random seed values used for the final evaluation runs, nor a seed list/sweep in the methodology or supplements."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that for experimental investigations, each algorithm was run 30 times for 10m iterations per setting, and this repetition count is reported in the text and table captions."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper introduces parameters such as budget B, margin m, and population size \u03bc, and investigates their impact by running experiments across a grid of values (e.g., m \u2208 {2,5,8} and \u03bc \u2208 {5,10,15,20} for B \u2208 {10,15}). There is no mention of automated hyperparameter tuning tools (e.g., irace, SMAC, grid search optimization, random search, Bayesian optimization). The parameter choices appear to be manual experimental settings rather than automated tuning."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal definition for its diversity metric. In Section 5.1, it defines an entropy-based diversity measure for a population P of \u03bc solutions: p(v_i) = |{P_j \u2208 P : v_i \u2208 P_j}| / \u03bc, and H(P) = - sum_{i=1..n} p(v_i) log2 p(v_i). They note they use log for notation simplicity in subsequent sections, but the metric is clearly the entropy over per-element frequencies across the solution population. The text explains how to compute H(P), how elements contribute (or not) to the entropy, and its interpretation (maximizing diversity). They also discuss theoretical bounds (e.g., Theorem 5.1) and limitations of this metric in the context of diversifying greedy sampling, which further clarifies how the metric is used. Additionally, Section 5.3 uses a quality threshold f_min to constrain feasibility, tying the diversity metric to a defined quality criterion. In summary, the entropy-based diversity metric (with explicit p(v_i) and H(P) formulas) is defined and used."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics (mean and standard deviation) for its results. In Tables 1\u20132, results such as entropy values are presented with mean and std across multiple runs (e.g., 30 repetitions). The text also describes averaging over trials and includes statistical significance testing (Kruskal\u2013Wallis), indicating collected aggregated summaries rather than only raw per-run results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports experimentation with multiple runs and parameter settings (budgets B, margins m, population size \u03bc, iterations), but does not report any runtime or timing statistics (no execution times in seconds/minutes, etc.)."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper uses statistical tests to compare results. It explicitly states that the Kruskal-Wallis test with 95% confidence is used to assess statistical significance of entropy results across methods (DGS vs DIVEA) and reports significance indicators in the results tables (based on 30 runs per setting)."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper states that statistical significance was assessed using the Kruskal-Wallis test with 95% confidence, which corresponds to an alpha level of 0.05; thus the significance level is reported (and results are annotated with significance in tables)."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper reports using Kruskal-Wallis tests (with 95% confidence) to assess statistical significance across experiments, but does not mention any multiple testing correction (e.g., Bonferroni, Holm, BH). Given the multiple parameter settings and comparisons, a correction would typically be expected, yet it is not described."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "Repository URLs found but not accessible: [{'url': 'https://turing.cs.hbg.psu.edu/txn131/', 'error': 'Connection failed'}]"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

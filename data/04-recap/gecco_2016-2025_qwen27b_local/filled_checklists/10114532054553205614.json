@@ -1,0 +1,170 @@
+{
+  "An effective hybrid meta-heuristic for a heterogeneous flow shop scheduling problem": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Federal University of Vi\u00e7osa"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'An effective hybrid meta-heuristic for a heterogeneous flow shop scheduling problem' was not found in the list of best paper nominations or winners for GECCO 2018."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'An effective hybrid meta-heuristic for a heterogeneous flow shop scheduling problem' was not found in the list of Best Paper Award winners for GECCO 2018 provided on the official website."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly contains pseudocode in two formatted algorithm blocks. 'Algorithm 1 VNS-IG' on Page 4 and 'Algorithm 2 IG' on Page 5 list the step-by-step procedural logic of the proposed hybrid meta-heuristic and its components."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 1 that 'Flow shop scheduling is a classical combinatorial optimization problem' and identifies the specific variant (Het-FSSP) as an NP-hard problem. Section 2, titled 'Problem Description,' provides a detailed natural language description of the combinatorial optimization problem, defining the sets of jobs, machines, and workers, the constraints (order of operations, worker-machine compatibility, no parallel processing), and the objective function (minimizing makespan)."
+      },
+      "cop_mathematical_formulation": {
+        "value": "N",
+        "disambiguation": "The paper treats a combinatorial optimization problem (heterogeneous flow shop scheduling) and defines its components (sets of jobs, machines, workers, processing times $p_{ijk}$, objective function 'minimize makespan') in Section 2 using mathematical notation. However, it does not present a full mathematical formulation (objective function and constraint equations) within the text. Instead, it explicitly states that a Mixed Integer Programming (MIP) model exists in a previous study [5] and refers to using that external MIP model for comparisons, rather than deriving or writing out the formulation equations itself."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "Section 4 (Computational Experiments) explicitly states: 'The experimental results were obtained on a PC with an Intel Core i7 6700K 4.0 GHz processor and 32 GB RAM running Ubuntu Linux 14.04.' This documents the CPU, RAM, and Operating System used for the experiments."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents a separate dataset used for calibration (tuning) distinct from the dataset used for final evaluation. In Section 4.2 ('Calibration of the VNS-IG algorithm'), the authors state that '72 Taillard instances, selected randomly, were used' for a full factorial experiment to determine parameter settings (beta, d, alpha). Subsequently, in Section 4.3 ('Numerical results'), the final performance comparison is conducted on a set of '408 problem instances (48 small instances and 360 large instances)'. The use of a specific subset for parameter tuning/calibration serves as the training/tuning set, separate from the broader set used for testing/validation."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper uses a subset of 72 randomly selected Taillard instances for parameter calibration (tuning) and then evaluates the algorithm on the entire set of 408 benchmark instances (48 small and 360 large). The testing set (the full 408) includes the calibration set (72). There is no mention of a held-out test set distinct from the instances used for tuning or a separate external validation dataset that was not exposed during the calibration process. In scheduling meta-heuristic literature, it is standard to tune on a subset of the final benchmark set, and no separate disjoint test set is documented."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper does not provide a link to the code or supplementary materials for the proposed VNS-IG algorithm. It states that the algorithm was coded in C++, but no repository (GitHub, Zenodo, etc.) or source code link is provided in the text. The paper does reference a URL (http://www.inf.ufrgs.br/algopt/hetFS) for the benchmark instances used, but these are test data from a previous study (Benavides et al.), not the artifacts (code) produced in this paper. Since the paper presents a new algorithm and does not share its implementation, it is classified as 'N'."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares the proposed VNS-IG algorithm against three baseline methods: the Scatter Search (SS) meta-heuristic by Benavides et al. [5], the CPLEX solver applied to the MIP model, and a modified version of CPLEX using an initial solution from the proposed constructive heuristic (CPLEXini). Detailed comparison tables (Tables 2, 3, 4, and 5) and statistical analyses (Figures 4 and 5) are provided to evaluate performance against these baselines."
+      },
+      "tuning_tool_used": {
+        "value": "N",
+        "disambiguation": "The paper describes an automated parameter calibration process in Section 4.2 ('Calibration of the VNS-IG algorithm'). The authors performed a 'full factorial experiment' on parameters \u03b2, d, and \u03b1, testing all combinations and analyzing the results using multi-factor Analysis of Variance (ANOVA) to determine the best settings. While this is a systematic and automated search over the parameter space (rather than ad-hoc manual tweaking), no specific external tuning tool (such as irace, SMAC, or Optuna) is mentioned. The analysis was done using standard statistical methods (likely in R or Python, given the use of ANOVA/Tukey HSD, but the specific library/tool is not named as a 'tuning tool'). Therefore, automated tuning was conducted, but no specific tool is specified."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the parameter ranges tested during the calibration process in Section 4.2 ('Calibration of the VNS-IG algorithm'). It states that a full factorial experiment was conducted with the following discrete levels: parameter d tested at {2, 3, 4, 5, 6}, parameter alpha tested at {0.2, 0.4, 0.6, 0.8}, and parameter beta tested at {0.05, 0.1, 0.2}. The stopping criterion 't' was also tested with values 0.1, 0.2, and 0.3 (multiplied by n*m seconds)."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the tuning budget in Section 4.2 ('Calibration of the VNS-IG algorithm'). It states that a full factorial experiment was conducted with parameters \u03b2, d, and \u03b1, resulting in 60 versions of VNS-IG. It specifies that these experiments were run on 72 Taillard instances, with each instance solved 5 times for each version. It also specifies a fixed CPU time of 0.1nm seconds for the calibration runs."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the final tuned parameter values in Section 4.2 ('Calibration of the VNS-IG algorithm'). It states that a full factorial experiment was conducted and, based on ANOVA results, the best configuration was identified. The text specifies: 'These experiment correspond to the parameters values d = 3, \u03b1 = 0.4 and \u03b2 = 0.1. Thus, these parameter values will be used for VNS-IG in the next experiments.' Additionally, it mentions that K is fixed at 2 and the stopping criterion was set to 0.3nm seconds."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly describes a parameter calibration (tuning) process in Section 4.2, using a full factorial experiment with parameters \u03b2, d, and \u03b1. However, the text does not specify the random seed used for the stochastic components of the algorithm (such as the random number generator in the IG acceptance criterion or the perturbation in VNS) during this tuning phase. While it states that experiments were run multiple times (5 times for calibration, 10 for evaluation), no specific seed value is reported to ensure reproducibility."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes computational experiments where the VNS-IG algorithm was run 10 times for each instance (Section 4.3). The algorithm relies on stochastic components, including random job removal in the Iterated Greedy phase, random perturbation in the VNS phase, and a Metropolis acceptance criterion. However, the text does not specify the random seeds used for these runs. It only mentions that instances were 'selected randomly' for calibration and that processing times were modified randomly by the original authors, but no specific seed values are provided to reproduce the exact experimental runs."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly specifies the number of runs in Section 4.3 ('Numerical results'). It states that the proposed VNS-IG algorithm was 'run 10 times for each instance' and that the comparison method (SS) was 'run 50 times' (or 'solved 50 times') for each instance. Additionally, Section 4.2 mentions that calibration instances were 'solved... five times'."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper describes a 'full factorial experiment' to determine the values for parameters \u0014, d, and \u0011. The authors manually selected a limited set of candidate levels for each parameter (\u0014 \u001c {0.05, 0.1, 0.2}, d \u001c {2, 3, 4, 5, 6}, \u0011 \u001c {0.2, 0.4, 0.6, 0.8}), conducted experiments on these combinations, and used ANOVA statistical analysis to select the best performing combination (\u0014=0.1, d=3, \u0011=0.4). This is a manual design of experiments (DOE) approach, not an automated hyperparameter optimization tool like irace, SMAC, or Bayesian optimization."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the primary evaluation metric, the Relative Percentage Deviation (RPD), in Section 4 with Equation 1: RPD = (f_method - UB) / UB * 100. It also clearly defines the objective function (makespan) in the problem description (Section 2) and mentions the use of ANOVA for statistical validation of the results."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in several ways. Specifically, Tables 4 and 5 present results for groups of 10 Taillard instances, reporting the average UB and average RPD% for each group. Additionally, Figures 2, 3, 4, and 5 display 'means plots' and 'Tukey HSD confidence intervals at 95% confidence level,' which are clear forms of aggregated statistical summaries (mean and confidence intervals) derived from multiple experimental runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "Experiments were run and described in Section 4. The paper specifies the CPU time limits used for the algorithms (e.g., 600 seconds for the comparison method SS, 0.3nm seconds for the proposed VNS-IG, and 3600 seconds for CPLEX). However, the results tables (Tables 2-5) report only solution quality metrics (RPD%) and do not include columns or data for the actual aggregated runtime statistics (mean/median execution times in seconds) of the proposed method or its competitors."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that the results were analyzed using 'multi-factor Analysis of Variance (ANOVA)'. It reports a P-value (< 0.05) to indicate statistical significance and uses Tukey HSD confidence intervals to compare the means of different methods and parameter settings."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the significance level used for statistical tests. In Section 4.2 (Calibration of the VNS-IG algorithm), the authors state: 'The results of this statistical experiment indicate that there is statistically significant difference between the obtained results at a 95% confidence level. As the obtained P-value = 0.00 < 0.05, the null hypothesis... should be rejected.' Additionally, subsequent statistical analyses in Section 4.3.2 reference 'Tukeys HSD intervals at 95% confidence level'."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper performs multiple statistical comparisons using multi-factor Analysis of Variance (ANOVA) to evaluate the performance of the proposed VNS-IG algorithm against other methods (SS, CPLEX, CPLEXini) across different parameter settings and instance sets. To handle the multiple comparisons arising from these ANOVAs, the authors explicitly apply Tukey's Honestly Significant Difference (HSD) test to generate confidence intervals for pairwise comparisons. This is an appropriate correction for multiple testing."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['http://www.inf.ufrgs.br/algopt/hetFS']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL 'http://www.inf.ufrgs.br/algopt/hetFS' points to a departmental webpage at the University of Rio Grande do Sul. It is not a DOI, nor is it a specific immutable commit hash in a version control system (like GitHub or GitLab) or an archival object in a repository like Zenodo. Such departmental pages are subject to restructuring, domain changes, or content removal without guarantee, making them non-persistent for archival purposes."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The paper proposes a new algorithm named VNS-IG. The only URL provided in the paper (http://www.inf.ufrgs.br/algopt/hetFS) refers to the benchmark instances generated by Benavides et al. [5], not the code for the proposed VNS-IG algorithm. The repository analysis indicates that this URL contains no files or code ('files': {}, 'file_count': 0). Therefore, no code for the proposed algorithm is available."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "The paper describes a combinatorial optimization problem (scheduling) using synthetic benchmark instances provided by a third-party URL (http://www.inf.ufrgs.br/algopt/hetFS). No repository with source code containing data preprocessing or postprocessing scripts was provided in the repository contents (0 files found). Since no code artifacts are available to inspect, and the 'processing' refers to instance generation which is cited from external sources, no pre/post-processing code is available."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The paper contains figures (Gantt charts, ANOVA plots) and tables (experimental results). The repository URL provided in the text (http://www.inf.ufrgs.br/algopt/hetFS) is a data repository for benchmark instances, not a code repository. The 'files' object in the repository contents is empty, indicating no code was found or accessible. While the paper mentions the code was written in C++, no scripts or code for generating the figures or running the analysis are provided in the artifacts."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper presents results in the form of Relative Percentage Deviations (RPD) and Upper Bounds (UB) for each instance in Tables 2-5. While the raw makespan for the UB is provided, the actual objective function values (makespan) obtained by the proposed VNS-IG algorithm are not listed; only the percentage deviation from the UB is given. Consequently, one cannot recover the exact raw objective values for the algorithm's runs directly from the paper. The repository URL provided contains benchmark instances, not the result logs or raw data files for the experiments conducted in this paper."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper provides objective values (makespan and RPD%) in Tables 2-5 for the tested instances but does not include the specific decision variable values (worker assignments and job sequences) for the best-found solutions. No repository or supplementary files containing raw solution data were provided or accessible."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper provides aggregated timing information and stopping criteria in the text (e.g., VNS-IG runs for 0.3nm seconds, SS for 600 seconds, CPLEX for 3600 seconds) and reports average RPD values in tables. However, no repository containing raw per-run timing data (individual log files or CSVs with execution times for each run of each instance) is provided or linked. The results are presented as summaries/averages rather than raw measurement artifacts."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The paper mentions a URL (http://www.inf.ufrgs.br/algopt/hetFS) where problem instances can be obtained, but it does not provide a repository for the source code of the proposed VNS-IG algorithm. While the paper describes the algorithm in pseudocode and text, there is no actual code repository, README, setup instructions, or dependency information provided in the artifact to allow a user to run the code."
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "The repository URL provided (http://www.inf.ufrgs.br/algopt/hetFS) is a link to the benchmark dataset used in the paper, not the code artifacts for the proposed VNS-IG algorithm. Furthermore, the file list is empty, indicating that no code or specific implementation files were successfully retrieved or provided for analysis. Therefore, it is not possible to verify the consistency of the algorithms against the paper's description."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The paper describes a complex hybrid meta-heuristic (VNS-IG) with specific components (construction heuristic, destruction/construction phases, local search, neighborhood structures). The repository URL provided (http://www.inf.ufrgs.br/algopt/hetFS) only contains the benchmark instances, not the implementation of the proposed algorithm. The paper states the code was written in C++ but does not provide a link to the source code for the VNS-IG algorithm or the CPLEX model. Without the source code for the proposed heuristic, the results cannot be reproduced."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No executable code artifacts were provided with the paper. The repository contents field shows an empty file set (\"files\": {}, \"file_count\": 0), and the only reference is an external URL (http://www.inf.ufrgs.br/algopt/hetFS), which merely redirects to a GitHub repository (https://github.com/mrpritt/hetFS) containing benchmark instances, not the authors' VNS-IG source code. The cloned repository directory (/workspace/cloned_repo) does not exist in the sandbox, and no Python/C++ source files, build scripts, or executables are present anywhere in the workspace. Since the paper states the algorithm was coded in C++ but the authors did not provide the source code as an artifact, and only a pointer to a data repository is given, there is no executable artifact to run. Per the guidelines, when no executable code is provided (only documentation/data links), the value is NA."
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "The paper mentions that the code for the proposed VNS-IG algorithm and the MIP model was coded in C++, but it does not provide a link to a repository containing this code. The only URL provided (http://www.inf.ufrgs.br/algopt/hetFS) points to the benchmark instances used in the experiments, not the implementation of the proposed heuristic. Since no code artifacts are provided in the repository or linked in the paper, the reusability of the specific implementation cannot be assessed."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper does not provide the source code for the proposed VNS-IG algorithm or the MIP model implementation. While the benchmark instances are available via a URL (http://www.inf.ufrgs.br/algopt/hetFS) and the algorithm is described in pseudocode, reproducing the exact results requires the specific C++ implementation, including details on the random number generators, stopping criteria logic, and the specific CPLEX configuration used. Without the code, independent reproduction of the numerical results (Tables 2-5) and statistical analyses is not possible."
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "A Species-based Particle Swarm Optimization with Adaptive Population Size and Deactivation of Species for Dynamic Optimization Problems": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Mashhad Branch, Azad University, Iran; University of Technology Sydney, Australia; AI Lab, British Antarctic Survey, United Kingdom; School of Computing and Leeds University Business School, University of Leeds, United Kingdom; University Research and Innovation Center (EKIK), Obuda University, Hungary; Research Institute of Trustworthy Autonomous Systems (RITAS), Southern University of Science and Technology, Shenzhen, China; Guangdong Provincial Key Laboratory of Brain-inspired Intelligent Computation, Department of Computer Science and Engineering, Southern University of Science and Technology, China; Center of Excellence for Research in Computational Intelligence and Applications (CERCIA), School of Computer Science, University of Birmingham, United Kingdom; University of Birmingham, United Kingdom; Department of Computer Science and Engineering, Southern University of Science and Technology, China"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'A Species-based Particle Swarm Optimization with Adaptive Population Size and Deactivation of Species for Dynamic Optimization Problems' (2023) was not found in the GECCO 2023 Best Paper Nominations list on the official page. I reviewed the listed tracks and titles; none match this title."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in the official GECCO 2023 Best Paper Awards list. The page lists Best Paper recipients across 11 tracks (CS, ECOM, EML, EMO, GECH + Theory, ENUM, GA, GP, NE + SBSE, RWA, ACO-SI). The provided title does not appear among the listed papers."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit pseudocode blocks: Algorithm 1 (pseudo code of the population clustering component) and Algorithm 2 (pseudo code of SPSO+AD+AP). These provide step-by-step procedural descriptions (e.g., population clustering, activation/deactivation, change reaction), indicating clear pseudocode presence."
+      },
+      "cop_natural_language_description": {
+        "value": "NA",
+        "disambiguation": "The paper deals with single-objective dynamic optimization problems in continuous (real-valued) spaces. It defines and discusses optimization over vectors in R^d with box constraints and moving peaks benchmarks. There is no natural language description of a combinatorial optimization problem (which would involve discrete decision variables and combinatorial structure); thus the paper does not describe a combinatorial optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "NA",
+        "disambiguation": "The paper addresses dynamic single-objective continuous optimization problems and provides a formal mathematical formulation of a dynamic optimization problem (e.g., Maximize f^(t)(x) with box constraints), not a combinatorial optimization problem. Therefore, it does not present a mathematical formulation of a combinatorial optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper mentions using MATLAB (R2021a) for experiments, but it provides no hardware specifications (CPU, RAM, GPU) or operating system details. Hence hardware/OS specifications are not documented."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "No separate training (or tuning) dataset is reported. The experiments use the Generalized Moving Peaks Benchmark (GMPB) across multiple environments and seeds to evaluate performance. While there is a sensitivity analysis for parameter tuning (described in supplementary material) and some parameter settings are taken from original references, there is no distinct training dataset separated from the testing/benchmark evaluations."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "No separate testing/validation dataset is used. The paper evaluates on GMPB (Generalized Moving Peaks Benchmark) scenarios 1 and 2, reporting offline error EO across environments and seeds. There is no explicit train/validation/test split or held-out dataset; parameter tuning is done via internal sensitivity analyses rather than a separate dataset."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper lists accessible artifacts: a Code Ocean capsule hosting the SPSO+AP+AD source code (https://codeocean.com/capsule/1977861/tree) and its DOI (10.24433/CO.3072519.v1). It also references a supplementary document (Sections S.2\u2013S.3) for additional material, indicating artifacts are shareable."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and uses baseline/reference methods for comparison. It provides Table 1 with eight peer comparison algorithms (ACFPSO, psfNBC, mDE, ImQSO, CPSO, FTMPSO, CDE, mCMAES), discusses how they are configured for fair comparison, and reports results versus these baselines in multiple tables (Tables 5\u20138) with statistical tests, along with descriptions of each baseline and their roles."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "No automated hyperparameter tuning tool is used or mentioned. The paper reports manual tuning via sensitivity analysis to set parameters (e.g., rgenerate, m, \u03c1, \u03b3, \u03bc, rexcl, Nmax) and notes future work on self-adaptive/auto-tuning, but does not cite or employ any automated tuning tools (e.g., irace, SMAC, Optuna)."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper mentions that several parameters are tuned via a sensitivity analysis and refers to supplementary material for details, but it does not report explicit search ranges (min/max or discrete options) for the hyperparameters in the main text. Table 3 provides fixed values used, and the ranges tested are not documented here (only availability of supplementary results is noted)."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper conducts a sensitivity analysis to determine SPSO+AP+AD parameters (rgenerate, m, \u03c1, \u03b3, \u03bc, rexcl, Nmax) and reports final settings in Table 3, with details in the supplementary S.2. However, it does not document a hyperparameter-tuning budget (e.g., number of configurations tried, total time, or computational budget) for this tuning. Hence tuning was performed but budget details are not provided."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper reports the final tuned hyperparameter values for the SPSO+AP+AD method in Table 3, listing rtrack, \u03c1, \u03b3, \u03bc, rgenerate, m, rexcl, and Nmax (with notes on initial population size and how rtrack depends on the estimated shift severity \u02c6s). These values were selected via a sensitivity analysis and used in the experiments, with additional details available in the supplementary material."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper performs hyperparameter tuning via sensitivity analysis (supplementary material S.2) but does not disclose any random seed used for the tuning process. Seeds are mentioned only for experiment repetitions (31 runs with different random seeds), and there is no reported tuning seed in the text or supplementary materials. Code is available, but tuning seeds are not provided."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper notes that experiments were run 31 times with different random seed values, but it does not provide the actual seed numbers or a seed list in the main text or in the provided supplementary material. Therefore, final run seeds are not reported in the document."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states that all experiments are run 31 times with different random seeds, and results are reported as average EO with standard error in the tables (Section 4.2)."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper reports that several SPSO+AP+AD parameters (rgenerate, m, \u03c1, \u03b3, \u03bc, rexcl, Nmax) are set based on a sensitivity analysis conducted by the authors (Section S.2 of the supplementary document) and not via an automated tuning tool. rtrack is tied to the estimated shift severity, and other parameter values are drawn from sensitivity experiments and prior literature for comparison algorithms. There is no mention of using automated hyperparameter optimization tools (e.g., irace, SMAC, grid/random/bayesian search)."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the evaluation metric offline-error (EO) in Section 4.1.2 and provides its explicit formula (Equation 7): EO = (1/(T\u03d1)) * sum over environments t of sum over evaluations c of (f(t)(x\u22c6(t)) \u2212 f(t)(x\u2217((t\u22121)\u03d1 + c))), where x\u22c6(t) is the true optimum for environment t and x\u2217((t\u22121)\u03d1 + c) is the best found solution at that evaluation. It also explains EO as the average error of the best found position across fitness evaluations, and reports EO as the performance indicator in the results."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results. It presents 'average EO (and standard error in parenthesis)' across 31 runs (Table 5\u20138) and uses statistical tests (Wilcoxon rank-sum with Holm\u2013Bonferroni correction) to compare algorithms, which indicates means and dispersion are provided rather than only raw per-run results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports offline-error (EO) performance metrics and uses numbers of fitness evaluations (e.g., \u03d1, GMPB settings) to evaluate algorithms, but it does not provide any timing or runtime statistics (no seconds/minutes/hours, no mean/median execution times)."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper performs statistical comparisons of the offline-error (EO) performance using the Wilcoxon rank-sum test with Holm\u2013Bonferroni correction (\u03b1 = 0.05) and reports statements like \u201cstatistically significantly better/worse/ equivalent to SPSO+AP+AD,\u201d indicating explicit use of statistical tests to validate results."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the significance level \u03b1 = 0.05 for statistical tests, mentioning the Wilcoxon rank-sum test with Holm\u2013Bonferroni correction in the comparison results."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper performs statistical comparisons across multiple algorithms and problem instances using the Wilcoxon rank-sum test with Holm\u2013Bonferroni p-value adjustment (Holm correction) to control for multiple comparisons (\u03b1 = 0.05). This shows explicit correction for multiple testing in their analyses."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

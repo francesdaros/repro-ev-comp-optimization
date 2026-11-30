@@ -1,0 +1,170 @@
+{
+  "Comparing communities of optima with funnels in combinatorial fitness landscapes": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Sarah L. Thomson \u2014 University of Stirling (Stirling, Scotland, UK); Fabio Daolio \u2014 University of Stirling (Stirling, Scotland, UK); Gabriela Ochoa \u2014 University of Stirling (Stirling, Scotland, UK)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The GECCO 2017 Best Paper Award Nominations page lists nominees by track (ECOM, EML, EMO, ACO-SI, GA, RWA, GECH, CS, ENUM+THEORY, GP, ENUM, EML, CSE, etc.). The paper \u201cComparing communities of optima with funnels in combinatorial fitness landscapes\u201d does not appear among these nominations, so it was not nominated."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "GECCO 2017 Best Paper Award Winners and Best Paper Award Nominations pages; the paper 'Comparing communities of optima with funnels in combinatorial fitness landscapes' is not listed among any Best Paper Award winners or nominees."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper uses and analyzes several algorithms (hill-climbing local search, Iterated Local Search, Simulated Annealing) and defines Local Optima Networks and monotonic sequence concepts, but it does not present any pseudocode blocks or explicit step-by-step pseudocode listings. It relies on high-level mathematical descriptions and references to external implementations (Paradiseo, igraph) rather than code-like pseudocode."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper discusses combinatorial optimization problems and provides a natural language description of them. It explicitly defines the Quadratic Assignment Problem (QAP): \"In the QAP a set of facilities with given flows have to be assigned to a set of locations with given distances in such a way that the sum of the product of flows and distances is minimised. A solution is encoded as a permutation of the set {1, 2, ..., n}.\" It also mentions NK landscapes as a combinatorial landscape model and refers to the traveling salesman problem in the intro, illustrating a natural-language description of the problems and representations used in the study."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical formulation of the combinatorial optimization problem. It models fitness landscapes as a triplet {S, V, f}, where S is the solution space, V the neighborhood structure, and f the objective (fitness) function. It defines local optima via h(s) as the result of hill-climbing, specifies distance d between solutions, and assigns edge weights w_ij based on reachability under perturbations. It then describes the Local Optima Network (LON) LO and edges E with weights, and introduces monotonic variants MLON and MLON*, as well as funnel sinks and funnel basins identified by graph operations like BFS. The work further applies these definitions to NK Landscapes and the Quadratic Assignment Problem (QAP) with explicit neighborhood operators, objective orientation (minimization), and related quantitative models. This constitutes a formal formulation of the combinatorial optimization problems treated in the paper (plus a regression model for performance analysis)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper documents the experimental setup and software used (Paradiseo C++ framework, R with igraph, and external tools for clustering), but does not report hardware specifications (CPU, RAM, GPU, OS, or machine configurations) or other computing resources."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper describes hand-tuning of SA and ILS parameters based on preliminary runs, but it does not report using a separate training/tuning dataset that is distinct from the evaluation instances. The experiments use NK and QAP instances with fixed parameters and no explicit train/test split is described."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "No separate testing (or validation) dataset is documented. The paper uses fixed benchmark instances (NK landscapes and QAP) and reports performance on those generated instances; there is no training/validation split or held-out test set. The experiments are evaluation of metaheuristics on these problem instances with exhaustive analysis of local optima networks."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to supplementary materials or code repositories are provided in the visible text. The paper describes its methodology and experimental setup (e.g., NK landscapes, QAP, SA/ILS parameters, use of Paradiseo and igraph, standalone executables for MCL/Infomap) but does not supply downloadable artifacts or links to a repository or supplementary files."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares baseline/comparison methods: (i) two trajectory-based metaheuristics used for evaluation, Iterated Local Search (ILS) and Simulated Annealing (SA); (ii) two network/community detection baselines, Infomap and Markov Clustering (MCL), whose results are compared against the funnel-based delineation (MLON) to study their relation to funnels; (iii) MLON as the funnel-detection baseline. Results are presented in tables and figures (e.g., Tables 2 and 3) and discussed in relation to these baseline methods, with references to reference implementations for Infomap and MCL. Hence, baselines are named, described, and used for comparison."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "Manual tuning described: SA and ILS parameters were hand-tuned based on preliminary runs; no automated hyperparameter optimization tool (e.g., irace, SMAC, Optuna) is mentioned in the paper."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper uses hand-tuned, fixed SA parameters (start temp, end temp, alpha, MaxT) and two fixed perturbation strengths for ILS, as reported in Table 1 and accompanying text. It does not document a hyperparameter search space or ranges explored; tuning was performed but the specific ranges searched are not specified."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines a budget for tuning via FEmax: the metaheuristic runs terminate either at the global optimum or after a preset number of objective function evaluations. For NK landscapes FEmax = 0.1 \u00d7 2^18 = 26,214 evaluations; for QAP FEmax = 0.025 \u00d7 11! (reported as \u2243106 in the text, though that value seems a typographical error). They also report SA parameters (MaxT, start/end temperature) and measure performance in terms of FEmax, with 1,000 independent runs per instance. Therefore, tuning budget is documented."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper provides Table 1 with the simulated annealing (SA) parameters used for NK landscapes and QAP (start temperature, end temperature, cooling rate alpha, and MaxT), representing the final tuned parameter settings employed in the experiments."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper states that SA/ILS parameters were hand-tuned based on preliminary runs, indicating hyperparameter tuning occurred. However, there is no report of random seed values used for the tuning process, nor a reproducibility statement mentioning seeds. Seeds for instance generation are not disclosed in the text."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports the experimental protocol (number of runs per instance, instances, and SA/ILS parameters) but does not disclose any random seeds or seed lists/ranges used for the final evaluation runs, nor is seed information found in the methods or supplementary material."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper reports 30 independent instances per problem/class and uses 1000 runs per instance to evaluate success rate (SR), indicating a specified number of repetitions."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper states that Simulated Annealing and Iterated Local Search parameters were hand-tuned based on preliminary runs. Specifically, the initial temperature was set from the largest possible fitness difference, alpha was chosen to accelerate cooling, the final temperature and stopping criterion were set by a fixed number of objective evaluations, and MaxT (maximum iterations per temperature) was chosen to balance exploration and budget. The perturbation strengths (2 or 3 bit-flips for NK, and corresponding exchanges for QAP) were also selected manually. No automated tuning tools (e.g., grid search, SMAC, irace, etc.) are reported."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines and describes multiple evaluation metrics and related quantities used in analysis. Examples include: SR (success rate) and TS (time to success) for SA/ILS; counts of local optima, funnels, and communities; distance d between solutions (number of bit-flips for NK, swaps for QAP); edge weights w_ij in LON and the construction of escape edges; MLON and MLON* graphs; funnel sinks and funnel basins; monotonic sequences; centrality measures (PageRank) used to identify cluster centers; modularity scores for community structure; and derived metrics such as #match between funnel sinks and cluster centers, and normalized distances. All of these are accompanied by explicit definitions or procedural descriptions in the methodology sections, with some being standard metrics (e.g., modularity, PageRank) not rederived but described in context."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper reports aggregated statistics for results: Table 2 presents averages over 30 instances with standard deviations shown, and Table 3 reports regression coefficients with their accompanying standard deviations (and model statistics like R\u00b2). The text also describes results in terms of averages and variability across runs, indicating use of aggregated statistics rather than only raw results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics: Time to Succeed (TS) defined as the number of objective function evaluations, with FEmax budgets. They provide aggregated results across runs (e.g., \u201con average over 1000 runs\u201d) and regression summaries (Table 3) for the time-to-succeed metric, i.e., timing statistics with units (function evaluations) are reported."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper uses statistical analyses to relate landscape features to search performance, including Spearman rank correlations with p-values (Figure 3) and a linear mixed-effects model (Table 3) with fixed and random effects; it reports p-values and significance levels, indicating explicit statistical testing."
+      },
+      "significance_level_reported": {
+        "value": "N",
+        "disambiguation": "Statistical tests are used (Spearman correlations and linear mixed-effects models) and p-values with significance thresholds (e.g., p<0.001, p<0.01, p<0.05) are reported, but there is no explicit statement of a global significance level \u03b1 (e.g., \u03b1 = 0.05) in the text."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple statistical tests (correlations, linear mixed-model regressions with several predictors, etc.) and reports p-values with conventional thresholds (e.g., \u2217\u2217\u2217 p<0.001). There is no mention of applying any multiple testing correction (e.g., Bonferroni, Holm, FDR) to account for the number of tests conducted."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

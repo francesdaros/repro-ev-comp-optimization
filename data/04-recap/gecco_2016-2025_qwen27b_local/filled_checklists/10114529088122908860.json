@@ -1,0 +1,170 @@
+{
+  "A Population-based Local Search Technique with Random Descent and Jump for the Steiner Tree Problem in Graphs": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "RMIT University, Monash University"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'A Population-based Local Search Technique with Random Descent and Jump for the Steiner Tree Problem in Graphs' does not appear in the list of Best Paper Nominations for GECCO 2016 provided in the source text. I searched the titles and authors for all listed nominees across all tracks (GP, GA, CS, EML, RWA, EMO, PES, CO, SBSE, ACO-SI, ECOM, DETAIL, THEORY) and the specific title was not found."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'A Population-based Local Search Technique with Random Descent and Jump for the Steiner Tree Problem in Graphs' was not found in the list of GECCO 2016 Best Paper Award winners. The winners listed are: 'The (1+1) Elitist Black-Box Complexity of LeadingOnes is \u0398(n^2)' (ACO-SI+CO+THEORY), 'Demonstrating the Feasibility of Automatic Game Balancing' (DETA+PES+SBSE), 'A Multi-Objective Evolutionary Algorithm based on Parallel Coordinates' (EMO), 'A Dispersion Operator for Geometric Semantic Genetic Programming' (GP), 'Extension of the CMSA Algorithm: An LP-based Way for Reducing Sub-instances' (ECOM), 'Planning Inspection Paths through Evolutionary Multi-objective Optimization' (RWA), 'Quantifying Deception: A Case Study in the Evolution of Antimicrobial Resistance' (CS), 'Breaking the Billion Variable Barrier in Real-World Optimization Using a Customized Evolutionary Algorithm' (GA), and 'Evaluation of a Tree-based Pipeline Optimization Tool for Automating Data Science' (EML)."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper proposes an algorithm named 'jumpLS' (Section 3) and describes its components (random descent, random jumps, population characteristics) in detail. However, it does not contain any formal pseudocode, algorithm blocks, or numbered step-by-step listings typical of pseudocode. The algorithm is explained through prose, parameter definitions, and illustrative figures (e.g., Figure 1, 2, 3), but not in a code-like format."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the Steiner Tree Problem in Graphs (STPG), which is a combinatorial optimization problem. In Section 2.1 'Steiner tree problem in graphs (STPG)', the paper provides a clear natural language description of the problem, defining the input (an undirected, weighted graph with a set of terminal vertices) and the objective (finding a minimum-weight spanning tree connecting all terminal vertices, allowing for additional 'Steiner' vertices)."
+      },
+      "cop_mathematical_formulation": {
+        "value": "N",
+        "disambiguation": "The paper treats the Steiner Tree Problem in Graphs, a combinatorial optimization problem. It provides a verbal definition in Section 2.1 stating the goal is to find a subset of vertices inducing a spanning tree of minimum total weight. However, it does not provide a formal mathematical formulation (e.g., an objective function like minimize \\sum c_e x_e subject to flow/degree constraints or set cover constraints). The optimization is handled algorithmically via local search operators (removing/adding paths) rather than through a defined mathematical model."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the hardware and operating system used for the experiments in Section 4.1 (Experimental Setup). It states: 'The proposed model was developed in MATLAB and all experiments were run on a Lenovo Thinkpad X131e laptop with an Intel Core i3-2367M processor (1.40GHz) and 8GB RAM running Fedora 19.'"
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper does not use a separate training dataset. It is a combinatorial optimization study using a metaheuristic algorithm. The authors use the steinlib dataset, specifically categories B and C, for both the sensitivity analysis (parameter tuning) and the final comparative experiments. For example, Section 4.2 states that the sensitivity analysis was performed on problem instance c03 to tune parameters like 'i', 'pp', and 'po'. This same instance c03 is then included in the final results reported in Table 3. Since the same data instances were used for tuning hyperparameters and for the final evaluation, there is no explicit separation into distinct training and testing sets."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper evaluates the proposed algorithm on the steinlib database (Categories B and C). The dataset is used entirely for testing/comparison against other methods (JPSOMR, GRASP, etc.) and sensitivity analysis. There is no mention of a separate training or tuning set used to develop or tune the algorithm before these tests; parameters were chosen empirically based on observation, but not on a distinct training dataset separate from the reported testing instances."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper describes a metaheuristic algorithm (jumpLS) implemented in MATLAB and provides detailed parameters and experimental results, indicating reproducible components. However, there are no links provided in the text to code repositories (e.g., GitHub, GitLab, Zenodo) or supplementary materials containing the source code or data. The only URL present is the ACM DL link for the paper itself."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares its proposed algorithm (jumpLS) against several baseline methods. These include greedy 1-opt local search (reimplemented), Dowsland's simulated annealing heuristic (reimplemented), and two metaheuristic techniques from the literature: JPSOMR (Qu et al., 2013) and GRASP (Skorin-Kapov and Kos, 2006). Comparative results for these methods are presented in Tables 2 and 3, showing metrics like mean optimality gap and average time to find optimality."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states in Section 4.1 that the parameter values (i, t, j, pd, pp, po) \"were decided empirically\". Section 4.2 presents a manual sensitivity analysis where the authors test specific values for parameters 'i', 'pp', and 'po' and select the best ones based on observed behavior on a specific instance. There is no mention of automated hyperparameter optimization tools (such as irace, SMAC, or Optuna) or automated search strategies."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents the specific values used for the hyperparameters in Section 4.1 ('These values were decided empirically... i value of 200, t value of 0.8, j value of 5, pd value of 5, and pp and po with values of 3'). Additionally, Section 4.2 ('Sensitivity analysis') explicitly tests and lists discrete ranges of values for parameters 'i' (25, 50, 100, 200, 400) and 'pp'/'po' (1/2, 2/2, 3/3), effectively documenting the search spaces or candidate sets from which the final parameters were selected."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents the computational budget and parameter selection process. Specifically, Section 4.1 states: 'Each run of the proposed model has a maximum of 5000 epochs, with an i value of 200, t value of 0.8, j value of 5, pd value of 5, and pp and po with values of 3. These values were decided empirically, the results of those experiments are shown in Figure 4.' Additionally, Section 4.2 provides a sensitivity analysis (tuning experiments) for parameters 'i', 'pp', and 'po' over 1000 iterations, detailing which configurations were evaluated to select the final parameters. This explicitly documents both the runtime budget (5000 epochs) and the tuning configuration space explored."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly lists the final parameter values used in the experiments in Section 4.1 (Page 6). It states: 'Each run of the proposed model has a maximum of 5000 epochs, with an i value of 200, t value of 0.8, j value of 5, pd value of 5, and pp and po with values of 3.' These values were determined empirically, as shown in the sensitivity analysis in Figure 4."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes a stochastic algorithm (jumpLS) with a sensitivity analysis section (Section 4.2) where parameters like 'i', 'pp', and 'po' were tuned empirically. The experiments involved multiple runs to determine mean performance, implying the use of a random number generator. However, the text does not specify the random seed used for these experiments or for the parameter tuning process, nor does it mention using a specific seed to ensure reproducibility."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results based on multiple runs (30 runs for Category B instances and 20 runs for Category C instances) and mentions the use of stochastic components like 'random descent' and 'random jump'. However, the text does not specify the random seeds used for these runs. It states that parameter values were decided empirically and that a deterministic initial solution construction was used to eliminate ambiguity regarding initial solution quality, but it does not list the specific random seeds for the stochastic operators."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the number of repetitions in Section 4.1 (Experimental Setup): 'each of the category B instances were run 30 times' and 'The larger category C instances were run 20 times'. Additionally, Table 2 and Table 3 footnotes refer to 'any of 30 trials' and 'any of 20 trials' respectively."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states in Section 4.1 that the parameter values (i=200, t=0.8, j=5, pd=5, pp=3, po=3) were 'decided empirically'. Furthermore, Section 4.2 presents a 'Sensitivity analysis' where specific values for the idle time parameter 'i' and population parameters 'pp' and 'po' were tested and selected based on observed performance trends (e.g., i=200 was chosen because it found the optimal solution faster and more stably than other tested values). This describes a manual selection process based on informal preliminary experiments and sensitivity analysis, rather than an automated tuning tool like grid search, random search, or Bayesian optimization."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the evaluation metrics used in the experimental results. Specifically, in Section 4 (Results and Discussion), under the heading 'Comparing the algorithms' (Page 5, bottom), the text states: 'the mean optimality gap along with the average time taken to find optimality was reported.' Furthermore, the captions for Table 2 and Table 3 (Page 7) explicitly define the symbol \u0015 (Delta) as '\u0015: (cost\u0015opt)/opt', which is the formula for the optimality gap. The time metric is described as 'average time to find optimality'. Therefore, both primary metrics are clearly defined."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics for its experimental results. Section 4.1 states that Category B instances were run 30 times and Category C instances were run 20 times. Tables 2 and 3 present the 'mean optimality gap' ($\\Delta_{mean}$) and 'average time to find optimality' ($time_\\mu$), which are aggregated values derived from multiple runs. The text also mentions that average time data was computed on successful runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics in Tables 2 and 3. Specifically, the columns labeled 'time\u03bc [s]' provide the mean time in seconds to find the optimal solution for the proposed algorithm (jumpLS), the greedy local search baseline, and the Dowsland simulated annealing heuristic across the tested problem instances."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple comparisons between the proposed algorithm (jumpLS) and several baseline algorithms (greedyLS, Dowsland, JPSOMR, GRASP) on benchmark datasets. However, the results are presented using average optimality gaps and times without any statistical significance testing (such as t-tests, Wilcoxon signed-rank test, ANOVA, etc.) or p-values to validate the observed differences."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper reports comparative experimental results for a combinatorial optimization algorithm (jumpLS) against baselines. It presents mean optimality gaps and running times in Tables 2 and 3. However, the paper does not employ statistical hypothesis tests (such as t-tests or ANOVA) to determine the statistical significance of the differences between the algorithms. Consequently, no significance level (alpha) or confidence level is specified or required."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper is a computational study in combinatorial optimization comparing the performance of a proposed metaheuristic algorithm (jumpLS) against other algorithms on benchmark instances. The evaluation metrics are deterministic performance indicators (solution cost/optimality gap and runtime) reported as means over multiple runs. The paper does not employ statistical hypothesis testing (such as t-tests or ANOVA) to compare the means, nor does it discuss p-values or significance levels. Therefore, the concept of multiple testing correction (e.g., Bonferroni, FDR) is not applicable."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

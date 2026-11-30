@@ -1,0 +1,170 @@
+{
+  "On funnel depths and acceptance criteria in stochastic local search": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: University of Stirling, Stirling, United Kingdom. Authors: Sarah L. Thomson and Gabriela Ochoa (both listed as University of Stirling on page 1)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2022 Best Paper Nominations list. Searched the provided nominations list across all tracks (GP, GA, EMO, ECOM, EML, RWA, CSE, NE, GAS, etc.); the title 'On funnel depths and acceptance criteria in stochastic local search' does not appear."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Paper not found in GECCO 2022 Best Paper Awards list. The Best Paper Awards page lists winners per track (CS, ECOM, EML, EMO, ENUM + Theory, GA, GECH, GP, NE + SBSE, RWA); the title 'On funnel depths and acceptance criteria in stochastic local search' does not appear among the winners."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper discusses iterated local search (ILS) and its three acceptance strategies, and describes components (local search with 2-exchange neighborhood, perturbation strength k = N/2, restart conditions) in prose. However, it does not include any explicit pseudocode blocks or algorithm listings (e.g., Algorithm 1, Procedure) in the text."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly describes the combinatorial optimization problem it studies: the Quadratic Assignment Problem (QAP). It provides a natural-language problem description in Section 3.1, defining the solution as a permutation s of {1,...,n} and the objective f(s) = sum_i sum_j a_ij b_{s_i s_j} to minimize, noting the search space size n!, and discussing QAPLIB instances. It also situates the problem within Local Optima Networks and stochastic local search, but the core problem description is clearly provided in natural language."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper includes formal mathematical formulations: it defines the Quadratic Assignment Problem with a concrete cost function f(s) = sum_{i=1}^n sum_{j=1}^n a_{ij} b_{s_i s_j} (minimization), specifies the search space as permutations, and introduces Local Optima Networks (LONs) with nodes as local optima and monotonic perturbation edges, compressed LONs, monotonic sequences, sinks, funnels, and funnel-depth metrics. It also provides definitions of related metrics and the three ILS acceptance strategies (as part of a formal study)."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes experimental setup (ILS variants, benchmarks, data, and software such as R, igraph, and caret) but does not report any hardware/operating system details (CPU, RAM, OS, hardware used, or cluster/cloud infrastructure)."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly uses a train/test split for predictive modelling: 36 QAPLIB instances are divided into an 80% training set and a 20% testing set; Random Forest regression is trained on the training data (with 10-fold cross-validation for feature selection) and evaluated on the hold-out test set. This indicates a separate training (tuning) dataset distinct from the testing dataset."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper uses a held-out test set for predictive modeling: after feature selection, three Random Forest models are trained on 80% of the data and evaluated on a set-aside 20% test set. Table 3 reports RMSE and R\u00b2 on this test data, indicating a separate testing dataset distinct from the training data."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper states Data Publishing: The data from this work is publicly available. It provides a GitHub repository at https://github.com/sarahlouisethomson/funnel-depths-acceptance-criteria, which presumably contains the data and possibly related materials for funnel-depths-acceptance-criteria."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and compares three baseline variants of Iterated Local Search (ILS) as comparison methods: better-or-equal (standard), annealing-like, and restart. Each strategy is named and described in Section 4.1.1, and the results section (notably Table 1 and discussion in Section 5.4) analyzes their performance (runtime and success rate) across QAPLIB instances. This constitutes documented baselines, though there are no external algorithm baselines beyond these internal strategy variants."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "No automated hyperparameter tuning tools are mentioned or used. The paper fixes ILS parameters (three acceptance strategies, perturbation strength, cooling schedule) and uses default/random-forest hyperparameters for modelling; there is no automated hyperparameter optimization (e.g., irace, SMAC, Optuna) described."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning was performed. The authors used fixed ILS parameters (e.g., perturbation strength k = N/2; annealing schedule values: initial temperature 0.5, end temperature 0.001, 25 iterations per temperature, alpha 0.8; restart condition) and reference prior code for these settings. They do not report ranges or a search over parameter values."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning is performed; the paper uses fixed parameter settings for ILS (e.g., perturbation strength k = N/2, annealing schedule with specified iterations per temperature and temperatures, restart rule) and reports budgets only for experiments (e.g., termination after 10000 non-improving iterations and 100 independent ILS runs to construct LONs). There is no documented budget for hyperparameter tuning."
+      },
+      "final_tuned_parameters": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform hyperparameter tuning to identify a final best configuration. It uses fixed parameter settings for the iterated local search (e.g., perturbation strength k = N/2; annealing schedule parameters: initial temperature 0.5, end temperature 0.001, iterations per temperature 25, alpha 0.8) and cites these as inherited from prior ILS implementations. There is no section listing a 'best' configuration or final tuned hyperparameters."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper states that default hyperparameters are used for Random Forest and that feature selection is done via recursive feature elimination; there is no hyperparameter tuning performed. Consequently, there is no reported tuning seed. While the study uses randomized processes (e.g., multiple ILS runs and cross-validation), seeds for these processes are not specified in the text. A public data repository is provided, but it does not include tuning seeds."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes performing 100 independent ILS runs per instance (and 100 runs for LON construction), with random initial solutions, but it does not report the specific random seeds, seed lists, or seed ranges used for these final evaluation runs. Reproducibility would require accessing the provided code/data, but explicit seed values are not disclosed in the text."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the number of repetitions: performance metrics are averaged over 100 runs starting from random solutions (Section 4.1.2), and Local Optima Networks (LONs) are constructed from data gathered over 100 independent ILS runs with the standard acceptance strategy (Section 4.2)."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "Automated feature selection is used: the paper employs Recursive Feature Elimination (RFE) with the caret package to select model predictors. The Random Forest hyperparameters are described as default (not tuned via grid/search/BO), and there is no indication of automated hyperparameter optimization tools being used. Thus, while some parameter choices are defaults, the parameter-setting process includes an automated feature-selection step."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper provides explicit metric definitions for both custom funnel/LON metrics and standard performance metrics. Definitions include: (i) funnel depths (mean and maximum depths of shortest monotonic paths from origin local optima to sinks for optimal and suboptimal funnels) and related LON metrics (incoming strength to optimal sinks, size of optimal funnels as a proportion of nodes, landscape ruggedness as the number of local optima); (ii) local optima network concepts (local optima, monotonic perturbation edges, sinks, funnels); and (iii) performance metrics used in experiments (runtime in iterations and success rate). These definitions appear in sections 3.2\u20133.3 and 4.3.2, with performance metrics described in 4.1.2."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for results: it provides means over 100 ILS runs for runtime and success rate, average funnel depths, and also includes RMSE and R^2 with standard deviations across 10-fold cross-validation in Tables 2\u20133, plus p-values for correlations."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper reports aggregated runtime statistics, but expressed as the number of iterations until termination (not in seconds). They provide mean runtimes over 100 ILS runs for each acceptance strategy and discuss correlations with funnel depths and performance. While time is not given in standard time units (seconds/minutes), it is an aggregated runtime measure."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper uses statistical tests to validate results by reporting Spearman rank correlations (non-parametric) with associated p-values (e.g., p<0.001) to relate ILS performance to funnel-depth features. They also discuss significance thresholds (e.g., 0.05) in declaring results significant. Additionally, predictive modeling metrics (RMSE, R^2) are presented, but the explicit tests informing conclusions are the correlation analyses with p-values."
+      },
+      "significance_level_reported": {
+        "value": "N",
+        "disambiguation": "The paper uses statistical tests (Spearman correlations) and reports associated p-values (e.g., p<0.001, p<0.01, p<0.05) and mentions that 0.05 is a reasonable significance threshold, but it does not explicitly specify an alpha level used (e.g., \u03b1 = 0.05) to determine significance."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The study reports multiple pairwise Spearman correlations (e.g., in the correlation matrix, Figure 4) with p-values, but there is no mention of applying any multiple-testing correction (e.g., Bonferroni, Holm, or FDR). Therefore, multiple tests were performed without correction."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/sarahlouisethomson/funnel-depths-acceptance-criteria']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided artifact URL points to a GitHub repository (https://github.com/sarahlouisethomson/funnel-depths-acceptance-criteria) rather than a DOI or an archival/DOI-backed link. Since it is a general repository URL (likely to the main branch) rather than a specific commit URL or an archived DOI, it is not considered persistent by the given criteria. If a DOI (e.g., via Zenodo) or a commit-specific/archived URL were provided, that would be persistent."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "Public repository at https://github.com/sarahlouisethomson/funnel-depths-acceptance-criteria appears to contain only data artifacts (e.g., .RData files for Local Optima Networks) and no source code or scripts implementing the ILS variants or funnel-depth computations described in the paper. The paper notes data publishing but does not provide publicly available algorithm source code within the repo, making the algorithm implementation not publicly available based on the provided artifacts."
+      },
+      "pre_post_processing_code": {
+        "value": "N",
+        "disambiguation": "The repository contains binary data artifacts (46 RData files for LONs) but no data cleaning, transformation, or preparation scripts or code. While the paper states that data are publicly available, preprocessing/postprocessing code is not provided in the repository."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "The repository link (https://github.com/sarahlouisethomson/funnel-depths-acceptance-criteria) appears to contain precomputed Local Optima Networks data (e.g., various lons/*.RData files) but does not include plotting/analysis scripts to generate figures or tables. The paper mentions that figures were produced with R/igraph, but no corresponding code is provided in the artifacts, so the figure/table generation code is not available in the repository snapshot."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper provides aggregated runtime and success-rate metrics, and the repository contains Local Optima Network (LON) artifacts (.RData files) for many QAP instances as well as summarized results, but there is no accessible per-run or per-instance raw objective values (e.g., individual fitness values or full set of run-by-run fitness outcomes) in the provided artifacts. The available data appear to be processed metrics and aggregated statistics rather than raw objective values."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper reports data publishing and provides a link to a GitHub repository with processed data (e.g., Local Optima Networks LONs in .RData form, LON metrics, and model data) rather than raw per-run solution permutations. The artifacts appear to be aggregated metrics and experimental results (runtimes, success rates, funnel/depth features) and code/data utilities for replication, not raw solution data. Therefore raw solution data (exact solution instances/solutions per run) are not provided; only objective values and processed data artifacts are available."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper reports runtime as aggregated metrics (mean runtimes over 100 runs) for three ILS acceptance strategies, and the available repository artifacts (LON data files) do not include per-run timing logs. Thus, only aggregated timing data is evidenced in the artifacts, not raw per-run times. The paper discusses raw performance in aggregate form (means and RMSE for predictive models), with per-run data not provided in the supplied repository. (See sections detailing runtime as a metric and the 100-run aggregation.)"
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The linked repository appears to contain data files (e.g., multiple LON-related .RData files) rather than runnable code. There is no README with setup instructions, no usage tutorials, and no explicit dependency information. Therefore, there is insufficient documentation to run or reproduce code from this repository."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "The repository provides 46 LON data files (file_count: 46) corresponding to QAPLIB instances in the paper (e.g., tai30a/b, nug25/30, lipa/ste/bur/esc etc.), covering the moderate sizes (25\u201350 facilities) used in the study. This matches the paper\u2019s experimental setup which constructs Local Optima Networks (LONs) from 100 independent ILS runs on 46 moderate-size QAP instances and analyzes funnel-depth metrics. Datasets present align with the Quadratic Assignment Problem instances described, and instance names in the repo correspond to those referenced in the paper (QAPLIB types). The paper also notes data publication via a public GitHub repo, which is reflected by the repository\u2019s accessible URL and the 46 Lon files. Taken together, artifacts are consistent with the paper\u2019s methodology and claims."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The repository provides binary data artifacts (46 LON .RData files) that correspond to instance results from the paper, which helps with post-hoc analyses. However, there is no source code, scripts, or configuration files to reproduce the experiments from scratch (ILS variants, funnel-depth computations, LON construction/metrics, clustering, and Random Forest modeling). Reproducing the paper\u2019s results requires: (i) the implementation of St\u00fctzle\u2019s ILS and its three acceptance strategies, (ii) the pipeline to construct compressed monotonic LONs and compute funnel-depth metrics, (iii) the analysis scripts (clustering, visualisation, correlation, and RF-modeling) or equivalent configurations, and (iv) parameter/config files used for runs. Without runnable code or detailed configuration, the artifacts are insufficient for full reproduction despite the available data files."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "The repository snapshot contains only data artifacts (e.g., many LON-related .RData files) and no obvious executable entry point (no main.py, train.py, run.sh, or R scripts provided in /workspace/cloned_repo). While the paper refers to code and a GitHub repository, the cloned content here does not include runnable code or a clearly documented setup to execute an experiment. Therefore execution cannot be verified in this environment, and the appropriate conclusion is NA (Not Applicable)."
+      },
+      "reusable": {
+        "value": "N",
+        "disambiguation": "Artifacts exist (46 binary .RData files containing Local Optima Networks data for QAP instances) but are not readily reusable. The repository consists of precomputed data files with opaque names and no accompanying code, data dictionary, or loader utilities. There is no README or documentation detailing file formats, how to load or interpret the data, or how to reproduce the study\u2019s results. The binary nature of the .RData files further reduces accessibility for reuse without specialized tooling. To be highly reusable, the repo would need: clear data schemas and documentation, loader scripts (R/Python), example notebooks, and modular code to generate or extend funnel-depth metrics and ILS results from raw data."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The repo provides 46 precomputed Local Optima Network (LON) data files (one per QAP instance) which could in principle support re-examination of funnel/arc metrics derived from LONs. However, the artifacts needed to reproduce the paper\u2019s empirical results end-to-end are missing: there is no code for running St\u00fctzle\u2019s Iterated Local Search (ILS) with the three acceptance strategies, no scripts to compute funnel depths and other LON metrics from raw graphs, and no code or data for the Random Forest modeling pipeline (feature selection, training/test splits, hyperparameters) used to obtain the reported correlations and runtime explanations. Without the ILS implementation, the exact 100-run experiments, seeds, and the full analysis pipeline, the main results (e.g., regressions explaining up to ~96% of runtime variance, comparisons across acceptance strategies, and Table 1/2/3 conclusions) cannot be independently reproduced purely from the provided artifacts. Hence, the paper\u2019s reproducibility is not Y, but N."
+      }
+    }
+  }
+}

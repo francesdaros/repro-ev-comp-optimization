@@ -1,0 +1,170 @@
+{
+  "Escaping large deceptive basins of attraction with heavy-tailed mutation operators": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Tobias Friedrich and Francesco Quinzan \u2013 Hasso Plattner Institute for Digital Engineering gGmbH (HPI), Potsdam, Germany; Markus Wagner \u2013 The University of Adelaide, Adelaide, Australia."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in the GECCO 2018 Best Paper Nominations list. The page enumerates nominated papers across tracks (e.g., RW, EMO, ENUM, CSS, ECOM, CSE, GA, GP, RW for Insider Threat, EML, GECH, GPS, GP data/evolutions, etc.), and the title \"Escaping large deceptive basins of attraction with heavy-tailed mutation operators\" does not appear among the listed nominations."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in the GECCO 2018 Best Paper Awards list. The official page lists the Best Paper Award winners as: CS - Data-efficient Neuroevolution with Kernel-Based Surrogate Models; DETA+THEORY+GECH - Evolving Mario Levels in the Latent Space of a Deep Convolutional Generative Adversarial Network; ECOM - Enhancing Partition Crossover with Articulation Points Analysis; EML - Evolving Bagging Ensembles Using a Spatially-Structured Niching Method; EMO - A New R2 Indicator for Better Hypervolume Approximation; ENUM - PSA-CMA-ES: CMA-ES with Population Size Adaptation; GA - Tunneling Between Plateaus: Improving on a State-of-the-Art MAXSAT Solver using Partition Crossover; GP - Program Synthesis using Uniform Mutation by Addition and Deletion; RWA - Benchmarking Evolutionary Computation Approaches to Insider Threat Detection. The queried paper does not appear among these winners."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit pseudocode blocks labeled as Algorithm 1, Algorithm 2, and Algorithm 3, detailing procedures such as the (1+1) EA framework and two mutation operators (fmut\u03b2 and cMutp). These blocks present step-by-step, code-like descriptions."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper includes clear natural-language descriptions of combinatorial optimization problems: the Minimum Vertex Cover (MVC) described as \u2018Given a graph G=(V,E) of order n find a minimal subset U\u2286V s.t. each edge in E is adjacent to at least one vertex,\u2019 and the Maximum Cut (maxCut) described as \u2018Given a directed graph G=(V,E) find a subset U\u2286V s.t. the sum of the weights edges leaving U is maximal.\u2019 These definitions appear in Section 4 (4.1 and 4.2) on combinatorial optimization."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper contains explicit mathematical formulations of combinatorial optimization problems and mutation-based search processes. Key elements include: - Formal problem definitions and objective functions for combinatorial problems such as Minimum Vertex Cover (MVC) on complete bipartite graphs and Maximum Cut (maxCut), with definitions of graph structure, the flow function f(U) for maxCut, and lexicographic/objective formulations for MVC. - Pseudo-Boolean landscape definitions such as OneMax, TwoMax, Jump(m,n) with their objective functions. - Mutation operators defined with precise probability rules: uniform mutation (flip each bit with probability p), fmut\u03b2 (k-bit flip with probability \u221d k^{-\u03b2} via a discrete power-law distribution D\u03b2 n/2 with Pr[X=k] = k^{-\u03b2}/H\u03b2 n/2), and the cMutp operator (k-bit flips with a distribution dependent on p). - Algorithmic framework (1+1) EA and accompanying formal analysis (lemmas, theorems) giving expected runtimes and approximation guarantees. Overall, there are multiple explicit equations and constraints describing objective functions, variables, and algorithms, confirming a mathematical formulation of the combinatorial optimization problems."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper reports hardware specs for experiments: Lenovo compute cluster with Intel Xeon E5-2698 v3 @ 2.30GHz and 128GB RAM; and MacBook Pro with Intel Core i7, 3.1 GHz, 16 GB RAM. Operating system details are not specified."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper conducts experiments on synthetic benchmark problems (OneMax, TwoMax, Jump, MVC, maxCut) and on complete bipartite graphs, but does not report a separate training/tuning dataset that is distinct from the testing/validation data. They do perform hyperparameter tuning (e.g., using irace to optimize mutation distribution), but this is a tuning procedure applied to the same problem distributions rather than a separate dataset split for training versus testing."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The experiments are conducted on synthetic benchmark problems (OneMax, TwoMax, Jump, MVC, maxCut) and involve tuning of mutation distributions using irace. There is a stated \u201cfinal testing phase\u201d where the best configurations are run to obtain stable averages, but there is no explicit separate test/validation dataset held out from the training/tuning data. All evaluations appear to be on the same types of benchmark instances used for tuning."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper provides a public link to artifacts: code and results are available at https://cs.adelaide.edu.au/optlog/research/combinatorial.php, and it also notes that the code and experimental settings are available (or can be provided on request)."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and uses baselines: the standard uniform mutation (p for each bit), and the power-law mutation fmut\u03b2, against which it compares its proposed cMutp operator. It includes experimental results and tables (Jump, MVC, maxCut, etc.) comparing these methods, and even uses irace to contrast configurations. Baselines are named and described in Algorithms 2\u20133 and in the experimental sections."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The authors explicitly state they used irace (automated algorithm configuration) to evolve the mutation-rate distribution for the (1+1) EA, with a budget of 100,000 runs and final testing of the best configurations; this is automated hyperparameter optimization."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents hyperparameter tuning ranges for mutation probabilities. It uses an automated configurator (irace) to optimize a discrete distribution over mutation sizes (p1,\u2026,p10 corresponding to flipping 1\u202610 bits) for Jump(m,n) with n=10, and provides Table 1 listing the specific p1\u2026p10 values (summing to 1 in each configuration). It also reports separate experiments with explicit p values (e.g., p \u2208 {0.1,0.5,0.9}) in Tables 2\u20134. Thus, the exact search space and the ranges used for tuning are explicitly documented."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents a tuning budget: it uses irace with a budget of 100,000 (1+1) EA runs, with each run capped at 1000 iterations; during tuning, configurations are evaluated up to 10,000 times (as shown in Table 1); in the final testing phase, the best configurations are run 10,000 times."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper reports final tuned hyperparameters in Table 1 via irace results for the mutation distribution of the cMutp operator on Jump(m,n) with n=10, m=3. It lists explicit probabilities for the mutation choices p1..p10 (e.g., p1=0.70, p2=0.03, p3=0.03, p4=0.02, p5=0.02, p6=0.02, p7=0.04, p8=0.04, p9=0.02, p10=0.06), representing the final configured parameter values."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes hyperparameter tuning via irace for mutation distributions and mentions multiple runs (e.g., 100 repetitions, 100,000 evaluations) but does not report any random seed used for tuning; there is no reproducibility statement about seeds in the text provided. Seed details, if any, would likely be in the linked code repository, but are not specified in the paper itself."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports numbers of runs and experimental budgets (e.g., 100 independent runs, 1000/10000-step budgets, irace configurations, hardware), but does not list random seed values or seed ranges used for the final evaluation runs. No seeds are reported in the methods or supplementary material."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper specifies the number of experimental repetitions in several places: Jump(m,n) experiments are averaged over 100 runs; Figure 2 caption states 100 runs per configuration; Table 1 reports results from 10,000 runs; Section 5.1 describes a budget of 100,000 (1+1) EA runs for irace and that the final testing phase uses 10,000 repetitions. Therefore, the number of repetitions is clearly specified across experiments."
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper uses automated algorithm configuration (AAC) with irace to tune the mutation distribution for the (1+1) EA (e.g., the probabilities over different k-bit flips in the cMutp operator). They report using irace (budget 100,000 runs) to optimize these parameters and present irace results (Table 1), plus follow-up testing with the best configurations. This indicates parameter values were determined by an automated search rather than manual hand-tuning."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines and uses explicit evaluation metrics. It reports runtime and performance using concrete metrics, and provides definitions/formulations for the underlying problems and objectives. Key points: - Runtime is analyzed and reported in terms of the number of fitness evaluations (theoretical bounds like O(n/p log n) and experimental runtimes). - The experimental setup measures iterations to reach the global optimum (Theorem 5-style description in the text states: \u201cThe (1+1) EA performance is measured in the number of iterations it takes to find the global optimum, capped at 1000 iterations per run\u201d). - They report sample means and standard errors across multiple runs (e.g., \u201cthe best configurations are run 10,000 times to achieve stable average performance values with a standard error of the mean of 1%\u201d and tables showing \u201csample mean\u201d). - They define objective functions (OneMax, TwoMax, Jump) and problems (MVC, maxCut) with formal definitions, so \u201cfitness\u201d values and their improvements are well-defined. - For maxCut they present an approximation guarantee ((1/3 \u2212 \u03b5/n^2)-approximation) and discuss the associated runtime, indicating a defined performance metric beyond raw fitness. Overall, the evaluation metrics used are defined or explicitly described."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in its experiments: it uses sample means across multiple runs (e.g., 100 runs for Jump(m,n) experiments; final testing phase uses 10,000 runs to obtain stable averages) and explicitly mentions a standard error of the mean (1%) for the final results. Hence, aggregated statistics are reported."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper does include runtime considerations, but only in terms of fitness evaluations and fixed budgets (e.g., 100, 1000, 10000 fitness evaluations) and not wall-clock times (seconds/minutes/hours). It reports means over runs in terms of iterations or solution quality, but there are no aggregated timing statistics reported with explicit time units."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper performs experimental comparisons and explicitly mentions using irace with the f-race procedure, which employs the Friedman test to compare configurations. While results are reported as means with standard errors, the underlying comparison framework (Friedman test via f-race) constitutes a statistical test usage to compare results."
+      },
+      "significance_level_reported": {
+        "value": "N",
+        "disambiguation": "The paper uses statistical testing (e.g., irace with Friedman tests for algorithm configuration), but it does not report any alpha level (significance threshold) or p-value thresholds used for those tests."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper compares mutation operators by reporting averages and standard errors across multiple runs and does not report p-values or perform statistical hypothesis tests. Consequently, there is no application of a multiple-testing correction (e.g., Bonferroni, Holm, BH) in the results. (Note: irace is used for configuration and it mentions Friedman tests internally, but these are not presented as corrected multiple-comparison results in the paper\u2019s outcomes.)"
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['http://iridia.ulb.ac.be/irace']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The URL http://iridia.ulb.ac.be/irace is an institutional project page, not a DOI or a link to a specific archived version (e.g., a GitHub commit). It is not a persistent archival artifact."
+      },
+      "algorithm_code": {
+        "value": "N",
+        "disambiguation": "The paper claims that the Java implementation of the (1+1) EA (including the cMutp operator) and experimental results are publicly available at a URL (https://cs.adelaide.edu.au/optlog/research/combinatorial.php). However, in the provided repository data this URL is inaccessible (connection failed), and the paper also states that code is available upon request rather than in a public repository. The repository contents do not include the algorithm source code. Therefore, public availability of the author-created code cannot be confirmed; the evidence points to N (link broken / not publicly accessible)."
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "The paper analyzes evolutionary algorithms on synthetic benchmarks (OneMax, TwoMax, Jump, MVC, maxCut) and discusses experimental setup, but there is no data preprocessing or postprocessing code described or provided. The repository artifacts shown (irace-related materials) pertain to algorithm configuration tools and experiment settings, not data cleaning/transformation scripts."
+      },
+      "analysis_code": {
+        "value": "N",
+        "disambiguation": "No figure/table generation code is present in the provided repository artifacts. The paper states that code and results are available at the Adelaide URL (https://cs.adelaide.edu.au/optlog/research/combinatorial.php), but this link is inaccessible in the current dataset. The available repository contents only include IRACE-related materials and some binary data (e.g., tsp instances, PDFs), with no scripts or sources to reproduce the figures or tables from the paper."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated results (e.g., mean fitness values, average runtimes, and sample means) for experiments on OneMax/TwoMax, Jump, MVC, and maxCut. There are no per-run or per-instance raw objective values provided in the paper text. The accompanying repository artifacts shown do not include raw per-run data, only aggregated metrics. The external link to raw results is not accessible in this dataset."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper provides aggregated objective values (fitness, runtimes, success rates) and experimental results, but does not supply raw solution data (i.e., the actual solution vectors/bitstrings or recorded per-run solutions). The repository contents shown are binary artifacts (datasets, irace package) and do not include stored raw solutions. Therefore, raw solution data are not provided."
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "The paper reports experimental results using budgets measured in fitness evaluations/iterations (e.g., 100, 1000, 10000 evaluations) and provides aggregated means over multiple runs. It does not report per-run wall-clock timings or provide raw timing data files/artifacts. Therefore, no raw timing data is provided; only aggregated timing in terms of evaluations is used."
+      },
+      "functional_documentation": {
+        "value": "Y",
+        "disambiguation": "The repository provides documentation to run the IRACE code used in the paper: irace-package.pdf (package documentation and setup guidance) and irace-comex-tutorial.pdf (usage examples/tutorials), plus IridiaTr2011-004.pdf. Although there is no visible README, the included PDFs offer installation, usage instructions, and dependency information (as documented in the package/tutorial materials), which is sufficient to run the code. The external irace site is also referenced for access to the code."
+      },
+      "functional_consistency": {
+        "value": "N",
+        "disambiguation": "The provided artifacts do not contain the core experimental data, code, or datasets described in the paper. The paper centers on (1+1) EA with heavy-tailed/non-uniform mutations and experiments on Jump, OneMax, TwoMax, MVC, and maxCut (with specific instances such as Jump(n,m), complete bipartite graphs Wa,b, and directed graphs). The repository only includes general irace documentation/pdf files and some binary tsp data, plus an inaccessible link to a combinatorial repository; there are no Jump/OneMax/TwoMax implementations, MVC/maxCut instance data, or results reproducing the paper\u2019s experiments. While irace-related materials are tangentially related to the methodology, they do not substantiate the paper\u2019s described artifacts. Therefore the artifacts do not match the paper\u2019s scope, yielding N. "
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The provided artifacts are not sufficient to reproduce the results. While the paper and some related PDFs are available, the repository lacks the actual source code for the (1+1) EA and irace configuration used in the experiments, data generation scripts or concrete problem instance generators (e.g., Jump functions, MVC/maxCut graphs), and reproducible run scripts. Additionally, an external code/data link referenced in the paper is inaccessible, hindering replication. As-is, key components needed for reproduction (code, data, and configuration) are missing."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No executable code or runnable artifacts are provided in the repository snapshot. The available items are binary archives and PDFs (e.g., tsp-instances-training.tar, irace-package.pdf) and there is no source code, script, or runnable entry point detected. An attempt to access /workspace/cloned_repo failed (no such directory), and while /workspace contains some data/uploads, there is no runnable code to execute. Therefore, execution is Not Applicable."
+      },
+      "reusable": {
+        "value": "N",
+        "disambiguation": "The repository provides mainly binary PDFs, dataset archives (tsp instances) and a link to the irace configuration tool, but no usable source code, modular library, or well-documented API implementing the heavy-tailed mutation operator or EA described in the paper. The external irace resource is not included in a ready-to-use, self-contained package, and one of the cited URLs is inaccessible. As a result, the artifacts are functional for reading and reference but not readily reusable for extension or integration."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The paper provides empirical results and claims availability of code and results at an external URL, but in the supplied artifacts there is no runnable implementation of the algorithms (1+1) EA with cMutp/fmut\u03b2, no Jump/OneMax/TwoMax experiment scripts, and no data generators for the MVC/Max-Cut instances. The repository entry for the external link is inaccessible, and the included files are largely unrelated (tsp data, irace PDFs, etc.). Therefore, there is no complete set of artifacts (code, data, and execution instructions) publicly available to reproduce the experiments end-to-end. The only partial artifact is access to irace tooling, but this is not sufficient to rerun the paper\u2019s results."
+      }
+    }
+  }
+}

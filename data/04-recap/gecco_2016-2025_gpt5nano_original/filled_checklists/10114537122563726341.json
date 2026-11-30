@@ -1,0 +1,170 @@
+{
+  "Ant Colony Optimization for Tourist Route Planning": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Nanjing University of Information Science & Technology (LITING XU, QIANG YANG, XIN LIN, CHENGZHI QU, ZHENYU LU) and Hanyang University (DANTING DUAN). All authors are affiliated with academic institutions (universities)."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in Best Paper Nominations list for GECCO 2025. I scanned the Best Paper Nominations page; tracks include BBSR, CS, ECOM, EMLE, ENUM, GA, GECH, GP, L4EC, THEORY; no entry matching 'Ant Colony Optimization for Tourist Route Planning'."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in the GECCO 2025 Best Paper Awards list. Searched all listed tracks (BBSR + ENUM, CS + NE, ECOM, EML, EMO, GA + SI, GECH + THEORY, GP, L4EC, RWA) for the title 'Ant Colony Optimization for Tourist Route Planning' and found no match."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper contains explicit pseudocode blocks (Algorithm1 and Algorithm2) with labelled inputs, iterative loops, and update rules, representing pseudocode for the ACS-based tourist route planning algorithms."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper contains natural-language descriptions of the combinatorial optimization problem. It discusses Tourist Route Planning (TRP) and adapts Ant Colony Optimization for it. Narrative sections (e.g., 2.2 Tourist Route Planning and 3.1 New TRP Model, plus 3.2 Route Construction and related content) describe the problem in prose, define the decision problem (order of visiting tourist spots, budgeting constraints, fees), and present the objective (minimize a total route cost incorporating travel costs and spot fees). This provides a natural-language description of a combinatorial optimization problem (variations of a traveling-salesman-like route planning problem)."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical model for a combinatorial optimization problem: the Tourist Route Planning (TRP). It defines G=(spots, edges) as the problem graph, introduces variables representing tours, costs cost(i,j), and spot fees, and gives an objective function (e.g., maximize the total value or minimize tour costs including fees, with a max over tour indices and a defined Cmax). It also includes definitions and constraints related to tours (e.g., visiting cities, route construction, candidate lists, and pheromone-based updates in the ACO adaptation). The presence of these explicit equations and objective/constraint formulations constitutes a mathematical formulation of the combinatorial problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments for Ant Colony Optimization-based tourist route planning but does not provide any hardware/OS details (CPU, RAM, OS, or machine configuration) used to run the experiments in the provided sections."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments on standard benchmark instances (e.g., kroA100, kroA150, rat575, pr299, etc.) with specified budgets for each instance. There is no explicit mention of a separate training (tuning) dataset or a train/test split, nor cross-validation. Hyperparameters appear to be reported per instance rather than using a distinct tuning dataset. Therefore, no separate training dataset is documented."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "No explicit separate testing (or validation) dataset is described. The paper evaluates multiple ACO variants on a common set of benchmark instances (e.g., kroA100, kroA150, kroA200, rat783, pr299, etc.) with budgets per instance, but there is no stated Hold-out test set or distinct training/tuning vs testing split. The experiments appear to use the same benchmark suite for parameter tuning and evaluation."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to code repositories or supplementary materials were found in the paper. The manuscript includes algorithms with pseudo-code and experimental details, but does not provide downloadable artifacts (e.g., GitHub/Zenodo links or supplementary files)."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents baseline comparison methods: a greedy tour baseline (greedy_candidates, greedytour, greedytour_cost) and a best-so-far (gbest tour) baseline, with results comparing multiple adapted ACO variants against these baselines. The baselines are named and described (Greedy tour, gbest tour) and appear in the results tables."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper discusses manual selection and comparison of hyperparameters across several ACO variants (MMAS, AS, ACS, EAS, RAS) and provides parameter values per variant, but there is no mention of any automated hyperparameter optimization tool (e.g., irace, SMAC, Optuna) being used."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper reports specific parameter values used for different algorithms across several instances (e.g., \u03b1, \u03b2, \u03c1, rs for MMAS, AS, ACS, EAS, RAS), indicating tuning was performed. However, it does not provide explicit ranges (min/max or the full set of candidate values considered) for each hyperparameter, so the tunable ranges are not documented."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents tuning budget via an explicit Instance Budget table in the Experiments section. It lists, for each algorithm (MMAS, AS, ACS, EAS, RAS) and for various TRP instances (e.g., kroA100, kroA150, kroA200, rat575, etc.), the number of configurations or evaluations allotted (e.g., 4000, 6000, 8000, 10000). This provides a clear budget (in terms of configurations/evaluations) used during tuning/testing."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper includes a table titled 'Instance Parameter Value' that lists final tuned hyperparameters for multiple ACO variants (MMAS, AS, ACS, EAS, RAS) across several benchmark instances, showing the final values for parameters such as NP, alpha (\u03b1), beta (\u03b2), rho (\u03c1), and rs."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper discusses several ACO variants and experimental results, but it does not report any random seed used for hyperparameter tuning or for the experiments. No tuning-seed value is mentioned in the main text, figures/tables, or in the provided supplementary material. Therefore, tuning seed is not specified."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes various experiments and multiple runs (e.g., across different instances and budgets) but does not list any random seeds (nor a seed list or range) in the experimental methodology, reproducibility section, or supplementary materials provided. Therefore final-run seeds are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments comparing multiple ACO variants across several test instances and reports aggregated results (e.g., best tour values, sums, and rankings) but does not provide an explicit number of independent repetitions/trials per experiment. Therefore the repetition count is not specified."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper specifies parameter values and configurations (e.g., pheromone initialization, route construction, local search, pheromone updating, FES-related parameters, \u03b1, \u03b2, \u03c1, q0, etc.) for different ACO variants and instance budgets, but there is no mention of using automated hyperparameter tuning tools (such as irace, SMAC, grid search, random search, Bayesian optimization). The values appear to be chosen manually, likely based on prior literature or preliminary experiments."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines several metrics and provides explicit formulas/descriptions for them. Examples include: (1) route cost for constructing a tour as cost(i,j) + spot(tour_i).fee; (2) Cmax as the objective value of a route; (3) greedytour_cost and greedytour_value with greediness based on spot[j].value and spot[j].fee; (4) tour costs for candidate routes (tourk_cost, etc.); (5) Sumvalue and tour_value as sums of spot values/fees for visited cities, used in local search and pheromone updating; (6) gb esttour_value and gb esttour related metrics for best/global tours; and (7) spot[i].value and spot[i].fee as data attributes. These definitions indicate explicit metric formulations rather than relying on undefined acronyms.)"
+      },
+      "aggregated_statistics": {
+        "value": "N",
+        "disambiguation": "The paper presents results as per-instance values across different TRP instances and algorithms (MMAS, AS, ACS, etc.), with some aggregate-looking elements like a Rank table and Sumvalue, but it does not provide explicit aggregated statistics such as means, medians, standard deviations, or confidence intervals across runs or across instances."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results focusing on solution quality (gbest, tour values, and related statistics) across runs and configurations, but it does not provide aggregated timing statistics (no mean/median runtimes or time units in seconds/minutes/hours, nor runtime comparisons)."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results for various ACO-based strategies (e.g., greedy/gbest, Greedytour, etc.) and compares performance across problem instances, but there is no evidence of statistical hypothesis testing, p-values, or tests (t-test, Wilcoxon, ANOVA) being used to assess significance or compare results."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper includes a table of algorithm parameters (e.g., \u03b1, \u03b2, \u03c1) for MMAS/ACS/etc., where \u03b1 appears as a control parameter for the Ant Colony Optimization methods rather than as a statistical significance level. There is no explicit mention of a statistical significance threshold (e.g., \u03b1 = 0.05) or p-value/confidence interval reporting in the provided text, so no significance level for statistical tests is reported."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper does not report any statistical hypothesis tests or p-values, nor any multiple testing corrections (e.g., Bonferroni, Holm, BH). While multiple algorithms and instances are compared, the evaluation appears non-statistical and does not describe performing or correcting for multiple statistical tests."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

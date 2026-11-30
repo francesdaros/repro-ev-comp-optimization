@@ -1,0 +1,170 @@
+{
+  "MOEAs Are Stuck in a Different Area at a Time": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "University of Birmingham, Harbin Institute of Technology"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'MOEAs Are Stuck in a Different Area at a Time' does not appear in the list of Best Paper Nominations for GECCO 2023. I searched through all tracks listed (GA, Theory, RWA, C, GA, GEC, ACO-SI, ECOM, SBSE, ENUM, GP, etc.) and the specific title was not found."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'MOEAs Are Stuck in a Different Area at a Time' was not found in the list of GECCO 2023 Best Paper Awards. The EMO Track winner was 'Pareto Local Optimal Solutions Networks with Compression, Enhanced Visualization and Expressiveness' by Arnaud Liefooghe et al."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper analyzes the behavior of existing Multi-Objective Evolutionary Algorithms (MOEAs), specifically NSGA-II, SMS-EMOA, and MOEA/D. While the paper describes the mechanisms of these algorithms (e.g., non-dominated sorting, hypervolume indicator, decomposition) in the text (Section 2.2) and defines mathematical metrics for distance calculation (Section 4), it does not provide pseudocode blocks or algorithm listings (such as 'Algorithm 1') for the algorithms. The focus is on experimental analysis and observation of search stagnation rather than proposing a new algorithmic procedure that requires pseudocode."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly deals with combinatorial optimization problems (specifically the NK-Landscape and Traveling Salesman Problem). Section 3 ('Optimization Problems Considered') provides clear natural language descriptions of these problems. For example, for the TSP, it states: 'Given a number of cities and the cost of travel between each pair of them, the aim of the problem is to find the route that has the lowest traveling cost for visiting all the cities exactly once and returning to the starting point.' For NK-Landscape, it describes the problem as involving N binary decision variables and interaction functions. Thus, a natural language description of the combinatorial optimization problems is present."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides explicit mathematical formulations for the combinatorial optimization problems tested. Specifically, Section 3.1 defines the Multi-objective NK-Landscape problem with the objective function formula: max f_j(x) = (1/N) * \u03a3 c_ij(x_i, ...). Section 3.2 defines the Multi-objective Travelling Salesman Problem (TSP) by stating the goal is to find the Pareto optimal set of Hamiltonian cycles that minimize m cost objectives on a network L=(V, C). Additionally, Section 2.1 provides general mathematical definitions for multi-objective optimization, including dominance relations (z \u227a z') and Pareto optimality."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments in Section 5 (Results), specifying algorithm parameters, problem settings, and the number of executions (10 times). However, it does not specify the hardware (CPU, GPU, RAM) or the operating system used to run these experiments."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "The paper investigates the behavior of Multi-Objective Evolutionary Algorithms (MOEAs) on optimization problems (NK-Landscape, TSP, DTLZ, WFG). The experiments involve running these algorithms on benchmark instances and measuring the distance between populations obtained from different runs. There is no machine learning model training involved, and thus no separate training or tuning dataset is used or documented."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "This paper investigates the behavior of Multi-Objective Evolutionary Algorithms (MOEAs) on optimization benchmarks (NK-Landscape, TSP, DTLZ, WFG). In this context, the 'data' consists of the problem instances themselves (defined by parameters like number of bits, cities, or specific test suites). The algorithms are evaluated by running them on these instances to observe population stagnation. There is no training/testing split concept here as the algorithms are not learning a function from data; they are optimizing it. The evaluation is performed on the same standard benchmark instances used to define the problem setup, without a separate 'test' dataset distinct from the 'training' data."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper does not contain links to code repositories (e.g., GitHub), data sets, or supplementary materials in the abstract, footnotes, or conclusion. However, the paper presents experimental results based on specific algorithms (NSGA-II, SMS-EMOA, MOEA/D) and standard benchmark problems (NK-Landscape, TSP, DTLZ, WFG) with defined parameters, which are reproducible components, even without provided artifacts."
+      },
+      "baselines_documented": {
+        "value": "NA",
+        "disambiguation": "The paper does not propose a new method to be benchmarked against existing baselines for performance comparison (e.g., using metrics like hypervolume or IGD to show one MOEA is better than another). Instead, it investigates the behavior of three well-established MOEAs (NSGA-II, SMS-EMOA, and MOEA/D) by comparing their population convergence behaviors (specifically, the distance between final populations from different independent runs) on combinatorial vs. continuous problems. The 'comparison' is between the behaviors of these standard algorithms under different problem types, not a competitive evaluation of a new algorithm against a baseline."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper states in Section 5.1 that the parameters of the algorithms were configured as in their original papers and that common settings of parameters in evolutionary search were used. It explicitly mentions that population size was set to 100, and specific crossover and mutation rates were chosen based on references. There is no mention of using any automated hyperparameter tuning tool (such as irace, SMAC, Optuna) or performing an automated search for the algorithm parameters."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states in Section 5.1 that 'All the parameters of the algorithms were configured as the same as in their original papers' and used 'Common setting of the parameters in evolutionary search'. No hyperparameter tuning or search for parameter ranges (such as population size, mutation rate, or distribution indices) was performed in this study; fixed standard values were used throughout the experiments."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper states that 'All the parameters of the algorithms were configured as the same as in their original papers' and that 'Common setting of the parameters in evolutionary search was used.' The authors explicitly report using standard, recommended settings from the literature (e.g., crossover rates, mutation rates, population size 100) rather than performing any hyperparameter tuning or optimization for the algorithms themselves. Therefore, no tuning budget is applicable."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the final parameter settings used in the 'Experimental Design' section (Section 5.1). It states that 'All the parameters of the algorithms were configured as the same as in their original papers' and 'Common setting of the parameters in evolutionary search was used.' Specific values are provided: population size (100), crossover rates (0.9 for NK-Landscape, 1.0 for TSP and Continuous), mutation rates (1/n), and distribution parameters (20). It also specifies problem instance settings such as N=50, K=10 for NK-Landscape, N=100 cities for TSP, and standard DTLZ/WFG settings."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes an experimental study involving the execution of three MOEAs (NSGA-II, SMS-EMOA, MOEA/D) on various problems. In Section 5.1 (Experimental Design), the authors state that they used 'normal setting of their parameters' and that 'All the parameters of the algorithms were configured as the same as in their original papers.' This implies that standard or default parameters were used rather than an extensive hyperparameter tuning process. Furthermore, the paper mentions using 'random executions' (10 times) and 'randomly generated' problem instances, which are stochastic processes typically requiring a seed for reproducibility. However, no specific random seed value is reported anywhere in the text, tables, or supplementary information provided. Since stochastic algorithms were run and parameters were set (even if default), but no seed was specified to ensure exact reproducibility of the random runs, the value is N (Tuning/Configuration was performed/implied for the algorithms, but the seed for the random processes was not specified). If 'tuning' is strictly interpreted as an active search for optimal hyperparameters, one might argue NA, but in the context of reproducibility checks for evolutionary algorithms, the lack of a seed for the random runs is the critical missing piece. Given the prompt asks for 'tuning seed' and the paper uses fixed/default parameters without mentioning a seed for the random number generator used in the algorithm runs, N is the most appropriate classification for 'parameters used but seed not specified'."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes experimental runs (e.g., 'we execute each algorithm 10 times' in Section 5.1) and reports statistical results (mean and standard deviation) in Table 1. However, the specific random seeds used for these final runs are not listed in the methodology, results, or any other section of the paper."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5.1 (Experimental Design) that 'To calculate the distance metric of populations obtained by different executions of an MOEA, we execute each algorithm 10 times.' Additionally, the caption for Table 1 confirms that the results are obtained from 'ten executions'."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper states in Section 5.1 (Experimental Design) that 'All the parameters of the algorithms were configured as the same as in their original papers' and 'Common setting of the parameters in evolutionary search was used.' It explicitly mentions that problem sizes and variable operators (crossover/mutation rates) were set based on 'recommended settings in their original studies' or 'common practice.' There is no mention of using automated tuning tools (like irace, SMAC, or grid search) to optimize the hyperparameters."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the evaluation metric used, referred to as the 'Distance Metric' (or distance between populations/solution sets). Section 4 ('Distance Metric') provides clear mathematical formulas for calculating the distance between two solutions for different problem types (NK-Landscape in Eq. 1, TSP in Eq. 2, and Continuous Problems in Eq. 3) and for calculating the distance between two solution sets (Eq. 4). The results section references these definitions (e.g., 'see Eq. 4') when presenting the experimental data in Table 1."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics for its experimental results. Specifically, Table 1 presents the mean and standard deviation (SD) of the distance metric between populations obtained from 10 independent executions of each algorithm (NSGA-II, SMS-EMOA, MOEA/D) across various problems (NK-Landscape, TSP, DTLZ, WFG). Section 5.1 explicitly states that the authors calculated the 'mean and standard deviation' of the pairwise combinations of the 10 populations."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results involving the execution of MOEAs (NSGA-II, SMS-EMOA, MOEA/D) on various benchmark problems (NK-Landscape, TSP, DTLZ, WFG). However, the statistical results presented in Table 1 and Figures refer to a 'Distance Metric' measuring the separation between populations in the search space, not execution time or computational cost. No runtime statistics (e.g., seconds, minutes, CPU time) are reported in the paper."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper presents experimental results comparing three Multi-Objective Evolutionary Algorithms (NSGA-II, SMS-EMOA, MOEA/D) across several problems (NK-Landscape, TSP, DTLZ, WFG). Table 1 provides the mean and standard deviation of a distance metric for these comparisons. However, the paper does not report any statistical tests (such as t-tests, Wilcoxon, Friedman, or ANOVA) or p-values to determine if the observed differences are statistically significant. The conclusions are based on the magnitude of the mean differences and visualizations, without statistical validation."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper reports experimental results using descriptive statistics (mean and standard deviation) for a distance metric between populations, as shown in Table 1 and Figure 9. However, it does not perform any formal statistical hypothesis tests (e.g., t-test, Wilcoxon rank-sum test) to compare the algorithms, nor does it report p-values or specify a significance level (alpha). Therefore, no statistical tests requiring a significance level were used."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper presents a qualitative and descriptive analysis of the behavior of Multi-Objective Evolutionary Algorithms (MOEAs). It uses descriptive statistics (mean and standard deviation of a distance metric) and visualizations (MDS plots) to illustrate that populations in different executions get stuck in different areas. It does not perform hypothesis testing (such as t-tests, ANOVA, or Wilcoxon tests) to compare the performance or convergence of the algorithms against each other or a baseline. Since no statistical significance tests are conducted, the issue of multiple testing correction is not applicable."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

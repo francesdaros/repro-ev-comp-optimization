@@ -1,0 +1,170 @@
+{
+  "Adaptive Stochastic Natural Gradient Method for Safe Optimization on Binary Space": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Mixed",
+        "notes": "Affiliations found: Kento Uchida \u2014 Yokohama National University; Ryoki Hamano \u2014 CyberAgent; Masahiro Nomura \u2014 Institute of Science Tokyo; Shinichi Shirakawa \u2014 Yokohama National University."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in Best Paper Nominations (GECCO 2026). I scanned the GECCO 2026 Best Paper Nominations page, which lists multiple tracks (e.g., L4ECA, ECOM, GP, EMO, RW A, ENUM, CS, etc.). The title 'Adaptive Stochastic Natural Gradient Method for Safe Optimization on Binary Space' does not appear among the nominated papers."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in GECCO 2026 Best Paper Awards list. The title 'Adaptive Stochastic Natural Gradient Method for Safe Optimization on Binary Space' does not appear among the listed Best Paper Award recipients for any track (BBSR + ENUM; CS + NE; ECOM; EML; EMO; GA + SI; GECH + THEORY; GP; L4EC; RWA). If you provide a different year or track, I can re-check."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit algorithm blocks: Algorithm 1 ASNG with Bernoulli distribution and Algorithm 2 Safe ASNG. These provide step-by-step procedural descriptions (inputs, loops, sampling x ~ Bernoulli(\u03b8), evaluations, gradient estimation, parameter updates, projections, and safe-region computations using Lipschitz constants and Walsh-based surrogates)."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper discusses safe optimization in a binary space and explicitly formulates the combinatorial optimization problem in natural language and math: maximizing a black-box objective f(x) over x in {0,1}^d subject to safety constraints s_j(x) \u2265 0, where x is a binary vector (a combinatorial search space). The Introduction and Section 2 describe the binary domain, the need for safe optimization, and provide a narrative description of the problem alongside the mathematical formulation, confirming presence of a natural language description of the combinatorial optimization problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper formulates a constrained optimization in binary space: maximize f(x) with x in {0,1}^d subject to s_j(x) \u2265 0 for j = 1..p (Equation 1). It defines the search distribution over binary vectors (Bernoulli with parameter \u03b8), and provides the expected objective J(\u03b8) = \u222b f(x) p_\u03b8(x) dx (Equation 2) with p_\u03b8(x) given by (3), along with the natural gradient update (Equations 4\u20135). It also introduces a Walsh-function surrogate model for safety functions (Equation 13) and Lipschitz constants with respect to the Hamming distance, plus a safe-region projection approach, thereby giving a complete mathematical formulation of a combinatorial optimization problem in binary space."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "Hardware is documented: experiments measured on an Intel Xeon w7-2595X CPU with software environment details (NumPy 1.26.4 and scikit-learn 1.5.2; GaussianProcessRegressor and LinearRegression are cited). OS and RAM are not specified."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper uses surrogate models (Walsh-based) trained on an archive A that stores all evaluated solutions and their safety values; there is no separate training (tuning) dataset or held-out test set mentioned. Surrogates are updated online using all past evaluations, and evaluation of optimization progress occurs on benchmark functions with multiple trials, not on a distinct train/test split."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "No separate testing/validation dataset is reported. The experiments are conducted by evaluating candidate solutions directly on benchmark binary functions within each run, using previously evaluated solutions to form safe regions and surrogate models. There is no held-out test set or external validation dataset distinct from the evaluation data gathered during optimization."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper provides a code repository link for the discrete Walsh surrogate implementation: https://gitlab.com/florianlprt/wsao, indicating that code artifacts are shared. No explicit supplementary materials are referenced."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents and uses two baseline comparison methods: ASNG with Violation Avoidance (ASNG w. VA) and ASNG with Constraint Handling (ASNG w. CH). It names them explicitly in the Comparison Methods section and describes how each operates (VA retrials to avoid unsafe evaluations using a distance-based criterion; CH using a ranking-based constraint-handling mechanism). These baselines are then used in experiments to compare against Safe ASNG (e.g., in Figure 2 and related results), fulfilling the baseline documentation requirement. While related methods like SafeOpt or Safe CMA-ES are discussed in background, the experimental baselines themselves are clearly named and described."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper states that ASNG adapts its learning rate internally and claims robust performance \u201cwithout hyperparameter tuning.\u201d It does not mention using any external automated hyperparameter optimization tool (e.g., Optuna, SMAC, irace). Hyperparameters are set manually or tuned internally by the algorithm, not via an automated tuning tool."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper provides fixed hyperparameter values (e.g., theta_min/theta_max, alpha, delta_init, lambda, Nseed, Nsafe, Tdata, zeta_data, R) and presents a limited sensitivity analysis for Nsafe, but it does not describe a documented hyperparameter search space or ranges searched during tuning. Therefore, tuning parameter ranges are not documented."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper documents tuning budgets used in experiments, including (i) a maximum iteration budget of d^3, (ii) a hard budget on unsafe evaluations\u2014terminated when the number of unsafe evaluations reaches 100, and (iii) related budget-like settings such as Nseed = 10 safe seeds, Nsafe = 10 \u00d7 d, Tdata = 10 \u00d7 d, \u03b6data = 10, and a fixed sample size \u03bb = 2. The experiments also report #evaluations, illustrating the budgeted search process. These constitute explicit tuning budgets beyond mere algorithm description."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper does not report a single final tuned hyperparameter configuration. It presents explicit experimental settings and their numeric values (e.g., \u03b8min = 1/d, \u03b8max = 1 \u2212 1/d, \u03b1 = 1.5, \u03b4(0) = 1, \u03bb = 2, Nseed = 10, Nsafe = 10 \u00d7 d with variations, R = 2 for d = 10, 25 and R = 1 for d = 50) and includes a hyperparameter sensitivity study for Nsafe, but there is no table or section listing a definitive best/or final set of hyperparameter values."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper discusses using safe seeds (Nseed = 10) to initialize the distribution in Safe ASNG, but it does not report a random seed used for hyperparameter tuning or provide any reproducibility statement with seed values. No RNG seed value is given in the main text or supplementary materials (though a code repository link for Walsh functions is mentioned, it does not include seed specifics)."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper mentions that there are 25 independent trials and that 10 safe seeds are used to initialize the distribution, but it does not provide explicit random seed values or a seed list for the final experimental runs. Therefore, final run seeds are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper reports 25 independent trials per setting. Specifically, it states \"We conducted 25 independent trials for each setting\" and the figures/analysis use the median and interquartile ranges over 25 trials, indicating the number of repetitions is specified."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper specifies fixed hyperparameters and initial settings (e.g., \u03b8min = 1/d, \u03b8max = 1 \u2212 1/d, \u03b1 = 1.5, \u03b4(0) = 1, \u03bb = 2, R depending on d, Nseed = 10 safe seeds, Nsafe = 10\u00b7d, Tdata = 10\u00b7d, \u03b6data = 10) and describes their use without employing automated tuning tools (e.g., grid search, random search, Bayesian optimization, irace/SMAC). There is a brief note on hyperparameter sensitivity, but no automated hyperparameter optimization is performed in the experiments."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines and uses explicit evaluation metrics. It formalizes the optimization problem with an objective function f: {0,1}^d -> R to maximize and safety functions s_j: {0,1}^d -> R with safe solutions satisfying s_j(x) >= 0 for all j. It then reports and analyzes metrics such as: (1) best evaluation gap, defined as the gap between the known optimal value f* (for the benchmark) and the best objective value achieved under safe evaluations (as described in the Experiment 1/2 captions and text); (2) the number of unsafe evaluations, i.e., evaluations of solutions violating safety constraints; (3) runtime/computation time for the update procedures (Figure 1); and it also tracks standard quantities like the number of evaluations and iterations. These definitions and uses show that metrics are defined and referenced rather than assumed or omitted."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics across multiple runs. Specifically, figure captions state they plot the median and interquartile ranges over 25 trials (Experiment 1/2), and another figure notes the results are the average over five trials. The experiment section also mentions conducting 25 independent trials for each setting, indicating aggregated statistics (median, IQR, mean) are provided for results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports runtime statistics with units (seconds) in Figure 1: cumulative computation time for the update step on a 10\u2011D problem, averaged over five trials. It compares methods (ASNG with VA/CH, Safe ASNG with Walsh surrogates vs Gaussian Process) and notes that Walsh-based surrogates are about 1/100th the cost of GP-based surrogates, i.e., aggregated timing statistics are provided."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper performs empirical comparisons across methods using multiple trials (e.g., 25 trials per setting) and reports medians and interquartile ranges, but it does not report p-values, confidence intervals, or perform formal statistical hypothesis tests (t-tests, Wilcoxon, ANOVA, etc.). Therefore no statistical tests are used to validate the results."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No statistical hypothesis tests, p-values, or alpha levels are reported in the paper. The experiments are optimization trials with multiple runs but no significance testing or confidence intervals are described."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper is an optimization methods study with no statistical hypothesis testing or p-values reported; experiments compare methods across functions with multiple runs but do not perform multiple statistical tests requiring correction; hence no multiple testing correction is applied or needed."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://gitlab.com/florianlprt/wsao']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The artifact URL provided (https://gitlab.com/florianlprt/wsao) is a GitLab repository root. It is not a DOI and does not point to a specific commit or an archival snapshot; without a DOI or a commit- or release-specific/archived URL (e.g., Zenodo DOI), the URL is not guaranteed persistent."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "Public repository for Walsh Surrogate-based optimization used in the paper: https://gitlab.com/florianlprt/wsao. The GECCO 2026 paper explicitly cites this repo as the basis for implementing discrete Walsh-function surrogates, Lipschitz-estimation in Walsh space, and related components, which are the key artifacts underpinning Safe ASNG in binary spaces. The provided repository contents include multiple modules (Walsh-based surrogates, analysis/logging utilities, and solver/algo scaffolding) that align with the algorithmic elements described in the paper, indicating that the algorithm code is publicly available."
+      },
+      "pre_post_processing_code": {
+        "value": "Y",
+        "disambiguation": "The repository includes post-processing utilities for results: analysis.py (logging and evaluation), Chrono, and plotting scripts (analysis/plot_optim.py, analysis/plot_mae.py) to visualize results and compute metrics. These constitute data post-processing and result visualization pipelines. There is no dedicated, general data cleaning/preprocessing pipeline for external datasets; data generation for experiments is synthetic within the code."
+      },
+      "analysis_code": {
+        "value": "Y",
+        "disambiguation": "The repository contains explicit plotting/analysis scripts that generate figures/tables for the study, e.g., analysis/plot_optim.py and analysis/plot_mae.py. These scripts read experiment outputs (CSV) and produce PDF figures, enabling reproduction of figures/tables mentioned in the GECCO 2026 paper. Additional experimental scripts and config files are present as artifacts supporting figure generation."
+      },
+      "raw_results_objective": {
+        "value": "N",
+        "disambiguation": "The paper reports aggregated results (median, IQR) over multiple trials (e.g., 25 trials) and plots like best evaluation gap and number of unsafe evaluations. There are no per-run raw objective values published in the paper text. The repository contains code and references to output logs (e.g., out_sample.csv, out_fit_gp.csv), but no raw per-run objective values are included in the artifacts provided."
+      },
+      "raw_results_solutions": {
+        "value": "N",
+        "disambiguation": "The paper presents aggregated experimental results (e.g., best evaluation gaps, numbers of unsafe evaluations) and describes the Safe ASNG method, but it does not provide raw per-instance solution data (the exact candidate solutions x, along with their objective and safety values, per iteration or trial) in the paper text. The repository contents shown include code and benchmarks but no artifacts containing raw solution data. Therefore, raw solutions are not provided."
+      },
+      "raw_results_time": {
+        "value": "N",
+        "disambiguation": "The paper reports timing in aggregate form (Figure 1 shows cumulative computation time averaged over five trials). There is no per-run timing data or raw runtime artifacts provided in the paper or in the repository (only aggregated timings are present)."
+      },
+      "functional_documentation": {
+        "value": "Y",
+        "disambiguation": "The repository provides clear setup instructions, usage examples, and dependency information. It includes a README with setup steps (clone, venv, install), a CLI script (sao/cli/cli_restart.py) and a setup.py listing dependencies (numpy, sklearn, scipy, pandas, matplotlib, joblib, cvxpy, cvxopt). It also contains a sample params file (run/params.txt) and documented usage parameters, enabling the code to be run directly."
+      },
+      "functional_consistency": {
+        "value": "N",
+        "disambiguation": "The GECCO \u201926 paper proposes Safe ASNG for safe optimization in binary spaces, including: (i) Bernoulli ASNG with safe-region projection, (ii) Lipschitz-constant estimation via discrete Walsh surrogates, (iii) a Walsh-based surrogate for safety functions, (iv) a constraint-handling ranking mechanism, and (v) initialization with safe seeds. The provided repository appears to be a Walsh-surrogate optimization framework (WSAO) with components for Walsh/Multilinear surrogates, BOCS, NK-landscapes, and UBQP, but there is no evident implementation of Safe ASNG, the specific safe-region projection mechanism, Lipschitz estimation for safety functions, or the safe-seed initialization described in the paper. Benchmarks in the repo (e.g., NK-landscapes, UBQP) differ from the binary OneMax/LeadingOnes/BinVal/Reversed BinVal tests used in the paper. Therefore, artifacts do not align with the paper\u2019s methodology and experiments."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The provided repository appears to be a Walsh surrogate-based framework (WSaO) rather than a complete, self-contained Safe ASNG implementation as described in the paper. Critical components required for reproduction of the paper\u2019s results \u2013 including a dedicated Safe ASNG implementation for binary spaces, Lipschitz-constant estimation with respect to Hamming distance, safe-region construction and projection, and the ranking-based constraint handling tailored to safe optimization \u2013 are not clearly implemented or are represented by placeholder/truncated code in the repository. Additionally, the experimental artifacts (exact binary benchmarks and data generation/scripts aligned with the paper\u2019s Safe ASNG evaluation) do not appear to be provided in a ready-to-run form. Therefore, artifacts are not sufficient for full reproduction of the paper\u2019s results."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "Codebase appears to be a complex framework with multiple components. The repository clone at /workspace/cloned_repo includes various modules (sao, run, analysis, etc.), but there is no single clearly identifiable executable entry point like a run.py or main script in the top-level that can be executed directly from the provided environment snapshot. Attempts to compile and invoke Python entry points did not locate a runnable script at expected paths (e.g., run.py). Given the absence of a straightforward executable entry point and the presence of placeholder/truncated scripts in the visible tree, I cannot confirm successful execution of the artifacts in this sandbox. If a specific run script or dataset is provided or the project is intended to be invoked via the CLI script (sao/cli/cli_restart.py) with proper environment setup, please provide instructions or ensure the entry point is accessible. The paper describes an algorithmic framework whose artifacts require integration and data not available in this snapshot."
+      },
+      "reusable": {
+        "value": "N",
+        "disambiguation": "The repository contains a modular collection of components (algos, surrogates, problems, utils) related to Walsh surrogate-based optimization and the Safe ASNG approach described in the paper. However, the codebase is not production-ready or readily reusable in its current state: many files contain placeholders or truncated content (e.g., 'TRUNCATED'), inconsistencies in API and naming, lack of cohesive documentation and tests, and several dependencies or implementations appear incomplete or non-functional. Significant cleanup, validation, and documentation would be required to make these artifacts reusable for replication or extension."
+      },
+      "reproducibility": {
+        "value": "N",
+        "disambiguation": "The provided artifacts do not include a complete, working implementation of Safe ASNG as described in the paper. The repository appears to be a broader Walsh Surrogate-assisted Optimization (WSaO) framework with components for Walsh-based surrogates, BOCS, NK-landscapes, UBQP, and generic surrogate/logging utilities, but there is no explicit Safe ASNG implementation or the exact safe-region projection, Lipschitz estimation w.r.t. Hamming distance, and seed-based initialization required by the paper\u2019s Algorithm 2. Without the exact Safe ASNG code and the specified experimental pipeline (including R values, Nsafe settings, safe seeds, and the safe-region construction), the main empirical results cannot be reproduced purely from the provided artifacts. Partial reproduction would require substantial reimplementation and alignment with the paper\u2019s procedures, which are not currently documented within the artifacts."
+      }
+    }
+  }
+}

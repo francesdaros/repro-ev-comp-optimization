@@ -1,0 +1,170 @@
+{
+  "A two-stage genetic programming hyper-heuristic approach with feature selection for dynamic flexible job shop scheduling": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations: Victoria University of Wellington, School of Engineering and Computer Science, Wellington, New Zealand for all authors (Fangfang Zhang, Yi Mei, Mengjie Zhang) as listed on page 2."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in GECCO 2019 Best Paper Awards nominations. Searched across all tracks (GP, ECOM, ENUML, EMO, EML, GA, RWA, CS/GECH, and DETA/SBSE/THEORY); none match the title 'A two-stage genetic programming hyper-heuristic approach with feature selection for dynamic flexible job shop scheduling'. For reference, GP nominations include 'Lexicase Selection of Specialists' and other GP-related papers, but not this one."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "GECCO 2019 Best Paper Awards page lists winners per track; the given title \"A two-stage genetic programming hyper-heuristic approach with feature selection for dynamic flexible job shop scheduling\" is not present among Best Paper Award recipients or nominees. The GP Track winner listed is \"Lexicase Selection of Specialists\" by Thomas Helmuth, Edward Pantridge, and Lee Spector. Therefore, the paper did not win a Best Paper Award."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "N",
+        "disambiguation": "The paper discusses a two-stage genetic programming hyper-heuristic with feature selection and includes flowcharts and mathematical equations, but it does not present explicit pseudocode blocks or algorithmic listings (no Algorithm/Procedure blocks)."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper includes a clear natural-language description of the combinatorial optimization problem (Dynamic Flexible Job Shop Scheduling). It states that DFJSS is a important and challenging combinatorial optimization problem and provides prose descriptions of jobs, machines, operations, routing and sequencing decisions, and dynamic events, demonstrating a natural language description of the problem."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides a formal mathematical description of dynamic flexible job shop scheduling (DFJSS), including sets of machines and jobs, operations with processing times, dynamic events, and a dispatching-rule framework (routing and sequencing) with explicit equations. It also defines objective measures (max-flowtime, mean-flowtime, mean-weighted flowtime) and includes equations used in evaluation (e.g., Eq. (1)-(3) for feature contributions, Eq. (4) for utilization, and Eq. (5)-(8) describing routing rule components). Hence, there is a clear mathematical formulation of the combinatorial optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments performed in a simulated DFJSS environment with defined problem instances (e.g., 5000 jobs, 10 machines) and GP parameters, but it does not list any hardware specifications (CPU/GPU, RAM) or operating system details, nor cloud/cluster configurations."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper describes a two-stage GP framework with feature selection. There is a training phase that evolves routing/sequencing rules using training instances, and a subsequent test phase evaluated on separate test instances (six DFJSS scenarios). They report training fitness vs. test performance, indicating explicit separation between training and testing data."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly uses separate training and test instances. Figure 1 labels Training Instances and Test Instances, and Section 4.3 discusses Test Performance with results on the test instances. They evaluate generalisation by measuring performance on these distinct test instances after training on training data, indicating a clearly separated testing dataset."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to supplementary materials, code repositories, or downloadable artifacts are provided in the paper. The article describes the methodology, experimental setup, terminal sets, and parameter settings, which could in principle support replication, but it does not supply any artifacts (code, data, or supplementary files) or links to external repositories."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly compares its two-stage GP with feature selection (FSGP) against a baseline method: CCGP (Genetic Programming Hyper-heuristics with Cooperative Coevolution for Dynamic Flexible Job Shop Scheduling, as referenced in [28]). It reports comparison results in a results table (Table 3) across multiple scenarios and discusses that FSGP generally outperforms CCGP."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper reports manual specification of GP hyperparameters (e.g., population size, subpopulations, depth, crossover/mutation rates) and does not mention any automated hyperparameter tuning tool (such as irace, SMAC, or Optuna) used for tuning. Therefore, hyperparameter tuning is manual/implicit."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper presents fixed GP configuration values (e.g., Table 2: population sizes, depths, crossover/mutation rates, etc.) and outlines a two-stage framework, but it does not describe any hyperparameter tuning process or search over ranges. Therefore, tuning parameter ranges are not documented."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents an explicit tuning budget for the evolutionary runs: it uses a two-stage GP framework with a split at generation 50, and reports generation counts and run counts in Table 2 and the experimental setup. Specifically, it lists number of generations in FSGP and CCGP as 100 each, a first-stage generation count of 50 (stop point for transitioning to stage 2), population size 512 with 2 subpopulations, and it performs results over 50 independent runs per scenario. These details constitute a documented tuning budget (iteration-based budget and number of runs), though there is no explicit wall-clock time budget mentioned."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper provides explicit GP hyperparameters used in the experiments, shown in Table 2 (population settings, initialization, depth, operator rates, etc.), and stage-specific settings (50 generations in stage 1, 100 generations in stage 2, etc.), indicating final tuned parameter values were reported."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper describes the experimental setup (e.g., 50 independent runs, GP parameters, two-stage framework) but does not list the actual random seed values used for hyperparameter tuning or GP runs. Seeds for simulations are also not specified in the provided text."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports 50 independent runs but does not specify the random seeds or provide a seed list used for these runs."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the number of repetitions: 50 independent runs per scenario (Table 3 states best and mean over 50 independent runs for six dynamic scenarios), i.e., the experiments were repeated 50 times."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper provides explicit manual parameter settings (e.g., population structure, operator rates, depths, generations per stage, and the 50-generation checkpoint dividing Stage 1 and Stage 2) in Table 2 and accompanying text. There is no mention of automated hyperparameter tuning tools (grid search, random search, Bayesian optimization, IRACE, SMAC, etc.) being used to determine these values; they appear to have been chosen based on prior work and experimental design."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper uses Tmax (max-flowtime), Tmean (mean-flowtime) and WTmean (mean-weighted-flowtime) as objective metrics. It provides descriptive definitions for these metrics (e.g., the maximum flow time and the mean flow time, and the mean weighted flow time), and notes that these are minimized. While explicit formulas are not given in the excerpt, the metrics are standard scheduling measures and are clearly described in the text."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics. It presents results as mean with standard deviation (Mean(sd)) across 50 independent runs in Table 3 (for six scenarios) and also provides mean and standard deviation for the number of unique features in Table 4, along with significance testing (e.g., Wilcoxon tests)."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "Experiments are conducted, but the paper does not report aggregated timing statistics in standard time units (e.g., seconds or minutes). It only mentions a relative timing fact (that a GP generation during feature selection takes about 10% of the time of a standard GP generation) without absolute runtimes."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper reports using a Wilcoxon signed-rank test with a significance level of 0.05 to compare the performance of the proposed FSGP method against the CCGP baseline across six scenarios, indicating significant differences with -/+ markers in the results."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper reports a significance level: Wilcoxon signed-rank test with alpha = 0.05 is used to verify the performance."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper uses Wilcoxon signed-rank tests to compare two methods across six scenarios, with a significance level of 0.05. There is no mention of applying a correction for multiple comparisons (e.g., Bonferroni, Holm, or FDR), so multiple testing corrections are not applied."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

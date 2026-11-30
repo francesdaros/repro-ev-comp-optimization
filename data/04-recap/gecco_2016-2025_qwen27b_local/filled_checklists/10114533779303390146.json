@@ -1,0 +1,122 @@
+{
+  "Dynamic bi-objective routing of multiple vehicles": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "The University of Adelaide, University of M\u00fcnster"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Dynamic bi-objective routing of multiple vehicles' was not found in the provided list of best paper nominations for GECCO 2020."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Dynamic bi-objective routing of multiple vehicles' was not found in the GECCO 2020 Best Paper Awards list. The best paper in the closest related track (EMO - Evolutionary Multiobjective Optimization) was 'Another Difficulty of Inverted Triangular Pareto Fronts for Decomposition-Based Multi-Objective Algorithms' by Linjun He, Auraham Camacho, and Hisao Ishibuchi."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly includes pseudocode in the format of 'Algorithm 1 DEMOA', 'Algorithm 2 INITIALIZE', and 'Algorithm 3 MUTATE' on Page 4. These blocks define the steps of the proposed dynamic evolutionary multi-objective algorithm."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper deals with the Dynamic Bi-Objective Vehicle Routing Problem (VRP), which is a combinatorial optimization problem. It provides a clear natural language description of the problem in the Abstract and Introduction, explaining the need to plan short tours while maximizing serviced customers, handling dynamic requests, and re-planning unvisited parts of tours. Section 3 'Problem Notation' further details the problem setup using natural language mixed with notation."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper contains a formal mathematical formulation of the dynamic bi-objective vehicle routing problem in Section 3 ('PROBLEM NOTATION'). It explicitly defines the sets of customers (M, D), the decision variables (solution x, tour lengths L_i(x)), and the objective functions. Specifically, it defines the first objective as minimizing the maximum tour length f1(x) = max_i L_i(x) and the second objective as minimizing the number of unserved dynamic customers f2. It also defines the dominance relation x \u227a y for the multi-objective context."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes an experimental setup involving 50 instances and specific algorithm parameters (Section 5), and presents extensive experimental results (Section 6). However, the text does not specify the hardware (CPU, GPU, RAM) or the operating system used to run these experiments. It only mentions that an R implementation is available in a repository."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper applies a meta-heuristic (Evolutionary Algorithm) to solve a combinatorial optimization problem (Vehicle Routing). The experiments are conducted on a fixed set of 50 benchmark instances. There is no mention of a training set and a testing set, nor is there a separate tuning dataset used to optimize the algorithm's parameters before the final evaluation. The algorithm is run directly on the benchmark instances to generate solutions, which is standard for this field and distinct from machine learning training/testing paradigms."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper describes an optimization study using a fixed set of 50 benchmark instances. The experiments involve running the proposed algorithm (DEMOA) and a baseline (EMOA) on these instances. There is no mention of a training, tuning, or validation set separate from the test/benchmark set. The parameters are fixed based on preliminary experimentation, but the main results are reported on the full benchmark suite without a train/test split, which is standard for black-box optimization studies on specific benchmark instances."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides a link to a GitHub repository containing the R implementation of the algorithm in Reference [3] (https://github.com/jakobbossek/dynvrp/). Additionally, the text in Section 5.2 states, 'We provide the R implementation of our algorithm in an accompanying repository [3].'"
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares the proposed Dynamic Evolutionary Multi-Objective Algorithm (DEMOA) against a baseline method referred to as the 'clairvoyant EMOA' (or 'offline and clairvoyant variant'). This baseline is described in Section 5.2 ('for a baseline comparison...') and Section 6, where it is noted to have complete knowledge of request times a-priori. Results in Figures 4 and 5 directly compare the performance metrics (Hypervolume and tour length distance) of the DEMOA against this EMOA baseline."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper explicitly states in Section 5.2 that the parameter settings 'stem from preliminary experimentation'. It does not mention any automated hyperparameter optimization tools (such as irace, SMAC, or Optuna) or automated search methods. The parameters were tuned manually (via trial and error/preliminary runs) rather than by an automated tool, and no specific automated tuning process is described."
+      },
+      "tuning_parameter_ranges": {
+        "value": "N",
+        "disambiguation": "The paper states in Section 5.2 that the 'further parameter settings of the DEMOA stem from preliminary experimentation' and lists these fixed values in Table 1 (e.g., population size, swap probability). However, the paper does not document the specific ranges, search spaces, or min/max values used during this preliminary tuning process. It only reports the final selected values."
+      },
+      "tuning_budget": {
+        "value": "N",
+        "disambiguation": "The paper states in Section 5.2 that the parameter settings (population size, swap probability, number of swaps, local search timing) \"stem from preliminary experimentation\". This indicates that hyperparameter tuning was performed. However, the paper does not document the computational budget for this tuning process; it does not specify the number of configurations evaluated, the time spent on preliminary experimentation, or the iteration limits used to select these parameters."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the final tuned parameter settings in Table 1 ('DEMOA parameter settings') on Page 6. The table lists specific numeric values for the population size (100), swap probability (0.6), number of swaps (10), and function evaluations per era (65,000). The text in Section 5.2 confirms these settings stem from 'preliminary experimentation'."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states in Section 5.2 that parameter settings 'stem from preliminary experimentation' and provides the final values in Table 1, confirming that hyperparameter tuning was performed. However, the paper does not report any random seed used for these experiments or the tuning process. It references a code repository for implementation but does not list a specific seed value within the text."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper describes experimental runs where the DEMOA was executed 30 times on each instance to account for stochasticity. However, the text does not report the specific random seed values or range used to initialize these runs. The parameter settings in Table 1 and Section 5.2 list algorithm parameters but omit seed information."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 5.2 (Further parameters): 'we run the DEMOA 30 times on each instance'. This specifies the number of independent runs (repetitions) for the main experiments."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "In Section 5.2 'Further parameters', the paper states: 'The further parameter settings of the DEMOA stem from preliminary experimentation and are gathered in Table 1.' The parameters listed (Nr. of function evaluations, Population size, Swap probability, Nr. of swaps, Local Search generations) are fixed values determined by the authors through informal testing (preliminary experimentation) rather than using an automated hyperparameter optimization tool like grid search or Bayesian optimization described in the text."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the evaluation metrics used in the experimental results. Specifically, Section 6.2 describes the 'Hypervolume indicator' (referencing [39] and explaining the specific reference point calculation method for this dynamic context) and defines the 'f1-measure' (described as the difference between the DEMOA tour length and the best clairvoyant EMOA tour length with the same number of unvisited customers). Section 6.3 also defines the 'Classical dominated hypervolume' used in Figure 7. Additionally, the problem objectives (f1: max tour length, f2: number of unserved customers) are formally defined in Section 3."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in the form of boxplots (Figures 4, 5, and 7) which summarize the distribution of results (Hypervolume, f1-measure, dominated hypervolume) across multiple independent runs (30 runs per instance as stated in Section 5.2) and multiple instances. Additionally, statistical significance is confirmed using Wilcoxon-Mann-Whitney tests."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper describes a comprehensive experimental study involving 50 benchmark instances, 30 independent runs, and comparisons between different algorithms (DEMOA vs. EMOA). However, the results focus exclusively on quality metrics such as Hypervolume, tour length, and the number of unserved customers. There is no report of computational runtime, CPU time, or wall-clock time in seconds/minutes for the algorithm executions."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly mentions the use of statistical tests in Section 6.2. Specifically, regarding the comparison of results for different numbers of vehicles (Figure 7), the text states: 'the results are statistically highly significant with respect to Wilcoxon-Mann-Whitney tests at significance level \u03b1 = 0.001 in 100% of the cases'."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the significance level in Section 6.2. It states that the results are 'statistically highly significant with respect to Wilcoxon-Mann-Whitney tests at significance level \u03b1 = 0.001 in 100% of the cases'."
+      },
+      "multiple_testing_correction": {
+        "value": "N",
+        "disambiguation": "The paper performs multiple statistical tests (Wilcoxon-Mann-Whitney tests) across numerous instance types and vehicle configurations (e.g., comparing 1 vs 2 vehicles, 2 vs 3 vehicles) in Section 6.2. The text states the results are 'statistically highly significant with respect to Wilcoxon-Mann-Whitney tests at significance level \u03b1 = 0.001 in 100% of the cases.' However, there is no mention of any correction for multiple comparisons (such as Bonferroni, Holm, or Benjamini-Hochberg) being applied to account for the multiple pairwise comparisons performed."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://github.com/jakobbossek/dynvrp/']"
+      },
+      "availability_persistent": {
+        "value": "N",
+        "disambiguation": "The provided URL is a link to the root directory of a GitHub repository ('https://github.com/jakobbossek/dynvrp/'). It does not point to a specific commit, release, or DOI. Therefore, it is not considered persistent because the content could change or disappear without warning, unlike a DOI or a specific versioned link."
+      }
+    }
+  }
+}

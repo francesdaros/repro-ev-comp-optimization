@@ -1,0 +1,170 @@
+{
+  "HMOBEDA: Hybrid Multi-objective Bayesian Estimation of Distribution Algorithm": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Federal Technological University of Paran\u00e1 (UTFPR), University of the Basque Country (UPV/EHU), State University of Paran\u00e1 (UNICENTRO)"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'HMOBEDA: Hybrid Multi-objective Bayesian Estimation of Distribution Algorithm' was not found in the GECCO 2016 best paper nominations list provided. The list includes nominees for tracks such as GP, GA, CS, EML, RWA, EMO, PES, CO, SBSE, ACO-SI, ECOM, DETA, THEORY, and IGEC, but the specific title and authors associated with 'HMOBEDA' do not appear in any of the entries."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'HMOBEDA: Hybrid Multi-objective Bayesian Estimation of Distribution Algorithm' was not found in the list of best paper award winners for GECCO 2016. The EMO track award went to 'A Multi-Objective Evolutionary Algorithm based on Parallel Coordinates' by Raquel Hern\u00e1ndez, Carlos A. Coello, and Enrique Alba."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly presents 'Algorithm 1 HMOBEDA framework' on page 5. This block contains numbered steps (1-23) describing the procedural logic of the proposed algorithm, including inputs, outputs, and control flow structures (while loops, if-then-else), which constitutes pseudocode."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly deals with a combinatorial optimization problem, specifically the Multi-objective Knapsack Problem (MOKP). In Section 2.1 ('Multi-objective optimization'), the authors provide a clear natural language description of the problem context, stating: 'Given a total of R objective functions (knapsacks) and Q items, arq is the pro\ufb01t of item q... according to knapsack r..., brq denotes the weight of item q according to knapsack r, and cr is the constraint capacity of knapsack r.' They further clarify the decision variables, stating: 'xq = 1 means that item q is selected to be in all knapsacks.' This constitutes a natural language description of the combinatorial problem being solved."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper treats the Multi-objective Knapsack Problem (MOKP), which is a combinatorial optimization problem. In Section 2.1, Equation (2) explicitly provides the mathematical formulation for this problem, defining the objective functions $z_r(x) = \\sum_{q=1}^{Q} a_{rq}x_q$, the constraints $\\sum_{q=1}^{Q} b_{rq}x_q \\le c_r$, and the binary decision variables $x \\in \\{0, 1\\}^Q$."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper states in Section 4 (Experiments and Results) that 'All algorithms have run in the same computer using MatLab, excepted MOEA/D and NSGA-III which have been adapted... using C++.' While the software environment (MatLab/C++) is specified, the specific hardware (e.g., CPU model, RAM, GPU) and operating system used for the experiments are not documented."
+      },
+      "training_instances": {
+        "value": "NA",
+        "disambiguation": "The paper describes experiments on combinatorial optimization instances (Multi-objective Knapsack Problem). The experiments evaluate the algorithms on these specific instances using a reference set constructed from the results of the algorithms themselves (as stated in Section 4.2). There is no separate machine learning dataset split into 'training' and 'testing' sets, nor is there a separate tuning dataset used to configure the algorithm parameters (parameters are fixed or self-adaptive within the run). Therefore, the concept of a separate training dataset is not applicable in this context."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments on the Multi-objective Knapsack Problem (MOKP) using benchmark instances (with 100 and 250 items, and 3, 4, and 5 objectives). However, there is no separation of data into training/testing sets. The 'training' in the context of the algorithm (learning the Bayesian Network) happens online during the evolutionary process using the current population. The evaluation is performed on the same instances that the algorithms run on, using a reference set constructed from the results of all algorithms. There is no held-out test dataset distinct from the problem instances used for the search process."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper does not provide links to its own source code, supplementary materials, or datasets for the proposed HMOBEDA algorithm. While it references external implementations of comparison algorithms (NSGA-II, MOEA/D, PISA) and states that experiments were conducted in MATLAB, no artifacts for the proposed method itself are shared."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares the proposed HMOBEDA algorithm against six baseline methods: HMOBEDAf, MBN-EDA, NSGA-II, S-MOGLS, NSGA-III, and MOEA/D. These baselines are described in Section 4 (Experiments and Results), their parameters are listed in Table 1, and their performance is compared in Tables 2, 3, 4, and 5 using the hypervolume indicator and statistical tests."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper states that for the variant HMOBEDA_f, parameters such as TF_cal, Niter, and NDAd/Ins 'have been empirically defined.' The main proposed method, HMOBEDA, adapts these local search parameters automatically via the probabilistic model (Bayesian Network) during the evolutionary process, rather than using a standalone automated hyperparameter tuning tool like irace, SMAC, or Optuna to tune the algorithm's configuration before or independently of the run. No specific external tuning tool is mentioned."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper documents the discrete search spaces (ranges) for the local search parameters that are encoded within the Bayesian Network. In Section 3.1 (Encoding scheme), it explicitly lists the domains for the parameters: 'Niter \u2208 {5, 6..., 20}', 'TFcal \u2208 {1, 2}', 'NDAd/Ins \u2208 {1, 2}', and 'Objls = (b1, ..., bm), where bi \u2208 {0, 1}'. Additionally, Table 1 lists fixed values for other algorithm parameters (e.g., Population size N=100, beta=1), indicating the specific settings used."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper does not document a budget for external hyperparameter tuning (e.g., grid search or random search over multiple configurations). The algorithm HMOBEDA is designed to automatically adapt local search parameters (such as iteration count and neighborhood type) via the probabilistic model during the run. The parameters listed in Table 1 (population size, beta, etc.) are fixed structural settings for the comparison experiments. While a variant 'HMOBEDAf' uses 'empirically defined' parameters, the main proposal relies on auto-adaptation rather than a separate tuning phase with a specified budget."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper reports the specific parameter values used in the experiments in Section 4.1 (Table 1). It lists fixed values for population size (N=100), local search occurrence (beta=1), model size (N_PGM = N/2), sampling size (N_smp = 10*N), and maximum generations (Maxger=100). It also specifies the fixed local search parameters for the variant HMOBEDAf (TF_cal=0, Niter=20, NDAd/Ins=0) and parameters for the comparison algorithms. Since the HMOBEDA algorithm adapts LS parameters automatically via the Bayesian network, the reported values represent the final configuration/settings used for the reported results."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "Hyperparameter tuning was performed, as indicated in Section 4.1 where parameters for HMOBEDAf (TF_cal, Niter, NDAd/Ins) are described as 'empirically defined'. However, the paper does not report the random seed used for the 20 independent executions or for the tuning process itself."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports that 20 independent executions were conducted for each algorithm to ensure statistical validity (Section 4.1 and 4.3). However, the specific random seeds used for these runs are not listed in the experimental methodology, results, or any supplementary section provided."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.1 (Algorithms Settings) that '20 independent executions are conducted for each algorithm' and in Section 4.3 (Numerical results) that '20 replications (executions of each algorithm)' were used for the statistical analysis."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The parameters for the proposed algorithm HMOBEDA and the comparison algorithms were set manually or based on prior literature. Specifically, the paper states in Section 4.1 that for HMOBEDAf (the fixed-parameter version), parameters like TFcal, Niter, and NDAd/Ins were 'empirically defined'. For other algorithms, specific values were chosen by the authors (e.g., population size N=100, beta=1) or taken directly from cited literature (e.g., NSGA-III configuration from [7], MOEA/D weight vectors from [41]). No automated parameter tuning tools (like irace, SMAC, or grid search over the main algorithm parameters) were used to determine these settings; they were selected by hand or adopted from previous studies."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the primary performance metric, the hypervolume difference (HV-), in Section 4.2. It explicitly states that HV- is the difference between the hypervolume of the algorithm's solutions set and the hypervolume of the reference set, and notes that smaller values indicate higher quality. While it relies on the PISA framework for calculation, the specific definition and interpretation of the metric used in the context of the study are provided."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports aggregated statistics for its experimental results. Specifically, Table 4 presents the 'Average hypervolume differences' averaged over 20 executions of each algorithm for six different problem instances. Additionally, the text mentions using Anova and Tukey's post-hoc tests (which rely on means and standard deviations/confidence intervals from multiple runs) to analyze statistical significance, and Figures 2 and 3 display confidence intervals for these comparisons."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports average run times for each algorithm across different problem instances in Table 3 (Page 7). The values are explicitly listed in minutes (e.g., 5.22 min for HMOBEDA on 3-100 instance), providing aggregated timing statistics."
+      },
+      "statistical_test_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 4.3 that a Shapiro-Wilk normality test was used to verify the distribution of hypervolume values, followed by an ANOVA test for statistical analysis. Additionally, Tukey's post-hoc test was applied for pairwise comparisons with a significance level of \u03b1 = 0.05. Table 5 presents the results of these statistical tests."
+      },
+      "significance_level_reported": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the significance level used for statistical testing. In Section 4.3 (Numerical results), the text states: 'All tests have been executed with a confidence level of 95% (\u03b1 = 0.05)'. Additionally, when describing the Tukey's post-hoc test results, it mentions 'with a significance level of \u03b1 = 0.05'."
+      },
+      "multiple_testing_correction": {
+        "value": "Y",
+        "disambiguation": "The paper performs multiple statistical tests (ANOVA followed by post-hoc pairwise comparisons) across six different problem instances. It explicitly states that the post-hoc analysis uses Tukey's post-hoc test, which is a multiple comparison correction method designed to control the family-wise error rate. Reference [11] (Hochberg and Tamhane, 'Multiple Comparison Procedures') further supports the application of multiple testing corrections."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "Repository URLs found but not accessible: [{'url': 'http://web.ntnu.edu.tw/tcchiang/publications/nsga3cpp/nsga3cpp.htm', 'error': 'Timeout'}, {'url': 'http://www.mathworks.com/matlabcentral/fileexchange/10429-nsga-ii\u2013a-multi-objective-optimization-algorithm', 'error': 'Not accessible'}, {'url': 'http://dces.essex.ac.uk/staff/zhang/webofmoead.htm', 'error': 'Connection failed'}]"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

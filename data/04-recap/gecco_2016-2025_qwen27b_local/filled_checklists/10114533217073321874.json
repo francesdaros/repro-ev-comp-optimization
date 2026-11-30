@@ -1,0 +1,170 @@
+{
+  "A generic approach to districting with diameter or center-based objectives": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Federal University of Rio Grande do Sul"
+      },
+      "best_paper_candidate": {
+        "value": "Y",
+        "source": "Nominated in ECOM track"
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'A generic approach to districting with diameter or center-based objectives' by Alex Gliesch and Marcus Ritt is listed in the 'Nominations' section under the ECOM track, but it does not appear in the 'Best Paper Awards' list, which includes only 'Algorithm Selection Using Deep Learning Without Feature Extraction' for the ECOM track."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains two explicitly labeled pseudocode blocks: 'Algorithm 1 Main algorithm' on page 4 and 'Algorithm 2 Improving balance' on page 5."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper addresses a combinatorial optimization problem known as 'Districting'. In the 'Abstract' and 'Introduction' sections, the problem is described in natural language: 'Districting is the problem of grouping basic geographic units into clusters called districts.' The text further elaborates on the specific requirements (connectivity, balancing, compactness) and objective functions (diameter, p-center, p-median) in plain English, providing a clear natural language description of the optimization task before moving to formal definitions."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "Section 3 ('DEFINITIONS') provides a formal mathematical definition of the districting problem. It defines the graph $G=(V, E)$, the partition $S$, and explicitly formulates the objective functions for diameter, p-center, and p-median (e.g., $diam(S) = \\max\\{d_{uv} | u,v \\in V, S(u) = S(v)\\}$). It also defines the constraints mathematically, such as the balancing condition $b_i(S_k) \\le \\tau$ and the definition of a feasible solution which requires connectivity, completeness, and balance. This constitutes a mathematical formulation of the combinatorial optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "Section 6.2 (Experimental setup) explicitly states: 'We performed all experiments on a PC with an 8-core AMD FX-8150 processor and 32 GB of main memory, running Ubuntu Linux 18.04.' It also mentions the software environment (C++, GCC 7.2, GNU R)."
+      },
+      "training_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the use of a separate dataset for parameter calibration (tuning). In Section 6.2 (Experimental setup), the authors state: 'We used a calibration data set consisting of 48 random instances generated with the same parameters and generator of data set DL.' This calibration set was used with the irace package to tune the parameters 't' and 'Imax' for the tabu search. These calibrated parameters were then applied to the main experimental datasets (DS, DT, DL, DU) described in Section 6.1. Thus, a distinct training/tuning dataset was used and documented."
+      },
+      "testing_instances": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents a separate dataset used for parameter tuning (calibration) distinct from the datasets used for testing (benchmarking). In Section 6.2 ('Experimental setup'), the authors state they calibrated parameters using the 'irace' package on 'a calibration data set consisting of 48 random instances generated with the same parameters and generator of data set DL.' Subsequently, in Section 6.1 ('Instances'), the actual experimental results are reported on four specific literature datasets (DS, DT, DL, and DU). While DL shares a generator with the calibration set, the calibration set itself is described as a distinct set of 48 random instances used specifically to tune hyperparameters, whereas the testing phase evaluates performance on the established benchmarks from the literature."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 6.2 (Experimental setup) that 'The source code and the detailed results will be made available in an online supplement to this paper.' Additionally, Page 1 provides a direct PDF download link for the paper which likely contains or links to the supplementary materials."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares the proposed method against three baseline methods from the literature in Section 6 (Computational Experiments). These baselines are: (1) the exact integer programming method of Salazar-Aguilar et al. [34] used for both p-median and p-center objectives; (2) the GRASP heuristic of R\u00edos-Mercado and Fern\u00e1ndez [31] for the p-center objective; and (3) the multistart alternating tabu search heuristic of Gliesch et al. [15] for the diameter objective. The results are presented in Tables 3, 4, and 5, showing performance metrics for the proposed algorithm alongside these specific named baselines."
+      },
+      "tuning_tool_used": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states in Section 6.2 that they calibrated parameters (t and Imax) using the 'irace package version 3.1 in GNU R'. Table 2 also lists 'best setting found by irace', confirming the use of an automated hyperparameter tuning tool."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the parameter ranges searched during hyperparameter tuning in Section 6.2 and Table 2. Table 2, titled 'Parameter calibration: optimization ranges and best setting found by irace', lists the specific optimization ranges for the tabu tenure parameter 't' (e.g., {0.1, 0.25, 0.5, 1, 1.5, 2, 2.5, 5}p) and the max iterations without improvement parameter 'Imax' (e.g., {50, 100, 250, 500, 1000, 2500, 5000}) for the p-median, p-center, and diameter objectives."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper documents the tuning budget in Section 6.2 (Experimental setup). It states that parameters were calibrated using the 'irace' package with 'a budget of 1000 executions and a time limit of 10 minutes per run' on a specific calibration dataset of 48 instances."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly reports the final tuned hyperparameter values in Table 2, titled 'Parameter calibration: optimization ranges and best setting found by irace'. This table lists the best values for the tabu tenure 't' and the no-improvement limit 'Imax' for each of the three objective functions (p-median, p-center, and diameter). The text in Section 6.2 confirms that these parameters were calibrated using the irace package."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper explicitly states that hyperparameter tuning was performed using the `irace` package (Section 6.2: 'We calibrated parameters t and Imax of the tabu search with the irace package...'). However, the text does not report a specific random seed used for this tuning process or for the subsequent experiments. While it mentions using a budget of 1000 executions and averaging results over 10 replications for the final comparisons, no seed value is provided to ensure reproducibility of the stochastic processes involved in tuning or execution."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results in Section 6, stating that 'Since the method is stochastic, we report averages over 10 replications.' However, the paper does not specify the random seeds used for these runs or provide a list of seeds in the main text or supplementary information mentioned. Therefore, the seeds are not reported."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper specifies the number of repetitions in Section 6.2 (Experimental setup), stating: 'Since the method is stochastic, we report averages over 10 replications.'"
+      },
+      "parameter_setting": {
+        "value": "Automated",
+        "disambiguation": "The paper explicitly states in Section 6.2 that the parameters 't' (tabu tenure) and 'Imax' (max iterations) were calibrated using the 'irace package version 3.1 in GNU R'. It mentions running irace with a specific budget and time limit to find the best settings, which is an automated tuning process. Table 2 also summarizes the 'best setting found by irace'."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the evaluation metrics in Section 3 (Definitions). It provides mathematical formulas for the three compactness objectives: diameter (diam(S)), p-center value (pcen(S)), and p-median objective value (pmed(S)). It also defines the balancing metrics, including the absolute relative deviation (bi(Sk)), the imbalance of a district (b(Sk)), and the total imbalance of a solution (B(S))."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics. In Section 6.2, it explicitly states that for stochastic experiments, 'we report averages over 10 replications'. The results tables (Tables 3, 4, and 5) present summary statistics such as average deviation ('C (%)'), average time to best ('t.t.b.'), average number of iterations ('iter.'), and average percentage of feasible solutions ('fea. (%)'), often including a row for the 'Avg.' across all instance sizes. These are aggregated metrics derived from multiple runs, not just raw individual results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated timing statistics in seconds. In Section 6.2, the authors state they report 'the time to find the best solution, in seconds (\"t.t.b.\")' for heuristic methods and 'running time in seconds (\"time\")' for exact methods. Tables 3, 4, and 5 present these values as averages over 10 replications for various instance sizes."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper presents computational experiments comparing the proposed heuristic against existing methods (exact and heuristic) on multiple benchmark datasets. However, the results are reported as average values (averaged over 10 replications) and percentages (e.g., percentage of instances solved optimally). The text does not mention any statistical significance tests (such as t-tests, Wilcoxon, Mann-Whitney, ANOVA) to validate the differences between the compared algorithms, nor does it report p-values or confidence intervals."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper proposes a heuristic optimization algorithm for a combinatorial problem (districting). The experimental section compares the performance of the proposed method against existing exact and heuristic approaches based on objective function values (compactness, deviation from optimal), running time, and number of iterations. There are no inferential statistical tests (such as t-tests, ANOVA, etc.) performed to determine significance, and thus no alpha level or significance threshold is reported."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper proposes a heuristic algorithm for districting and evaluates its performance using computational experiments (comparing objective function values and runtime). It does not perform statistical hypothesis tests (e.g., t-tests, ANOVA) to compare groups of data, and therefore no multiple testing correction (such as Bonferroni or Holm) is applicable or mentioned."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

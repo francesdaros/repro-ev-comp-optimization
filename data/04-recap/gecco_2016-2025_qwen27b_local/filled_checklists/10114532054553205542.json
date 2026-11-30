@@ -1,0 +1,170 @@
+{
+  "Randomized greedy algorithms for covering problems": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "The University of Adelaide, Hasso Plattner Institute for Digital Engineering gGmbH, European University of Flensburg"
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Randomized greedy algorithms for covering problems' was not found in the GECCO 2018 Best Paper Nominations list. The list includes nominees for tracks such as CS, DETA, ECOM, EML, EMO, ENUM, GA, GP, RWA, and GECH, but the specific title and authors (presumed to be the authors of the queried paper) do not appear among the nominated or award-winning papers listed on the official website."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Randomized greedy algorithms for covering problems' was not found in the list of Best Paper Awards for GECCO 2018 provided on the official website. The awarded papers cover tracks such as CS, DETA, THEORY, GECH, ECOM, EML, EMO, ENUM, GA, GP, and RWA, but none match the title or authors of the query."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper contains four distinct algorithm blocks labeled 'Algorithm 1' through 'Algorithm 4' (found on pages 3, 4, and 6). These blocks present the step-by-step logic for both the deterministic and randomized greedy algorithms for the Vertex Cover and Dominating Set problems using code-like syntax (e.g., 'repeat', 'until', 'S := S \u222a {u}')."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly describes two combinatorial optimization problems in natural language within the introduction and specific problem sections. Specifically, Section 3 states: 'Given an undirected graph G = (V, E), the goal is to find a minimum set of vertices V' such that every edge e \u2208 E is covered' (describing the Minimum Vertex Cover problem). Section 4 provides a formal definition: 'Given an undirected graph G = (V, E), a dominating set D is a subset D \u2286 V where for all v \u2208 V, either v \u2208 D or a neighbor u of v is in D' (describing the Minimum Dominating Set problem). These descriptions explain the goal, inputs, and constraints of the problems in natural language."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper treats combinatorial optimization problems (Minimum Vertex Cover and Minimum Dominating Set) and provides mathematical formulations. Specifically, Equation (1) defines the probability distribution $p(C_i) = r(C_i)^\\gamma / \\sum r(C_j)^\\gamma$ used in the randomized selection process. Additionally, the paper mathematically defines the objective and constraints implicitly through the graph definitions (e.g., $G=(V,E)$, finding $V'$ such that $e \\cap V' \\neq \\emptyset$) and explicitly defines the approximation ratio as $\\max_I A(I)/OPT(I)$."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the hardware used in Section 3.3 ('Experimental Results'): 'All of the experiments are executed on a machine with 48-core Authentic AMD 2.80 GHz CPU and 128 GByte RAM'. Section 4.2 confirms the same hardware was used for the dominating set experiments. It also mentions the software environment (Java, JDK 8)."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper evaluates randomized greedy algorithms for combinatorial optimization problems (Minimum Vertex Cover and Minimum Dominating Set) using standard benchmark datasets (DIMACS, BHOSLIB, Network Data Repository). There is no mention of a separate training, tuning, or validation dataset. The algorithms are not learning-based models that require training data; they are heuristic search algorithms tested directly on the provided benchmark instances. The parameter \u0007\u0007 is tested across a range of values, but this is part of the experimental evaluation on the test instances, not a training process."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper describes an algorithmic study rather than a machine learning task involving distinct training and testing phases. The experiments are conducted using established benchmark datasets (DIMACS, BHOSLIB) and real-world graphs to evaluate the performance of the proposed randomized greedy algorithms against deterministic counterparts. There is no mention of splitting these datasets into training/validation and testing sets, nor is there a separate 'testing' dataset distinct from the data used for the experimental evaluation. The term 'test cases' is used to refer to the specific problem instances used in the experiments, not a held-out test set in the context of model training."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "The paper presents algorithms and experimental results but does not provide links to code repositories (e.g., GitHub, GitLab) or supplementary data files. The text mentions that the algorithms were implemented in Java, but no source code or specific data files are linked for download or reproduction."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents and compares the proposed randomized greedy algorithms against the deterministic greedy algorithm (referred to as 'DGA' in the tables and 'Algorithm 1'/'Algorithm 3' in the text). The results tables (Table 1, 2, and 3) list the performance of the 'DGA' alongside the randomized variants with different parameters, allowing for a direct comparison of the new method against the deterministic baseline."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper studies a randomized greedy algorithm with a single parameter \u0013 (gamma). The experimental results are generated by manually selecting specific values for \u0013 (e.g., \u0013 = 1, 10, 20, 50, 100, 200, 500, 1000) and running the algorithm for a fixed number of repetitions (e.g., 10 or 20 runs) to gather statistics. There is no mention of using an automated hyperparameter optimization tool (such as irace, SMAC, or Optuna) or an automated search process to determine the optimal \u0013 value. The authors manually observe the performance across the chosen \u0013 values to discuss the sensitivity of the algorithm."
+      },
+      "tuning_parameter_ranges": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the range of values used for the hyperparameter gamma ($\u0018$) in the experimental sections. Specifically, in Section 3.3.2 (Vertex Cover), it states: \"The \u0018 values are selected in the range of [1, 500].\" In Section 4.2 (Dominating Set), it specifies the discrete set of values tested: \"The parameter \u0018 for the randomized approach is chosen from {1, 10, 20, 30, 50, 100, 200, 500, 1000}.\" These specifications define the search space for the hyperparameter."
+      },
+      "tuning_budget": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly documents the number of evaluations (runs) performed for the algorithm with different parameter settings. Specifically, Section 3.3.2 states that results for the vertex cover problem are collected from '20 independent repeated runs each case' across the tested parameter values. Section 4.2 states that for the dominating set problem, 'Each instance is tested... for 10 repeated runs'. Additionally, the specific number of parameter configurations ($\\gamma$) tested is listed in the tables (e.g., 9 values for vertex cover, 8 values for dominating set). This constitutes a documented tuning budget in terms of the number of configurations and repetitions evaluated."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper investigates the impact of the hyperparameter gamma (\u03b3) on the performance of randomized greedy algorithms for vertex cover and dominating set problems. While it provides a theoretical analysis specifically for the case where \u03b3=1, and extensive experimental results for a range of values (e.g., 1, 5, 10, 20, ..., 500/1000), it does not identify a single 'best' or 'final tuned' parameter value to be used generally. Instead, it reports performance across this spectrum, noting that performance varies by instance and that values in the range of 20-100 often work well for dominating set, but no single optimal setting is fixed or declared as the final tuned configuration for all cases."
+      },
+      "tuning_seed": {
+        "value": "N",
+        "disambiguation": "The paper involves hyperparameter tuning/experimentation, specifically testing various values for the parameter \u03b3 (e.g., 1, 10, 20, 50, 100, etc.) to evaluate the performance of the randomized greedy algorithms. The experiments rely on randomness (randomized selection) and are repeated multiple times (10 or 20 runs) to gather statistics. However, the text does not specify the random seed used to initialize the random number generator for these runs, nor does it provide a link to a repository where the seed might be defined in the code. Therefore, the tuning/experimental seed is not reported."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experimental results from repeated runs (10 or 20 independent runs) for randomized greedy algorithms on vertex cover and dominating set problems. However, it does not specify the random seeds used to generate these runs or ensure reproducibility. The methodology section describes the hardware and implementation details but omits any mention of seed initialization or listing."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly specifies the number of experimental repetitions in multiple sections. In Section 3.3.1, it states, 'The boxplots come from 10 independent repeated runs.' In Section 3.3.2, it states, 'The experimental results are collected from 20 independent repeated runs each case.' Additionally, in Section 4.2 regarding the Dominating Set problem, it states, 'Each instance is tested... for 10 repeated runs in order to gather statistics.'"
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The parameter \u0015 is manually selected for experiments. The paper states, 'The \u0015 values are selected in the range of [1, 500]' for vertex cover and 'The parameter \u0015 for the randomized approach is chosen from {1, 10, 20, 30, 50, 100, 200, 500, 1000}' for dominating set. There is no mention of automated tuning tools (like grid search, Bayesian optimization, or irace) being used to determine the optimal value of \u0015 for each instance; rather, a fixed set of values is tested to observe performance trends."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly defines the evaluation metric used for the Minimum Vertex Cover problem in Section 3: 'Given an algorithm A for a minimization problem P, the (worst case) approximation ratio of algorithm A is given by maxI A(I)/OPT(I)... The expected (worst case) approximation ratio is the worst case ratio maxI E[A(I)]/OPT(I)'. Although the experimental results are reported as 'solution size' (objective value), the theoretical framework and the definition of the approximation ratio (which compares the algorithm's output to the optimal solution) are provided. Additionally, for the Dominating Set problem, the 'span' of a node is defined (Definition 4.2), which is the reward function driving the greedy selection, though the final metric is simply the size of the dominating set found. The definition of approximation ratio is the key metric definition present in the methodology/theoretical section."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics in its results tables (Table 1, Table 2, and Table 3). Specifically, the tables report both the 'min' (minimum) and 'mean' (average) solution sizes derived from multiple independent runs (20 runs for vertex cover, 10 runs for dominating set) for each parameter setting."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper conducts experiments on vertex cover and dominating set problems using specific hardware (48-core CPU, 128 GB RAM). However, in Section 3.3, it explicitly states: 'The running time of the two algorithms on the same test case is comparable, therefore not reported.' The results tables (Table 1, 2, 3) report only solution sizes (min/mean) and do not include any runtime metrics in seconds or other time units."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper compares the performance of a randomized greedy algorithm against a deterministic greedy algorithm across multiple benchmarks (DIMACS, BHOSLIB, real-world graphs). While the authors perform multiple runs (10 or 20 repetitions) to calculate means and minimums, they present the results in tables and boxplots without applying statistical significance tests (such as t-tests, Wilcoxon signed-rank tests, or ANOVA) to determine if the observed improvements are statistically significant."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper focuses on the theoretical analysis (approximation ratios, probability bounds) and experimental comparison of algorithm performance (solution size, running time) for combinatorial optimization problems. It does not employ statistical hypothesis testing (e.g., t-tests, ANOVA) to compare groups, and therefore does not report a significance level (alpha) or confidence intervals for statistical tests. The term 'significance' is not used in the context of statistical testing."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper presents theoretical analyses (approximation ratios) and experimental evaluations of algorithm performance (solution sizes) on combinatorial optimization problems. It does not perform statistical hypothesis testing (such as t-tests, ANOVA, or pairwise significance tests between groups) where the problem of multiple comparisons arises. While the authors compare results across different parameter settings and instances, they report descriptive statistics (means and minimums) rather than inferential statistical tests requiring multiple testing corrections."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "On the Design of Hard mUBQP Instances": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: Federal University of Parana, Curitiba, Brazil; University of the Basque Country (UPV/EHU), San Sebasti\u00e1n, Spain. All authors affiliated with universities/research institutes."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "Not found in the GECCO 2016 Best Paper Nominations page. I scanned the listed tracks (GP, GA, CS, EM, RW, ECOM, SBSE, DET, THEORY, etc.) and their associated nominated papers; no paper titled 'On the Design of Hard mUBQP Instances' appears."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "Not found in the GECCO 2016 Best Paper Awards list. The official page lists nine Best Paper winners across tracks (The (1+1) Elitist Black-Box Complexity of LeadingOnes; Demonstrating the Feasibility of Automatic Game Balancing; A Multi-Objective Evolutionary Algorithm based on Parallel Coordinates; A Dispersion Operator for Geometric Semantic Genetic Programming; Extension of the CMSA Algorithm: An LP-based Way for Reducing Sub-instances; Planning Inspection Paths through Evolutionary Multi-objective Optimization; Quantifying Deception: A Case Study in the Evolution of Antimicrobial Resistance; Breaking the Billion Variable Barrier in Real-World Optimization Using a Customized Evolutionary Algorithm; Evaluation of a Tree-based Pipeline Optimization Tool for Automating Data Science). The paper \u201cOn the Design of Hard mUBQP Instances\u201d (2016) is not listed among these winners."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "The paper includes explicit algorithm blocks labeled Algorithm 1, Algorithm 2 and Algorithm 3 (Degree of deception for function f(x); Generation of large mUBQP instances; MOEA/D-GM), each presenting step-by-step pseudocode-like procedures. This constitutes clear pseudocode listings beyond prose descriptions."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper contains a natural language and mathematical description of the combinatorial optimization problem. It introduces multi-objective unconstrained binary quadratic programming (mUBQP), defines the decision variables x \u2208 {0,1}^n, and presents the objective functions as F(x) with m objectives, where each fk(x) is defined via a symmetric matrix Qk ( fk(x) = sum_i sum_j q^k_{ij} x_i x_j ). This provides both a narrative description and a formal mathematical formulation of the problem, as discussed in the Preliminaries section and the abstract/introduction."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper provides a formal mathematical formulation of the combinatorial optimization problem. It defines the multiobjective unconstrained binary quadratic programming problem (mUBQP) with x \u2208 {0,1}^n and objective vector F(x) = (f1(x),..., fm(x)); each fk(x) is fk(x) = \u2211i\u2211j qkij x_i x_j (k = 1..m). It specifies Qk as symmetric matrices with qkij \u2208 {\u22121,1} and qii = 0, i.e., qij = qji. It also describes how to construct submatrices (Equation (3)) and discusses deception measures and other formal constructs, thus containing explicit objective functions, variables, and constraints."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper describes the experimental setup and MOEA/D experiments (e.g., N=101 subproblems, g=500 generations, problem size n=100, 43 instances, IGDp metrics) but does not report hardware details (CPU/GPU, RAM, OS, machine specs, or cloud/cluster platforms). Therefore hardware/OS specifications are not documented."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper generates deceptive mUBQP instances and evaluates MOEA/D variants on these synthetic instances. There is no mention of a separate training (tuning) dataset distinct from the testing/benchmark instances; no train/test split or cross-validation is described."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper generates a set of benchmark mUBQP instances and evaluates MOEA/D variants on them; there is no explicit train/test split or separate testing (validation) dataset. A reference Pareto front is computed per instance for evaluation, but this is not a separate test set or external held-out benchmark."
+      },
+      "artifacts_provided": {
+        "value": "N",
+        "disambiguation": "No links to supplementary materials, GitHub, Zenodo, or other code/data repositories are present in the paper. The text includes algorithm descriptions (Algorithms 1\u20133) and experimental parameter settings, which are reproducible components, but no artifacts are shared."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The paper documents baseline methods for comparison: it compares three MOEA/D-GM variants (GA, UMDA, PBIL) as competitive algorithms and uses several baseline instance types (RandomInst, HardInst, LessPopInst, ArtTypeInst, ComposeInstHard) to assess instance difficulty. It also uses a reference Pareto front to compute IGDp. Thus baselines are documented and compared against."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper does not mention any automated hyperparameter tuning tool (e.g., irace, SMAC, Optuna). It reports fixed, manually chosen parameter settings for MOEA/D-GM (e.g., number of subproblems N, neighborhood size, learning rates, crossover/mutation settings, PBIL/UMDA parameters). No automated hyperparameter optimization was performed or described."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning is described. The paper uses fixed experimental settings (MOEA/D parameters, dataset generation parameters, and correlation/sparsity values) and does not report a search over hyperparameter ranges or a tuning procedure."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning budget is documented. The paper describes fixed experimental settings and budgets for running MOEA/D variants (e.g., number of generations, population size, number of runs) and instance generation, but does not report a budget or plan for tuning hyperparameters of the algorithms themselves."
+      },
+      "final_tuned_parameters": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly provides a dedicated "
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "The paper does not describe any hyperparameter tuning procedure or report seeds used for tuning. It uses fixed experimental settings (e.g., N, H, S, nr, mutation rate, PBIL learning rate, g) and mentions multiple runs, but provides no random seed values for tuning or for executions. Therefore, tuning_seed is not applicable (NA)."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "Experiments were run (30 runs per instance across 43 instances), but the paper does not specify or list the random seeds used for these final runs; no seed values or seed lists are reported in the main text or supplementary material provided."
+      },
+      "number_of_repetitions": {
+        "value": "Y",
+        "disambiguation": "The paper explicitly states the repetition count: in the experiments (Section 7.2), 'For each of the 43 instances included in our study, the three variants of MOEA/D were executed 30 times.' This indicates 30 repetitions per instance."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper explicitly states parameter settings used in experiments (e.g., N determined by H and m; S = 0.2 \u00d7 N; nr = 2; mutation rate \u03bc = 1/n; PBIL learning rate \u03b1 = 0.02; number of generations g = 500) in Section 7.2, and describes the instance-generation parameters. There is no mention of automated hyperparameter tuning tools (grid/random search, irace, SMAC, Bayesian optimization, etc.). Parameters appear to be set manually (or based on prior work) rather than tuned automatically."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper defines the evaluation metrics used. It formally defines IGDp (a variant of the inverted generational distance) in Section 7.1 with the formula IGDp(P*, P) = (sum over v in P* of d(v, P)) / |P*|, where d is Euclidean distance; it also explains P*, P, and how Pareto fronts are measured. Additionally, it defines the degree of deception as a metric (Section 4.3 and related discussion, including Algorithm 1 for single-objective deception and its extension to bi-objective cases). Pareto front size and non-dominated solutions are discussed as outcomes, with foundational definitions provided in the preliminaries."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "Yes. The paper reports aggregated statistics for results, including averages across multiple runs (e.g., average IGDp values in the last generation and average generations to reach optimal IGDp over 90 runs). It also presents aggregated results in a table (PF sizes across instances) and includes distribution visuals (violin plots) to summarize results across runs."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper describes experiments (generations, function evaluations, and convergence metrics like IGDp) and reports counts and timings in terms of iterations and evaluations, but it does not provide any runtime measurements in time units (seconds/minutes/hours) or aggregated timing statistics (no mean/median execution times)."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The study performs multiple runs and reports averages and distributions (e.g., IGDp, generations) and uses violin plots, but there is no report of statistical significance tests (p-values, t-tests, ANOVA, etc.) to compare algorithms or instances."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "The paper does not report any statistical significance tests or alpha level. It uses IGDp as a performance metric and presents results via averages/distributions over multiple runs, with no mention of a significance threshold or p-values."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper performs experimental evaluations across many instances and MOEA variants and reports metrics (IGDp, PF sizes, generations) but does not perform statistical hypothesis testing with p-values, nor report multiple comparisons requiring corrections (e.g., Bonferroni, Holm, FDR). Therefore there is no evidence of a multiple-testing correction being applied; this is not framed as a statistical multiple-testing scenario."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "N",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "availability_persistent": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "algorithm_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "pre_post_processing_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "analysis_code": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_objective": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_solutions": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_documentation": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_consistency": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_completeness": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reusable": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      },
+      "reproducibility": {
+        "value": "NA",
+        "disambiguation": "No repository URL found in the paper"
+      }
+    }
+  }
+}

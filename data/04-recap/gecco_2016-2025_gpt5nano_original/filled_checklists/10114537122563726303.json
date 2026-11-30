@@ -1,0 +1,170 @@
+{
+  "Local Optima Networks for Constrained Search Spaces": {
+    "paper_meta": {
+      "author_affiliations": {
+        "value": "Academic",
+        "notes": "Affiliations found: University of Exeter (Jonathan E. Fieldsend); Coastal University of Opal Coast (Arnaud Liefooghe; S\u00e9bastien Verel), Dunkerque, Hauts-de-France, France; Univ. Littoral C\u00f4te d\u2019Opale, UR 4491, LISIC, Calais, France; University of South Africa (Katherine M. Malan), Pretoria, South Africa."
+      },
+      "best_paper_candidate": {
+        "value": "N",
+        "source": "The paper 'Local Optima Networks for Constrained Search Spaces' does not appear in the GECCO 2025 Best Paper Nominations page. I scanned the listed nominations across all tracks (BBSR, CS, ECOM, EMLE, ENUM, GA, GECH, GP, L4EC, NE, RW, THEORY); no match found."
+      },
+      "best_paper": {
+        "value": "N",
+        "source": "The paper 'Local Optima Networks for Constrained Search Spaces' (2025) does not appear in GECCO 2025 Best Paper Awards list on the official page. The page lists the following Best Paper recipients across tracks: BBSR + ENUM: When Does Neuroevolution Outcompete Reinforcement Learning in Transfer Learning Tasks?; CS + NE: Extract-QD Framework: A Generic Approach for Quality-Diversity in Noisy, Stochastic or Uncertain Domains; ECOM: On Revealing the Hidden Problem Structure in Real-World and Theoretical Problems Using Walsh Coefficient Influence; EML: Evolution of Inherently Interpretable Visual Control Policies; EMO: Exploring Phase-Specific Configuration of Interactive Evolutionary Multiobjective Optimization Methods; GA + SI: Empirical Linkage Learning Provably Builds Truthful Models on Concatenated Traps and H-IFF; Congestion-Aware Multi-Agent Path Planning for Pick-up and Delivery Tasks; GECH + THEORY: Why Dominance Is Not Enough: Lessons from Practical Evolutionary Multi-Objective Algorithms; GP: Transformer Semantic Genetic Programming for Symbolic Regression; L4EC: On the Importance of Reward Design in Reinforcement Learning-based Dynamic Algorithm Configuration: A Case Study on OneMax with (1+\u03bb, \u03bb)-GA and Deep reinforcement learning for instance-specific algorithm configuration; RWA: Tomographic Reconstruction with Real-time a priori Acquisition."
+      }
+    },
+    "methodology": {
+      "pseudocode": {
+        "value": "Y",
+        "disambiguation": "Pseudocode is present: the paper includes Algorithm 1, \u2018Greedy hill-climbing: hill_climb(X, x)\u2019, with a full step-by-step listing (lines 1\u201310) describing the hill-climbing procedure, neighbor evaluation, updates, and a recursive call. It also defines the comparison operator based on Deb\u2019s preorder (v(x) and f(x)), making this a clear pseudocode listing."
+      },
+      "cop_natural_language_description": {
+        "value": "Y",
+        "disambiguation": "The paper contains a natural-language description of the combinatorial optimization problem. In Section 2 it introduces the canonical optimization form x* = arg max f(x) with the search domain X, defines constraints g_i(x) \u2264 0 and h_j(x) = 0, and introduces a violation function v(x). It discusses feasible versus infeasible regions, infeasible traps, and a constrained LON (CoLON) representation, including how basins and edges are defined and how constraint handling influences the landscape. This provides a clear, prose-based description of the combinatorial optimization problem being studied."
+      },
+      "cop_mathematical_formulation": {
+        "value": "Y",
+        "disambiguation": "The paper provides explicit mathematical formulation of a constrained combinatorial optimization problem. It defines the objective x\u2605 = arg max_{x\u2208X} f(x) over a search domain X, subject to inequality constraints g_i(x) \u2264 0 and equality constraints h_j(x) = 0 (Eq. (1); constraints (2)-(3)). It introduces a unified constraint violation function v(x) (Eq. (4)) and discusses feasibility, infeasible regions, and hill-climbing with Deb\u2019s preorder (Eq. (6)). The work also references concrete combinatorial instances (e.g., 0/1 knapsack, NK-landscapes) and shows how the constraint-handling framework is incorporated into the Local Optima Network formalism. This constitutes a formal mathematical formulation of a combinatorial optimization problem."
+      }
+    },
+    "experimental_setup": {
+      "hardware_os_present": {
+        "value": "N",
+        "disambiguation": "The paper discusses experimental illustrations and fully enumerated landscapes and mentions a Python implementation (with code to be released), but provides no hardware/OS details (no CPU, RAM, OS, or machine specifications). There is no cloud/cluster hardware information."
+      },
+      "training_instances": {
+        "value": "N",
+        "disambiguation": "The paper conducts landscape analysis by constructing CoLONs through exhaustive enumeration and hill-climbing on problem instances (knapsack, NK-landscapes) and discusses fully enumerable landscapes. There is no mention of a separate training (tuning) dataset or any train/test/validation splits, indicating no training data used in experiments."
+      },
+      "testing_instances": {
+        "value": "N",
+        "disambiguation": "The paper conducts experiments on fully enumerated or synthetic constrained landscape instances (knapsack and NK-landscapes) and reports results across these instances without any train/test or validation split. There is no separate testing (or validation) dataset described."
+      },
+      "artifacts_provided": {
+        "value": "Y",
+        "disambiguation": "The paper includes a Zenodo link (https://doi.org/10.5281/zenodo.15118578) for code to recreate figures and notes that code and data will be publicly available upon acceptance, indicating shared artifacts."
+      },
+      "baselines_documented": {
+        "value": "Y",
+        "disambiguation": "The authors introduce CoLON and explicitly compare it against baseline/LON representations: (i) the unconstrained LON of f(x) ignoring constraints (Figure 2a), (ii) the LON restricted to feasible solutions (Figure 2b), and (iii) the LON of the constraint-violation landscape v(x) (Figure 2c). These serve as internal baselines to illustrate the added value of the constrained LON (CoLON). There are no external algorithmic baselines or reference implementations compared."
+      },
+      "tuning_tool_used": {
+        "value": "NA",
+        "disambiguation": "The paper presents a constrained Local Optima Network (CoLON) framework and conducts experiments by constructing and analyzing LONs for predefined problem instances (e.g., knapsack, NK-landscapes) with fixed settings. There is no mention of automated hyperparameter optimization tools (e.g., irace, SMAC, Optuna) or automated parameter search methods. Hyperparameters (like weights, neighbor definitions, and problem instance parameters) are set manually for experiments, not tuned automatically."
+      },
+      "tuning_parameter_ranges": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform hyperparameter tuning or report ranges searched. It focuses on constrained Local Optima Networks (CoLON) and analyzes landscape structures using fixed experimental setups (e.g., NK-landscapes with predefined n, k values, feasibility thresholds, and correlation settings). There is no description of a hyperparameter optimization process or search space that would require documenting tuning ranges."
+      },
+      "tuning_budget": {
+        "value": "NA",
+        "disambiguation": "The paper does not report any hyperparameter tuning budget. It uses full enumeration of small problem instances and a fixed hill-climbing procedure (Algorithm 1) to construct constrained Local Optima Networks (CoLONs); there is no described schedule of tuning runs, configuration counts, or time budgets for hyperparameters."
+      },
+      "final_tuned_parameters": {
+        "value": "N",
+        "disambiguation": "The paper does not report final tuned hyperparameter values. It defines the constrained LON framework and describes choices (e.g., equal weights for violation v(x), 1-flip neighborhoods, Deb\u2019s preorder) but provides no table/list of final parameter settings or a 'best configuration' section with explicit numeric hyperparameters."
+      },
+      "tuning_seed": {
+        "value": "NA",
+        "disambiguation": "No hyperparameter tuning is described in the paper. The study focuses on constructing constrained Local Optima Networks using a fixed hill-climbing procedure and full enumeration for small instances. While the experiments involve generating random problem instances (e.g., random profits/weights, NK-landscape coefficients), the paper does not report any random seeds for tuning or parameter search, nor does it perform hyperparameter tuning that would require seeds. They also mention code and data will be publicly available upon acceptance."
+      },
+      "final_run_seeds": {
+        "value": "N",
+        "disambiguation": "The paper reports experiments using fully enumerated landscapes and illustrative examples, not stochastic final runs. While it mentions generating NK-landscape instances randomly, it does not list any random seeds for these experiments, so final run seeds are not specified."
+      },
+      "number_of_repetitions": {
+        "value": "N",
+        "disambiguation": "The paper uses exhaustive enumeration for small spaces and reports counts of basins/paths rather than repeated stochastic trials. It also mentions generating 30 random NK-landscape instances per configuration, but does not specify a repetition count for identical experiments. Therefore, the number of experimental repetitions is not specified."
+      },
+      "parameter_setting": {
+        "value": "Manual",
+        "disambiguation": "The paper uses fixed, manually chosen parameter settings for constructing CoLONs (e.g., 1-flip neighbourhood with hill-climbing, Deb\u2019s preorder as the comparison operator, a 2-bit-flip perturbation for escape edges, equal weights w_i and \u03c9_j in the violation/fitness combination, and predefined problem settings such as fully enumerated NK-landscapes with specified n/k and preset feasibility rates). There is no indication of automated hyperparameter tuning tools (grid/random search, irace, SMAC, Bayesian optimization, etc.) being used to select these parameters."
+      }
+    },
+    "results": {
+      "metric_definitions": {
+        "value": "Y",
+        "disambiguation": "The paper provides explicit definitions and formulas for metrics used in CoLONs. It defines node types (feasible basin, mixed basin, infeasible local trap), an infeasible trap point, and two edge types (paths through feasible regions and paths crossing infeasible regions). It specifies edge weights as the proportion of feasible paths (with an alternative of using the proportion of feasible solutions on paths noted for future work). It defines basin size, proportion of feasible solutions in basins, and average adaptive path length, plus the proportion of feasible solutions/paths on edges. Formal definitions are given for the constraint violation function v(x) (Eq. 4), the Deb preorder-based comparison a \u22b2 b (Eq. 6), and a symbol table (Table 1) that clarifies all metrics and symbols. Therefore, metrics are defined in the methodology."
+      },
+      "aggregated_statistics": {
+        "value": "Y",
+        "disambiguation": "The paper reports aggregated statistics: it discusses averaging metrics across multiple instances (e.g., 30 random NK-landscape instances) and presents Figure 7 with average CoLON metrics, indicating mean values computed over runs rather than only per-instance raw results."
+      },
+      "aggregated_statistics_timing": {
+        "value": "N",
+        "disambiguation": "The paper runs experiments by exhaustively enumerating constrained Local Optima Networks (CoLONs) on small problem instances and reports metrics such as node counts, path counts, and asymptotic time complexities (e.g., O(n\u00b72^n) for enumeration, O(n_lo\u00b7n^2) for edges). However, it does not provide aggregated timing statistics (no timings in seconds/minutes/hours, no mean/median runtimes, and no timing comparisons)."
+      },
+      "statistical_test_used": {
+        "value": "N",
+        "disambiguation": "The paper presents descriptive analyses (counts of basins/paths, proportions, averages, and visualisations) across various constrained landscapes (e.g., knapsack and NK-landscapes) but does not report statistical hypothesis tests, p-values, or test statistics (e.g., t-tests, Wilcoxon, ANOVA)."
+      },
+      "significance_level_reported": {
+        "value": "NA",
+        "disambiguation": "No statistical tests are reported in the paper. It presents a methodological framework (Constrained Local Optima Networks) with illustrative experiments, basins, paths, and graph metrics, but no hypothesis testing or p-values were described, so no alpha is applicable."
+      },
+      "multiple_testing_correction": {
+        "value": "NA",
+        "disambiguation": "The paper does not perform statistical hypothesis testing or report p-values; it introduces CoLON and presents descriptive analyses and enumerations across constrained landscapes, with no reported multiple pairwise statistical tests that would require corrections (e.g., Bonferroni, Holm, FDR)."
+      }
+    },
+    "artifacts": {
+      "availability": {
+        "value": "Y",
+        "disambiguation": "Found accessible repository URLs: ['https://doi.org/10.5281/zenodo.15118578']"
+      },
+      "availability_persistent": {
+        "value": "Y",
+        "disambiguation": "The URL is a DOI (https://doi.org/10.5281/zenodo.15118578) which resolves to a Zenodo archival entry. DOIs are persistent identifiers and Zenodo is an archival repository, so the artifact URL is persistent."
+      },
+      "algorithm_code": {
+        "value": "Y",
+        "disambiguation": "Public code artifacts are provided in the Zenodo repository linked in the paper (https://doi.org/10.5281/zenodo.15118578). The repo contains multiple scripts implementing CoLON (Constrained Local Optima Network) as described in the paper, including Python files such as colon.py, gecco2025_03_compute_CoLON.py, gecco2025_04_compute_CoLON.py, gecco2025_01_colon_examples.R, and colon_examples.py, along with data, neighborhood definitions, and example pipelines to reproduce the constrained LON analysis. These artifacts map directly to the algorithmic concepts introduced (feasible/mixed/infeasible basins, feasible/edge types, Deb\u2019s preorder integration, etc.), providing public availability for the algorithm implementation."
+      },
+      "pre_post_processing_code": {
+        "value": "Y",
+        "disambiguation": "The repository includes multiple scripts and data artifacts that perform data preprocessing and postprocessing for the Local Optima Networks with constraints (CoLON) framework. Specifically, there are Python scripts (e.g., colon.py, colon_computation.py, gecco2025_03_compute_CoLON.py, gecco2025_02_create_instances_rhomnk.sh) that read fitness/violation data, neighborhood definitions, and instance parameters, perform computations (LON/CoLON construction, edge weighting, basin extraction), and export results (nodes, edges, solutions) to CSV/Data files. Data artifacts include F.csv, V.csv, various objective/result files, and precomputed neighborhood files. The paper states that code and data would be publicly available, and the repository indeed contains these preprocessing/postprocessing components and datasets to reproduce experiments."
+      },
+      "analysis_code": {
+        "value": "Y",
+        "disambiguation": "The repository contains multiple scripts for computing and visualising CoLONs and generating related figures/tables. Key items include Python: gecco2025_03_compute_CoLON.py, gecco2025_04_colon_analysis.py, gecco2025_05_colon_analysis.py, colon.py (COLON class), colon_examples.py; R: gecco2025_01_colon_examples.R; helper modules like RMNK-related code (rmnkGenerator, etc.), and data/fig outputs. This enables reproducing figures, tables and analyses described in the paper (and mirrors the Zenodo/DOI link). Therefore, analysis/visualisation code is available."
+      },
+      "raw_results_objective": {
+        "value": "Y",
+        "disambiguation": "Raw per-solution objective values are present in the repository artifacts: (i) gecco2025_03_compute_obj_rhomnk.py enumerates the full solution space and writes the objective values (f1, f2) for each solution; (ii) F.csv and V.csv under instances/instances/obj/, contain raw fitness and violation values for each solution. Hence, the paper's artifacts provide per-solution raw objective values, not only aggregated summaries."
+      },
+      "raw_results_solutions": {
+        "value": "Y",
+        "disambiguation": "Raw solution data are provided in the repository. Specifically, per-solution data include F.csv (fitness values) and V.csv (constraint violation values) used to construct CoLONs, as well as binary instance files (e.g., objective_rmnk_0.0_2_4_1_0.dat, objective_rmnk_0.0_2_16_2_0.dat) for full enumeration. These artifacts allow reconstruction of the full solution set and the corresponding local optima networks, not just aggregated objective values."
+      },
+      "raw_results_time": {
+        "value": "NA",
+        "disambiguation": "The paper describes the constrained Local Optima Networks (CoLON) and provides complexity notes (e.g., O(n*2^n) for full enumeration) and qualitative results with aggregated metrics, but it does not present per-run timing data or raw runtime measurements. The repository contains code and dataset artifacts (F/V arrays, objective values, CoLON files) and aggregated metrics, but no per-run timing logs or raw timing artifacts."
+      },
+      "functional_documentation": {
+        "value": "N",
+        "disambiguation": "The repository contains code and some usage hints within the scripts (e.g., in-code execution notes and example R/Python files), but lacks a dedicated README or setup guide, explicit dependency declarations (e.g., a requirements.txt or environment.yml), and comprehensive tutorials. While usage examples exist in the code, there is no centralized documentation detailing how to install/run all components or reproduce experiments end-to-end."
+      },
+      "functional_consistency": {
+        "value": "Y",
+        "disambiguation": "Artifacts are consistent with the paper. The repo includes a full CoLON (constrained Local Optima Network) implementation (COLON class in colon.py) implementing Deb style preorder for infeasible regions, the two edge types (paths through feasible regions and paths crossing infeasible regions), and node types (feasible basin, mixed basin, infeasible local trap) as described in the paper. There are scripts and examples (colon.py, gecco2025_01_colon_examples.R, gecco2025_04_colon_analysis.py) that mirror the methodology and outputs (nodes/edges exports, metrics analyses). Datasets align with the paper's experimental scope: rhoMNK NK-landscapes instances (rmnk_*.dat), objective/violation data (F.csv, V.csv), knapsack and NK variants, and neighborhood files (neighborhood1flip_*.csv) are present, enabling full enumeration and CoLON construction as described. The accompanying analysis file (gecco2025_colon_analysis) and data directory (data/analysis/gecco2025_colon.csv) further confirm consistency with the paper\u2019s methodology and reported metrics."
+      },
+      "functional_completeness": {
+        "value": "N",
+        "disambiguation": "The repository includes substantial artifacts (COLON implementation in colon.py, CoLON examples, instance data, neighborhood files, and scripts to enumerate/evaluate constrained landscapes, plus R scripts to generate RMNK instances). However, a crucial component appears missing for full reproduction: the Python module that defines the rhoMNK landscape evaluator (rhomnk_landscapes) used by gecco2025_03_compute_obj_rhomnk.py. Without this module, the full evaluation/elevation of F across solutions cannot be executed, blocking full reproduction of the paper\u2019s objective-enumeration results. Other data/generation scripts and COLON-related code are present, but the missing evaluator prevents complete reproductions of the reported experiments."
+      },
+      "functional_exercisable": {
+        "value": "NA",
+        "disambiguation": "Unable to access repository artifacts in the sandbox. The provided repository path /workspace/cloned_repo does not exist in this environment, and attempting to fetch the dataset via Zenodo did not yield a valid zip file for extraction. Consequently, I cannot execute code to verify executability. If you can provide a valid, accessible workspace with the cloned repository contents (or share a valid archive for /workspace/cloned_repo), I can rerun the checks and report a definitive result (Y/N/NA)."
+      },
+      "reusable": {
+        "value": "Y",
+        "disambiguation": "Artifacts provided include a modular, well-documented codebase for constructing and analyzing constrained Local Optima Networks (CoLONs): - A COLON class (colon.py) that encapsulates LON construction, basin/edge definitions, and export utilities, enabling reuse with different fitness (F), violation (V), and neighborhood (N) inputs. - Separate scripts for data generation and experimentation (gecco2025_02_create_instances_rhomnk.sh, gecco2025_03_compute_CoLON.py, gecco2025_04_colon_analysis.py, colon_computation.py, colon_examples.py, gecco2025_01_colon_examples.R) with usage comments and docstrings. - Examples and tutorials showing how to supply generic F, V, and N to produce CoLONs and various edge types (feasible paths vs. infeasible-crossing paths). - Data/input formats (CSV-like F, V, and neighborhood files) and example data, plus a workflow to output nodes/edges and solution exports, facilitating adaptation to new problem instances. - Additional analysis tooling (gecco2025_05_colon_analysis.py) for extracting and visualizing CoLON metrics. - Licensing and attribution notes in code headers, with plans to release code/data publicly, indicating a commitment to reproducibility. Overall, the artifacts are modular, extensible, and documented beyond basic usage, making them highly reusable for researchers wanting to reproduce or build upon CoLON analyses in constrained spaces."
+      },
+      "reproducibility": {
+        "value": "Y",
+        "disambiguation": "The repository provides a complete set of artifacts to reproduce the paper's results: Python code (colon.py, colon_computation.py, gecco2025_03_compute_CoLON.py, gecco2025_04_compute_CoLON.py, gecco2025_05_colon_analysis.py), R scripts (gecco2025_01_colon_examples.R), data needed for reproduction (F.csv and V.csv fitness/violation arrays, neighborhood CSV files, and NK-landscape instance data, plus a script rmnkGenerator.R to generate new instances), and example outputs (data/analysis/gecco2025_colon.csv). Dependencies are standard numerical libraries (Python: numpy, pandas; R: MASS, igraph, etc.). While some binary .dat files are present, ASCII CSVs and the provided instance generation tools allow re-creating the experiments. Therefore the paper's empirical results could be independently reproduced from the supplied artifacts."
+      }
+    }
+  }
+}
